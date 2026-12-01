@@ -25,10 +25,8 @@ theme_config:
   sidebar: right
   widgets:
     - category
-    - recent_posts
     - tag
-    - archive
-    - tagcloud
+    - recent_posts
 
 # Tag (hexo helper)
 root_tag_generator:
