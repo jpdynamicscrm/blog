@@ -231,10 +231,14 @@ categories:
 # 3. Teams 版 Copilot Studio で作成したエージェントを Teams で利用する
 ![](./copilot-studio-teams/teams-copilot-studio-overview.png)  
 
+> [!IMPORTANT]  
+> Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新規作成が終了しました。アップグレードされていない既存環境は 2027 年 9 月 15 日に停止され、2027 年 10 月 30 日に廃止される予定です。  
+> また、Teams 版 Copilot Studio アプリについても、エージェントの新規作成はすでに非サポートとなっており、2027 年 1 月以降は編集が非サポート、2027 年 2 月に Teams アプリ自体が利用できなくなる予定です。  
+> 新規作成は「2. Web 版 Copilot Studio で作成したエージェントを Teams で利用する」の方法をご利用いただき、既存の Dataverse for Teams 環境を継続利用する場合は [Dataverse for Teams 環境の廃止予定と必要な対応ガイド](https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/) を参考に Dataverse へのアップグレードをご検討ください。  
+
 > [!NOTE]  
-> Dataverse for Teams 環境にCopilotを作成します。  
-> [Dataverse for Teams 環境の管理方法 | Japan Dynamics CRM & Power Platform Support Blog](https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-management/)  
-> ※作成されるのはクラシックボットで、Web版で作成されるボットと機能が異なります。  
+> Teams 版 Copilot Studio で作成したエージェントは Dataverse for Teams 環境に保存されます。  
+> ※作成されるのはクラシック ボットで、Web 版で作成されるエージェントと機能が異なります。  
 
 <a id='3-1-エージェントを公開する'></a>
 

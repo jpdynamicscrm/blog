@@ -38,7 +38,7 @@ categories:
 開発者 (Developer) 環境や既定 (Default) 環境、Dataverse for Teams 環境は、サブスクリプション期限切れではなく **非アクティブ (Inactivity) ベースのクリーンアップ** の対象となり、本記事で説明するフローとは異なります。
 
 > [!NOTE]
-> 開発者環境の自動削除については [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/) もあわせてご参照ください。
+> 非アクティブ (Inactivity) ベースの自動削除については、[非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/) をご参照ください。
 
 <a id='anchor-timeline'></a>
 
@@ -138,7 +138,7 @@ Microsoft 365 側では無効 (Disabled) 状態でも管理者が管理センタ
 いいえ。開発者環境はサブスクリプション期限切れのクリーンアップではなく、**非アクティブ (Inactivity) ベースのクリーンアップ** の対象です。  
 開発者環境の場合、ユーザー活動がない状態が 30 日間 (マネージド環境である開発者環境は 60 日間) 続くと無効化され、無効化から 15 日後に削除されます。  
 なお、アンマネージド開発者環境は非推奨であり、活動の有無にかかわらず、2026 年 12 月 15 日以降に停止され、2027 年 1 月 15 日以降に削除される予定です。  
-詳細は [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/) をご参照ください。
+詳細は [非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/) をご参照ください。
 
 ### Q4. 環境が無効化された後、ライセンスを購入すれば自動で復旧しますか？
 
@@ -159,4 +159,4 @@ Power Platform 管理センターから環境の状態を確認できない場�
 - [環境の回復 - Recover environment](https://learn.microsoft.com/ja-jp/power-platform/admin/recover-environment)
 - [Recover-AdminPowerAppEnvironment](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powerapps.administration.powershell/recover-adminpowerappenvironment)
 - [Microsoft Power Platform のライセンスの概要](https://learn.microsoft.com/ja-jp/power-platform/admin/pricing-billing-skus)
-- [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/)
+- [非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/)

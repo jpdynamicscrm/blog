@@ -217,7 +217,7 @@ Teams アプリの Copilot Studio で作成したエージェントを継続し�
 
 ＜参考資料＞
 
-- [非アクティブな Microsoft Dataverse for Teams 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-inactive-auto-deletion/)
+- [非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/)
 - [Power Platform 環境の自動削除](https://learn.microsoft.com/ja-jp/power-platform/admin/automatic-environment-cleanup)
 - [Microsoft Teams の Power Platform データフロー (非推奨)](https://learn.microsoft.com/ja-jp/power-query/dataflows/dataflows-teams)
 - [Dataverse for Teams 環境をアップグレードする (Copilot Studio)](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/admin-upgrade-dataverse-teams)
