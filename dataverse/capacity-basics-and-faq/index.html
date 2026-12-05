@@ -6,15 +6,15 @@
   
   <title>Dataverse のストレージ容量について | Japan Dynamics CRM &amp; Power Platform Support Blog</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="こんにちは、Power Platform サポートの原です。 今回は、Dataverse のストレージ容量についてご説明いたします。  [!IMPORTANT]2026 年 11 月 10 日時点で、Microsoft Learn に次の記載があります。本記事の記載は、これらの変更により実際の動作と異なる場合があります。  今後の Dataverse ストレージ検証のロールアウト後は、テナントが容">
+  <meta name="description" content="こんにちは、Power Platform サポート チームの鎌田です。 今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Dataverse のストレージ容量について">
 <meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/capacity-basics-and-faq/index.html">
 <meta property="og:site_name" content="Japan Dynamics CRM &amp; Power Platform Support Blog">
-<meta property="og:description" content="こんにちは、Power Platform サポートの原です。 今回は、Dataverse のストレージ容量についてご説明いたします。  [!IMPORTANT]2026 年 11 月 10 日時点で、Microsoft Learn に次の記載があります。本記事の記載は、これらの変更により実際の動作と異なる場合があります。  今後の Dataverse ストレージ検証のロールアウト後は、テナントが容">
+<meta property="og:description" content="こんにちは、Power Platform サポート チームの鎌田です。 今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。">
 <meta property="og:locale" content="ja_JP">
-<meta property="article:published_time" content="2023-03-13T03:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-01T01:09:59.956Z">
+<meta property="article:published_time" content="2026-12-04T01:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-05T02:33:38.565Z">
 <meta property="article:author" content="Japan Dynamics CRM &amp; Power Platform Support Team">
 <meta property="article:tag" content="Dataverse">
 <meta property="article:tag" content="Dataverse ストレージ">
@@ -99,7 +99,7 @@
       <div class="article-share">
         Published: 
         <span class="article-date-single">
-  <time datetime="2023-03-13T03:00:00.000Z" itemprop="datePublished">2023-03-13</time>
+  <time datetime="2026-12-04T01:00:00.000Z" itemprop="datePublished">2026-12-04</time>
 </span>
 
         
@@ -161,136 +161,134 @@
         
         <a href="https://github.com/jpdynamicscrm/blog/issues/new?title=&body=%3C%21--+%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%3C%21--+%E3%81%93%E3%81%AE+Issue+%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB+%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%0A%0A%0A---%0A%0A-+%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A+%5BDataverse+%E3%81%AE%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E5%AE%B9%E9%87%8F%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D%28https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fcapacity-basics-and-faq%2F%29%0A-+%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A+%5Barticles%2Fdataverse%2Fcapacity-basics-and-faq.md%5D%28https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fcapacity-basics-and-faq.md%29%0A" class="article-github-issue-link" target="_blank" rel="noopener noreferrer">feedback</a>
         
-        <a data-url="https://jpdynamicscrm.github.io/blog/dataverse/capacity-basics-and-faq/" data-id="cuidrVkOTC-PK40HWOb4fYAA1" class="article-share-link">共有</a>
+        <a data-url="https://jpdynamicscrm.github.io/blog/dataverse/capacity-basics-and-faq/" data-id="cuidaTsu9qfg0oqBjWAMaA4Ln" class="article-share-link">共有</a>
       </div>
     
     <div class="article-entry" itemprop="articleBody">
       
-        <p>こんにちは、Power Platform サポートの原です。</p>
-<p>今回は、Dataverse のストレージ容量についてご説明いたします。</p>
-<blockquote>
-<p>[!IMPORTANT]<br>2026 年 11 月 10 日時点で、Microsoft Learn に次の記載があります。本記事の記載は、これらの変更により実際の動作と異なる場合があります。</p>
-<ul>
-<li>今後の Dataverse ストレージ検証のロールアウト後は、テナントが容量を超過した状態が解消されない場合、従量課金制が有効でないサンドボックス環境が段階的に制限される予定です。超過から 30 日後に管理モード (アクセスが管理者のみに限定) となり、90 日後に無効 (サインインが制限) となります。運用環境は対象外です。ロールアウトの時期は、メッセージ センターでご確認ください。</li>
-<li>Dataverse for Teams 環境は非推奨です。2026 年 11 月 15 日以降は新しい環境を作成できなくなります。Dataverse にアップグレードされていない環境は、2027 年 9 月 15 日に停止、2027 年 10 月 30 日に廃止される予定です。</li>
-<li>アンマネージド開発者環境は非推奨です。2026 年 11 月 15 日以降は新しい環境を作成できなくなります。既存の環境は、2026 年 12 月 15 日以降に利用が停止され、2027 年 1 月 15 日以降に削除される予定です。マネージド環境である開発者環境は影響を受けません。</li>
-</ul>
-</blockquote>
+        <p>こんにちは、Power Platform サポート チームの鎌田です。</p>
+<p>今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。</p>
 <span id="more"></span>
 <h2 id="目次"><a href="#目次" class="headerlink" title="目次"></a>目次</h2><ol>
 <li><a href="#anchor-about-storage">Dataverse ストレージの概要</a></li>
+<li><a href="#anchor-license-entitlement">ライセンスによる容量付与の考え方</a></li>
 <li><a href="#anchor-QA">よくあるご質問</a></li>
+<li><a href="#anchor-related-guides">関連する容量管理ガイド</a></li>
 <li><a href="#anchor-finish">おわりに</a></li>
 <li><a href="#anchor-reference">参考情報</a></li>
 </ol>
 <p><a id='anchor-about-storage'></a></p>
 <h2 id="1-Dataverse-ストレージの概要"><a href="#1-Dataverse-ストレージの概要" class="headerlink" title="1. Dataverse ストレージの概要"></a>1. Dataverse ストレージの概要</h2><h3 id="保存されるデータと容量の種類について"><a href="#保存されるデータと容量の種類について" class="headerlink" title="保存されるデータと容量の種類について"></a>保存されるデータと容量の種類について</h3><p>Power Platform では、各 Dataverse 環境に格納された Dataverse のデータを「Dataverse ストレージ容量」としてテナントごとに計上します。<br>Dataverse のデータはその特性に応じて以下の 3 種類の領域に格納されます。</p>
 <ul>
-<li>データベース容量 : 通常の業務データなど、リレーショナル データベースでの保存に適したデータが格納されます。</li>
-<li>ファイル容量 : BLOB 形式での保存に適したデータが格納されます。</li>
-<li>ログ容量 : 監査ログなど、長期保存される履歴データが格納されます。</li>
+<li><strong>データベース容量</strong>: 通常の業務データなど、リレーショナル データベースでの保存に適したデータが格納されます。</li>
+<li><strong>ファイル容量</strong>: 添付ファイルや画像など、BLOB 形式での保存に適したデータが格納されます。</li>
+<li><strong>ログ容量</strong>: 監査ログやプラグイン トレース ログなど、長期保存される履歴データが格納されます。</li>
 </ul>
-<h3 id="テナントごとの容量割り当てについて"><a href="#テナントごとの容量割り当てについて" class="headerlink" title="テナントごとの容量割り当てについて"></a>テナントごとの容量割り当てについて</h3><p>弊社では Power Platform のクラウド リソースを各お客様に適切に利用いただくため、ご購入いただいたライセンスに応じてテナントごとに容量上限を割り当てています。<br>容量上限を超過した場合にも、現時点では、Dataverse へのデータ登録を含めて通常の製品機能を引き続きご利用いただけますが、一部の環境管理操作の実行が制限されます。<br>容量上限を超過した場合の具体的な挙動や、容量削減の方法につきましては、後述の<a href="#anchor-QA">よくあるご質問</a>セクションをご参照ください。</p>
-<p>ストレージの詳細につきましては、以下の公開情報もぜひご参照ください。</p>
+<h3 id="テナントごとの容量割り当てについて"><a href="#テナントごとの容量割り当てについて" class="headerlink" title="テナントごとの容量割り当てについて"></a>テナントごとの容量割り当てについて</h3><p>Power Platform のクラウド リソースを適切に利用するため、契約しているライセンスに応じてテナントごとに容量上限が割り当てられます。<br>容量上限を超過した場合でも、直ちに実稼働環境での通常業務 (データ登録など) が停止されるわけではありませんが、環境の新規作成やコピーなど一部の環境管理操作が制限されます。<br>具体的な挙動や容量削減の方法は、後述の <a href="#anchor-QA">よくあるご質問</a> をご覧ください。</p>
+<p>詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage">Dataverse 容量に基づくストレージの詳細</a> をご覧ください。</p>
+<p><a id='anchor-license-entitlement'></a></p>
+<h2 id="2-ライセンスによる容量付与の考え方"><a href="#2-ライセンスによる容量付与の考え方" class="headerlink" title="2. ライセンスによる容量付与の考え方"></a>2. ライセンスによる容量付与の考え方</h2><p>従量課金制 (Pay-as-you-go) を利用していない場合、テナントに付与される Dataverse ストレージ容量は、次の合算で決まります。</p>
+<p><strong>テナントの「既定の容量」 + ライセンス購入数に応じた「追加容量」 + 容量アドオン (1 GB 単位) &#x3D; テナントに付与される容量</strong></p>
+<h3 id="既定の容量"><a href="#既定の容量" class="headerlink" title="既定の容量"></a>既定の容量</h3><p>Power Apps、Power Automate、Copilot Studio、Power Pages、Dynamics 365 などの対象ライセンスを契約すると、テナントごとに 1 回分の「既定の容量」が付与されます。<br><strong>複数種類の対象ライセンスを契約しても既定の容量は合算されず、1 テナントにつき 1 回分のみ適用されます。</strong></p>
+<h3 id="ライセンスごとの追加容量とアドオン"><a href="#ライセンスごとの追加容量とアドオン" class="headerlink" title="ライセンスごとの追加容量とアドオン"></a>ライセンスごとの追加容量とアドオン</h3><ul>
+<li><strong>ユーザー ライセンスなどによる追加容量</strong>: 対象のライセンスを購入した数に応じて、データベース・ファイルなどの容量がテナントに自動で加算されます (ライセンスの種類によっては追加容量が付与されないものもあります)。</li>
+<li><strong>キャパシティ アドオン</strong>: 容量が不足する場合は、「データベース」「ファイル」「ログ」それぞれ 1 GB 単位でアドオンを追加購入できます。</li>
+</ul>
+<p>※ 従量課金制プランをリンクした環境では、環境ごとに個別の容量枠が用意され、テナントのプリペイド容量とは別に管理されます。詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-meters?tabs=image#dataverse-capacity-meter">Dataverse 容量メーター</a> をご覧ください。</p>
+<h3 id="付与容量の確認方法"><a href="#付与容量の確認方法" class="headerlink" title="付与容量の確認方法"></a>付与容量の確認方法</h3><p>ライセンスごとの具体的な付与サイズはライセンス ガイドの改定で変更されることがあります。最新の内訳は、以下からご確認ください。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage">Dataverse 容量に基づくストレージの詳細</a></li>
+<li><strong>実際のテナント付与容量</strong>: Power Platform 管理センターで [ライセンス] &gt; [キャパシティ アドオン] &gt; [概要] タブの [ソースごとのストレージ容量]、または [ライセンス] &gt; [Dataverse] のライセンス別内訳で確認できます。</li>
+<li><strong>ライセンス別の付与条件</strong>: <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pricing-billing-skus">Microsoft Power Platform のライセンスの概要</a> および各製品のライセンス ガイドをご覧ください。</li>
 </ul>
 <p><a id='anchor-QA'></a></p>
-<h2 id="2-よくあるご質問"><a href="#2-よくあるご質問" class="headerlink" title="2. よくあるご質問"></a>2. よくあるご質問</h2><p><a id='anchor-reduce-storage'></a></p>
+<h2 id="3-よくあるご質問"><a href="#3-よくあるご質問" class="headerlink" title="3. よくあるご質問"></a>3. よくあるご質問</h2><p><a id='anchor-reduce-storage'></a></p>
 <h3 id="容量が不足した場合の対処法はありますか？"><a href="#容量が不足した場合の対処法はありますか？" class="headerlink" title="容量が不足した場合の対処法はありますか？"></a>容量が不足した場合の対処法はありますか？</h3><ol>
-<li><p>不要なデータや、システムにより蓄積された内部的な履歴データなどを削除することで、運用に影響を及ぼさない形で容量を確保いただけます。<br>手順の詳細につきましては、下記の公開情報をご参照ください。</p>
+<li><p>不要なデータや、システムにより蓄積された内部的な履歴データなどを削除して容量を確保します。</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/free-storage-space">ストレージの空きを増やす</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/cleanup-asyncoperationbase-table">AsyncOperationBase テーブルと WorkflowLogBase テーブルからレコードをクリーンアップする</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-reduce-with-bulk-delete/">Dataverse 容量不足を解消！一括削除機能の使い方と注意点まとめ</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-search-storage-breakdown/">Dataverse Search のストレージ内訳と削減の考え方 (Q&amp;A ガイド)</a></li>
 </ul>
 </li>
-<li><p>使用していない環境を削除することで容量を確保いただけます。<br>検証などにより一時的に使用していたものの、現在では使用していない環境などがありましたら、ぜひ削除をご検討ください。<br>手順の詳細につきましては、下記の公開情報をご参照ください。</p>
+<li><p>使用していない環境を削除して容量を確保します。検証用などで一時的に作成し、現在使用していない環境がある場合は削除をご検討ください。</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/delete-environment">環境を削除する</a></li>
 </ul>
 </li>
-<li><p>ライセンス購入により、容量を追加いただけます。<br>1 と 2 をお試しいただいた上でも容量が不足する場合に備え、容量割り当て用のアドオン ライセンスをご利用いただけます。<br>ライセンスの詳細につきましては、下記のライセンス ガイドをご参照ください。<br><br>※ 下記のリンクにアクセスしていただきますと、PDF ファイルのダウンロードが開始される可能性がありますのでご注意ください。</p>
+<li><p>ライセンスやアドオンの購入、または従量課金制の導入により容量を追加します。データベース・ファイル・ログの各キャパシティ アドオンは 1 GB 単位で購入できます。</p>
 <ul>
-<li><a href="https://go.microsoft.com/fwlink/?LinkId=866544&clcid=0x411">Dynamics 365 ライセンス ガイド</a> &gt; キャパシティ ライセンス</li>
-<li><a href="https://go.microsoft.com/fwlink/?LinkId=2085130&clcid=0x411">Power Apps および Power Automate ライセンス ガイド</a> &gt; キャパシティ アドオン</li>
+<li><a href="https://go.microsoft.com/fwlink/?LinkId=866544&clcid=0x411">Dynamics 365 ライセンス ガイド</a> &gt; キャパシティ ライセンス (※ PDF がダウンロードされる場合があります)</li>
+<li><a href="https://go.microsoft.com/fwlink/?LinkId=2085130&clcid=0x411">Power Apps および Power Automate ライセンス ガイド</a> &gt; キャパシティ アドオン (※ PDF がダウンロードされる場合があります)</li>
 </ul>
-<p>また、テナントに割り当てられている容量の詳細は、Power Platform 管理センター &gt; [リソース] &gt; [容量] &gt; [概要] タブ &gt; [ソースごとのストレージ容量] からご確認いただけます。</p>
+<p>テナントに割り当てられている容量の詳細は、Power Platform 管理センターの [ライセンス] &gt; [キャパシティ アドオン] &gt; [概要] タブ &gt; [ソースごとのストレージ容量] から確認できます。</p>
 </li>
 </ol>
-<h3 id="容量を超過するとどうなりますか？"><a href="#容量を超過するとどうなりますか？" class="headerlink" title="容量を超過するとどうなりますか？"></a>容量を超過するとどうなりますか？</h3><p>テナントの容量上限を超過した場合にも、現時点では、Dataverse へのデータ登録を含む通常の製品機能を引き続きご利用いただけます。<br>ただし、以下の環境管理操作については実施いただけなくなります。</p>
+<h3 id="容量を超過するとどうなりますか？"><a href="#容量を超過するとどうなりますか？" class="headerlink" title="容量を超過するとどうなりますか？"></a>容量を超過するとどうなりますか？</h3><p>テナントの容量上限を超過した場合、以下の環境管理操作が制限されます。</p>
 <ul>
-<li>新しい環境の作成 (1 GB 以上の容量が必要です)</li>
-<li>環境のコピー</li>
-<li>環境の復元</li>
-<li>試用環境を有料環境に変換 (1 GB 以上の容量が必要です)</li>
-<li>環境の回復 (少なくとも 1 GB の空き容量が必要です)</li>
+<li>新しい環境の作成 (1 GB 以上の空き容量が必要)</li>
+<li>環境のコピー (1 GB 以上の空き容量が必要)</li>
+<li>環境の復元 (1 GB 以上の空き容量が必要)</li>
+<li>試用環境を有料環境に変換 (1 GB 以上の空き容量が必要)</li>
+<li>環境の回復 (1 GB 以上の空き容量が必要)</li>
 <li>Dataverse データベースを環境に追加</li>
 </ul>
-<p>※ ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#changes-for-exceeding-storage-capacity-entitlements">記憶域容量の権利を超えるための変更</a></p>
-<p>上記の機能は、一般ユーザーではなく管理者や開発者が、開発作業や障害発生時・メンテナンス時などに利用することを想定したものです。<br>スムーズに管理作業を行い、安全に Power Platform を運用するためにも、Dataverse 容量の上限を遵守してください。</p>
-<h3 id="特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？"><a href="#特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？" class="headerlink" title="特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？"></a>特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？</h3><p>Dataverse では、各データの特性にあわせて保存コストの異なる領域にデータを格納しています。<br>そのため、より上位のストレージ領域 (データベース、ログ、ファイルの順) に十分な空き容量が存在する場合には、上位ストレージの空き容量で下位ストレージの不足分が補完されます。補完を適用した後も不足が残る場合にのみ、テナント全体の容量を超過した状態と見なされます。<br>具体的には、各領域に以下の補完関係があります。</p>
+<p>なお、今後の Dataverse ストレージ検証のロールアウト後は、容量超過状態が長期にわたって解消されない場合、従量課金制が有効でないサンドボックス環境に対して段階的なアクセス制限 (30 日後に管理モード、90 日後に無効化) が適用される予定です (実稼働環境は対象外)。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#changes-for-exceeding-storage-capacity-entitlements">記憶域容量の権利を超えるための変更</a> をご覧ください。</p>
+<h3 id="特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？"><a href="#特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？" class="headerlink" title="特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？"></a>特定のストレージ領域のみ容量が超過した場合も、テナント全体の容量上限を超過しますか？</h3><p>Dataverse では、各データの特性にあわせて保存コストの異なる領域にデータを格納しています。<br>上位のストレージ領域 (データベース、ログ、ファイルの順) に十分な空き容量がある場合は、上位ストレージの空き容量で下位ストレージの不足分が補完されます。補完を適用した後も不足が残る場合にのみ、テナント全体の容量を超過した状態とみなされます。</p>
 <ol>
-<li>データベース容量：補完されません。</li>
-<li>ログ容量：データベース領域で補完されます。</li>
-<li>ファイル容量：データベースおよびログ領域で補完されます。</li>
+<li><strong>データベース容量</strong>: 補完されません。</li>
+<li><strong>ログ容量</strong>: データベース領域で補完されます。</li>
+<li><strong>ファイル容量</strong>: データベースおよびログ領域で補完されます。</li>
 </ol>
-<p>以下の公開情報でも、補完関係のパターン例をご紹介していますので、ご参考になりましたら幸いです。</p>
-<ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#example-storage-capacity-scenarios-and-impact">ストレージ容量のシナリオと影響の例</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#how-storage-overages-are-calculated">ストレージ超過の計算方法</a></li>
+<p>補完の計算例は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#example-storage-capacity-scenarios-and-impact">ストレージ容量のシナリオと影響の例</a> および <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#how-storage-overages-are-calculated">ストレージ超過の計算方法</a> をご覧ください。</p>
+<h3 id="環境の作成時には、どのようにストレージが消費されますか？"><a href="#環境の作成時には、どのようにストレージが消費されますか？" class="headerlink" title="環境の作成時には、どのようにストレージが消費されますか？"></a>環境の作成時には、どのようにストレージが消費されますか？</h3><p>環境を作成するには、環境の種類や構成にかかわらず、テナントに 1 GB 以上の空き容量が必要です。空き容量が 1 GB 未満の場合は環境を作成できません。</p>
+<p>実際の消費容量は環境の構成によって異なります。<br>Dataverse なしの環境では内部処理でデータベース容量が 1 GB 消費されます。Dataverse ありの環境では選択した言語やアプリなどの構成要素によって消費容量が変わり、1 GB 未満または 1 GB 超となることがありますが、作成時の目安として 1 GB の空き容量制限が設けられています。</p>
+<h3 id="環境の作成後には、どのようにストレージが消費されますか？"><a href="#環境の作成後には、どのようにストレージが消費されますか？" class="headerlink" title="環境の作成後には、どのようにストレージが消費されますか？"></a>環境の作成後には、どのようにストレージが消費されますか？</h3><ul>
+<li><strong>Dataverse なしの場合</strong>: 環境作成時に消費される 1 GB のデータベース容量以外は消費されません。</li>
+<li><strong>Dataverse ありの場合</strong>: 環境に追加した業務データなどが容量として消費されます。</li>
 </ul>
-<h3 id="環境作成時には、どのようにストレージが消費されますか？"><a href="#環境作成時には、どのようにストレージが消費されますか？" class="headerlink" title="環境作成時には、どのようにストレージが消費されますか？"></a>環境<strong>作成時</strong>には、どのようにストレージが消費されますか？</h3><p>環境を作成いただくにあたっては、環境の種類や構成に関わらず、テナントにて 1 GB の空き容量が必要です。<br>空き容量が 1 GB 未満の場合には、環境を作成いただくことができません。</p>
-<p>なお、環境作成時の実際の消費容量は、環境の構成によって異なります。<br>Dataverse なしの環境では、環境作成時の内部処理にて、データベース容量が必ず 1 GB 消費されます。<br>Dataverse ありの環境では、環境作成時に選択いただいた言語やアプリなどの構成要素によって消費容量が変化します。<br>そのため Dataverse ありの環境では、実際の容量が 1 GB 未満となることや 1 GB を超えることがありますが、目安として 1 GB の空き容量制限を設けています。</p>
-<h3 id="環境作成後には、どのようにストレージが消費されますか？"><a href="#環境作成後には、どのようにストレージが消費されますか？" class="headerlink" title="環境作成後には、どのようにストレージが消費されますか？"></a>環境<strong>作成後</strong>には、どのようにストレージが消費されますか？</h3><ul>
-<li><p>Dataverse なしの場合<br><br>環境作成時に消費される 1 GB のデータベース容量以外は、記事執筆時点では消費されません。</p>
-</li>
-<li><p>Dataverse ありの場合<br><br>ご自身の環境に追加いただいた業務データなどが容量として消費されます。</p>
-</li>
-</ul>
-<p>また、以下の例のように、業務データ以外の要因でも容量が増加する場合があります。</p>
+<p>また、業務データ以外の要因でも容量が増加する場合があります。</p>
 <ol>
-<li>Dataverse では、お客様により快適にサービスをご利用いただくため、週次アップデートなどの製品改善を行っています。このアップデートに伴い、データ構造や製品内部のプログラム ファイルに変更が発生し、消費容量が増加する場合があります。</li>
-<li>Dataverse のデータベース領域では、検索性能向上のために随時インデックスの最適化を行っています。この過程で消費容量が増える場合があります。<br><br>ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#do-indexes-affect-database-storage-usage">インデックスはデータベース ストレージの使用に影響しますか。</a></li>
-<li>Excel インポートなどの非同期処理を実行いただいた場合には、Dataverse にジョブの実行履歴データが保管されます。長期間環境を運用いただくと、この履歴データが容量を圧迫する場合があります。<br><br>ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/cleanup-asyncoperationbase-table">AsyncOperationBase テーブルと WorkflowLogBase テーブルからレコードをクリーンアップする</a></li>
+<li>週次アップデートなどの製品改善に伴う、データ構造や内部プログラム ファイルの変更</li>
+<li>検索性能向上のためのインデックス最適化 (詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#do-indexes-affect-database-storage-usage">インデックスはデータベース ストレージの使用に影響しますか</a> をご覧ください)</li>
+<li>Excel インポートなどの非同期処理で蓄積されるジョブの実行履歴データ (詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/cleanup-asyncoperationbase-table">AsyncOperationBase テーブルと WorkflowLogBase テーブルからレコードをクリーンアップする</a> をご覧ください)</li>
 </ol>
-<p>Dataverse では、上記のように業務と直接関連のないデータが容量を消費する場合もあります。<br>これらの容量には、上記 1 や 2 のように削除いただけないものもありますが、一方で 3 などのデータは削除いただけます。<br>不要なデータを削除することで、容量消費状況が大きく改善することもありますので、もし容量がひっ迫した場合には <a href="#anchor-reduce-storage">「容量が不足した場合の対処法はありますか？」</a> のセクションをご参照ください。</p>
-<h3 id="既定環境や-Teams-環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？"><a href="#既定環境や-Teams-環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？" class="headerlink" title="既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？"></a>既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？</h3><p>以下の環境は、製品をお試しいただく目的などでの小規模利用を想定していることから、テナントの割り当て容量を消費しません。</p>
+<p>上記 1 や 2 のように削除できない領域もありますが、3 の履歴データなどは削除できます。容量がひっ迫した場合は <a href="#anchor-reduce-storage">容量が不足した場合の対処法はありますか？</a> をご覧ください。</p>
+<h3 id="既定環境や-Teams-環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？"><a href="#既定環境や-Teams-環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？" class="headerlink" title="既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？"></a>既定環境や Teams 環境など、実稼働・サンドボックス以外の環境を利用しています。テナントの容量について考慮すべき点はありますか？</h3><p>以下の環境は、小規模利用や検証を想定していることから、テナントの割り当て容量を消費しません (容量レポート上は 0 GB と表示されます)。</p>
 <ul>
-<li>Dataverse for Teams</li>
-<li>試用版</li>
-<li>プレビュー</li>
-<li>サポート</li>
-<li>開発者</li>
+<li><strong>試用版</strong></li>
+<li><strong>開発者</strong> (アンマネージド開発者環境は非推奨・2026 年 12 月 15 日から利用停止予定、マネージド環境の開発者環境は対象外。詳細は <a href="https://jpdynamicscrm.github.io/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a> をご覧ください)</li>
+<li><strong>Dataverse for Teams</strong> (非推奨・新規作成終了。既存環境は 2027 年 9 月 15 日停止・10 月 30 日廃止予定。詳細は <a href="https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a> をご覧ください)</li>
+<li><strong>サポート</strong> (Microsoft サポートの調査用に作成するサポート インスタンス。詳細は <a href="https://jpdynamicscrm.github.io/blog/powerplatform/support-instance-provision/">サポート インスタンスを作成する際の流れと、お客様にお願いする対応</a> をご覧ください)</li>
+<li><strong>プレビュー</strong> (プレビュー機能検証用の特殊な環境)</li>
 </ul>
-<p>※ ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-tab">Dataverse タブ</a> &gt; 注意 セクション</p>
-<p>また、既定環境には公開情報に定められた所定の容量が個別に割り当てられ、割り当て分を超過した容量のみがテナント側の容量を消費します。</p>
-<p>上記の種別の環境につきましては、個別に容量の制約が存在するものもあります。<br>ご利用にあたってはぜひ以下の公開情報もご参照ください。</p>
+<p>また、<strong>既定環境</strong> には個別の付属容量 (データベース 3 GB、ファイル 3 GB、ログ 1 GB) が割り当てられており、この付属容量を超過した分のみがテナント側の容量として計上されます。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-tab">Dataverse タブ (Microsoft Learn)</a> をご覧ください。</p>
+<h3 id="テナントの-Dataverse-容量について通知する機能はありますか？"><a href="#テナントの-Dataverse-容量について通知する機能はありますか？" class="headerlink" title="テナントの Dataverse 容量について通知する機能はありますか？"></a>テナントの Dataverse 容量について通知する機能はありますか？</h3><p>テナントの Dataverse 容量がひっ迫すると、以下のタイミングで通知メールおよびバナーが表示されます (上位ストレージからの補完を適用した後の実効使用率で判定されます)。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-tab">既定環境</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/about-teams-environment#capacity-limits">Dataverse for Teams 環境</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/developer-plan#%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%AE%B9%E9%87%8F%E5%88%B6%E9%99%90%E3%81%AF%E3%81%A9%E3%82%8C%E3%81%8F%E3%82%89%E3%81%84%E3%81%A7%E3%81%99%E3%81%8B">開発者環境</a></li>
+<li>空き容量が全体の 15% 未満となった場合</li>
+<li>空き容量が全体の 5% 未満となった場合</li>
+<li>容量が上限を超過した場合</li>
 </ul>
-<h3 id="テナントの-Dataverse-容量について通知する機能はありますか？"><a href="#テナントの-Dataverse-容量について通知する機能はありますか？" class="headerlink" title="テナントの Dataverse 容量について通知する機能はありますか？"></a>テナントの Dataverse 容量について通知する機能はありますか？</h3><p>テナントの Dataverse 容量がひっ迫した際には、以下のタイミングで通知メールが送信されます。</p>
+<p>なお、通知の配信停止や送信対象・閾値を変更する機能はありません。管理者役割を持たないユーザーに通知を共有したい場合は、通知メールを転送する運用をご検討ください。<br>詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#dataverse-capacity-banner-and-email-notifications">Dataverse 容量バナーとメール通知</a> をご覧ください。</p>
+<h3 id="どのアプリやフローを作成した際に、容量を使用しますか？"><a href="#どのアプリやフローを作成した際に、容量を使用しますか？" class="headerlink" title="どのアプリやフローを作成した際に、容量を使用しますか？"></a>どのアプリやフローを作成した際に、容量を使用しますか？</h3><p>モデル駆動型アプリや Dynamics 365 のアプリケーションを作成すると、ストレージ容量 (データベース・ファイル・ログ) を消費します。<br>キャンバス アプリやクラウド フローは基本的にはストレージ容量を消費しませんが、以下の場合は消費します。</p>
 <ul>
-<li>Dataverse 空き容量が全体の 15 % 未満となった場合</li>
-<li>Dataverse 空き容量が全体の 5 % 未満となった場合</li>
-<li>Dataverse 容量が上限を超過した場合</li>
-</ul>
-<p>通知の詳細や送信対象者などにつきましては、以下の公開情報をご参照ください。</p>
-<ul>
-<li>ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#changes-for-exceeding-storage-capacity-entitlements">記憶域容量の権利を超えるための変更</a></li>
-</ul>
-<p>なお、記事執筆時点では、通知の送信対象や容量の閾値を変更する機能はありません。<br>管理者役割ではないユーザーに通知を送信されたい場合には、通知メールを適宜転送いただく運用をご検討いただけますと幸いです。</p>
-<h3 id="どのアプリやフローを作成した際に、容量を使用しますか？"><a href="#どのアプリやフローを作成した際に、容量を使用しますか？" class="headerlink" title="どのアプリやフローを作成した際に、容量を使用しますか？"></a>どのアプリやフローを作成した際に、容量を使用しますか？</h3><p>モデル駆動型アプリや Dynamics 365 のアプリケーションを作成することで、ストレージ容量（データベース容量・ファイル容量・ログ容量）を消費いたします。<br>また、キャンバス アプリやフローに関しましては、基本的にはストレージ容量を消費しません。<br>ただし、例外的に以下の場合はストレージ容量を消費します。</p>
-<ul>
-<li>アプリやフローがソリューション内に入っている場合</li>
+<li>アプリやフローがソリューション内に含まれている場合</li>
 <li>デスクトップ フロー</li>
 </ul>
+<p><a id='anchor-related-guides'></a></p>
+<h2 id="4-関連する容量管理ガイド"><a href="#4-関連する容量管理ガイド" class="headerlink" title="4. 関連する容量管理ガイド"></a>4. 関連する容量管理ガイド</h2><p>具体的な容量削減や環境ごとの割り当て制限については、以下の記事もあわせてご覧ください。</p>
+<ul>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-environment-allocation-soft-limit/">Dataverse 環境の容量割り当てはソフトリミット ― 0 MB に設定しても消費は止まらない点にご注意ください</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-reduce-with-bulk-delete/">Dataverse 容量不足を解消！一括削除機能の使い方と注意点まとめ</a></li>
+<li><a href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-search-storage-breakdown/">Dataverse Search のストレージ内訳と削減の考え方 (Q&amp;A ガイド)</a></li>
+</ul>
 <p><a id='anchor-finish'></a></p>
-<h2 id="3-おわりに"><a href="#3-おわりに" class="headerlink" title="3. おわりに"></a>3. おわりに</h2><p>本記事が、Power Platform の Dataverse ストレージ領域を管理いただく上でのお役に立てましたら幸いです。<br>ご不明な点や、もし具体的に容量削減についてお困りのことなどがありましたら、弊社サポート一同でお待ちしておりますので、ぜひお気軽にお問い合わせください。</p>
+<h2 id="5-おわりに"><a href="#5-おわりに" class="headerlink" title="5. おわりに"></a>5. おわりに</h2><p>本記事が、Dataverse ストレージ容量の管理にお役立ていただければ幸いです。<br>ご不明な点や容量削減でお困りのことがある場合は、弊社サポートまでお問い合わせください。</p>
 <p><a id='anchor-reference'></a></p>
-<h2 id="4-参考情報"><a href="#4-参考情報" class="headerlink" title="4. 参考情報"></a>4. 参考情報</h2><ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage#storage-overage-lifecycle">Dataverse 容量に基づくストレージの詳細 - ストレージの超過ライフサイクル</a></li>
+<h2 id="6-参考情報"><a href="#6-参考情報" class="headerlink" title="6. 参考情報"></a>6. 参考情報</h2><ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/capacity-storage">Dataverse 容量に基づくストレージの詳細</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/add-storage#purchase-dataverse-capacity-add-on">テナントに Microsoft Dataverse 容量を追加</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/view-self-service-capacity">セルフサービス ストレージ容量の表示</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming">Power Platform で予定されている重要な変更 (非推奨)</a></li>
 </ul>
 
@@ -317,19 +315,10 @@
     
 <nav id="article-nav">
   
-    <a href="../../canvasapp/troubleshooting-general-canvasapp/" id="article-nav-newer" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">次の記事</strong>
-      <div class="article-nav-title">
-        
-          Power Apps キャンバス アプリ お問い合わせの際の情報取得手順
-        
-      </div>
-    </a>
   
-  
-    <a href="../../powerautomate/how-to-avoid-flow-expiration/" id="article-nav-older" class="article-nav-link-wrap">
+    <a href="../environment-teams-deprecation-guide/" id="article-nav-older" class="article-nav-link-wrap">
       <strong class="article-nav-caption">前の記事</strong>
-      <div class="article-nav-title">Power Automate におけるフローの有効期限切れを防ぐ</div>
+      <div class="article-nav-title">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</div>
     </a>
   
 </nav>
@@ -355,8 +344,8 @@
   <div class="widget-wrap">
     <h3 class="widget-title">タグ</h3>
     <div class="widget">
-      <!-- <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/AI-Builder/" rel="tag">AI Builder</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/ALM/" rel="tag">ALM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Administration/" rel="tag">Administration</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/App-Access-Checker/" rel="tag">App Access Checker</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Audit-Log/" rel="tag">Audit Log</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Canvas-app/" rel="tag">Canvas app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Capacity/" rel="tag">Capacity</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Cloud-flow/" rel="tag">Cloud flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector/" rel="tag">Connector</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/" rel="tag">Connector and Connection</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Copilot/" rel="tag">Copilot</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/DLP-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" rel="tag">DLP ポリシー</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataflow/" rel="tag">Dataflow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/" rel="tag">Dataverse</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-for-Teams/" rel="tag">Dataverse for Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">Dataverse ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Desktop-flow/" rel="tag">Desktop flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Developer-Environment/" rel="tag">Developer Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/" rel="tag">Dynamics</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/" rel="tag">Dynamics 365</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Environment/" rel="tag">Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Exchange/" rel="tag">Exchange</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Export/" rel="tag">Export</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/" rel="tag">Governance</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Graph-API/" rel="tag">Graph API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/" rel="tag">How to</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Ideas/" rel="tag">Ideas</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Import/" rel="tag">Import</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/" rel="tag">Information</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/" rel="tag">License</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/" rel="tag">Microsoft Copilot Studio</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/" rel="tag">Microsoft Teams 連携</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Mobile/" rel="tag">Mobile</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-Apps/" rel="tag">Model-driven Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/" rel="tag">Model-driven app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Office-365-Management-API/" rel="tag">Office 365 Management API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Paging/" rel="tag">Paging</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/" rel="tag">Power Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/" rel="tag">Power Automate</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/" rel="tag">Power Automate for desktop</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-BI/" rel="tag">Power BI</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/" rel="tag">Power Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/" rel="tag">Power Platform 管理センター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Virtual-Agents/" rel="tag">Power Virtual Agents</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerPlatform/" rel="tag">PowerPlatform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/" rel="tag">PowerShell</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Settings/" rel="tag">Settings</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/SharePoint/" rel="tag">SharePoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/TDS-endpoint/" rel="tag">TDS endpoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Team-Members/" rel="tag">Team Members</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Teams/" rel="tag">Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Troubleshooting/" rel="tag">Troubleshooting</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/VNetGateway/" rel="tag">VNetGateway</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/" rel="tag">お問い合わせ全般</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/" rel="tag">オンプレミス データ ゲートウェイ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">キャンバスアプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88/" rel="tag">サポート</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティ ロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/" rel="tag">テナント移行</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/" rel="tag">トラブルシューティング</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" rel="tag">パイプライン</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/" rel="tag">マネージド環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/" rel="tag">モニター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%AE%A1%E7%90%86/" rel="tag">ユーザー管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/" rel="tag">ライセンス</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%A7%94%E4%BB%BB/" rel="tag">委任</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%BD%B9%E5%89%B2/" rel="tag">役割</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/" rel="tag">情報採取</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A4%9C%E7%B4%A2/" rel="tag">検索</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E7%92%B0%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">環境管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/" rel="tag">開発者環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/" rel="tag">非推奨</a></li></ul>  -->
-      <ul class="tag-list"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/">Power Apps</a><span class="tag-list-count">21</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/">PowerShell</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">お問い合わせ全般</a><span class="tag-list-count">14</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/">Power Automate</a><span class="tag-list-count">41</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/">Power Platform</a><span class="tag-list-count">39</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/">Governance</a><span class="tag-list-count">17</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/">How to</a><span class="tag-list-count">27</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/">License</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/">Microsoft Teams 連携</a><span class="tag-list-count">2</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/">Information</a><span class="tag-list-count">3</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/">Model-driven app</a><span class="tag-list-count">7</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/">Dynamics</a><span class="tag-list-count">9</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/">Dataverse</a><span class="tag-list-count">23</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/">Dynamics 365</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/">Network</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/">Power Pages</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/">Connector and Connection</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/">Power Automate for desktop</a><span class="tag-list-count">9</span><ul></ul></li></ul>
+      <!-- <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/AI-Builder/" rel="tag">AI Builder</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/ALM/" rel="tag">ALM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Administration/" rel="tag">Administration</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/App-Access-Checker/" rel="tag">App Access Checker</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Audit-Log/" rel="tag">Audit Log</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Canvas-app/" rel="tag">Canvas app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Capacity/" rel="tag">Capacity</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Cloud-flow/" rel="tag">Cloud flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector/" rel="tag">Connector</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/" rel="tag">Connector and Connection</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Copilot/" rel="tag">Copilot</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/DLP-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" rel="tag">DLP ポリシー</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataflow/" rel="tag">Dataflow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/" rel="tag">Dataverse</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-for-Teams/" rel="tag">Dataverse for Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">Dataverse ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Desktop-flow/" rel="tag">Desktop flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/" rel="tag">Dynamics</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/" rel="tag">Dynamics 365</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Environment/" rel="tag">Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Exchange/" rel="tag">Exchange</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Export/" rel="tag">Export</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/" rel="tag">Governance</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Graph-API/" rel="tag">Graph API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/" rel="tag">How to</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Ideas/" rel="tag">Ideas</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Import/" rel="tag">Import</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/" rel="tag">Information</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/" rel="tag">License</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/" rel="tag">Microsoft Copilot Studio</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/" rel="tag">Microsoft Teams 連携</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Mobile/" rel="tag">Mobile</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-Apps/" rel="tag">Model-driven Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/" rel="tag">Model-driven app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Office-365-Management-API/" rel="tag">Office 365 Management API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Paging/" rel="tag">Paging</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/" rel="tag">Power Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/" rel="tag">Power Automate</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/" rel="tag">Power Automate for desktop</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-BI/" rel="tag">Power BI</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/" rel="tag">Power Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/" rel="tag">Power Platform 管理センター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Virtual-Agents/" rel="tag">Power Virtual Agents</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/" rel="tag">PowerShell</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Settings/" rel="tag">Settings</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/SharePoint/" rel="tag">SharePoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/TDS-endpoint/" rel="tag">TDS endpoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Team-Members/" rel="tag">Team Members</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Troubleshooting/" rel="tag">Troubleshooting</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/VNetGateway/" rel="tag">VNetGateway</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/" rel="tag">お問い合わせ全般</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/" rel="tag">オンプレミス データ ゲートウェイ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">キャンバスアプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88/" rel="tag">サポート</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティ ロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/" rel="tag">テナント移行</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/" rel="tag">トラブルシューティング</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" rel="tag">パイプライン</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/" rel="tag">マネージド環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/" rel="tag">モニター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%AE%A1%E7%90%86/" rel="tag">ユーザー管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/" rel="tag">ライセンス</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%A7%94%E4%BB%BB/" rel="tag">委任</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%BD%B9%E5%89%B2/" rel="tag">役割</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/" rel="tag">情報採取</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A4%9C%E7%B4%A2/" rel="tag">検索</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E7%92%B0%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">環境管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/" rel="tag">開発者環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/" rel="tag">非推奨</a></li></ul>  -->
+      <ul class="tag-list"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/">Power Apps</a><span class="tag-list-count">21</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">お問い合わせ全般</a><span class="tag-list-count">14</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/">PowerShell</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/">Power Automate</a><span class="tag-list-count">41</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/">Power Platform</a><span class="tag-list-count">37</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/">Governance</a><span class="tag-list-count">15</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/">How to</a><span class="tag-list-count">27</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/">License</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/">Microsoft Teams 連携</a><span class="tag-list-count">2</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/">Model-driven app</a><span class="tag-list-count">6</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/">Dynamics</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/">Dataverse</a><span class="tag-list-count">22</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/">Dynamics 365</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/">Information</a><span class="tag-list-count">3</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/">Network</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/">Connector and Connection</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/">Power Automate for desktop</a><span class="tag-list-count">9</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/">Power Pages</a><span class="tag-list-count">4</span><ul></ul></li></ul>
     </div>
   </div>
 
@@ -369,23 +358,23 @@
       <ul>
         
           <li>
+            <a href="">Dataverse のストレージ容量について</a>
+          </li>
+        
+          <li>
+            <a href="../environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a>
+          </li>
+        
+          <li>
+            <a href="../environment-inactive-auto-deletion/">非アクティブな Power Platform 環境の自動削除について</a>
+          </li>
+        
+          <li>
             <a href="../../powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a>
           </li>
         
           <li>
             <a href="../model-driven-app-data-import-export/">モデル駆動型アプリで Dataverse のデータをインポート・エクスポートする方法</a>
-          </li>
-        
-          <li>
-            <a href="../../copilotstudio/copilotstudio-publish-to-teams-channel/">【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</a>
-          </li>
-        
-          <li>
-            <a href="../../powerautomate/flowrun-dataverse-run-history/">管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～</a>
-          </li>
-        
-          <li>
-            <a href="../../powerautomate/power-automate-desktop-troubleshoot/">Power Automate for desktop お問い合わせ前のトラブルシューティング</a>
           </li>
         
       </ul>
