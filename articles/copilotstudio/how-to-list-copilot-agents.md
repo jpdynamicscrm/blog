@@ -35,6 +35,9 @@ Copilot Studio は 2 つのルートでエージェントを作成すること�
 Copilot Studio ポータルから作成したエージェントは Dataverse に保存されます。  
 Teams アプリの Copilot Studio から作成したエージェントは Dataverse for Teams に保存されます。Dataverse/Dataverse for Teams に格納されているデータは本記事に記載する方法で取得・確認することができます。
 
+> [!NOTE]
+> Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新規作成が終了しました。アップグレードされていない既存環境は 2027 年 9 月 15 日に停止、2027 年 10 月 30 日に廃止される予定です。詳細は [Dataverse for Teams 環境の廃止予定と必要な対応ガイド](https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/) を参照してください。
+
 なお、[Agent Builder](https://learn.microsoft.com/ja-jp/microsoft-365-copilot/extensibility/copilot-studio-agent-builder) を利用して作成したエージェントは Cosmos DB に保存されますので、本記事の方法では取得することができません。
 
 ## 2. 前提

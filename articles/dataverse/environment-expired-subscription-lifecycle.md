@@ -13,7 +13,7 @@ categories:
 
 こんにちは、Power Platform サポートの王です。
 
-サブスクリプションの有効期限が切れた際に、Power Platform の本番環境やサンドボックス環境がどのような流れで無効化・削除されるのか、というお問い合わせをいただくことがあります。  
+サブスクリプションの有効期限が切れた際に、Power Platform の実稼働環境やサンドボックス環境がどのような流れで無効化・削除されるのか、というお問い合わせをいただくことがあります。  
 本記事では、下記公開情報の内容をもとに、タイムラインやフロー図を用いてまとめています。
 
 [Automatic deletion of Power Platform environments (英語)](https://learn.microsoft.com/en-us/power-platform/admin/automatic-environment-cleanup)  
@@ -34,11 +34,11 @@ categories:
 
 ## 1. 対象となる環境
 
-サブスクリプション期限切れに伴う自動クリーンアップの対象は **本番 (Production) 環境** と **サンドボックス (Sandbox) 環境** です。  
+サブスクリプション期限切れに伴う自動クリーンアップの対象は **実稼働 (Production) 環境** と **サンドボックス (Sandbox) 環境** です。  
 開発者 (Developer) 環境や既定 (Default) 環境、Dataverse for Teams 環境は、サブスクリプション期限切れではなく **非アクティブ (Inactivity) ベースのクリーンアップ** の対象となり、本記事で説明するフローとは異なります。
 
 > [!NOTE]
-> 開発者環境の自動削除については [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/) もあわせてご参照ください。
+> 非アクティブ (Inactivity) ベースの自動削除については、[非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/) をご参照ください。
 
 <a id='anchor-timeline'></a>
 
@@ -55,7 +55,7 @@ categories:
 | ④ | 環境無効化の **1 日前** | マーク済み (通知) | **最終 (3 回目) の通知メール** が送信されます。 |
 | ⑤ | 無効化日 | **環境が無効化 (disabled)** | 対応がなかった場合、環境が無効化されます。**管理者を含むすべてのユーザーが環境にアクセスできなくなります。** |
 | ⑥ | 最終通知から **10 日後** | **環境が削除 (deleted)** | 無効化後もライセンスの更新・購入などの対応がなかった場合、環境は完全に削除されます。 |
-| ⑦ | 削除後 **7 日以内** (※) | 削除済み (回復可能期間) | Power Platform 管理センターまたは PowerShell コマンドレットから環境を回復できる期間です。<br>※ Dynamics 365 アプリを含む本番環境は最大 **28 日間** 回復可能です。 |
+| ⑦ | 削除後 **7 日以内** (※) | 削除済み (回復可能期間) | Power Platform 管理センターまたは PowerShell コマンドレットから環境を回復できる期間です。<br>※ Dynamics 365 アプリを含む実稼働環境は最大 **28 日間** 回復可能です。 |
 
 > [!NOTE]
 > 上記の「環境無効化の 14 日前・7 日前・1 日前」は、クリーンアップ対象としてマークされた後にシステムが設定する無効化予定日を基準とした日数です。  
@@ -77,8 +77,8 @@ categories:
 
 再有効化のために必要な条件は以下の通りです。
 
-- テナント内のすべての本番環境をカバーするのに **十分なライセンス** を保有していること
-- テナント内のすべての本番環境をカバーするのに **十分な Dataverse 容量** を保有していること
+- テナント内のすべての実稼働環境をカバーするのに **十分なライセンス** を保有していること
+- テナント内のすべての実稼働環境をカバーするのに **十分な Dataverse 容量** を保有していること
 
 > [!IMPORTANT]
 > ライセンスの更新・購入には組織内の承認フローや、パートナー経由での手続きなど、時間がかかるケースがあります。  
@@ -93,7 +93,7 @@ categories:
 | 環境の種類 | 回復可能期間 |
 |-----------|-------------|
 | 一般的な環境 | 削除から **7 日間** |
-| Dynamics 365 アプリを含む本番環境 | 削除から最大 **28 日間** |
+| Dynamics 365 アプリを含む実稼働環境 | 削除から最大 **28 日間** |
 
 ### 回復手順 (Power Platform 管理センター)
 
@@ -138,7 +138,7 @@ Microsoft 365 側では無効 (Disabled) 状態でも管理者が管理センタ
 いいえ。開発者環境はサブスクリプション期限切れのクリーンアップではなく、**非アクティブ (Inactivity) ベースのクリーンアップ** の対象です。  
 開発者環境の場合、ユーザー活動がない状態が 30 日間 (マネージド環境である開発者環境は 60 日間) 続くと無効化され、無効化から 15 日後に削除されます。  
 なお、アンマネージド開発者環境は非推奨であり、活動の有無にかかわらず、2026 年 12 月 15 日以降に停止され、2027 年 1 月 15 日以降に削除される予定です。  
-詳細は [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/) をご参照ください。
+詳細は [非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/) をご参照ください。
 
 ### Q4. 環境が無効化された後、ライセンスを購入すれば自動で復旧しますか？
 
@@ -159,4 +159,4 @@ Power Platform 管理センターから環境の状態を確認できない場�
 - [環境の回復 - Recover environment](https://learn.microsoft.com/ja-jp/power-platform/admin/recover-environment)
 - [Recover-AdminPowerAppEnvironment](https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powerapps.administration.powershell/recover-adminpowerappenvironment)
 - [Microsoft Power Platform のライセンスの概要](https://learn.microsoft.com/ja-jp/power-platform/admin/pricing-billing-skus)
-- [非アクティブな開発者環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-developer-inactive-auto-deletion/)
+- [非アクティブな Power Platform 環境の自動削除について](https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/)
