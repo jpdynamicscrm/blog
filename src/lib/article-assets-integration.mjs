@@ -96,6 +96,8 @@ export function articleAssetsIntegration(basePath = '/blog') {
         const outDir = fileURLToPath(dir);
         copyNonMarkdownRecursive(articlesDir, outDir);
         copyNonMarkdownRecursive(sourceDir, outDir, new Set(['_posts']));
+        // Prevent GitHub Pages Jekyll processing from ignoring _astro/ assets
+        fs.writeFileSync(path.join(outDir, '.nojekyll'), '');
       },
     },
   };
