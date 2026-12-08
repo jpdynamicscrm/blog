@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildCategoryTree, categoryUrl, getAllPosts } from '../../lib/blog';
+
+const allPosts = await getAllPosts();
+const categoryTree = buildCategoryTree(allPosts);
+---
+
+<BaseLayout title="カテゴリ一覧" currentPath="categories">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <h1>カテゴリ一覧</h1>
+      <p>製品・領域別に記事を探せます。</p>
+    </div>
+
+    <div class="post-list">
+      {
+        categoryTree.map((cat) => (
+          <section class="post-card">
+            <h2 class="post-card-title">
+              <a href={categoryUrl(cat.segments)}>
+                {cat.name} ({cat.count})
+              </a>
+            </h2>
+            {cat.children.length > 0 && (
+              <div class="tag-row" style="margin-top: 10px;">
+                {cat.children.map((child) => (
+                  <a class="cat-badge" href={categoryUrl(child.segments)}>
+                    {child.name} ({child.count})
+                  </a>
+                ))}
+              </div>
+            )}
+          </section>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

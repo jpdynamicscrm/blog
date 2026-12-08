@@ -1,0 +1,19 @@
+---
+import { GITHUB_REPO_URL, SITE_TITLE, url } from '../lib/blog';
+---
+
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="container footer-inner">
+    <div>
+      &copy; {new Date().getFullYear()} {SITE_TITLE}
+    </div>
+    <div class="footer-links">
+      <a href={url('archives/')}>アーカイブ</a>
+      <a href={url('categories/')}>カテゴリ</a>
+      <a href={url('tags/')}>タグ</a>
+      <a href={url('atom.xml')}>RSS / Atom</a>
+      <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a>
+    </div>
+  </div>
+</footer>

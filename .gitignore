@@ -4,6 +4,8 @@ db.json
 *.log
 node_modules/
 public/
+dist/
+.astro/
 .deploy*/
 source/_posts/
 .vscode/mcp.json

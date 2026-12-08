@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { getAllPosts, POSTS_PER_PAGE, url } from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getAllPosts();
+  const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+  const paths = [];
+  for (let page = 2; page <= totalPages; page++) {
+    paths.push({
+      params: { page: String(page) },
+      props: { page, totalPages, allPosts },
+    });
+  }
+  return paths;
+}
+
+const { page, totalPages, allPosts } = Astro.props;
+const start = (page - 1) * POSTS_PER_PAGE;
+const posts = allPosts.slice(start, start + POSTS_PER_PAGE);
+const prevHref = page === 2 ? url('') : url(`page/${page - 1}/`);
+const nextHref = page < totalPages ? url(`page/${page + 1}/`) : null;
+---
+
+<BaseLayout title={`記事一覧 (${page} / ${totalPages})`} currentPath="home">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <h1>記事一覧 — {page} ページ目</h1>
+      <p>
+        全 {allPosts.length} 件中 {start + 1}〜{start + posts.length} 件を表示
+      </p>
+    </div>
+
+    <div class="content-grid">
+      <section>
+        <div class="post-list">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+
+        <nav class="pagination" aria-label="ページネーション">
+          <a class="page-btn" href={prevHref}>
+            ← 前へ
+          </a>
+          {
+            Array.from({ length: totalPages }, (_, i) => i + 1).map((p) =>
+              p === page ? (
+                <span class="page-btn current">{p}</span>
+              ) : (
+                <a class="page-btn" href={p === 1 ? url('') : url(`page/${p}/`)}>
+                  {p}
+                </a>
+              )
+            )
+          }
+          {
+            nextHref && (
+              <a class="page-btn" href={nextHref}>
+                次へ →
+              </a>
+            )
+          }
+        </nav>
+      </section>
+
+      <Sidebar posts={allPosts} />
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import {
+  getAllPosts,
+  getTagCounts,
+  normalizeTags,
+  url,
+  type ArticleEntry,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getAllPosts();
+  const tags = getTagCounts(allPosts);
+
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: allPosts.filter((post) => normalizeTags(post.data.tags).includes(tag)),
+      allPosts,
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: ArticleEntry[];
+  allPosts: ArticleEntry[];
+}
+
+const { tag, posts, allPosts } = Astro.props;
+---
+
+<BaseLayout title={`タグ: #${tag}`} currentPath="tags">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <div class="breadcrumb">
+        <a href={url('')}>Home</a>
+        <span>/</span>
+        <a href={url('tags/')}>タグ</a>
+        <span>/</span>
+        <span>#{tag}</span>
+      </div>
+      <h1>#{tag}</h1>
+      <p>{posts.length} 件の記事があります。</p>
+    </div>
+
+    <div class="content-grid">
+      <section class="post-list">
+        {posts.map((post) => <PostCard post={post} />)}
+      </section>
+      <Sidebar posts={allPosts} />
+    </div>
+  </main>
+</BaseLayout>

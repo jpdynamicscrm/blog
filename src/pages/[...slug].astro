@@ -1,0 +1,237 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  articleUrl,
+  categoryUrl,
+  DISCLAIMER,
+  extractExcerpt,
+  formatDate,
+  getAllPosts,
+  GITHUB_REPO_URL,
+  normalizeCategories,
+  normalizeTags,
+  tagUrl,
+  url,
+  type ArticleEntry,
+} from '../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newerPost: idx > 0 ? posts[idx - 1] : null,
+      olderPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: ArticleEntry;
+  newerPost: ArticleEntry | null;
+  olderPost: ArticleEntry | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content, headings } = await render(post);
+
+const categories = normalizeCategories(post.data.categories);
+const tags = normalizeTags(post.data.tags);
+const excerpt = extractExcerpt(post.body, 160);
+const tocConfig = post.data.toc;
+const tocEnabled =
+  typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;
+const tocMinDepth = typeof tocConfig === 'object' ? Math.max(2, tocConfig.min_depth ?? 2) : 2;
+const tocMaxDepth = typeof tocConfig === 'object' ? (tocConfig.max_depth ?? 3) : 3;
+const tocHeadings = headings.filter((h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth);
+const showToc = tocEnabled && tocHeadings.length > 0;
+
+const primaryCategory = categories[0];
+const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');
+const githubEditUrl = `${GITHUB_REPO_URL}/blob/master/articles/${post.id}.md`;
+const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent(
+  `記事へのフィードバック: ${post.data.title}`
+)}`;
+---
+
+<BaseLayout title={post.data.title} description={excerpt}>
+  <main class="container page-main">
+    <div class:list={['article-grid', !showToc && 'no-toc']}>
+      <div>
+        <article class="article-shell" data-pagefind-body>
+          <nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore>
+            <a href={url('')}>Home</a>
+            {
+              primaryCategory &&
+                primaryCategory.map((seg, i) => (
+                  <>
+                    <span>/</span>
+                    <a href={categoryUrl(primaryCategory.slice(0, i + 1))}>{seg}</a>
+                  </>
+                ))
+            }
+          </nav>
+
+          <header class="article-header">
+            <div class="post-meta-row" data-pagefind-ignore>
+              {
+                categories.map((segs) => (
+                  <a class="cat-badge" href={categoryUrl(segs)}>
+                    {segs.join(' / ')}
+                  </a>
+                ))
+              }
+            </div>
+
+            <h1 class="article-title" data-pagefind-meta="title">
+              {post.data.title}
+            </h1>
+
+            <div class="article-dates">
+              <span>
+                公開日:{' '}
+                <time
+                  datetime={post.data.date.toISOString()}
+                  data-pagefind-meta="date"
+                >
+                  {formatDate(post.data.date)}
+                </time>
+              </span>
+              {
+                post.data.updated && (
+                  <span>
+                    最終更新:{' '}
+                    <time datetime={post.data.updated.toISOString()}>
+                      {formatDate(post.data.updated)}
+                    </time>
+                  </span>
+                )
+              }
+            </div>
+
+            {categoriesMeta && <meta data-pagefind-meta={`categories:${categoriesMeta}`} />}
+
+            {
+              tags.length > 0 && (
+                <div class="tag-row" data-pagefind-ignore>
+                  {tags.map((tag) => (
+                    <a class="tag-chip" href={tagUrl(tag)}>
+                      #{tag}
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+          </header>
+
+          {
+            !post.data.disableDisclaimer && (
+              <div class="disclaimer-box" data-pagefind-ignore>
+                {DISCLAIMER}
+              </div>
+            )
+          }
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          <div class="article-footer-actions" data-pagefind-ignore>
+            <a href={githubEditUrl} target="_blank" rel="noopener noreferrer">
+              GitHub でソースを見る ↗
+            </a>
+            <a href={githubIssueUrl} target="_blank" rel="noopener noreferrer">
+              この記事についてフィードバックする ↗
+            </a>
+          </div>
+        </article>
+
+        <nav class="post-nav" aria-label="前後の記事" data-pagefind-ignore>
+          <div>
+            {
+              newerPost && (
+                <a class="post-nav-card" href={articleUrl(newerPost.id)}>
+                  <span class="post-nav-label">← 新しい記事</span>
+                  <span class="post-nav-title">{newerPost.data.title}</span>
+                </a>
+              )
+            }
+          </div>
+          <div>
+            {
+              olderPost && (
+                <a class="post-nav-card" href={articleUrl(olderPost.id)}>
+                  <span class="post-nav-label">古い記事 →</span>
+                  <span class="post-nav-title">{olderPost.data.title}</span>
+                </a>
+              )
+            }
+          </div>
+        </nav>
+      </div>
+
+      {
+        showToc && (
+          <aside class="toc-panel" aria-label="目次" data-pagefind-ignore>
+            <h2 class="widget-title">目次</h2>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                tocLinks.forEach((a) =>
+                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
+                );
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</BaseLayout>

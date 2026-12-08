@@ -1,0 +1,294 @@
+---
+import { url } from '../lib/blog';
+
+const pagefindPath = url('pagefind/pagefind.js');
+const fallbackIndexPath = url('search-index.json');
+const baseUrl = url('');
+---
+
+<div
+  id="search-backdrop"
+  class="search-backdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-label="ブログ記事検索"
+  data-pagefind-path={pagefindPath}
+  data-fallback-path={fallbackIndexPath}
+  data-base-url={baseUrl}
+  data-pagefind-ignore
+>
+  <div class="search-dialog">
+    <div class="search-input-bar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6c7584" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="キーワードで記事を検索（例: Dataverse 容量, Power Automate, 開発者環境）"
+        autocomplete="off"
+      />
+      <button id="search-close-btn" type="button" class="search-close-btn">ESC</button>
+    </div>
+
+    <div class="search-status">
+      <span id="search-status-text">キーワードを入力するとタイトル・タグ・本文からリアルタイム検索します</span>
+      <span id="search-engine-badge"></span>
+    </div>
+
+    <div id="search-results" class="search-results">
+      <div class="search-empty">
+        スペース区切りで複数キーワードの AND 検索ができます。
+      </div>
+    </div>
+
+    <div class="search-footer">
+      <span>↑↓ で移動 / Enter で開く / ESC で閉じる</span>
+      <span>サイト内全文検索</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusText = document.getElementById('search-status-text');
+    const engineBadge = document.getElementById('search-engine-badge');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const pagefindPath = backdrop.dataset.pagefindPath;
+    const fallbackPath = backdrop.dataset.fallbackPath;
+    const baseUrl = backdrop.dataset.baseUrl || '/blog/';
+
+    let engine = null; // 'pagefind' | 'fallback'
+    let pagefindApi = null;
+    let fallbackDocs = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function highlightTerms(text, terms) {
+      let safe = escapeHtml(text);
+      for (const term of terms) {
+        if (!term) continue;
+        const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        safe = safe.replace(new RegExp(`(${escapedTerm})`, 'gi'), '<mark>$1</mark>');
+      }
+      return safe;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const lower = text.toLowerCase();
+      let idx = -1;
+      for (const t of terms) {
+        const pos = lower.indexOf(t.toLowerCase());
+        if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
+      }
+      const start = idx > 40 ? idx - 40 : 0;
+      const slice = text.slice(start, start + 180);
+      return (start > 0 ? '…' : '') + highlightTerms(slice, terms) + (start + 180 < text.length ? '…' : '');
+    }
+
+    async function initEngine() {
+      if (engine) return;
+      try {
+        const mod = await import(/* @vite-ignore */ pagefindPath);
+        if (mod && typeof mod.search === 'function') {
+          await mod.options({ baseUrl, excerptLength: 30 });
+          pagefindApi = mod;
+          engine = 'pagefind';
+          if (engineBadge) engineBadge.textContent = 'Pagefind 全文検索';
+          return;
+        }
+      } catch {
+        // Pagefind index is generated on `npm run build`; fall back in dev mode
+      }
+
+      try {
+        const res = await fetch(fallbackPath);
+        if (res.ok) {
+          fallbackDocs = await res.json();
+          engine = 'fallback';
+          if (engineBadge) engineBadge.textContent = 'Dev インデックス検索';
+        }
+      } catch {
+        if (statusText) statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+      }
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      initEngine();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        statusText.textContent = 'キーワードを入力するとタイトル・タグ・本文からリアルタイム検索します';
+        resultsEl.innerHTML = '<div class="search-empty">スペース区切りで複数キーワードの AND 検索ができます。</div>';
+        return;
+      }
+
+      await initEngine();
+
+      if (engine === 'pagefind' && pagefindApi) {
+        const res = await pagefindApi.search(query);
+        const total = res.results.length;
+        statusText.textContent = `${total} 件の記事が見つかりました`;
+        if (total === 0) {
+          resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+          return;
+        }
+        const top = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
+        resultsEl.innerHTML = top
+          .map((item) => {
+            const title = escapeHtml(item.meta?.title || item.url);
+            const date = item.meta?.date ? escapeHtml(item.meta.date) : '';
+            const cats = item.meta?.categories ? escapeHtml(item.meta.categories) : '';
+            return `<a class="search-result-item" href="${item.url}">
+              <div class="search-result-title">${title}</div>
+              ${date || cats ? `<div class="search-result-meta">${[date, cats].filter(Boolean).join(' ・ ')}</div>` : ''}
+              <div class="search-result-excerpt">${item.excerpt || ''}</div>
+            </a>`;
+          })
+          .join('');
+        return;
+      }
+
+      if (engine === 'fallback' && Array.isArray(fallbackDocs)) {
+        const terms = query.split(/[\s\u3000]+/).filter(Boolean);
+        const scored = [];
+        for (const doc of fallbackDocs) {
+          const titleL = doc.title.toLowerCase();
+          const tagsL = (doc.tags || []).join(' ').toLowerCase();
+          const catsL = (doc.categories || []).join(' ').toLowerCase();
+          const bodyL = (doc.body || '').toLowerCase();
+          const combined = `${titleL} ${tagsL} ${catsL} ${bodyL}`;
+
+          if (!terms.every((t) => combined.includes(t.toLowerCase()))) continue;
+
+          let score = 0;
+          for (const t of terms) {
+            const tl = t.toLowerCase();
+            if (titleL.includes(tl)) score += 10;
+            if (tagsL.includes(tl) || catsL.includes(tl)) score += 5;
+            if (bodyL.includes(tl)) score += 1;
+          }
+          scored.push({ doc, score });
+        }
+
+        scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+        if (scored.length === 0) {
+          resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+          return;
+        }
+        resultsEl.innerHTML = scored
+          .slice(0, 20)
+          .map(({ doc }) => {
+            const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' ・ ');
+            const snippet = buildSnippet(doc.body || doc.excerpt || '', terms);
+            return `<a class="search-result-item" href="${doc.url}">
+              <div class="search-result-title">${highlightTerms(doc.title, terms)}</div>
+              <div class="search-result-meta">${escapeHtml(meta)}</div>
+              <div class="search-result-excerpt">${snippet}</div>
+            </a>`;
+          })
+          .join('');
+      }
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 120);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script>

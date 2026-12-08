@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, getTagCounts, tagUrl } from '../../lib/blog';
+
+const allPosts = await getAllPosts();
+const tags = getTagCounts(allPosts);
+---
+
+<BaseLayout title="タグ一覧" currentPath="tags">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <h1>タグ一覧</h1>
+      <p>全 {tags.length} 個のタグから記事を絞り込めます。</p>
+    </div>
+
+    <section class="post-card">
+      <div class="tag-cloud">
+        {
+          tags.map(({ tag, count }) => (
+            <a class="tag-chip" href={tagUrl(tag)} style="font-size: 13.5px; padding: 5px 11px;">
+              #{tag} ({count})
+            </a>
+          ))
+        }
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import {
+  getAllCategoryPaths,
+  getAllPosts,
+  normalizeCategories,
+  url,
+  type ArticleEntry,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getAllPosts();
+  const catPaths = getAllCategoryPaths(allPosts);
+
+  return catPaths.map((segments) => {
+    const filtered = allPosts.filter((post) =>
+      normalizeCategories(post.data.categories).some(
+        (cat) =>
+          cat.length >= segments.length &&
+          segments.every((seg, i) => cat[i] === seg)
+      )
+    );
+    return {
+      params: { category: segments.join('/') },
+      props: { segments, posts: filtered, allPosts },
+    };
+  });
+}
+
+interface Props {
+  segments: string[];
+  posts: ArticleEntry[];
+  allPosts: ArticleEntry[];
+}
+
+const { segments, posts, allPosts } = Astro.props;
+const label = segments.join(' / ');
+---
+
+<BaseLayout title={`カテゴリ: ${label}`} currentPath="categories">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <div class="breadcrumb">
+        <a href={url('')}>Home</a>
+        <span>/</span>
+        <a href={url('categories/')}>カテゴリ</a>
+        <span>/</span>
+        <span>{label}</span>
+      </div>
+      <h1>{label}</h1>
+      <p>{posts.length} 件の記事があります。</p>
+    </div>
+
+    <div class="content-grid">
+      <section class="post-list">
+        {posts.map((post) => <PostCard post={post} />)}
+      </section>
+      <Sidebar posts={allPosts} />
+    </div>
+  </main>
+</BaseLayout>

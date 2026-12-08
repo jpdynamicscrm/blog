@@ -1,0 +1,65 @@
+---
+import { url } from '../lib/blog';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = '' } = Astro.props;
+
+const navItems = [
+  { label: 'Home', href: url(''), key: 'home' },
+  { label: 'Archives', href: url('archives/'), key: 'archives' },
+  { label: 'Categories', href: url('categories/'), key: 'categories' },
+  { label: 'Tags', href: url('tags/'), key: 'tags' },
+];
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-inner">
+    <div class="header-left">
+      <a class="brand-link" href={url('')}>
+        <span class="ms-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span>Microsoft</span>
+      </a>
+      <nav class="main-nav" aria-label="メインナビゲーション">
+        {
+          navItems.map((item) => (
+            <a href={item.href} class={currentPath === item.key ? 'active' : ''}>
+              {item.label}
+            </a>
+          ))
+        }
+        <a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">
+          サポート情報 ↗
+        </a>
+      </nav>
+    </div>
+
+    <div class="header-actions">
+      <button
+        type="button"
+        class="search-trigger"
+        data-open-search
+        aria-label="記事を検索 (Ctrl+K)"
+      >
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-label">記事を検索…</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <a class="icon-btn" href={url('atom.xml')} title="RSS / Atom Feed" aria-label="RSS / Atom Feed">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 11a9 9 0 0 1 9 9"></path>
+          <path d="M4 4a16 16 0 0 1 16 16"></path>
+          <circle cx="5" cy="19" r="1"></circle>
+        </svg>
+      </a>
+    </div>
+  </div>
+</header>

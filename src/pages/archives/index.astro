@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { articleUrl, formatDate, getAllPosts } from '../../lib/blog';
+
+const allPosts = await getAllPosts();
+const byYear = new Map<number, typeof allPosts>();
+for (const post of allPosts) {
+  const year = post.data.date.getFullYear();
+  if (!byYear.has(year)) byYear.set(year, []);
+  byYear.get(year)!.push(post);
+}
+const years = Array.from(byYear.entries()).sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="アーカイブ" currentPath="archives">
+  <main class="container page-main" data-pagefind-ignore>
+    <div class="page-header-card">
+      <h1>アーカイブ</h1>
+      <p>全 {allPosts.length} 件の記事を公開日順に表示しています。</p>
+    </div>
+
+    <div class="content-grid">
+      <section>
+        {
+          years.map(([year, posts]) => (
+            <div>
+              <h2 class="archive-year">
+                {year} 年 ({posts.length})
+              </h2>
+              <ul class="archive-list">
+                {posts.map((post) => (
+                  <li class="archive-item">
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                    <a href={articleUrl(post.id)}>{post.data.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <Sidebar posts={allPosts} />
+    </div>
+  </main>
+</BaseLayout>

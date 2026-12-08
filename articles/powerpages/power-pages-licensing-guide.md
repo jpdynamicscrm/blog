@@ -2,11 +2,11 @@
 title: Power Pages ライセンスについて
 date: 2025-09-16 10:30:00
 tags:
-	- Power Pages
-	- License
-	- Governance
+  - Power Pages
+  - License
+  - Governance
 categories:
-	- [Power Pages]
+  - [Power Pages]
 ---
 
 # Power Pages ライセンスについて
