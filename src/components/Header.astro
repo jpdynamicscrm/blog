@@ -31,7 +31,7 @@ const categories = buildCategoryTree(allPosts);
         </button>
 
         <div class="cat-dropdown-menu" data-cat-menu hidden>
-          <div class="cat-dropdown-grid">
+          <div class="cat-dropdown-list">
             {
               categories.map((cat) => (
                 <div class="cat-dropdown-group">
@@ -43,7 +43,8 @@ const categories = buildCategoryTree(allPosts);
                     <div class="cat-dropdown-children">
                       {cat.children.map((child) => (
                         <a class="cat-dropdown-child" href={categoryUrl(child.segments)}>
-                          {child.name} ({child.count})
+                          <span>{child.name}</span>
+                          <span class="cat-dropdown-count">{child.count}</span>
                         </a>
                       ))}
                     </div>

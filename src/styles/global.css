@@ -174,10 +174,12 @@ img {
 
 .cat-dropdown-menu {
   position: absolute;
-  top: calc(100% + 10px);
+  top: calc(100% + 8px);
   left: 0;
-  width: min(560px, calc(100vw - 32px));
-  padding: 18px 20px;
+  width: min(310px, calc(100vw - 32px));
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding: 8px;
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
@@ -185,57 +187,65 @@ img {
   z-index: 60;
 }
 
-.cat-dropdown-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 24px;
+.cat-dropdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .cat-dropdown-group {
   display: flex;
   flex-direction: column;
-  gap: 4px;
 }
 
 .cat-dropdown-root {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding: 5px 8px;
+  gap: 12px;
+  padding: 7px 10px;
   border-radius: var(--radius-sm);
   color: var(--text-primary);
   font-size: 13.5px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .cat-dropdown-root:hover {
-  background: var(--bg-subtle);
+  background: var(--bg-hover);
   color: var(--brand);
   text-decoration: none;
 }
 
 .cat-dropdown-count {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .cat-dropdown-children {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  padding: 0 8px 4px;
+  flex-direction: column;
+  margin: 1px 0 4px 12px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border-color);
 }
 
 .cat-dropdown-child {
-  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
 .cat-dropdown-child:hover {
+  background: var(--bg-hover);
   color: var(--brand);
+  text-decoration: none;
 }
 
 .brand-link {
@@ -1345,10 +1355,6 @@ img {
 
   .post-title {
     font-size: 18px;
-  }
-
-  .cat-dropdown-grid {
-    grid-template-columns: 1fr;
   }
 
   .archive-item {
