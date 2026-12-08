@@ -6,23 +6,21 @@ const allPosts = await getAllPosts();
 const tags = getTagCounts(allPosts);
 ---
 
-<BaseLayout title="タグ一覧" currentPath="tags">
-  <main class="container page-main" data-pagefind-ignore>
-    <div class="page-header-card">
+<BaseLayout title="タグ一覧">
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <header class="subpage-header">
       <h1>タグ一覧</h1>
-      <p>全 {tags.length} 個のタグから記事を絞り込めます。</p>
-    </div>
+      <p>全 {tags.length} 個のタグ</p>
+    </header>
 
-    <section class="post-card">
-      <div class="tag-cloud">
-        {
-          tags.map(({ tag, count }) => (
-            <a class="tag-chip" href={tagUrl(tag)} style="font-size: 13.5px; padding: 5px 11px;">
-              #{tag} ({count})
-            </a>
-          ))
-        }
-      </div>
-    </section>
+    <div class="tag-cloud">
+      {
+        tags.map(({ tag, count }) => (
+          <a class="tag-chip" href={tagUrl(tag)}>
+            #{tag} <span>({count})</span>
+          </a>
+        ))
+      }
+    </div>
   </main>
 </BaseLayout>

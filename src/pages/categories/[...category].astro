@@ -1,12 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryBar from '../../components/CategoryBar.astro';
 import PostCard from '../../components/PostCard.astro';
-import Sidebar from '../../components/Sidebar.astro';
 import {
   getAllCategoryPaths,
   getAllPosts,
   normalizeCategories,
-  url,
   type ArticleEntry,
 } from '../../lib/blog';
 
@@ -39,25 +38,17 @@ const { segments, posts, allPosts } = Astro.props;
 const label = segments.join(' / ');
 ---
 
-<BaseLayout title={`カテゴリ: ${label}`} currentPath="categories">
-  <main class="container page-main" data-pagefind-ignore>
-    <div class="page-header-card">
-      <div class="breadcrumb">
-        <a href={url('')}>Home</a>
-        <span>/</span>
-        <a href={url('categories/')}>カテゴリ</a>
-        <span>/</span>
-        <span>{label}</span>
-      </div>
+<BaseLayout title={label}>
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <header class="subpage-header">
       <h1>{label}</h1>
-      <p>{posts.length} 件の記事があります。</p>
-    </div>
+      <p>{posts.length} 件の記事</p>
+    </header>
 
-    <div class="content-grid">
-      <section class="post-list">
-        {posts.map((post) => <PostCard post={post} />)}
-      </section>
-      <Sidebar posts={allPosts} />
+    <CategoryBar posts={allPosts} activeSegments={segments} />
+
+    <div class="feed-list">
+      {posts.map((post) => <PostCard post={post} />)}
     </div>
   </main>
 </BaseLayout>

@@ -11,7 +11,7 @@ interface Props {
   currentPath?: string;
 }
 
-const { title, description = SITE_SUBTITLE, currentPath } = Astro.props;
+const { title, description = SITE_SUBTITLE } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
 ---
 
@@ -22,6 +22,12 @@ const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&display=swap"
+    />
     <link rel="icon" href={url('favicon.ico')} />
     <link rel="icon" type="image/png" sizes="32x32" href={url('favicon-32x32.png')} />
     <link rel="icon" type="image/png" sizes="16x16" href={url('favicon-16x16.png')} />
@@ -30,7 +36,7 @@ const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <link rel="alternate" type="application/atom+xml" title={SITE_TITLE} href={url('atom.xml')} />
   </head>
   <body>
-    <Header currentPath={currentPath} />
+    <Header />
     <slot />
     <Footer />
     <SearchModal />

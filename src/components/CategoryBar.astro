@@ -1,0 +1,53 @@
+---
+import { buildCategoryTree, categoryUrl, url, type ArticleEntry } from '../lib/blog';
+
+interface Props {
+  posts: ArticleEntry[];
+  activeSegments?: string[];
+}
+
+const { posts, activeSegments = [] } = Astro.props;
+const categories = buildCategoryTree(posts);
+const activeRoot = activeSegments[0] || '';
+const activeSub = activeSegments[1] || '';
+const activeCategoryNode = categories.find((c) => c.name === activeRoot);
+---
+
+<nav class="category-bar" aria-label="カテゴリで絞り込み" data-pagefind-ignore>
+  <div class="category-pills">
+    <a class:list={['cat-pill', !activeRoot && 'active']} href={url('')}>
+      すべて <span class="pill-count">{posts.length}</span>
+    </a>
+    {
+      categories.map((cat) => (
+        <a
+          class:list={['cat-pill', activeRoot === cat.name && 'active']}
+          href={categoryUrl(cat.segments)}
+        >
+          {cat.name} <span class="pill-count">{cat.count}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  {
+    activeCategoryNode && activeCategoryNode.children.length > 0 && (
+      <div class="subcategory-pills">
+        <a
+          class:list={['sub-pill', !activeSub && 'active']}
+          href={categoryUrl(activeCategoryNode.segments)}
+        >
+          {activeCategoryNode.name} すべて
+        </a>
+        {activeCategoryNode.children.map((child) => (
+          <a
+            class:list={['sub-pill', activeSub === child.name && 'active']}
+            href={categoryUrl(child.segments)}
+          >
+            {child.name} ({child.count})
+          </a>
+        ))}
+      </div>
+    )
+  }
+</nav>

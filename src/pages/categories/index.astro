@@ -6,26 +6,26 @@ const allPosts = await getAllPosts();
 const categoryTree = buildCategoryTree(allPosts);
 ---
 
-<BaseLayout title="カテゴリ一覧" currentPath="categories">
-  <main class="container page-main" data-pagefind-ignore>
-    <div class="page-header-card">
+<BaseLayout title="カテゴリ一覧">
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <header class="subpage-header">
       <h1>カテゴリ一覧</h1>
       <p>製品・領域別に記事を探せます。</p>
-    </div>
+    </header>
 
-    <div class="post-list">
+    <div class="feed-list">
       {
         categoryTree.map((cat) => (
-          <section class="post-card">
-            <h2 class="post-card-title">
+          <section class="post-item">
+            <h2 class="post-title">
               <a href={categoryUrl(cat.segments)}>
-                {cat.name} ({cat.count})
+                {cat.name} <span class="pill-count">({cat.count})</span>
               </a>
             </h2>
             {cat.children.length > 0 && (
-              <div class="tag-row" style="margin-top: 10px;">
+              <div class="subcategory-pills" style="margin-top: 10px;">
                 {cat.children.map((child) => (
-                  <a class="cat-badge" href={categoryUrl(child.segments)}>
+                  <a class="sub-pill" href={categoryUrl(child.segments)}>
                     {child.name} ({child.count})
                   </a>
                 ))}

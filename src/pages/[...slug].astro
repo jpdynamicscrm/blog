@@ -45,7 +45,9 @@ const tocEnabled =
   typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;
 const tocMinDepth = typeof tocConfig === 'object' ? Math.max(2, tocConfig.min_depth ?? 2) : 2;
 const tocMaxDepth = typeof tocConfig === 'object' ? (tocConfig.max_depth ?? 3) : 3;
-const tocHeadings = headings.filter((h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth);
+const tocHeadings = headings.filter(
+  (h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth && h.text.trim() !== '目次'
+);
 const showToc = tocEnabled && tocHeadings.length > 0;
 
 const primaryCategory = categories[0];
@@ -62,7 +64,7 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
       <div>
         <article class="article-shell" data-pagefind-body>
           <nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore>
-            <a href={url('')}>Home</a>
+            <a href={url('')}>トップ</a>
             {
               primaryCategory &&
                 primaryCategory.map((seg, i) => (
@@ -75,34 +77,21 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
           </nav>
 
           <header class="article-header">
-            <div class="post-meta-row" data-pagefind-ignore>
-              {
-                categories.map((segs) => (
-                  <a class="cat-badge" href={categoryUrl(segs)}>
-                    {segs.join(' / ')}
-                  </a>
-                ))
-              }
-            </div>
-
             <h1 class="article-title" data-pagefind-meta="title">
               {post.data.title}
             </h1>
 
-            <div class="article-dates">
+            <div class="article-dates" data-pagefind-ignore>
               <span>
-                公開日:{' '}
-                <time
-                  datetime={post.data.date.toISOString()}
-                  data-pagefind-meta="date"
-                >
+                公開:{' '}
+                <time datetime={post.data.date.toISOString()}>
                   {formatDate(post.data.date)}
                 </time>
               </span>
               {
                 post.data.updated && (
                   <span>
-                    最終更新:{' '}
+                    更新:{' '}
                     <time datetime={post.data.updated.toISOString()}>
                       {formatDate(post.data.updated)}
                     </time>
@@ -111,6 +100,7 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
               }
             </div>
 
+            <meta data-pagefind-meta={`date:${formatDate(post.data.date)}`} />
             {categoriesMeta && <meta data-pagefind-meta={`categories:${categoriesMeta}`} />}
 
             {

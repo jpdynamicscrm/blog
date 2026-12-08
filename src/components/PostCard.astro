@@ -5,8 +5,6 @@ import {
   extractExcerpt,
   formatDate,
   normalizeCategories,
-  normalizeTags,
-  tagUrl,
   type ArticleEntry,
 } from '../lib/blog';
 
@@ -16,39 +14,30 @@ interface Props {
 
 const { post } = Astro.props;
 const categories = normalizeCategories(post.data.categories);
-const tags = normalizeTags(post.data.tags);
-const excerpt = extractExcerpt(post.body);
+const excerpt = extractExcerpt(post.body, 140);
 ---
 
-<article class="post-card">
-  <div class="post-meta-row">
+<article class="post-item">
+  <div class="post-meta">
     <time class="post-date" datetime={post.data.date.toISOString()}>
       {formatDate(post.data.date)}
     </time>
     {
-      categories.map((segs) => (
-        <a class="cat-badge" href={categoryUrl(segs)}>
-          {segs.join(' / ')}
-        </a>
-      ))
+      categories.length > 0 && (
+        <div class="post-cats">
+          {categories.map((segs) => (
+            <a class="cat-label" href={categoryUrl(segs)}>
+              {segs.join(' / ')}
+            </a>
+          ))}
+        </div>
+      )
     }
   </div>
 
-  <h2 class="post-card-title">
+  <h2 class="post-title">
     <a href={articleUrl(post.id)}>{post.data.title}</a>
   </h2>
 
   {excerpt && <p class="post-excerpt">{excerpt}</p>}
-
-  {
-    tags.length > 0 && (
-      <div class="tag-row">
-        {tags.map((tag) => (
-          <a class="tag-chip" href={tagUrl(tag)}>
-            #{tag}
-          </a>
-        ))}
-      </div>
-    )
-  }
 </article>
