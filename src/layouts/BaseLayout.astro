@@ -34,6 +34,22 @@ const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')} />
     <link rel="manifest" href={url('site.webmanifest')} />
     <link rel="alternate" type="application/atom+xml" title={SITE_TITLE} href={url('atom.xml')} />
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <Header />

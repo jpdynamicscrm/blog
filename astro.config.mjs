@@ -17,7 +17,10 @@ export default defineConfig({
     processor: unified({
       syntaxHighlight: 'shiki',
       shikiConfig: {
-        theme: 'github-light',
+        themes: {
+          light: 'github-light',
+          dark: 'github-dark',
+        },
         wrap: false,
       },
       remarkPlugins: [remarkStripFirstH1, remarkFixRelativeAssets, remarkAlert],
