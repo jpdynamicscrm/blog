@@ -216,6 +216,38 @@ export function getAllCategoryPaths(posts: ArticleEntry[]): string[][] {
   return Array.from(map.values());
 }
 
+export function getRelatedPosts(
+  current: ArticleEntry,
+  allPosts: ArticleEntry[],
+  limit = 3
+): ArticleEntry[] {
+  const currentCats = normalizeCategories(current.data.categories);
+  const currentCatKeys = new Set(currentCats.flatMap((c) => [c[0], c.join('/')]));
+  const currentTags = new Set(normalizeTags(current.data.tags));
+
+  const scored = allPosts
+    .filter((p) => p.id !== current.id)
+    .map((p) => {
+      let score = 0;
+      const cats = normalizeCategories(p.data.categories);
+      for (const c of cats) {
+        if (currentCatKeys.has(c.join('/'))) score += 6;
+        else if (currentCatKeys.has(c[0])) score += 3;
+      }
+      for (const t of normalizeTags(p.data.tags)) {
+        if (currentTags.has(t)) score += 2;
+      }
+      return { post: p, score };
+    })
+    .filter((item) => item.score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score || b.post.data.date.getTime() - a.post.data.date.getTime()
+    );
+
+  return scored.slice(0, limit).map((item) => item.post);
+}
+
 export function getTagCounts(posts: ArticleEntry[]): Array<{ tag: string; count: number }> {
   const counts = new Map<string, number>();
   for (const post of posts) {

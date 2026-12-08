@@ -1,16 +1,60 @@
 ---
-import { url } from '../lib/blog';
+import { buildCategoryTree, categoryUrl, getAllPosts, url } from '../lib/blog';
+
+const allPosts = await getAllPosts();
+const categories = buildCategoryTree(allPosts);
 ---
 
 <header class="site-header" data-pagefind-ignore>
   <div class="container header-inner">
-    <a class="brand-link" href={url('')}>
-      <span class="ms-logo" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </span>
-      <span class="brand-divider" aria-hidden="true"></span>
-      <span class="brand-name">Power Platform サポートブログ</span>
-    </a>
+    <div class="header-left">
+      <a class="brand-link" href={url('')}>
+        <span class="ms-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">Power Platform サポートブログ</span>
+      </a>
+
+      <div class="cat-dropdown" data-cat-dropdown>
+        <button
+          type="button"
+          class="cat-dropdown-btn"
+          aria-expanded="false"
+          aria-haspopup="true"
+          data-cat-toggle
+        >
+          <span>カテゴリ</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="cat-dropdown-menu" data-cat-menu hidden>
+          <div class="cat-dropdown-grid">
+            {
+              categories.map((cat) => (
+                <div class="cat-dropdown-group">
+                  <a class="cat-dropdown-root" href={categoryUrl(cat.segments)}>
+                    <span>{cat.name}</span>
+                    <span class="cat-dropdown-count">{cat.count}</span>
+                  </a>
+                  {cat.children.length > 0 && (
+                    <div class="cat-dropdown-children">
+                      {cat.children.map((child) => (
+                        <a class="cat-dropdown-child" href={categoryUrl(child.segments)}>
+                          {child.name} ({child.count})
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div class="header-right">
       <button
@@ -41,3 +85,32 @@ import { url } from '../lib/blog';
     </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+  })();
+</script>

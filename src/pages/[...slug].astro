@@ -8,6 +8,7 @@ import {
   extractExcerpt,
   formatDate,
   getAllPosts,
+  getRelatedPosts,
   GITHUB_REPO_URL,
   normalizeCategories,
   normalizeTags,
@@ -18,23 +19,21 @@ import {
 
 export async function getStaticPaths() {
   const posts = await getAllPosts();
-  return posts.map((post, idx) => ({
+  return posts.map((post) => ({
     params: { slug: post.id },
     props: {
       post,
-      newerPost: idx > 0 ? posts[idx - 1] : null,
-      olderPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+      relatedPosts: getRelatedPosts(post, posts, 3),
     },
   }));
 }
 
 interface Props {
   post: ArticleEntry;
-  newerPost: ArticleEntry | null;
-  olderPost: ArticleEntry | null;
+  relatedPosts: ArticleEntry[];
 }
 
-const { post, newerPost, olderPost } = Astro.props;
+const { post, relatedPosts } = Astro.props;
 const { Content, headings } = await render(post);
 
 const categories = normalizeCategories(post.data.categories);
@@ -138,28 +137,31 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
           </div>
         </article>
 
-        <nav class="post-nav" aria-label="前後の記事" data-pagefind-ignore>
-          <div>
-            {
-              newerPost && (
-                <a class="post-nav-card" href={articleUrl(newerPost.id)}>
-                  <span class="post-nav-label">← 新しい記事</span>
-                  <span class="post-nav-title">{newerPost.data.title}</span>
-                </a>
-              )
-            }
-          </div>
-          <div>
-            {
-              olderPost && (
-                <a class="post-nav-card" href={articleUrl(olderPost.id)}>
-                  <span class="post-nav-label">古い記事 →</span>
-                  <span class="post-nav-title">{olderPost.data.title}</span>
-                </a>
-              )
-            }
-          </div>
-        </nav>
+        {
+          relatedPosts.length > 0 && (
+            <section class="related-section" aria-label="関連記事" data-pagefind-ignore>
+              <h2 class="related-heading">関連記事</h2>
+              <ul class="related-list">
+                {relatedPosts.map((item) => {
+                  const itemCats = normalizeCategories(item.data.categories);
+                  return (
+                    <li>
+                      <a class="related-item" href={articleUrl(item.id)}>
+                        <span class="related-meta">
+                          <time datetime={item.data.date.toISOString()}>
+                            {formatDate(item.data.date)}
+                          </time>
+                          {itemCats[0] && <span>· {itemCats[0].join(' / ')}</span>}
+                        </span>
+                        <span class="related-title">{item.data.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )
+        }
       </div>
 
       {
