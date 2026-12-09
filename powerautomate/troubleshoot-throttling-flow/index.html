@@ -23,7 +23,7 @@
 <meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerautomate/troubleshoot-throttling-flow/image13.png">
 <meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerautomate/troubleshoot-throttling-flow/image14.png">
 <meta property="article:published_time" content="2023-05-16T15:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T02:48:06.928Z">
+<meta property="article:modified_time" content="2026-12-09T10:54:51.790Z">
 <meta property="article:author" content="Japan Dynamics CRM &amp; Power Platform Support Team">
 <meta property="article:tag" content="Cloud flow">
 <meta property="article:tag" content="Power Automate">
@@ -170,7 +170,7 @@
         
         <a href="https://github.com/jpdynamicscrm/blog/issues/new?title=&body=%3C%21--+%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%3C%21--+%E3%81%93%E3%81%AE+Issue+%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB+%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%0A%0A%0A---%0A%0A-+%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A+%5B%E4%BD%8E%E9%80%9F%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB+%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%5D%28https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Ftroubleshoot-throttling-flow%2F%29%0A-+%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A+%5Barticles%2Fpowerautomate%2Ftroubleshoot-throttling-flow.md%5D%28https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Ftroubleshoot-throttling-flow.md%29%0A" class="article-github-issue-link" target="_blank" rel="noopener noreferrer">feedback</a>
         
-        <a data-url="https://jpdynamicscrm.github.io/blog/powerautomate/troubleshoot-throttling-flow/" data-id="cuid4Ts67Xa0-BqVA46UUyDa6" class="article-share-link">共有</a>
+        <a data-url="https://jpdynamicscrm.github.io/blog/powerautomate/troubleshoot-throttling-flow/" data-id="cuids3LelGwW8dE9yuvqllImx" class="article-share-link">共有</a>
       </div>
     
     <div class="article-entry" itemprop="articleBody">
@@ -212,7 +212,7 @@
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config">制限と構成 - Power Automate | Microsoft Learn</a></p>
 <p>特にフローの実行速度に影響を与えるのは、主に以下 3 点のスループットの制限です。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#action-request-limits">アクション要求数の制限</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#power-platform-request-limits">アクション要求数の制限</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#runtime-endpoint-request-limits">ランタイム エンドポイント要求の制限</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#content-throughput-limits">コンテンツ スループットの制限</a></li>
 </ul>
@@ -245,15 +245,15 @@
 </tbody></table>
 <p>パフォーマンス プロファイルが「低」の場合、制限値は「10,000」です。<br>例えば、1,000 行の CSV ファイルを読み込み、Apply to each で行ごとに処理をする場合、Apply to each の内側のアクションが 10 個あるだけで、実行されるアクション要求数が 10,000 を超えてしまいます。</p>
 <div class="alert is-info"><p class="alert-title">Note</p><p>環境の従量課金を有効にすると、アクション要求数 (Power Platform 要求数) の制限が無くなります。詳細は、下記公開情報の Power Platform 要求メーター をご参照ください。</p><p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview">従量課金制プランの概要 - Power Platform | Microsoft Learn</a>  </p></div>
-<div class="alert is-info"><p class="alert-title">Note</p><p>今後、アクション要求数の制限は「Power Platform 要求数の制限」になり、制限の集計単位が <strong>ユーザーごと</strong> へ移行する予定です。2023 年 5 月現在、移行時期は未定ですが、移行の予定があることをご留意ください。</p><p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations">要求の制限と割り当て - Power Platform | Microsoft Learn</a></p></div>
+<div class="alert is-info"><p class="alert-title">Note</p><p>2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。</p><p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations">要求の制限と割り当て - Power Platform | Microsoft Learn</a></p></div>
 <h3 id="フローのアクション要求数を数えてみる"><a href="#フローのアクション要求数を数えてみる" class="headerlink" title="フローのアクション要求数を数えてみる"></a>フローのアクション要求数を数えてみる</h3><p>「アクション要求数」は、大まかに言うと「実行されたアクションの数」です。実行したフローのアクション要求数は、フローごとの分析のページ、または Power Platform 管理センターで確認できます。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types#as-a-maker-what-tools-do-i-have-to-analyze-my-usage">作成者が使用状況を分析するためのどんなツールがありますか?</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types#as-an-admin-what-tools-do-i-have-to-analyze-my-environments-usage">管理者が環境の使用状況を分析するためのどのようなツールがありますか?</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#as-a-maker-what-tools-do-i-have-to-analyze-my-usage">作成者が使用状況を分析するためのどんなツールがありますか?</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#as-an-admin-what-tools-do-i-have-to-analyze-my-environments-usage">管理者が環境の使用状況を分析するためのどのようなツールがありますか?</a></li>
 </ul>
 <p>※ フローの分析のページの例 (上記公開情報より)<br><img src="/blog/powerautomate/troubleshoot-throttling-flow/image15.png"></p>
 <p>フローをまだ実行していない、または机上でアクション要求数を求めたい場合は、下記公開情報の Power Platform 要求数の数え方をご参照ください。(アクション要求数と Power Platform 要求数は数え方が同じです)  </p>
-<p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-counts-as-power-platform-request">何が Power Platform 要求と見なされますか?</a></p>
+<p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-counts-as-an-action">何が Power Platform 要求と見なされますか?</a></p>
 <p>実際のアクション要求数は再試行やページングで増えるので、見積もりの時点でフローの制限値を超えている場合は、対策が必要です。</p>
 <h2 id="改善策"><a href="#改善策" class="headerlink" title="改善策"></a>改善策</h2><h3 id="フローの実行回数を減らす"><a href="#フローの実行回数を減らす" class="headerlink" title="フローの実行回数を減らす"></a>フローの実行回数を減らす</h3><p>例えば、1 時間に 1 回起動するスケジュールトリガーを、2 時間に 1 回起動するよう変更します。1 番簡単に実施できて最も効果がありますので、実行頻度の削減はぜひご検討ください。</p>
 <p>自動トリガーの場合は、トリガー条件を設定して不要な起動を抑えることで、フローの実行回数を減らせます。<br>フローの先頭で、「条件」や「終了」アクションを使ってフローを中断させている場合は、トリガー条件への置き換えをご検討ください。<br>トリガー条件の詳しい情報は、当サポート チームのブログでもご案内しています。</p>

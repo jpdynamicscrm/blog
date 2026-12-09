@@ -18,15 +18,15 @@
   <title>
     <![CDATA[Japan Dynamics CRM & Power Platform Support Blog]]>
   </title>
-  <updated>2026-12-09T02:48:06.782Z</updated>
+  <updated>2026-12-09T10:54:51.663Z</updated>
   <entry>
     <author>
       <name>
         <![CDATA[Japan Dynamics CRM & Power Platform Support Team]]>
       </name>
     </author>
-    <category term="Dataverse" scheme="https://jpdynamicscrm.github.io/blog/categories/Dataverse/"/>
     <category term="Power Platform Admin Center" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Platform-Admin-Center/"/>
+    <category term="Dataverse" scheme="https://jpdynamicscrm.github.io/blog/categories/Dataverse/"/>
     <category term="Power Platform" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Platform/"/>
     <category term="Governance" scheme="https://jpdynamicscrm.github.io/blog/tags/Governance/"/>
     <category term="How to" scheme="https://jpdynamicscrm.github.io/blog/tags/How-to/"/>
@@ -43,7 +43,7 @@
 <p>関連する手順が複数の公開ドキュメントにまたがっており、<code>OrganizationSettingsEditor</code> ソリューションの導入やフィルター条件などつまずきやすい箇所が多いため、本記事では Dataverse 環境からユーザーを削除する流れをひとまとめにご案内します。</p>]]>
     </summary>
     <title>Dataverse 環境からユーザーを削除する方法</title>
-    <updated>2026-12-09T02:48:06.782Z</updated>
+    <updated>2026-12-09T10:54:51.663Z</updated>
   </entry>
   <entry>
     <author>
@@ -66,7 +66,7 @@
 <p>今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。</p>]]>
     </summary>
     <title>Dataverse のストレージ容量について</title>
-    <updated>2026-12-09T02:48:06.732Z</updated>
+    <updated>2026-12-09T10:54:51.619Z</updated>
   </entry>
   <entry>
     <author>
@@ -74,8 +74,8 @@
         <![CDATA[Japan Dynamics CRM & Power Platform Support Team]]>
       </name>
     </author>
-    <category term="Dataverse" scheme="https://jpdynamicscrm.github.io/blog/categories/Dataverse/"/>
     <category term="Power Platform Admin Center" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Platform-Admin-Center/"/>
+    <category term="Dataverse" scheme="https://jpdynamicscrm.github.io/blog/categories/Dataverse/"/>
     <category term="Power Platform" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Platform/"/>
     <category term="Governance" scheme="https://jpdynamicscrm.github.io/blog/tags/Governance/"/>
     <category term="Dataverse" scheme="https://jpdynamicscrm.github.io/blog/tags/Dataverse/"/>
@@ -98,7 +98,7 @@
 </ul>]]>
     </summary>
     <title>非アクティブな Power Platform 環境の自動削除について</title>
-    <updated>2026-12-09T02:48:06.764Z</updated>
+    <updated>2026-12-09T10:54:51.647Z</updated>
   </entry>
   <entry>
     <author>
@@ -131,7 +131,7 @@
 </ul>]]>
     </summary>
     <title>Dataverse for Teams 環境の廃止予定と必要な対応ガイド</title>
-    <updated>2026-12-09T02:48:06.764Z</updated>
+    <updated>2026-12-09T10:54:51.648Z</updated>
   </entry>
   <entry>
     <author>
@@ -164,7 +164,7 @@
 </ul>]]>
     </summary>
     <title>Power Apps 開発者環境の廃止予定と必要な対応ガイド</title>
-    <updated>2026-12-09T02:48:07.004Z</updated>
+    <updated>2026-12-09T10:54:51.857Z</updated>
   </entry>
   <entry>
     <author>
@@ -196,7 +196,7 @@
 </ul>]]>
     </summary>
     <title>モデル駆動型アプリで Dataverse のデータをインポート・エクスポートする方法</title>
-    <updated>2026-12-09T02:48:06.764Z</updated>
+    <updated>2026-12-09T10:54:51.648Z</updated>
   </entry>
   <entry>
     <author>
@@ -225,7 +225,7 @@
 </ul>]]>
     </summary>
     <title>【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</title>
-    <updated>2026-12-09T02:48:06.674Z</updated>
+    <updated>2026-12-09T10:54:51.568Z</updated>
   </entry>
   <entry>
     <author>
@@ -250,7 +250,7 @@
 <p>なお、管理者がクラウド フローの一覧を取得する方法は、弊社ブログ記事「<a href="https://jpdynamicscrm.github.io/blog/powerautomate/list-cloud-flow/">Power Automate のクラウドフロー一覧を管理者が取得する方法</a>」でご紹介しています。</p>]]>
     </summary>
     <title>管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～</title>
-    <updated>2026-12-09T02:48:06.856Z</updated>
+    <updated>2026-12-09T10:54:51.728Z</updated>
   </entry>
   <entry>
     <author>
@@ -273,7 +273,7 @@
       <![CDATA[<p>こんにちは。Power Platform サポートの林です。<br>本記事では Power Automate for desktop で問題が発生した際にユーザー側で問題を解消するためのトラブルシューティングについてご案内いたします。  </p>]]>
     </summary>
     <title>Power Automate for desktop お問い合わせ前のトラブルシューティング</title>
-    <updated>2026-12-09T02:48:06.915Z</updated>
+    <updated>2026-12-09T10:54:51.779Z</updated>
   </entry>
   <entry>
     <author>
@@ -295,7 +295,7 @@
       <![CDATA[<p>こんにちは、Power Platform サポートチームのヤサルです。<br>本記事では Copilot Studio (旧称 Power Virtual Agents) の試用版について下記項目の順にご説明いたします。</p>]]>
     </summary>
     <title>Copilot Studio 試用版ライセンスについて</title>
-    <updated>2026-12-09T02:48:06.671Z</updated>
+    <updated>2026-12-09T10:54:51.565Z</updated>
   </entry>
   <entry>
     <author>
@@ -320,7 +320,7 @@
 <p>本記事では、Power Automate のクラウド フローからコネクタの一覧取得アクションを実行したときに、<strong>データが存在するのに一部のレコードしか取得できない</strong> という事象について、その理由と対処方法をご紹介します。アクションの <strong>改ページ</strong> 設定を使用する方法と、フローで応答の <code>nextLink</code> をたどる方法の 2 つを、実機での確認結果とあわせて整理しています。</p>]]>
     </summary>
     <title>Power Automate のクラウド フローでコネクタの nextLink を使用して続きのデータを取得する方法</title>
-    <updated>2026-12-09T02:48:06.843Z</updated>
+    <updated>2026-12-09T10:54:51.716Z</updated>
   </entry>
   <entry>
     <author>
@@ -330,8 +330,8 @@
     </author>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/"/>
     <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/Canvas-app/"/>
-    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Apps/"/>
+    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="キャンバスアプリ" scheme="https://jpdynamicscrm.github.io/blog/tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/"/>
     <category term="Connector" scheme="https://jpdynamicscrm.github.io/blog/tags/Connector/"/>
     <category term="Paging" scheme="https://jpdynamicscrm.github.io/blog/tags/Paging/"/>
@@ -346,7 +346,7 @@
 <p>本記事では、Power Apps キャンバスアプリからコネクタの一覧取得アクションを実行したときに、<strong>データが存在するのに一部のレコードしか取得できない</strong> という事象について、その理由と、応答の <code>nextLink</code> から <code>$skiptoken</code> を取り出して続きのページを取得する方法をご紹介します。あわせて、繰り返し回数の決め方による実装の違いと、設計時に確認いただきたい注意点も整理しています。</p>]]>
     </summary>
     <title>Power Apps キャンバスアプリでコネクタの nextLink を使用して続きのデータを取得する方法</title>
-    <updated>2026-12-09T02:48:06.622Z</updated>
+    <updated>2026-12-09T10:54:51.523Z</updated>
   </entry>
   <entry>
     <author>
@@ -356,8 +356,8 @@
     </author>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/"/>
     <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/Canvas-app/"/>
-    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Apps/"/>
+    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="Power Automate" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Automate/"/>
     <category term="Cloud flow" scheme="https://jpdynamicscrm.github.io/blog/tags/Cloud-flow/"/>
     <category term="How to" scheme="https://jpdynamicscrm.github.io/blog/tags/How-to/"/>
@@ -372,7 +372,7 @@
 <p>本記事では、Power Apps キャンバスアプリから Power Automate のクラウドフローを呼び出す構成でよくお問い合わせをいただく、<strong>フローの呼び出しから応答までの「120 秒制限」によってタイムアウトが発生するケース</strong>について、その仕組みと具体的な回避方法をご紹介します。</p>]]>
     </summary>
     <title>Power Apps のフロー呼び出しにおける 120 秒制限を回避する方法</title>
-    <updated>2026-12-09T02:48:06.815Z</updated>
+    <updated>2026-12-09T10:54:51.692Z</updated>
   </entry>
   <entry>
     <author>
@@ -395,7 +395,7 @@
 <p>「サインアップ時に氏名を入力したのに Contact に氏名が引き継がれない」「診断ログに <code>Claim given_name is null in token</code> と出力される」といったお問い合わせをいただくことがございます。本記事では、その原因と対処方法を整理してお伝えいたします。</p>]]>
     </summary>
     <title>Power Pages で外部 ID プロバイダー連携時にクレームが取引先担当者に反映されない場合の考慮事項</title>
-    <updated>2026-12-09T02:48:06.936Z</updated>
+    <updated>2026-12-09T10:54:51.798Z</updated>
   </entry>
   <entry>
     <author>
@@ -424,7 +424,7 @@
 </blockquote>]]>
     </summary>
     <title>【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</title>
-    <updated>2026-12-09T02:48:06.647Z</updated>
+    <updated>2026-12-09T10:54:51.545Z</updated>
   </entry>
   <entry>
     <author>
@@ -434,8 +434,8 @@
     </author>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/"/>
     <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/categories/Power-Apps/Canvas-app/"/>
-    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="Power Apps" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Apps/"/>
+    <category term="Canvas app" scheme="https://jpdynamicscrm.github.io/blog/tags/Canvas-app/"/>
     <category term="キャンバスアプリ" scheme="https://jpdynamicscrm.github.io/blog/tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/"/>
     <category term="Power Automate" scheme="https://jpdynamicscrm.github.io/blog/tags/Power-Automate/"/>
     <category term="Cloud flow" scheme="https://jpdynamicscrm.github.io/blog/tags/Cloud-flow/"/>
@@ -450,7 +450,7 @@
 <p>本記事では、Power Apps キャンバスアプリで Excel や SharePoint をデータソースとしてご利用の際にお問い合わせとしてよくいただく、<strong>アプリ利用者にデータソースの権限を付与せずにデータだけを表示したい</strong> というご要望について、その背景と Power Automate クラウドフローを活用した実現方法をご紹介します。</p>]]>
     </summary>
     <title>Power Apps キャンバスアプリで利用者に Excel や SharePoint の権限を付与せずにデータを表示する方法</title>
-    <updated>2026-12-09T02:48:06.623Z</updated>
+    <updated>2026-12-09T10:54:51.525Z</updated>
   </entry>
   <entry>
     <author>
@@ -473,7 +473,7 @@
 <p>本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組みと原因、対処方法を Q&amp;A 形式でご案内いたします。</p>]]>
     </summary>
     <title>Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法</title>
-    <updated>2026-12-09T02:48:06.778Z</updated>
+    <updated>2026-12-09T10:54:51.660Z</updated>
   </entry>
   <entry>
     <author>
@@ -497,7 +497,7 @@
 <p>セキュリティ ロールに関するお問い合わせとして、「特定の操作を行うために必要な最小限の権限を持つカスタム セキュリティ ロールの構成を教えてほしい」というご要望をいただくことがあります。<br>このようなお問い合わせに対する弊社サポートの対応方針と、お客様側でカスタム セキュリティ ロールを作成する際の推奨アプローチをご案内します。</p>]]>
     </summary>
     <title>カスタム セキュリティ ロールの作成に関するサポート範囲について</title>
-    <updated>2026-12-09T02:48:06.770Z</updated>
+    <updated>2026-12-09T10:54:51.652Z</updated>
   </entry>
   <entry>
     <author>
@@ -521,7 +521,7 @@
 <p>本記事では Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法について、主な論点ごとにご説明します。</p>]]>
     </summary>
     <title>Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法</title>
-    <updated>2026-12-09T02:48:07.004Z</updated>
+    <updated>2026-12-09T10:54:51.857Z</updated>
   </entry>
   <entry>
     <author>
@@ -552,6 +552,6 @@
 </blockquote>]]>
     </summary>
     <title>Dataverse 環境の容量割り当てはソフトリミット ― 0 MB に設定しても消費は止まらない点にご注意ください</title>
-    <updated>2026-12-09T02:48:06.732Z</updated>
+    <updated>2026-12-09T10:54:51.619Z</updated>
   </entry>
 </feed>
