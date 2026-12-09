@@ -73,7 +73,7 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 >[従量課金制プランの概要 - Power Platform | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview)  
 
 >[!NOTE]
-> 2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。
+> 2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。  
 >[要求の制限と割り当て - Power Platform | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations)
 
 
