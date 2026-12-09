@@ -48,7 +48,7 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 
 特にフローの実行速度に影響を与えるのは、主に以下 3 点のスループットの制限です。
 
-* [アクション要求数の制限](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#action-request-limits)
+* [アクション要求数の制限](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#power-platform-request-limits)
 * [ランタイム エンドポイント要求の制限](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#runtime-endpoint-request-limits)
 * [コンテンツ スループットの制限](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#content-throughput-limits)
 
@@ -73,22 +73,22 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 >[従量課金制プランの概要 - Power Platform | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview)  
 
 >[!NOTE]
-> 今後、アクション要求数の制限は「Power Platform 要求数の制限」になり、制限の集計単位が **ユーザーごと** へ移行する予定です。2023 年 5 月現在、移行時期は未定ですが、移行の予定があることをご留意ください。  
+> 2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。  
 >[要求の制限と割り当て - Power Platform | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations)
 
 
 ### フローのアクション要求数を数えてみる
 「アクション要求数」は、大まかに言うと「実行されたアクションの数」です。実行したフローのアクション要求数は、フローごとの分析のページ、または Power Platform 管理センターで確認できます。
 
-* [作成者が使用状況を分析するためのどんなツールがありますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types#as-a-maker-what-tools-do-i-have-to-analyze-my-usage)
-* [管理者が環境の使用状況を分析するためのどのようなツールがありますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/types#as-an-admin-what-tools-do-i-have-to-analyze-my-environments-usage)
+* [作成者が使用状況を分析するためのどんなツールがありますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#as-a-maker-what-tools-do-i-have-to-analyze-my-usage)
+* [管理者が環境の使用状況を分析するためのどのようなツールがありますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#as-an-admin-what-tools-do-i-have-to-analyze-my-environments-usage)
 
 ※ フローの分析のページの例 (上記公開情報より)  
 ![](troubleshoot-throttling-flow/image15.png)
 
 フローをまだ実行していない、または机上でアクション要求数を求めたい場合は、下記公開情報の Power Platform 要求数の数え方をご参照ください。(アクション要求数と Power Platform 要求数は数え方が同じです)  
 
-[何が Power Platform 要求と見なされますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-counts-as-power-platform-request)
+[何が Power Platform 要求と見なされますか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-counts-as-an-action)
 
 実際のアクション要求数は再試行やページングで増えるので、見積もりの時点でフローの制限値を超えている場合は、対策が必要です。
 
