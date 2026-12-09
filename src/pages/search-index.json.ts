@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import {
   articleUrl,
-  extractExcerpt,
+  extractHeadingTexts,
   extractPlainText,
   formatDate,
   getAllPosts,
@@ -17,8 +17,8 @@ export const GET: APIRoute = async () => {
     date: formatDate(post.data.date),
     categories: normalizeCategories(post.data.categories).map((c) => c.join(' / ')),
     tags: normalizeTags(post.data.tags),
-    excerpt: extractExcerpt(post.body, 180),
-    body: extractPlainText(post.body, 4000),
+    headings: extractHeadingTexts(post.body),
+    body: extractPlainText(post.body, 20000),
   }));
 
   return new Response(JSON.stringify(docs), {

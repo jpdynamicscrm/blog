@@ -1,9 +1,7 @@
 ---
 import { url } from '../lib/blog';
 
-const pagefindPath = url('pagefind/pagefind.js');
-const fallbackIndexPath = url('search-index.json');
-const baseUrl = url('');
+const indexPath = url('search-index.json');
 ---
 
 <div
@@ -12,10 +10,7 @@ const baseUrl = url('');
   role="dialog"
   aria-modal="true"
   aria-label="ブログ記事検索"
-  data-pagefind-path={pagefindPath}
-  data-fallback-path={fallbackIndexPath}
-  data-base-url={baseUrl}
-  data-pagefind-ignore
+  data-index-path={indexPath}
 >
   <div class="search-dialog">
     <div class="search-input-bar">
@@ -27,7 +22,7 @@ const baseUrl = url('');
         id="search-input"
         class="search-input"
         type="text"
-        placeholder="キーワードで検索（例: Dataverse 容量、Power Automate、開発者環境）"
+        placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）"
         autocomplete="off"
       />
       <button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button>
@@ -39,7 +34,7 @@ const baseUrl = url('');
 
     <div id="search-results" class="search-results">
       <div class="search-empty">
-        記事のタイトル・本文から検索できます。スペース区切りで複数語検索にも対応しています。
+        記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。
       </div>
     </div>
   </div>
@@ -55,13 +50,10 @@ const baseUrl = url('');
     const statusText = document.getElementById('search-status-text');
     if (!backdrop || !input || !resultsEl) return;
 
-    const pagefindPath = backdrop.dataset.pagefindPath;
-    const fallbackPath = backdrop.dataset.fallbackPath;
-    const baseUrl = backdrop.dataset.baseUrl || '/blog/';
+    const indexPath = backdrop.dataset.indexPath;
 
-    let engine = null; // 'pagefind' | 'fallback'
-    let pagefindApi = null;
-    let fallbackDocs = null;
+    let docs = null;
+    let loadingPromise = null;
     let selectedIndex = -1;
     let debounceTimer = null;
 
@@ -73,61 +65,130 @@ const baseUrl = url('');
         .replace(/"/g, '&quot;');
     }
 
-    function highlightTerms(text, terms) {
-      let safe = escapeHtml(text);
-      for (const term of terms) {
-        if (!term) continue;
-        const escapedTerm = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        safe = safe.replace(new RegExp(`(${escapedTerm})`, 'gi'), '<mark>$1</mark>');
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
       }
-      return safe;
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
     }
 
     function buildSnippet(text, terms) {
       if (!text) return '';
-      const lower = text.toLowerCase();
-      let idx = -1;
-      for (const t of terms) {
-        const pos = lower.indexOf(t.toLowerCase());
-        if (pos !== -1 && (idx === -1 || pos < idx)) idx = pos;
-      }
-      const start = idx > 40 ? idx - 40 : 0;
-      const slice = text.slice(start, start + 180);
-      return (start > 0 ? '…' : '') + highlightTerms(slice, terms) + (start + 180 < text.length ? '…' : '');
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
     }
 
-    async function initEngine() {
-      if (engine) return;
-      try {
-        const mod = await import(/* @vite-ignore */ pagefindPath);
-        if (mod && typeof mod.search === 'function') {
-          await mod.options({ baseUrl, excerptLength: 28 });
-          pagefindApi = mod;
-          engine = 'pagefind';
-          return;
-        }
-      } catch {
-        // Pagefind index is generated on `npm run build`; fall back in dev mode
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
       }
-
-      try {
-        const res = await fetch(fallbackPath);
-        if (res.ok) {
-          fallbackDocs = await res.json();
-          engine = 'fallback';
-        }
-      } catch {
-        if (statusWrap && statusText) {
-          statusWrap.hidden = false;
-          statusText.textContent = '検索インデックスの読み込みに失敗しました。';
-        }
-      }
+      return loadingPromise;
     }
 
     function openSearch() {
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
-      initEngine();
+      loadIndex();
       setTimeout(() => {
         input.focus();
         input.select();
@@ -155,83 +216,76 @@ const baseUrl = url('');
       if (!query) {
         if (statusWrap) statusWrap.hidden = true;
         resultsEl.innerHTML =
-          '<div class="search-empty">記事のタイトル・本文から検索できます。スペース区切りで複数語検索にも対応しています。</div>';
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
         return;
       }
 
-      await initEngine();
+      const loaded = await loadIndex();
+      if (!loaded) return;
 
-      if (engine === 'pagefind' && pagefindApi) {
-        const res = await pagefindApi.search(query);
-        const total = res.results.length;
-        if (statusWrap && statusText) {
-          statusWrap.hidden = false;
-          statusText.textContent = `${total} 件の記事が見つかりました`;
-        }
-        if (total === 0) {
-          resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
-          return;
-        }
-        const top = await Promise.all(res.results.slice(0, 20).map((r) => r.data()));
-        resultsEl.innerHTML = top
-          .map((item) => {
-            const title = escapeHtml(item.meta?.title || item.url);
-            const date = item.meta?.date ? escapeHtml(item.meta.date) : '';
-            const cats = item.meta?.categories ? escapeHtml(item.meta.categories) : '';
-            return `<a class="search-result-item" href="${item.url}">
-              <div class="search-result-title">${title}</div>
-              ${date || cats ? `<div class="search-result-meta">${[date, cats].filter(Boolean).join(' ・ ')}</div>` : ''}
-              <div class="search-result-excerpt">${item.excerpt || ''}</div>
-            </a>`;
-          })
-          .join('');
-        return;
-      }
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
 
-      if (engine === 'fallback' && Array.isArray(fallbackDocs)) {
-        const terms = query.split(/[\s\u3000]+/).filter(Boolean);
-        const scored = [];
-        for (const doc of fallbackDocs) {
-          const titleL = doc.title.toLowerCase();
-          const tagsL = (doc.tags || []).join(' ').toLowerCase();
-          const catsL = (doc.categories || []).join(' ').toLowerCase();
-          const bodyL = (doc.body || '').toLowerCase();
-          const combined = `${titleL} ${tagsL} ${catsL} ${bodyL}`;
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
 
-          if (!terms.every((t) => combined.includes(t.toLowerCase()))) continue;
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
 
-          let score = 0;
-          for (const t of terms) {
-            const tl = t.toLowerCase();
-            if (titleL.includes(tl)) score += 10;
-            if (tagsL.includes(tl) || catsL.includes(tl)) score += 5;
-            if (bodyL.includes(tl)) score += 1;
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
           }
-          scored.push({ doc, score });
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
         }
 
-        scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
-        if (statusWrap && statusText) {
-          statusWrap.hidden = false;
-          statusText.textContent = `${scored.length} 件の記事が見つかりました`;
-        }
-        if (scored.length === 0) {
-          resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
-          return;
-        }
-        resultsEl.innerHTML = scored
-          .slice(0, 20)
-          .map(({ doc }) => {
-            const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' ・ ');
-            const snippet = buildSnippet(doc.body || doc.excerpt || '', terms);
-            return `<a class="search-result-item" href="${doc.url}">
-              <div class="search-result-title">${highlightTerms(doc.title, terms)}</div>
-              <div class="search-result-meta">${escapeHtml(meta)}</div>
-              <div class="search-result-excerpt">${snippet}</div>
-            </a>`;
-          })
-          .join('');
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
       }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
     }
 
     document.querySelectorAll('[data-open-search]').forEach((btn) => {
@@ -245,17 +299,10 @@ const baseUrl = url('');
 
     input.addEventListener('input', () => {
       clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => performSearch(input.value), 120);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
     });
 
     document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (backdrop.classList.contains('open')) closeSearch();
-        else openSearch();
-        return;
-      }
-
       if (
         e.key === '/' &&
         !backdrop.classList.contains('open') &&
@@ -263,6 +310,13 @@ const baseUrl = url('');
       ) {
         e.preventDefault();
         openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
         return;
       }
 

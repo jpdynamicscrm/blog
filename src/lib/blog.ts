@@ -111,9 +111,30 @@ export function extractExcerpt(body: string | undefined, maxLength = 190): strin
 }
 
 /**
- * Extract clean searchable plain text for dev-mode search index.
+ * Extract H2/H3 heading texts from Markdown body for higher search relevance.
  */
-export function extractPlainText(body: string | undefined, maxLength = 3000): string {
+export function extractHeadingTexts(body: string | undefined): string[] {
+  if (!body) return [];
+  const noCode = body.replace(/```[\s\S]*?```/g, '');
+  const matches = noCode.matchAll(/^#{2,3}\s+(.+)$/gm);
+  const headings: string[] = [];
+  for (const m of matches) {
+    const clean = m[1]
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/<[^>]+>/g, '')
+      .replace(/[*_`~]/g, '')
+      .trim();
+    if (clean && clean !== '目次') {
+      headings.push(clean);
+    }
+  }
+  return headings;
+}
+
+/**
+ * Extract clean searchable plain text for the client-side search index.
+ */
+export function extractPlainText(body: string | undefined, maxLength = 20000): string {
   if (!body) return '';
   return body
     .replace(/```[\s\S]*?```/g, ' ')
