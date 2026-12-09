@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkAlert } from 'remark-github-blockquote-alert';
+import { siteConfig } from './blog.config.mjs';
 import {
   remarkStripFirstH1,
   remarkFixRelativeAssets,
@@ -9,10 +10,10 @@ import {
 import { articleAssetsIntegration } from './src/lib/article-assets-integration.mjs';
 
 export default defineConfig({
-  site: 'https://jpdynamicscrm.github.io',
-  base: '/blog',
+  site: siteConfig.siteUrl,
+  base: siteConfig.basePath,
   trailingSlash: 'always',
-  integrations: [articleAssetsIntegration('/blog')],
+  integrations: [articleAssetsIntegration(siteConfig.basePath)],
   markdown: {
     processor: unified({
       syntaxHighlight: 'shiki',
@@ -23,7 +24,11 @@ export default defineConfig({
         },
         wrap: false,
       },
-      remarkPlugins: [remarkStripFirstH1, remarkFixRelativeAssets, remarkAlert],
+      remarkPlugins: [
+        remarkStripFirstH1,
+        [remarkFixRelativeAssets, { basePath: siteConfig.basePath }],
+        remarkAlert,
+      ],
       rehypePlugins: [rehypeEnhanceArticleHtml],
     }),
   },

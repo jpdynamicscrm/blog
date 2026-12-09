@@ -5,6 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import {
   getAllPosts,
   POSTS_PER_PAGE,
+  SITE_EYEBROW,
   SITE_SUBTITLE,
   SITE_TITLE,
   url,
@@ -18,7 +19,7 @@ const posts = allPosts.slice(0, POSTS_PER_PAGE);
 <BaseLayout>
   <section class="intro-band" data-pagefind-ignore>
     <div class="container narrow">
-      <p class="intro-eyebrow">Microsoft Japan Support</p>
+      <p class="intro-eyebrow">{SITE_EYEBROW}</p>
       <h1 class="intro-title">{SITE_TITLE}</h1>
       <p class="intro-subtitle">{SITE_SUBTITLE}</p>
     </div>

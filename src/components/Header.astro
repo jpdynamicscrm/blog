@@ -1,5 +1,13 @@
 ---
-import { buildCategoryTree, categoryUrl, getAllPosts, url } from '../lib/blog';
+import {
+  buildCategoryTree,
+  categoryUrl,
+  getAllPosts,
+  PORTAL_CONFIG,
+  SITE_HEADER_TITLE,
+  SITE_TITLE,
+  url,
+} from '../lib/blog';
 
 const allPosts = await getAllPosts();
 const categories = buildCategoryTree(allPosts);
@@ -8,12 +16,12 @@ const categories = buildCategoryTree(allPosts);
 <header class="site-header" data-pagefind-ignore>
   <div class="container header-inner">
     <div class="header-left">
-      <a class="brand-link" href={url('')}>
+      <a class="brand-link" href={url('')} title={SITE_TITLE}>
         <span class="ms-logo" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
         </span>
         <span class="brand-divider" aria-hidden="true"></span>
-        <span class="brand-name">Power Platform サポートブログ</span>
+        <span class="brand-name">{SITE_HEADER_TITLE}</span>
       </a>
 
       <div class="cat-dropdown" data-cat-dropdown>
@@ -94,18 +102,22 @@ const categories = buildCategoryTree(allPosts);
         </svg>
       </button>
 
-      <a
-        class="header-ext-link"
-        href="https://cssjpn.github.io/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        他製品のサポート情報
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M7 17 17 7"></path>
-          <path d="M8 7h9v9"></path>
-        </svg>
-      </a>
+      {
+        PORTAL_CONFIG?.url && (
+          <a
+            class="header-ext-link"
+            href={PORTAL_CONFIG.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {PORTAL_CONFIG.headerLabel}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </a>
+        )
+      }
     </div>
   </div>
 </header>

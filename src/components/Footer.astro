@@ -1,18 +1,24 @@
 ---
-import { GITHUB_REPO_URL, url } from '../lib/blog';
+import { GITHUB_REPO_URL, PORTAL_CONFIG, SITE_TEAM_NAME, url } from '../lib/blog';
 ---
 
 <footer class="site-footer" data-pagefind-ignore>
   <div class="container footer-inner">
     <p class="footer-copy">
-      &copy; {new Date().getFullYear()} Japan Dynamics CRM &amp; Power Platform Support Team
+      &copy; {new Date().getFullYear()} {SITE_TEAM_NAME}
     </p>
     <nav class="footer-links" aria-label="フッターリンク">
       <a href={url('archives/')}>アーカイブ</a>
       <a href={url('tags/')}>タグ一覧</a>
       <a href={url('atom.xml')}>RSS</a>
       <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a>
+      {
+        PORTAL_CONFIG?.url && (
+          <a href={PORTAL_CONFIG.url} target="_blank" rel="noopener noreferrer">
+            {PORTAL_CONFIG.footerLabel}
+          </a>
+        )
+      }
     </nav>
   </div>
 </footer>

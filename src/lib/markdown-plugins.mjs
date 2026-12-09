@@ -1,7 +1,10 @@
 import path from 'node:path';
 import { visit } from 'unist-util-visit';
 
-const BASE_PATH = '/blog';
+function normalizeBasePath(basePath = '/blog') {
+  if (!basePath || basePath === '/') return '';
+  return basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
+}
 
 /**
  * Strip the first top-level H1 heading (# ...) in the article body,
@@ -31,7 +34,7 @@ function getArticleDirPrefix(vfile) {
   return dir === '.' ? '' : dir;
 }
 
-function rewriteRelativeUrl(url, areaDir) {
+function rewriteRelativeUrl(url, areaDir, basePrefix) {
   if (!url || typeof url !== 'string') return url;
   if (/^(https?:|mailto:|tel:|#|\/|data:)/i.test(url)) return url;
 
@@ -39,24 +42,25 @@ function rewriteRelativeUrl(url, areaDir) {
   if (cleaned.endsWith('.md') || /\.md#/.test(cleaned)) {
     const [mdPart, hash] = cleaned.split('#');
     const resolved = path.posix.normalize(path.posix.join(areaDir, mdPart)).replace(/\.md$/i, '');
-    return `${BASE_PATH}/${resolved}/${hash ? `#${hash}` : ''}`;
+    return `${basePrefix}/${resolved}/${hash ? `#${hash}` : ''}`;
   }
 
-  return `${BASE_PATH}/${areaDir ? `${areaDir}/` : ''}${cleaned}`;
+  return `${basePrefix}/${areaDir ? `${areaDir}/` : ''}${cleaned}`;
 }
 
 /**
  * Rewrite relative image/attachment URLs (e.g. ./Canvas-app-delegation/img00.png)
- * and inline HTML <img src="./..."> to /blog/<area>/<slug>/img00.png.
+ * and inline HTML <img src="./..."> to <basePath>/<area>/<slug>/img00.png.
  */
-export function remarkFixRelativeAssets() {
+export function remarkFixRelativeAssets(options = {}) {
+  const basePrefix = normalizeBasePath(options.basePath);
   return (tree, vfile) => {
     const areaDir = getArticleDirPrefix(vfile);
     if (areaDir === null) return;
 
     visit(tree, ['image', 'link'], (node) => {
       if (node.url) {
-        node.url = rewriteRelativeUrl(node.url, areaDir);
+        node.url = rewriteRelativeUrl(node.url, areaDir, basePrefix);
       }
     });
 
@@ -71,7 +75,7 @@ export function remarkFixRelativeAssets() {
       if (!node.value) return;
       node.value = node.value.replace(
         /(<(?:img|a|source)\b[^>]*?\b(?:src|href)=["'])(\.\/[^"']+)(["'])/gi,
-        (_, prefix, relUrl, suffix) => `${prefix}${rewriteRelativeUrl(relUrl, areaDir)}${suffix}`
+        (_, prefix, relUrl, suffix) => `${prefix}${rewriteRelativeUrl(relUrl, areaDir, basePrefix)}${suffix}`
       );
     });
   };

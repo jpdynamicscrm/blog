@@ -1,31 +1,23 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { siteConfig } from '../../blog.config.mjs';
 
 export type ArticleEntry = CollectionEntry<'articles'>;
 
-export const SITE_TITLE = 'Japan Dynamics CRM & Power Platform Support Blog';
-export const SITE_SUBTITLE =
-  '日本マイクロソフトの Dynamics CRM & Power Platform テクニカル サポート チームより、情報をお届けします！';
-export const DISCLAIMER =
-  '※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。';
-export const GITHUB_REPO_URL = 'https://github.com/jpdynamicscrm/blog';
-export const POSTS_PER_PAGE = 12;
-
-export const ROOT_CATEGORY_ORDER: string[][] = [
-  ['サポートサービスのご利用について'],
-  ['Power Apps'],
-  ['Power Apps', 'Canvas app'],
-  ['Power Apps', 'Model-driven app'],
-  ['Power Automate'],
-  ['Power Automate', 'Cloud flow'],
-  ['Power Automate', 'Desktop flow'],
-  ['Dynamics 365'],
-  ['Power Pages'],
-  ['Power Platform Admin Center'],
-  ['Dataverse'],
-  ['Microsoft Copilot Studio'],
-  ['AI Builder'],
-  ['Dataflow'],
-];
+export { siteConfig };
+export const SITE_URL = siteConfig.siteUrl;
+export const SITE_BASE_PATH = siteConfig.basePath;
+export const SITE_TITLE = siteConfig.title;
+export const SITE_HEADER_TITLE = siteConfig.headerTitle || siteConfig.title;
+export const SITE_EYEBROW = siteConfig.eyebrow;
+export const SITE_SUBTITLE = siteConfig.subtitle;
+export const SITE_TEAM_NAME = siteConfig.teamName;
+export const DISCLAIMER = siteConfig.disclaimer;
+export const GITHUB_REPO_URL = siteConfig.githubUrl;
+export const GITHUB_BRANCH = siteConfig.githubBranch || 'master';
+export const PORTAL_CONFIG = siteConfig.portal;
+export const SEARCH_PLACEHOLDER = siteConfig.searchPlaceholder;
+export const POSTS_PER_PAGE = siteConfig.postsPerPage;
+export const ROOT_CATEGORY_ORDER: string[][] = siteConfig.categoryOrder;
 
 export function url(path = ''): string {
   const base = (import.meta.env.BASE_URL || '/blog').replace(/\/$/, '');

@@ -1,5 +1,5 @@
 ---
-import { url } from '../lib/blog';
+import { SEARCH_PLACEHOLDER, url } from '../lib/blog';
 
 const indexPath = url('search-index.json');
 ---
@@ -22,7 +22,7 @@ const indexPath = url('search-index.json');
         id="search-input"
         class="search-input"
         type="text"
-        placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）"
+        placeholder={SEARCH_PLACEHOLDER}
         autocomplete="off"
       />
       <button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button>

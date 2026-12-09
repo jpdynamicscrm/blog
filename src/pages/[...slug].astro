@@ -9,6 +9,7 @@ import {
   formatDate,
   getAllPosts,
   getRelatedPosts,
+  GITHUB_BRANCH,
   GITHUB_REPO_URL,
   normalizeCategories,
   normalizeTags,
@@ -51,7 +52,7 @@ const showToc = tocEnabled && tocHeadings.length > 0;
 
 const primaryCategory = categories[0];
 const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');
-const githubEditUrl = `${GITHUB_REPO_URL}/blob/master/articles/${post.id}.md`;
+const githubEditUrl = `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/articles/${post.id}.md`;
 const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent(
   `記事へのフィードバック: ${post.data.title}`
 )}`;

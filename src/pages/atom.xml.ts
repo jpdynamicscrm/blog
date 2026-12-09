@@ -5,6 +5,8 @@ import {
   getAllPosts,
   SITE_SUBTITLE,
   SITE_TITLE,
+  SITE_URL,
+  url,
 } from '../lib/blog';
 
 function escapeXml(str: string): string {
@@ -17,7 +19,9 @@ function escapeXml(str: string): string {
 }
 
 export const GET: APIRoute = async ({ site }) => {
-  const origin = (site?.toString() || 'https://jpdynamicscrm.github.io').replace(/\/$/, '');
+  const origin = (site?.toString() || SITE_URL).replace(/\/$/, '');
+  const homeUrl = `${origin}${url('')}`;
+  const selfUrl = `${origin}${url('atom.xml')}`;
   const posts = (await getAllPosts()).slice(0, 20);
   const updated = posts[0]?.data.date.toISOString() || new Date().toISOString();
 
@@ -40,10 +44,10 @@ export const GET: APIRoute = async ({ site }) => {
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${escapeXml(SITE_TITLE)}</title>
   <subtitle>${escapeXml(SITE_SUBTITLE)}</subtitle>
-  <link href="${origin}/blog/atom.xml" rel="self"/>
-  <link href="${origin}/blog/"/>
+  <link href="${escapeXml(selfUrl)}" rel="self"/>
+  <link href="${escapeXml(homeUrl)}"/>
   <updated>${updated}</updated>
-  <id>${origin}/blog/</id>
+  <id>${escapeXml(homeUrl)}</id>
 ${entries}
 </feed>
 `;

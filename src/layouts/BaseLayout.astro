@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchModal from '../components/SearchModal.astro';
-import { SITE_SUBTITLE, SITE_TITLE, url } from '../lib/blog';
+import { SITE_SUBTITLE, SITE_TITLE, siteConfig, url } from '../lib/blog';
 
 interface Props {
   title?: string;
@@ -13,6 +13,7 @@ interface Props {
 
 const { title, description = SITE_SUBTITLE } = Astro.props;
 const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
+const themeOverrideCss = `:root{--brand:${siteConfig.theme.light.brand};--brand-hover:${siteConfig.theme.light.brandHover};}[data-theme='dark']{--brand:${siteConfig.theme.dark.brand};--brand-hover:${siteConfig.theme.dark.brandHover};}`;
 ---
 
 <!doctype html>
@@ -34,6 +35,7 @@ const fullTitle = title ? `${title} | ${SITE_TITLE}` : SITE_TITLE;
     <link rel="apple-touch-icon" sizes="180x180" href={url('apple-touch-icon.png')} />
     <link rel="manifest" href={url('site.webmanifest')} />
     <link rel="alternate" type="application/atom+xml" title={SITE_TITLE} href={url('atom.xml')} />
+    <style is:inline set:html={themeOverrideCss} />
     <script is:inline>
       (function () {
         try {

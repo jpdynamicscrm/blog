@@ -138,12 +138,14 @@ img {
   display: flex;
   align-items: center;
   gap: 20px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
 /* Header Category Dropdown */
 .cat-dropdown {
   position: relative;
+  flex-shrink: 0;
 }
 
 .cat-dropdown-btn {
@@ -286,6 +288,7 @@ img {
 }
 
 .brand-name {
+  max-width: min(360px, 42vw);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
