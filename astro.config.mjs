@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkAlert } from 'remark-github-blockquote-alert';
 import { siteConfig } from './blog.config.mjs';
@@ -13,7 +14,7 @@ export default defineConfig({
   site: siteConfig.siteUrl,
   base: siteConfig.basePath,
   trailingSlash: 'always',
-  integrations: [articleAssetsIntegration(siteConfig.basePath)],
+  integrations: [articleAssetsIntegration(siteConfig.basePath), sitemap()],
   markdown: {
     processor: unified({
       syntaxHighlight: 'shiki',

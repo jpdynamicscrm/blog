@@ -38,8 +38,9 @@ jobs:
           #   2. date       — must exist and match YYYY-MM-DD, with an optional time
           #   3. tags       — must have at least one entry
           #   4. categories — must have at least one entry,
-          #                    each must be in the allowed list (_config.yml)
+          #                    each must be in the allowed list (blog.config.mjs)
           #   5. <!-- more --> — must exist (for article list page truncation)
+          #   6. YAML indentation — no literal tab characters in front matter
           # ---------------------------------------------------------
 
           # --- Collect changed article files (A/M/R) ---
@@ -73,23 +74,8 @@ jobs:
             exit 0
           fi
 
-          # --- Extract allowed categories from _config.yml ---
-          declare -a allowed_cats=()
-          in_section=false
-          while IFS= read -r line; do
-            if [[ "$line" =~ ^[[:space:]]+root_cat_names: ]]; then
-              in_section=true
-              continue
-            fi
-            if $in_section; then
-              if [[ "$line" =~ ^[[:space:]]+-[[:space:]]*\[(.+)\] ]]; then
-                allowed_cats+=("${BASH_REMATCH[1]}")
-              elif [[ "$line" =~ ^[^[:space:]] ]] || [[ "$line" =~ ^[[:space:]]+[a-zA-Z_]+: ]]; then
-                # New top-level key or new sibling key → end of section
-                break
-              fi
-            fi
-          done < _config.yml
+          # --- Extract allowed categories from blog.config.mjs ---
+          mapfile -t allowed_cats < <(node -e "import('./blog.config.mjs').then(m => m.siteConfig.categoryOrder.forEach(c => console.log(c.join(', '))))")
 
           echo "Allowed categories (${#allowed_cats[@]}):"
           printf '  - [%s]\n' "${allowed_cats[@]}"
@@ -121,6 +107,12 @@ jobs:
               echo "::error file=$path::Missing front matter (--- delimiters)."
               bad=1
               continue
+            fi
+
+            # --- 0. no tabs in YAML front matter ---
+            if printf '%s\n' "$frontmatter" | grep -q $'\t'; then
+              echo "::error file=$path::Tab character found in YAML front matter. Use spaces (2 spaces) for indentation instead of tabs."
+              bad=1
             fi
 
             # --- 1. title ---
@@ -192,7 +184,7 @@ jobs:
                     fi
                   done
                   if ! $found; then
-                    echo "::error file=$path::Category '[$cat_value]' is not in the allowed list. Check root_cat_names in _config.yml."
+                    echo "::error file=$path::Category '[$cat_value]' is not in the allowed list. Check categoryOrder in blog.config.mjs."
                     bad=1
                   fi
                 elif [[ "$trimmed" =~ ^[a-zA-Z_] ]]; then

@@ -13,6 +13,7 @@ import {
   GITHUB_REPO_URL,
   normalizeCategories,
   normalizeTags,
+  SITE_URL,
   tagUrl,
   url,
   type ArticleEntry,
@@ -52,13 +53,30 @@ const showToc = tocEnabled && tocHeadings.length > 0;
 
 const primaryCategory = categories[0];
 const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');
+const articleFullUrl = `${SITE_URL.replace(/\/$/, '')}${articleUrl(post.id)}`;
 const githubEditUrl = `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/articles/${post.id}.md`;
+const issueBody = [
+  '<!-- 記事の誤りのご指摘やご意見を、この下にご記入ください。 -->',
+  '<!-- この Issue は公開されます。テナント名やメール アドレスなどの個人情報・機密情報は記載しないでください。個別の技術的なお問い合わせは、サポート窓口をご利用ください。 -->',
+  '',
+  '',
+  '',
+  '---',
+  '',
+  `- 対象記事: [${post.data.title}](${articleFullUrl})`,
+  `- 記事のソース: [articles/${post.id}.md](${githubEditUrl})`,
+].join('\n');
 const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent(
   `記事へのフィードバック: ${post.data.title}`
-)}`;
+)}&body=${encodeURIComponent(issueBody)}`;
 ---
 
-<BaseLayout title={post.data.title} description={excerpt}>
+<BaseLayout
+  title={post.data.title}
+  description={excerpt}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+>
   <main class="container page-main">
     <div class:list={['article-grid', !showToc && 'no-toc']}>
       <div>

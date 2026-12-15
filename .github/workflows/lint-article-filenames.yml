@@ -79,7 +79,7 @@ jobs:
 
           for path in "${targets[@]}"; do
             # 1. Must be under 'articles/' directory
-            #    (Ignores .github/, scaffolds/, themes/, _config.yml, etc.)
+            #    (Ignores .github/, src/, blog.config.mjs, etc.)
             if [[ "$path" != articles/* ]]; then
               continue
             fi
