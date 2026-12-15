@@ -2,7 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CategoryBar from '../../components/CategoryBar.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getAllPosts, POSTS_PER_PAGE, url } from '../../lib/blog';
+import {
+  getAllPosts,
+  POSTS_PER_PAGE,
+  SITE_SUBTITLE,
+  SITE_TITLE,
+  url,
+} from '../../lib/blog';
 
 export async function getStaticPaths() {
   const allPosts = await getAllPosts();
@@ -25,12 +31,14 @@ const nextHref = page < totalPages ? url(`page/${page + 1}/`) : null;
 ---
 
 <BaseLayout title={`記事一覧 (${page} / ${totalPages})`}>
-  <main class="container narrow page-main" data-pagefind-ignore>
-    <header class="subpage-header">
-      <h1>記事一覧</h1>
-      <p>{allPosts.length} 件中 {start + 1}〜{start + posts.length} 件を表示（{page} / {totalPages} ページ）</p>
-    </header>
+  <section class="intro-band" data-pagefind-ignore>
+    <div class="container narrow">
+      <h1 class="intro-title">{SITE_TITLE}</h1>
+      <p class="intro-subtitle">{SITE_SUBTITLE}</p>
+    </div>
+  </section>
 
+  <main class="container narrow page-main" data-pagefind-ignore>
     <CategoryBar posts={allPosts} />
 
     <div class="feed-list">

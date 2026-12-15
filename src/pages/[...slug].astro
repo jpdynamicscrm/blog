@@ -15,7 +15,6 @@ import {
   normalizeTags,
   SITE_URL,
   tagUrl,
-  url,
   type ArticleEntry,
 } from '../lib/blog';
 
@@ -51,7 +50,6 @@ const tocHeadings = headings.filter(
 );
 const showToc = tocEnabled && tocHeadings.length > 0;
 
-const primaryCategory = categories[0];
 const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');
 const articleFullUrl = `${SITE_URL.replace(/\/$/, '')}${articleUrl(post.id)}`;
 const githubEditUrl = `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/articles/${post.id}.md`;
@@ -81,20 +79,19 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
     <div class:list={['article-grid', !showToc && 'no-toc']}>
       <div>
         <article class="article-shell" data-pagefind-body>
-          <nav class="breadcrumb" aria-label="パンくずリスト" data-pagefind-ignore>
-            <a href={url('')}>トップ</a>
-            {
-              primaryCategory &&
-                primaryCategory.map((seg, i) => (
-                  <>
-                    <span>/</span>
-                    <a href={categoryUrl(primaryCategory.slice(0, i + 1))}>{seg}</a>
-                  </>
-                ))
-            }
-          </nav>
-
           <header class="article-header">
+            {
+              categories.length > 0 && (
+                <div class="post-cats article-cats" data-pagefind-ignore>
+                  {categories.map((segs) => (
+                    <a class="cat-label" href={categoryUrl(segs)}>
+                      {segs.join(' / ')}
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+
             <h1 class="article-title" data-pagefind-meta="title">
               {post.data.title}
             </h1>
