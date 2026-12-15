@@ -244,7 +244,3 @@ are NOT used for automatically improving Azure OpenAI models for your use in you
 参考 URL
 - [AI Builder プロンプトについて](https://learn.microsoft.com/ja-jp/ai-builder/create-a-custom-prompt)
 - [AI Builder GPT Prompts are generally available](https://powerautomate.microsoft.com/en-us/blog/ai-builder-gpt-prompts-are-generally-available/)
-<br><br><br>
-
-免責事項<br>
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。<br>

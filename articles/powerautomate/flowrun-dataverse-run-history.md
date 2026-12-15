@@ -448,7 +448,3 @@ $response.value
 >     損害を与えないこと
 
 ※本記事の執筆には生成 AI を使用しています。[参考](https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content)
-
----
-免責事項
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。

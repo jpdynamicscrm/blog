@@ -18,9 +18,6 @@ categories:
 
 <!-- more -->
 
-> [!NOTE]
-> 本記事は執筆時点の情報に基づいています。製品の仕様は予告なく変更される場合がありますので、最新の情報は公式ドキュメントをご確認ください。
-
 ## 背景: Power Pages のクレームマッピングの仕組み
 
 Power Pages で OpenID Connect による外部 ID プロバイダー連携を構成する場合、外部 ID プロバイダーが発行するトークン内のクレームを、取引先担当者 (Contact) の列にマッピングできます。
@@ -99,7 +96,3 @@ Microsoft Entra External ID では、ユーザー フローで収集した属性
 - [OpenID Connect プロバイダーの設定 - 追加のクレームの設定 (Microsoft Learn)](https://learn.microsoft.com/power-pages/security/authentication/openid-settings#set-up-additional-claims)
 - [アプリケーションでオプションのクレームを構成する (Microsoft Learn)](https://learn.microsoft.com/entra/identity-platform/optional-claims#configure-optional-claims-in-your-application)
 - [Amazon Cognito から Microsoft Entra External ID への移行 (Microsoft Learn)](https://learn.microsoft.com/entra/external-id/customers/migrate-from-cognito-to-external-id#step-2-prepare)
-
----
-
-※ 本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。
