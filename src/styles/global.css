@@ -86,7 +86,6 @@ body {
   line-height: 1.8;
   color: var(--text-primary);
   background: var(--bg-page);
-  font-feature-settings: 'palt';
   -webkit-font-smoothing: antialiased;
 }
 

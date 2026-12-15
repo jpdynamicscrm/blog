@@ -13,7 +13,7 @@ export const siteConfig = {
   headerTitle: 'Power Platform サポートブログ',
   /** トップページの説明文・meta description */
   subtitle:
-    '日本マイクロソフトの Power Platform テクニカル サポート チームより、情報をお届けします！',
+    '日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。',
   /** フッターのコピーライト表示名 */
   teamName: 'Japan Power Platform Support Team',
   /** 記事末尾の免責事項 */
