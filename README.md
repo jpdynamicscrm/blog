@@ -41,7 +41,7 @@
    | `title` | 必須 |
    | `date` | `YYYY-MM-DD`、`YYYY-MM-DD HH:mm`、`YYYY-MM-DD HH:mm:ss` のいずれか |
    | `tags` | 1 つ以上 |
-   | `categories` | 1 つ以上。`- [Power Apps, Canvas app]` の形式で、[`blog.config.mjs`](blog.config.mjs) の `categoryOrder` にあるもの |
+   | `categories` | 1 つ以上。最大 2 階層 (`- [大カテゴリ]` または `- [大カテゴリ, サブカテゴリ]`) で、[`blog.config.mjs`](blog.config.mjs) の `categoryOrder` にあるもの |
    | `<!-- more -->` | 本文に必須 (記事一覧ページの抜粋生成に使用) |
 
 Pull Request が `master` にマージされると、GitHub Actions でビルドされサイトに自動で公開されます。
