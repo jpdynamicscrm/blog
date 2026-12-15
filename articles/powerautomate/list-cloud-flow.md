@@ -16,19 +16,9 @@ categories:
 
 <!-- more -->
 
-# 目次
-
-- [目次](#目次)
-- [1. 概要](#1-概要)
-- [2. クラウドフローの一覧を取得する方法](#2-クラウドフローの一覧を取得する方法)
-  - [2-1. テナントレベルの分析を利用する](#2-1-テナントレベルの分析を利用する)
-  - [2-2. PowerShell を利用する](#2-2-powershell-を利用する)
-  - [2-3. Power Automate Management コネクタを利用する](#2-3-power-automate-management-コネクタを利用する)
-- [まとめ](#まとめ)
-
 <a id='1-概要'></a>
 
-# 1. 概要
+## 1. 概要
 Power Automate をご利用いただく際、管理者がテナント内で作成されたすべてのクラウドフローを把握することについて多くお問い合わせを頂いております。  
 本記事では、テナント全体のフローを一元的に把握するための具体的な方法を解説します。  
 なお、本記事は管理者 (グローバル管理者、Power Platform 管理者) が実行することを想定しております。  
@@ -36,10 +26,9 @@ Power Automate をご利用いただく際、管理者がテナント内で作�
 > [!IMPORTANT]  
 > 本記事で紹介しているサンプルコードをご利用いただく際には、本記事末尾に記載のある免責事項を先にご確認ください。    
 
-
 <a id='2-クラウドフローの一覧を取得する方法'></a>
 
-# 2. クラウドフローの一覧を取得する方法
+## 2. クラウドフローの一覧を取得する方法
 本記事では、クラウドフローの一覧を取得する具体的な方法として以下の3つを説明します。
 
 - テナントレベル分析
@@ -48,7 +37,7 @@ Power Automate をご利用いただく際、管理者がテナント内で作�
 
 <a id='2-1-テナントレベルの分析を利用する'></a>
 
-## 2-1. テナントレベルの分析を利用する
+### 2-1. テナントレベルの分析を利用する
 
 > [!IMPORTANT]  
 > この方法は事前にテナントレベルの分析を有効にする必要がございます。  
@@ -66,13 +55,13 @@ Power Platform 管理センターに用意されたレポートを参照する�
 
 <a id='2-2-powershellを利用する'></a>
 
-## 2-2. PowerShell を利用する
+### 2-2. PowerShell を利用する
 PowerShellを使用すると、詳細なフロー情報をCSV形式でエクスポートし、分析に役立てることができます。
 
 1. PowerShell を管理者権限で開きます。
 2. 以下のコマンドを順番に実行します。
 
-```PowerShell
+```powershell
 Install-Module -Name Microsoft.PowerApps.Administration.PowerShell
 Add-PowerAppsAccount # ここで管理者アカウントでログインしてください。
 Get-AdminFlow | Export-Csv -Path "flows.csv" -Encoding UTF8
@@ -93,14 +82,13 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 
 各フローの詳細な情報の取得がご入用である場合、下記のコマンドに対象のフローの FlowName と、そのフローが存在する環境の EnvironmentName を代入の上、実行してください。  
 
-```PowerShell
+```powershell
 Get-AdminFlow -FlowName *<FlowName>* -EnvironmentName *<EnvironmentName>* | %{$_ | ConvertTo-Json -Depth 3}
 ```
 
 下記画面のように、フローの詳細な情報を確認することができます。  
 
 ![](./list-cloud-flow/powershell-detail-export.png)  
-
 
 また、共同所有者や実行専用ユーザーを含めた、フローに関係する人物を一覧化することがご入用である場合、下記の PowerShell コマンドのご利用をご検討ください。  
 [Get-AdminFlowOwnerRole (Microsoft.PowerApps.Administration.PowerShell) | Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powerapps.administration.powershell/get-adminflowownerrole?view=pa-ps-latest)
@@ -109,7 +97,7 @@ Get-AdminFlow -FlowName *<FlowName>* -EnvironmentName *<EnvironmentName>* | %{$_
 ご要件に合わせてご利用をご検討ください。  
 ※ご実行の前には本記事末尾の免責事項をご確認ください。  
 
-```PowerShell
+```powershell
 # 環境一覧を取得
 $environments = Get-AdminPowerAppEnvironment
  
@@ -138,10 +126,9 @@ foreach ($env in $environments) {
 
 ![](./list-cloud-flow/powershell-export-people.png)  
 
-
 <a id='2-3-power-automate-management-コネクタを利用する'></a>
 
-## 2-3. Power Automate Management コネクタを利用する
+### 2-3. Power Automate Management コネクタを利用する
 この方法はクラウドフローを用いて、テナント内のクラウドフローを一覧化することが可能です。
 
 1. Power Automate で新規クラウドフローを作成します。
@@ -172,10 +159,9 @@ foreach ($env in $environments) {
 
 <a id='まとめ'></a>
 
-# まとめ
+## まとめ
 上記三つの方法から、ご要件に応じて適切な方法をご選択いただき、ご利用ください。  
 本記事が適切な管理の一助となりましたら幸いでございます。  
-
 
 > [!IMPORTANT]  
 > ===サンプルコード免責事項===    

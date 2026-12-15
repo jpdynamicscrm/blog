@@ -28,13 +28,11 @@ Power Platform の Dataverse コネクタ「行を一覧にする」アクショ
 
 ![](./fetch-xml/image01.png) 
 
-
 さて、Dataverse では FetchXML という独自の XML ベースのクエリ言語を使用することができます。<br/>
 複雑なクエリでデータを検索したり、100,000 件を超える大量のデータを取得したり、柔軟できめ細やかな条件にてデータを取得することが可能になります。
 
 しかし、FetchXML クエリをコーディングしたり、フロー側で `Do until` アクションを使用して 5,000 件を超えるデータをページングして取得するようフローを構成する必要があります。<br/>
 FetchXML を使用した実装方法をより身近に感じていただきたく、以降では、実際に FetchXML を使用して 5,000 件を超えるデータをページングしながら取得するサンプル フローをご紹介します。
-
 
 ## FetchXML クエリで5,000 件を超えるデータを取得するサンプル フロー
 下図はサンプル フローの完成図です。 `Do until` アクションを使用して順次、対象ページのデータを取得します。
@@ -84,7 +82,6 @@ iii. 条件を設定し、[Fetch XML のダウンロード] を押下します
 
 ![](./fetch-xml/image05.png) 
 
-
 ### 4. FetchXML を使用して Dataverse からデータを取得する
 FetchXML クエリを使用して Dataverse への検索を行います。<br/>
 `page` プロパティに、手順 1 で定義した変数に格納しておいたページ番号を指定して、取得対象のページのデータを取得します。<br/>
@@ -105,7 +102,6 @@ FetchXML クエリを使用して Dataverse への検索を行います。<br/>
 
 ![](./fetch-xml/image06.png) 
 
-
 ### 5. ページ番号をインクリメントする
 次に読み込むべきページ番号を 1 ずつ増分します。
 
@@ -113,7 +109,6 @@ FetchXML クエリを使用して Dataverse への検索を行います。<br/>
 [値] 1    
 
 ![](./fetch-xml/image07.png) 
-
 
 ### 6. データ件数を最新化する
 今回の実行で取得されたデータ件数を格納します。<br/>
@@ -127,7 +122,6 @@ length(outputs('行を一覧にする')?['body/value'])
 ![](./fetch-xml/image08.png) 
 
 複雑な検索条件で Dataverse から取得したデータをもとにクラウド フローを実行されたい場合のご参考になりましたら幸いです。
-
 
 ## 参考情報
 [Web API で FetchXml を使用する](https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/webapi/use-fetchxml-web-api#paging-with-fetchxml)

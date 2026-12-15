@@ -12,63 +12,38 @@ categories:
 こんにちは、Power Platform サポートチームの竹内、原です。  
 本記事では Microsoft Copilot Studio (旧称 Power Virtual Agents) 関連のお問い合わせの際に、調査のために必要となる情報について、その取得手順をご案内致します。
 
-
 <!-- more -->
-# 目次
-
-1. [概要](#anchor-intro)
-1. [情報取得手順詳細](#anchor-how-to-collect)
-      1. [事象の発生状況](#anchor-about-situation)
-      1. [事象発生時のエラーメッセージや画面キャプチャ・動画](#anchor-about-screencapture)
-      1. [環境 ID](#anchor-environmentid)
-      1. [Bot ID](#anchor-botid)
-      1. [Conversation ID](#anchor-conversationid)
-      1. [セッション詳細](#anchor-session-details)
-      1. [事象再現時のスナップショット zip ファイル](#anchor-snapshot-zip)
-      1. [会話入出力](#anchor-raw-input-output)
-      1. [エージェントの定義](#anchor-agent-yamal-download)
-      1. [トピック画面](#anchor-topics-screen)
-      1. [会話トランスクリプションテーブルデータ](#anchor-conversation-transcript)
-      1. [ソリューションエクスポートファイル](#anchor-solution-export-file)
-      1. [Web ブラウザのネットワーク トレース・コンソール ログ](#anchor-about-networkhar)
-      1. [Teamsクライアントのネットワーク トレース、診断ログ](#anchor-teamslog)
-      1. [エージェントフローの情報取得](#anchor-agent-flow)
-         * [フロー URL](#anchor-agent-flow-url)
-         * [フロー実行履歴 URL](#anchor-agent-flow-run-url)
-         * [実行履歴 CSV](#anchor-agent-flow-csv)
-         * [未加工入力、未加工出力](#anchor-agent-flow-input-output)
 
 <a id='anchor-intro'></a>
 
-# 概要
+## 概要
 
 弊社サポートではお問合せを頂いた際のトラブルシューティングにおいてお問い合わせの内容をもとに調査方針を立てております。  
 発生している事象の把握のため、直面されている事象の切り分けや情報提供をお願いすることがあります。  
 Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービスへお問合せの際の情報取得手順について以下のとおりご案内いたします。
 
-
 <a id='anchor-how-to-collect'></a>
 
-# 情報取得手順詳細
+## 情報取得手順詳細
 
 <a id='anchor-about-situation'></a>
 
-## 1. 事象の発生状況
+### 1. 事象の発生状況
   エラーや意図しない状況がどのような状況下で発生するかお知らせください。  
   事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。  
   以下の情報をお知らせいただくことでより明確に事象を把握することができます。  
 
 <a id='anchor-about-screencapture'></a>
 
-## 2. 事象発生時のエラーメッセージや画面キャプチャ・動画
+### 2. 事象発生時のエラーメッセージや画面キャプチャ・動画
   エラーの内容を具体的に表すメッセージや画面キャプチャなどの情報をお寄せください。  
   事象再現時の動画がありますと事象の発生状況をより正確に把握することができます。  
 
-### エラーメッセージや画面キャプチャ
+#### エラーメッセージや画面キャプチャ
   エラーの内容が分かるよう画面キャプチャをご取得ください。  
   エラーメッセージ内にタイムスタンプやエラーコードが記載されている場合はそれらの情報を **テキスト形式** でご取得ください。  
 
-### 動画
+#### 動画
   以下のいずれかの方法で事象発生時の動画をご取得ください。  
 
   > [!IMPORTANT]
@@ -82,7 +57,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-environmentid'></a>
 
-## 3. 環境ID
+### 3. 環境ID
   以下の手順で環境 ID を取得し、ご提供ください。
   必要に応じて URL をそのままご提供ください。
 
@@ -95,7 +70,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-botid'></a>
 
-## 4. Bot ID
+### 4. Bot ID
   以下の手順でエージェントの URL をそのままご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。
@@ -107,7 +82,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-conversationid'></a>
 
-## 5. Conversation ID
+### 5. Conversation ID
   以下の手順で Conversation ID を取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。  
@@ -123,14 +98,13 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-session-details'></a>
 
-## 6. セッション詳細
+### 6. セッション詳細
   以下の手順でセッション詳細を取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞3点リーダー＞セッション詳細を開きます。
   - 表示された内容をコピーしてテキストファイルとしてご提供ください。
   ![](./helpful-information-for-copilotstudio-sr/session-details-new-1.png)  
   ![](./helpful-information-for-copilotstudio-sr/session-details-new-2.png)  
-
 
 ご参考：クラシックエクスペリエンスの場合
   - Copilot Studio ポータル>（対象の環境選択）＞歯車アイコン＞セッション詳細を開きます。
@@ -139,7 +113,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-snapshot-zip'></a>
 
-## 7. 事象再現時のスナップショット zip ファイル
+### 7. 事象再現時のスナップショット zip ファイル
   以下の手順でスナップショット zip ファイルを取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。  
@@ -149,7 +123,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-raw-input-output'></a>
 
-## 8. 会話入出力 
+### 8. 会話入出力 
   以下の手順でスクリーンショット画像ファイルを取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。  
@@ -161,7 +135,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-agent-yamal-download'></a>
 
-## 9. エージェントの定義 
+### 9. エージェントの定義 
   以下の手順でエージェント定義のファイルを取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。  
@@ -171,7 +145,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-topics-screen'></a>
 
-## 10. トピック画面
+### 10. トピック画面
   以下の手順でスクリーンショット画像ファイルを取得し、ご提供ください。
 
   - Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロット＞トピックタブを開きます。  
@@ -181,14 +155,14 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-conversation-transcript'></a>
 
-## 11. 会話トランスクリプションテーブルデータ
+### 11. 会話トランスクリプションテーブルデータ
   下記公開情報にてご案内している方法で、会話トランスクリプションテーブルのデータを取得してください。  
   取得した zip ファイルをご提供ください。  
   https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-sessions-transcripts#export-conversation-transcripts
 
 <a id='anchor-solution-export-file'></a>
 
-## 12. ソリューションエクスポートファイル
+### 12. ソリューションエクスポートファイル
 
 1. エージェントのエクスポートを選択し、ソリューション画面を開きます。  
 起動経路：エージェント＞（任意のエージェント）…　＞　エージェントのエクスポート
@@ -209,7 +183,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 
 <a id='anchor-about-networkhar'></a>
 
-## 13. Web ブラウザのネットワーク トレース・コンソール ログ
+### 13. Web ブラウザのネットワーク トレース・コンソール ログ
   カスタム Copilot 編集中、あるいは実行中に Copilot Studio サービスへ送信する HTTP リクエストや Copilot Studio サービスから受信する HTTP レスポンスの内容を確認することで通信上の問題を特定します。  
 
  > [!IMPORTANT]
@@ -218,7 +192,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
  > [!NOTE]
  > 事象の内容により、netsh trace コマンドやサードパーティ製のツール「Fiddler」によるネットワーク キャプチャの取得をお願いする場合があります。  
 
-### ブラウザネットワークトレース
+#### ブラウザネットワークトレース
   ご取得方法は以下公開情報をご参照ください。  
   [ブラウザーでネットワーク トレースを収集する (ブラウザーベースのアプリのみ)](https://learn.microsoft.com/ja-jp/azure/azure-web-pubsub/howto-troubleshoot-network-trace#collect-a-network-trace-in-the-browser-browser-based-apps-only)
 
@@ -226,14 +200,13 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
   > ご取得の際は「ログの保持」「キャッシュを無効にする」にチェックを有効にしご取得ください。  
   > ![](./helpful-information-for-copilotstudio-sr/browser-trace.png) 　
 
-###  コンソールログ
+####  コンソールログ
   Console タブをクリックし、ログ領域を右クリックし **「名前を付けて保存」** にて保存いたします。  
   ![](./helpful-information-for-copilotstudio-sr/console-log.png)　　
 
-
 <a id='anchor-teamslog'></a>
 
-## 14. Teamsクライアントのネットワーク トレース、診断ログ
+### 14. Teamsクライアントのネットワーク トレース、診断ログ
 Teamsクライアントにおいてのみエラーや問題が発生する場合、Teamsクライアントのネットワーク トレースやTeams 診断ログ　より、発生している事象を調査します。<br/>
 
 1. Teams を起動し、「…」 > 「設定」 > 「プライバシー」 > 「拡張診断データ」 でトグルをオンにします
@@ -264,11 +237,11 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-agent-flow'></a>
 
-## 15. エージェントフローの情報取得
+### 15. エージェントフローの情報取得
 
 <a id='anchor-agent-flow-url'></a>
 
-### フロー URL
+#### フロー URL
 以下の手順でフローの URL をそのままご提供ください。
 
  - Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。
@@ -277,7 +250,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
  <a id='anchor-agent-flow-run-url'></a>
 
-### フロー実行履歴 URL
+#### フロー実行履歴 URL
 以下の手順でフローの実行履歴 URL をそのままご提供ください。
  - Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。
  - 28 日間の実行履歴、または[すべての実行履歴]から対象の実行履歴を開きます。
@@ -287,7 +260,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-agent-flow-csv'></a>
 
-### 実行履歴 CSV
+#### 実行履歴 CSV
  - Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。
  - フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。  
  ![](./helpful-information-for-copilotstudio-sr/image_agent_flow_run_csv_1.png)  
@@ -296,7 +269,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-agent-flow-input-output'></a>
 
-### 未加工入力、未加工出力  
+#### 未加工入力、未加工出力  
 実行履歴から該当アクションをクリックして開き、以下で表示されるテキストをコピーし、ご提供ください。  
 * 「入力」セクション → 「未加工の入力を表示する」 
  ![](./helpful-information-for-copilotstudio-sr/image_agent_raw_input_1.png)  
@@ -304,7 +277,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
  ![](./helpful-information-for-copilotstudio-sr/image_agent_raw_output_1.png)  
 ---
 
-## 補足
+### 補足
 
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。  
 

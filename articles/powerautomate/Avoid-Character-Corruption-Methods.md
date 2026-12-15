@@ -8,8 +8,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Power Automate でテキストファイルの文字化けを回避する
-
 こんにちは、 Power Platform サポートの竹内です。  
 今回は、 Power Automate で起きる日本語テキスト ファイルの文字化け事例と対処法から、特に多くお問い合わせをいただくものを 2 つご紹介します。  
 ① Power Automate 内で作成した CSV ファイルを Excel で開く際に文字化けを起こさない方法  

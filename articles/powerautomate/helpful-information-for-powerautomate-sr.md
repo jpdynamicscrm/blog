@@ -10,50 +10,29 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# はじめに
+## はじめに
 
 こんにちは、Power Platform サポートチームの網野です。  
 本記事では Power Automate クラウドフロー関連のお問い合わせの際の、情報取得手順についてご案内致します。
 
 <!-- more -->
-# 目次
 
-1. [概要](#anchor-intro)
-1. [情報取得手順詳細](#anchor-how-to-collect)
-   1. [事象の発生状況](#anchor-about-situation)
-   1. [事象発生時の動画](#anchor-video)
-   1. [フローのパッケージ](#anchor-flowpackage)
-      * [フローのパッケージ (マイフロー)](#anchor-flowpackage-myflow)
-      * [フローのパッケージ (ソリューションフロー)](#anchor-flowpackage-in-solution)
-      * [フローのパッケージ (Dataverse for Teams)](#anchor-flowpackage-in-dv4t)
-   1. [フロー識別子](#anchor-flowid)
-   1. [実行履歴](#anchor-flowrunhistory)
-      * [実行履歴 CSV(実行時にエラーが発生する場合)](#anchor-flowrunhistory-csv)
-      * [実行のチェック(期待通りにトリガーされない場合)](#anchor-flowrunhistory-check)
-   1. [フロー実行履歴 URL](#anchor-flowrunhistory-url)
-   1. [エラーメッセージ](#anchor-error-message-in-run-history)
-   1. [未加工入力、未加工出力](#anchor-raw-input-output)
-      * [アクションの未加工入力、未加工出力](#anchor-action-raw-input-output)
-      * [トリガーの未加工入力、未加工出力](#anchor-trigger-raw-input-output)
-   1. [テナント情報](#anchor-tenantInfo)
-   1. [環境 ID](#anchor-environmentid)
-   1. [Web ブラウザのネットワーク トレース・コンソール ログ](#anchor-about-networkhar)
    (デザイナーや実行履歴詳細画面の表示で問題が発生する場合)
 
 ---  
 
 <a id='anchor-intro'></a>
 
-# 概要
+## 概要
 Power Automate に関するサポートサービスのお問い合わせの際の、情報取得手順についてご案内致します。  
 
 <a id='anchor-how-to-collect'></a>
 
-# 情報取得手順詳細
+## 情報取得手順詳細
 
 <a id='anchor-about-situation'></a>
 
-## 事象の発生状況
+### 事象の発生状況
 エラーがどのような状況下で発生するかお知らせください。  
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。  
@@ -69,7 +48,7 @@ Power Automate に関するサポートサービスのお問い合わせの際�
 
 <a id='anchor-video'></a>
 
-## 事象発生時の動画
+### 事象発生時の動画
 以下のいずれかの方法で事象発生時の動画をご取得ください。  
 
 > [!IMPORTANT]
@@ -84,7 +63,7 @@ Power Automate に関するサポートサービスのお問い合わせの際�
 
 <a id='anchor-flowpackage'></a>
 
-## フローのパッケージ
+### フローのパッケージ
 フローの作成方法により取得手順が異なります。  
 フローを作成した方法から手順を選択し、パッケージファイルを取得してください。  
 * マイ フローに作成した場合 - [フローのパッケージ (マイ フロー)](#anchor-flowpackage-myflow)  
@@ -93,14 +72,14 @@ Power Automate に関するサポートサービスのお問い合わせの際�
 
 <a id='anchor-flowpackage-myflow'></a>
 
-### フローのパッケージ (マイ フロー)
+#### フローのパッケージ (マイ フロー)
 エクスポートしたフローのパッケージ (zip) ファイルをご提供ください。  
 * マイ フロー > (フローを選択) > … > エクスポート > パッケージ (zip)  
 ![](./helpful-information-for-powerautomate-sr/export-flow.png)  
 
 <a id='anchor-flowpackage-in-solution'></a>
 
-### フローのパッケージ (ソリューションフロー)
+#### フローのパッケージ (ソリューションフロー)
 ソリューション内に作成したフローの場合は、エクスポートしたソリューション ファイル (zip) をご提供ください。  
 ソリューション全体の提供が難しい場合は、必要なコンポーネントのみが含まれる新しいソリューションを作成し、ご提供ください。
 > [!IMPORTANT]
@@ -126,7 +105,7 @@ Power Automate に関するサポートサービスのお問い合わせの際�
 
 <a id='anchor-flowpackage-in-dv4t'></a>
 
-### フローのパッケージ (Dataverse for Teams)
+#### フローのパッケージ (Dataverse for Teams)
 Teams の Power Apps アプリで作成したフローの場合は、エクスポートしたソリューションファイル (zip) をご提供ください。  
 1. Power Apps アプリ > ビルド > (チーム選択) > すべて表示  
 ![](./helpful-information-for-powerautomate-sr/export-flow-dv4t.png)  
@@ -137,7 +116,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-flowid'></a>
 
-## フロー識別子
+### フロー識別子
 1. フロー詳細画面 > エクスポート > フロー識別子を取得する  
 ![](./helpful-information-for-powerautomate-sr/export-flowid.png)  
 1. 「クリックしてコピー」 で取得したテキストをご提供ください。   
@@ -145,14 +124,14 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-flowrunhistory'></a>
 
-## 実行履歴
+### 実行履歴
 直面されている問題の内容によりご提供頂く情報が異なります。  
 * 実行時にエラーが発生する場合 ‐ [実行履歴 CSV(実行時にエラーが発生する場合)](#anchor-flowrunhistory-csv)
 * 期待通りにトリガーされない場合 ‐ [実行のチェック(期待通りにトリガーされない場合)](#anchor-flowrunhistory-check)
 
 <a id='anchor-flowrunhistory-csv'></a>
 
-### 実行履歴 CSV(実行時にエラーが発生する場合)
+#### 実行履歴 CSV(実行時にエラーが発生する場合)
 1. フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。  
 ![](./helpful-information-for-powerautomate-sr/export-flowrunhistory.png)  
 1. 「.csv ファイルを取得」を選択し、取得した CSV ファイルをご提供ください。  
@@ -160,7 +139,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-flowrunhistory-check'></a>
 
-### 実行のチェック情報(期待通りにトリガーされない場合)
+#### 実行のチェック情報(期待通りにトリガーされない場合)
 1. フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。  
 ![](./helpful-information-for-powerautomate-sr/export-flowrunhistory.png)  
 1. 実行履歴画面右上のドロップダウンから「失敗したチェック」および「チェック(新しいデータなし)」をご確認下さい。  
@@ -180,7 +159,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-flowrunhistory-url'></a>
 
-## フロー実行履歴 URL
+### フロー実行履歴 URL
 1. [Power Automate ポータル](https://make.powerautomate.com/)にアクセスし、以下の手順でフロー詳細画面を開きます  
 > [!IMPORTANT]
 > Power Apps ポータルや Teams では正しく URL が表示されないため、Power Automate ポータルをご利用ください。
@@ -200,7 +179,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-error-message-in-run-history'></a>
 
-## エラーメッセージ
+### エラーメッセージ
 実行履歴を開き、エラーメッセージがわかるスクリーンショットと、⑥エラーの詳細のテキストコピーの 2 点をご提供ください。  
 フロー編集時に問題が発生している場合には、発生したエラーメッセージや状態のスクリーンショットをご提供下さい。
 スクリーンショットには 6 点の情報が表示されていることをご確認ください。  
@@ -214,11 +193,11 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
   
 <a id='anchor-raw-input-output'></a>
 
-## 未加工入力、未加工出力  
+### 未加工入力、未加工出力  
 
 <a id='anchor-action-raw-input-output'></a>
 
-### アクションの未加工入力、未加工出力  
+#### アクションの未加工入力、未加工出力  
 実行履歴から該当アクションをクリックして開き、「実行結果」タブ内で以下で表示されるテキストをコピーし、ご提供ください。  
 * 「入力」セクション → 「未加工の入力を表示する」 
 ![](./helpful-information-for-powerautomate-sr/action-raw-input.png)  
@@ -227,7 +206,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
   
 <a id='anchor-trigger-raw-input-output'></a>
 
-### トリガーの未加工入力、未加工出力  
+#### トリガーの未加工入力、未加工出力  
 実行履歴から該当トリガーをクリックして開き、「実行結果」タブ内で以下で表示されるテキストをコピーし、ご提供ください。  
 * 「入力」セクション → 「未加工の入力を表示する」 
 ![](./helpful-information-for-powerautomate-sr/trigger-raw-input.png)  
@@ -241,7 +220,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-tenantInfo'></a>
 
-## テナント情報、ユーザー情報  
+### テナント情報、ユーザー情報  
 * フロー詳細画面を開き`Ctrl＋Alt＋A`を押し、別ウィンドウに表示されるテキスト全文をテキストファイルに貼り付けご提供ください。  
 ![](./helpful-information-for-powerautomate-sr/tenantinfo.png)  
 
@@ -250,7 +229,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-environmentid'></a>
 
-## 環境ID
+### 環境ID
 以下の手順で環境 ID を取得し、ご提供ください。
 1. [Power Automate ポータル](https://make.powerautomate.com/) > (エラーが発生したフローのある環境を選択) > マイフロー を開きます。
 1. URL の environments/  と  /flows の間の文字列が環境 ID です。
@@ -258,13 +237,13 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 
 <a id='anchor-about-networkhar'></a>
 
-## Web ブラウザのネットワーク トレース・コンソール ログ
+### Web ブラウザのネットワーク トレース・コンソール ログ
 デザイナーや実行履歴詳細画面の表示で問題が発生する場合には、事象発生時に Power Automate のサービスへ送信する HTTP リクエストや受信する HTTP レスポンスの内容を確認するため、ブラウザ開発者ツールのネットワーク トレースおよびコンソール ログをご提供ください。
 
 > [!IMPORTANT]
 > 事象発生の事前に取得開始し、事象発生後に採取を行う必要がございます。
 
-### ブラウザネットワークトレース
+#### ブラウザネットワークトレース
 ご取得方法は以下公開情報をご参照ください。  
 [ブラウザーでネットワーク トレースを収集する (ブラウザーベースのアプリのみ)](https://learn.microsoft.com/ja-jp/azure/azure-web-pubsub/howto-troubleshoot-network-trace#collect-a-network-trace-in-the-browser-browser-based-apps-only)
 
@@ -272,13 +251,13 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 > ご取得の際は「ログの保持」「キャッシュを無効にする」にチェックを有効にしご取得ください。  
 > ![](./helpful-information-for-powerautomate-sr/image07.png)
 
-###  コンソールログ
+####  コンソールログ
 Console タブをクリックし、ログ領域を右クリックし**「名前を付けて保存」**にて保存いたします。  
 ![](./helpful-information-for-powerautomate-sr/image07-2.png)
 
 ---
 
-## 補足
+### 補足
 
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。
 

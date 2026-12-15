@@ -9,8 +9,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Power Automate で CSV ファイルを取り込む
-
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、Power Automate で CSV ファイルを取り込む方法をご紹介します。
 標準コネクタのみで実現する方法なので、多くの方に活用していただけます。

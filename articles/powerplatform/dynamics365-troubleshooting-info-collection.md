@@ -10,28 +10,12 @@ categories:
   - [Dynamics 365]
 ---
 
-# Dynamics 365 トラブルシューティングのための情報収集ガイド
-
 こんにちは、Power Platform サポートチームの鎌田です。
 
 本記事では、Dynamics 365 に関するお問い合わせの際に必要となる情報の取得手順をご説明します。
 適切な情報をご提供いただくことで、問題の早期解決につながります。
 
 <!-- more -->
-
-## 目次
-
-1. [識別情報の取得](#identification-info)
-   1. [環境 URL](#environment-url)
-   2. [UPN（ユーザー プリンシパル名）](#upn)
-   3. [セッション ID・バージョン情報](#session-id)
-2. [セキュリティロールとチームの確認](#security-role-and-team)
-3. [ソリューション レイヤーの確認](#solution-layers)
-4. [インポート履歴の確認](#import-history)
-5. [Web API レスポンスの取得](#web-api-response)
-6. [診断情報の取得](#diagnostic-info)
-   1. [ネットワーク トレース（HAR ファイル）](#network-trace)
-   2. [動画の録画](#video-recording)
 
 ---
 

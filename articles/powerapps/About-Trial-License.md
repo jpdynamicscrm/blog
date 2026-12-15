@@ -83,7 +83,6 @@ Power Apps 管理 コマンドをご実行いただくとライセンス利用�
 - E列 "License Assigned Date"：対象ユーザーの試用版ライセンスの開始時期  
 - G列 "Expiration Date"：対象ユーザーの試用版ライセンスの終了時期  
 
-
 ## 4. Microsoft 365 (Office 365) ライセンスとの機能の違い 　  
 Office 365 E3 ライセンスなどの Microsoft 365 (Office 365) には Power Apps の一部の使用権が含まれておりますが、  
 試用版ライセンスに含まれるプレミアム機能は含まれておりません。  
@@ -151,5 +150,4 @@ Microsoft 365 ライセンスに含まれる Power Apps の使用権は、
 - [アプリごとの Power Apps プラン](https://learn.microsoft.com/ja-jp/power-platform/admin/about-powerapps-perapp)  
 - [従量課金制プランの概要](https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview)  
 - [Power Apps と Power Automate のライセンスに関する FAQ](https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-flow-licensing-faq)  
-
 

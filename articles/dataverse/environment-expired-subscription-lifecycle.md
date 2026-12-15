@@ -21,15 +21,6 @@ categories:
 
 <!-- more -->
 
-## 目次
-1. [対象となる環境](#anchor-target-environments)
-2. [サブスクリプション期限切れ後のタイムライン](#anchor-timeline)
-3. [フロー図](#anchor-flowchart)
-4. [ライセンスを更新・購入した場合](#anchor-license-renewal)
-5. [環境が削除されてしまった場合の回復](#anchor-recovery)
-6. [よくあるご質問](#anchor-faq)
-7. [参考情報](#anchor-reference)
-
 <a id='anchor-target-environments'></a>
 
 ## 1. 対象となる環境

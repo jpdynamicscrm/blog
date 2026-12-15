@@ -10,8 +10,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# SharePointの内部列名を確認する方法
-
 こんにちは、Power Platform サポートチームの網野です。
 
 今回は SharePoint リストを利用したフローを作成するときに、必ず知っておくべき内部列名とその確認方法をご案内します。
@@ -28,12 +26,6 @@ Power Automate を使って、一緒にビジネスを加速させましょう�
 
 ---
 
-# 目次
-
-1. [はじめに](#anchor-intro)
-1. [内部列名って何？](#anchor-what-is-internal-column)
-1. [内部列名の確認方法](#anchor-how-to-look-up-internal-column)
-
 <a id='anchor-Intro'></a>
 
 ## はじめに
@@ -48,7 +40,6 @@ Power Automate を使えば、「期限列」や「ステータス列」の値�
 詳しい方法はまた別の機会に blog として更新しますので、今回は列を指定するときに必要な内部列名について学んでいきます。
 
 それでは早速 SharePoint リストの内部列名とは何かから、学んでいきましょう！
-
 
 基礎知識は飛ばして確認方法を知りたいという方は[内部列名の確認方法](#anchor-how-to-look-up-internal-column)へ進んでください。
 
@@ -75,8 +66,8 @@ Power Automate を使えば、「期限列」や「ステータス列」の値�
 | 表示上の列名 | 値 |
 | :- | :- |
 | Title | A 社様見積もり |
-| <font color=red>一次</font>承認者 | ？ |
-| <font color=red>一次承認</font>期限 | ？ |
+| **一次**承認者 | ？ |
+| **一次承認**期限 | ？ |
 | 二次承認者 | - |
 | 二次承認期限 | - |
 
@@ -87,9 +78,9 @@ Power Automate を使えば、「期限列」や「ステータス列」の値�
 
 | 表示上の列名 | 内部列名 | 値 |
 | :- | :- | :- |
-| Title | <font color=red>Title</font> | A 社様見積もり |
-| 承認者 | <font color=red>Approver</font>| 〇〇部長 |
-| 期限 | <font color=red>deadline</font> | 2021/06/01 |
+| Title | **Title** | A 社様見積もり |
+| 承認者 | **Approver** | 〇〇部長 |
+| 期限 | **deadline** | 2021/06/01 |
 
 <br>
 次に、「承認者」と「期限」の列名を変更して、二次承認者の情報を増やします。
@@ -98,8 +89,8 @@ Power Automate を使えば、「期限列」や「ステータス列」の値�
 | 表示上の列名 | 内部列名 | 値 |
 | :- | :- | :- |
 | Title | Title | A 社様見積もり |
-| <font color=red>一次</font>承認者 | <font color=red>Approver</font> | 〇〇部長 |
-| <font color=red>一次承認</font>期限 | <font color=red>deadline</font> | 2021/06/01 |
+| **一次**承認者 | **Approver** | 〇〇部長 |
+| **一次承認**期限 | **deadline** | 2021/06/01 |
 | 二次承認者 | Secondary Approver | - |
 | 二次承認期限 | Secondary Approve deadline | - |
 
@@ -132,8 +123,8 @@ Power Automate 利用時に注意が必要になるのが、内部列名はそ�
 <br>
 各列の内部列名を確認していくと、以下のようになります。<br>
 
-- 文字の種類がアルファベットからはじまる場合は、<strong><font color=red>OData_</font></strong> という接頭辞が<font color=blue>不要</font>
-- 文字の種類がアルファベット以外からはじまる場合<font color=red>以外</font>は、<strong><font color=red>OData_</font></strong> という接頭辞が<font color=blue>必要</font>
+- 文字の種類がアルファベットからはじまる場合は、**OData_** という接頭辞が**不要**
+- 文字の種類がアルファベット以外からはじまる場合**以外**は、**OData_** という接頭辞が**必要**
 
 <br>
 
@@ -141,10 +132,10 @@ Power Automate 利用時に注意が必要になるのが、内部列名はそ�
 | :-: | :-: |:-:|:-:|
 | アルファベット | Details | Details | Details|
 | アルファベット×日本語 | Details_承認内容 | Details__x627f__x8a8d__x5185__x5 | Details__x627f__x8a8d__x5185__x5 |
-| 日本語 | 承認期限 | \_x627f__x8a8d__x671f__x9650_ | <font color=red>OData_</font>\_x627f__x8a8d__x671f__x9650_ |
-| 記号 ( 2byte ) | ・ | \_x30fb_  | <font color=red>OData_</font>\_x30fb_ |
-| 記号 ( 1byte ) | /// | \_x002f__x002f__x002f_ | <font color=red>OData_</font>\_x002f__x002f__x002f_ |
-| 数値 | 123456 | \_x0031_23456  | <font color=red>OData_</font>\_x0031_23456 |
+| 日本語 | 承認期限 | \_x627f__x8a8d__x671f__x9650_ | **OData_**\_x627f__x8a8d__x671f__x9650_ |
+| 記号 ( 2byte ) | ・ | \_x30fb_  | **OData_**\_x30fb_ |
+| 記号 ( 1byte ) | /// | \_x002f__x002f__x002f_ | **OData_**\_x002f__x002f__x002f_ |
+| 数値 | 123456 | \_x0031_23456  | **OData_**\_x0031_23456 |
 
 <br>
 <br>
@@ -168,10 +159,10 @@ Power Automate 利用時に注意が必要になるのが、内部列名はそ�
    | :-: | :-: |:-:|:-:|:-:|
    | アルファベット | Details | Details | ![](./Look-up-internal-column-names-in-SPO/column-alphabet.png) | Details|
    | アルファベット×日本語 | Details_承認内容 | Details__x627f__x8a8d__x5185__x5 |![](./Look-up-internal-column-names-in-SPO/column-alphabet-japanese.png) | Details__x627f__x8a8d__x5185__x5 |
-   | 日本語 | 承認期限 | \_x627f__x8a8d__x671f__x9650_ | ![](./Look-up-internal-column-names-in-SPO/column-deadline.png) | <font color=red>OData_</font>\_x627f__x8a8d__x671f__x9650_ |
-   | 記号 ( 2byte ) | ・ | \_x30fb_ | ![](./Look-up-internal-column-names-in-SPO/column-mark-2byte.png) | <font color=red>OData_</font>\_x30fb_ |
-   | 記号 ( 1byte ) | /// | \_x002f__x002f__x002f_ | ![](./Look-up-internal-column-names-in-SPO/column-slash.png) | <font color=red>OData_</font>\_x002f__x002f__x002f_ |
-   | 数値 | 123456 | \_x0031_23456 | ![](./Look-up-internal-column-names-in-SPO/column-num.png) | <font color=red>OData_</font>\_x0031_23456 |
+   | 日本語 | 承認期限 | \_x627f__x8a8d__x671f__x9650_ | ![](./Look-up-internal-column-names-in-SPO/column-deadline.png) | **OData_**\_x627f__x8a8d__x671f__x9650_ |
+   | 記号 ( 2byte ) | ・ | \_x30fb_ | ![](./Look-up-internal-column-names-in-SPO/column-mark-2byte.png) | **OData_**\_x30fb_ |
+   | 記号 ( 1byte ) | /// | \_x002f__x002f__x002f_ | ![](./Look-up-internal-column-names-in-SPO/column-slash.png) | **OData_**\_x002f__x002f__x002f_ |
+   | 数値 | 123456 | \_x0031_23456 | ![](./Look-up-internal-column-names-in-SPO/column-num.png) | **OData_**\_x0031_23456 |
 
 これで内部列を取得することができました。
 <br>

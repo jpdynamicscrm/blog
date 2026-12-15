@@ -19,19 +19,6 @@ Dataverse では、Microsoft Entra ID のセキュリティ グループや Micr
 
 <!-- more -->
 
-<!-- no toc -->
-- [Dataverse のチームの種類](#team-types)
-- [グループ チームのメリット](#benefits)
-- [グループ チームの作成手順](#create-group-team)
-- [セキュリティ ロールの割り当て](#assign-security-role)
-- [よくあるお問い合わせ](#faq)
-  - [メンバーシップの種類について](#membership-type)
-  - [グループ チームに一部のメンバーしか表示されない](#partial-members)
-  - [チームから継承されたセキュリティ ロールが確認できない](#inherited-role-not-visible)
-  - [入れ子の Microsoft Entra グループのメンバーが環境に自動追加されない](#nested-group)
-  - [グループ チーム経由のセキュリティ ロールに対応していない機能](#unsupported-features)
-- [関連する公開情報](#references)
-
 <a id='team-types'></a>
 
 ## Dataverse のチームの種類

@@ -8,8 +8,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# 低速フローのトラブル シューティング
-
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、「クラウド フローの処理がいつまで経っても終わらない」ときに試していただける改善策をご案内いたします。
 
@@ -76,7 +74,6 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 > 2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。  
 >[要求の制限と割り当て - Power Platform | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations)
 
-
 ### フローのアクション要求数を数えてみる
 「アクション要求数」は、大まかに言うと「実行されたアクションの数」です。実行したフローのアクション要求数は、フローごとの分析のページ、または Power Platform 管理センターで確認できます。
 
@@ -101,7 +98,6 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 トリガー条件の詳しい情報は、当サポート チームのブログでもご案内しています。
 
 [クラウド フローのトリガー条件を設定してトリガーの実行を制御する方法 | Japan Dynamics CRM & Power Platform Support Blog](/blog/powerautomate/cloudflow-trigger-condition/)
-
 
 ### 繰り返しの回数を減らす
 Apply to each や Do until で処理するデータが数百件、数千件に及ぶ場合は、その繰り返し回数を減らすことをご検討ください。以下に、繰り返し回数を減らすための案をご紹介します。

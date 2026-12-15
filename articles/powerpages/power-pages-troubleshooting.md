@@ -8,8 +8,6 @@ categories:
     - [Power Pages]
 ---
 
-# Power Pages トラブルシューティング ガイド: よくある問題と解決方法およびサポートへの問い合わせについて
-
 <!-- more -->
 
 ## はじめに
@@ -26,13 +24,13 @@ categories:
 
 ---
 
-# 第 1 部: 一般的なトラブルシューティング
+## 第 1 部: 一般的なトラブルシューティング
 
-## 1. まず試すこと — 診断ツールの活用
+### 1. まず試すこと — 診断ツールの活用
 
 問題に遭遇したら、まず以下の診断ツールを活用してください。多くの場合、原因の特定と解決策の提示まで自動的に行われます。
 
-### 1.1 サイト チェッカー を実行する
+#### 1.1 サイト チェッカー を実行する
 
 **サイト チェッカー** は、サイトの構成上の問題を自動検出するセルフサービス診断ツールです。結果は **エラー**・**警告**・**合格** の 3 段階で表示され、修正手順も提示されます。
 
@@ -43,7 +41,7 @@ categories:
 
 **参照**: [サイト チェッカーの実行](https://learn.microsoft.com/power-pages/admin/site-checker)
 
-### 1.2 Power Pages DevTools 拡張機能でエラーを確認する
+#### 1.2 Power Pages DevTools 拡張機能でエラーを確認する
 
 Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイドのエラーメッセージや Liquid のカスタムログを確認できます。
 
@@ -56,7 +54,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 **参照**: [Power Pages DevTools 拡張機能](https://learn.microsoft.com/power-pages/configure/devtools-addon)
 
-### 1.3 キャッシュをクリアする
+#### 1.3 キャッシュをクリアする
 
 設定変更が反映されない場合は、サーバーサイドキャッシュが原因の可能性があります。
 この場合、以下のいずれかの方法を実施することで、キャッシュのクリアが行われます。
@@ -69,7 +67,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 **参照**: [Power Pages でのサーバー側キャッシュの動作](https://learn.microsoft.com/power-pages/admin/clear-server-side-cache)
 
-### 1.4 既知の問題 (Known Issues) を確認する
+#### 1.4 既知の問題 (Known Issues) を確認する
 
 お客様が遭遇している問題が既知の問題である可能性があります。以下のページで最新の情報をご確認ください。
 
@@ -77,11 +75,11 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 ---
 
-## 2. よくある問題と解決方法
+### 2. よくある問題と解決方法
 
 発生している症状ごとに、考えられる原因と対処が記載された公式ドキュメントをまとめました。
 
-### サイトにアクセスできない / サーバーエラーが表示される
+#### サイトにアクセスできない / サーバーエラーが表示される
 
 まず、Power Platform 管理センターからサイトの**再起動**をお試しください。キャッシュの不整合や一時的な接続の問題であれば、再起動だけで解消する場合があります。また、`/_services/about` ページから **Clear Cache** を実行することも有効です。
 
@@ -94,7 +92,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 - [Website Binding が見つからない](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-startup-issue#website-binding-not-found)
 - [認証キーの有効期限が切れている](https://learn.microsoft.com/ja-jp/power-pages/admin/manage-auth-key)
 
-### サイトの作成・プロビジョニングに失敗する
+#### サイトの作成・プロビジョニングに失敗する
 
 サイトの新規作成やプロビジョニング中に問題が発生する場合は、以下を確認してください。
 
@@ -104,25 +102,25 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 - [削除したサイトの URL を再利用する場合](https://learn.microsoft.com/ja-jp/power-pages/faq) — リソースのパージに 30 分〜1 時間かかるため、待機が必要です
 - [サイト作成全般に関する FAQ](https://learn.microsoft.com/ja-jp/power-pages/faq)
 
-### データを更新したがサイトに反映されない
+#### データを更新したがサイトに反映されない
 
 - [サーバーサイドキャッシュの仕組み](https://learn.microsoft.com/ja-jp/power-pages/admin/clear-server-side-cache) — 反映 SLA は最大 15 分
 - [テーブルの Change Tracking が無効になっている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#tables-not-enabled-for-cache-invalidation)
 - [組織の Change Tracking が無効になっている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#organization-not-enabled-for-change-tracking)
 
-### 「Page Not Found」エラーが表示される
+#### 「Page Not Found」エラーが表示される
 
 - [Page Not Found サイトマーカーの設定不備](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-cache-invalidation#im-getting-a-page-not-found-error-and-the-page-content-is-different-from-the-default-page-not-found-site-marker-or-web-page)
 - [構成の問題 - Page Not Found サイトマーカー](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#page-not-found-site-marker-configuration)
 
-### 特定のページが表示されない / 空白になる
+#### 特定のページが表示されない / 空白になる
 
 - [Web ページの構成に問題がある](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#webpages)
 - [親ページが非アクティブになっている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#parent-page-of-an-active-webpage-is-inactive)
 - [Home サイトマーカーの設定不備](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#home-site-marker-configuration)
 - [Profile サイトマーカーの設定不備](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#profile-site-marker-configuration)
 
-### サイトの読み込みが遅い
+#### サイトの読み込みが遅い
 
 - [パフォーマンスの問題（全般）](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance)
 - [CSS/JS が同期的に読み込まれている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#loading-static-resources-cssjs-asynchronously)
@@ -130,13 +128,13 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 - [Web ファイル数が多すぎる (500 件超)](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance#large-number-of-web-file-records)
 - [ヘッダー / フッターの出力キャッシュが無効になっている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-performance#header-output-cache-is-disabled)
 
-### ログインしていないユーザーにデータが表示されてしまう
+#### ログインしていないユーザーにデータが表示されてしまう
 
 - [Basic Form / List の Table Permission が無効になっている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#anonymous-access-to-basic-forms-lists-and-multistep-form-steps)
 - [OData フィードが匿名公開されている](https://learn.microsoft.com/ja-jp/power-pages/admin/site-checker-configuration-issues#anonymous-access-available-to-odata-feed)
 - [Dataverse テーブルへの匿名アクセスが許可されている](https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#anonymous-access-to-dataverse-tables)
 
-### セキュリティ設定を強化したい
+#### セキュリティ設定を強化したい
 
 - [Web Application Firewall (WAF) の有効化](https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#web-application-firewall-enabled)
 - [HTTP セキュリティヘッダーの設定](https://learn.microsoft.com/ja-jp/power-pages/security/site-checker-security#http-headers)
@@ -150,7 +148,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 ---
 
-# 第 2 部: サポートへのお問い合わせ時にご用意いただきたい情報
+## 第 2 部: サポートへのお問い合わせ時にご用意いただきたい情報
 
 上記のトラブルシューティングで解決しない場合は、Microsoft サポートへのお問い合わせをご検討ください。以下の情報を事前にご準備いただくことで、調査を迅速に進めることができます。
 
@@ -158,7 +156,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 また、本ページにてご紹介させて頂いている情報以外の提供をサポートにて依頼させて頂く場合がございますので、予めご了承いただけますと幸いです。
 
-## 3. 全般的に必要な情報
+### 3. 全般的に必要な情報
 
 すべてのお問い合わせで以下の情報をご用意ください。
 
@@ -174,9 +172,9 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 | 8 | **最近の変更内容** | 問題発生前に行った設定変更・カスタマイズ・ソリューションインポート等 |
 | 9 | **データモデルの種類** | **拡張データモデル (Enhanced)** か **標準データモデル (Standard)** か — [Enhanced data model の確認方法](https://learn.microsoft.com/ja-jp/power-pages/admin/enhanced-data-model) |
 
-## 4. 問題カテゴリ別の追加情報
+### 4. 問題カテゴリ別の追加情報
 
-### 4.1 サイトが起動しない / サーバーエラー
+#### 4.1 サイトが起動しない / サーバーエラー
 
 | # | 追加情報 | 説明 |
 |---|---|---|
@@ -184,7 +182,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 | 2 | **環境に対する最近の操作** | URL 変更、バックアップ復元、管理モードの有効/無効化 等 |
 | 3 | **HAR ファイル** | エラー発生時の HAR ファイル（取得手順はセクション 5 を参照） |
 
-### 4.2 認証・ログインの問題
+#### 4.2 認証・ログインの問題
 
 | # | 追加情報 | 説明 |
 |---|---|---|
@@ -196,7 +194,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 > **HAR ファイルの取得方法**: ブラウザで F12 > **Network** タブを開く > **Preserve log** にチェック > 問題を再現 > **Export HAR** で保存
 
-### 4.3 フォーム・リスト・Liquid の問題
+#### 4.3 フォーム・リスト・Liquid の問題
 
 | # | 追加情報 | 説明 |
 |---|---|---|
@@ -208,7 +206,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 | 6 | **カスタム Liquid コード** | 問題に関連する Web Template / Content Snippet のコード（該当する場合） |
 | 7 | **ブラウザコンソールのログ** | F12 > **Console** タブ > コンソール領域内を右クリック > **Save as...** で `.log` ファイルとして保存 |
 
-### 4.4 パフォーマンスの問題
+#### 4.4 パフォーマンスの問題
 
 | # | 追加情報 | 説明 |
 |---|---|---|
@@ -219,7 +217,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 | 5 | **CDN / WAF の設定状況** | 有効/無効、外部 CDN (Azure Front Door 等) の利用有無 |
 | 6 | **同期プラグインの有無** | 対象テーブルに登録されているプラグインの種類と実行タイミング |
 
-### 4.5 Design Studio / 管理画面の問題
+#### 4.5 Design Studio / 管理画面の問題
 
 | # | 追加情報 | 説明 |
 |---|---|---|
@@ -231,11 +229,11 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 ---
 
-## 5. HAR ファイルの取得手順
+### 5. HAR ファイルの取得手順
 
 多くのお問い合わせで **HAR ファイル** の提供をお願いしています。以下の手順で取得してください。
 
-### Microsoft Edge / Google Chrome の場合
+#### Microsoft Edge / Google Chrome の場合
 
 1. 問題が発生するページを開く
 2. **F12** キーを押して開発者ツールを開く
@@ -249,7 +247,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 
 > **注意**: HAR ファイルにはセッション情報や Cookie が含まれる場合があります。サポートチケットの添付ファイルとして安全にご送付ください。
 
-## 6. サポートインスタンスのご提供
+### 6. サポートインスタンスのご提供
 事前にご用意いただく情報ではございませんが、Power Pages 関連のお問い合わせではサポートインスタンスのご提供を依頼させて頂く場合がございます。
 
 Power Pages に関する設定はレコードとして保存されているため、お客様環境において「どのようなカスタマイズを実装いただいているか」をまとめて確認させて頂く場合については、サポートインスタンスのご提供をお願いさせて頂く場合がございます。
@@ -258,9 +256,9 @@ Power Pages に関する設定はレコードとして保存されているた�
 
 ---
 
-## まとめ
+### まとめ
 
-### トラブルシューティングのフローチャート
+#### トラブルシューティングのフローチャート
 
 ```
 問題発生
@@ -281,7 +279,7 @@ Power Pages に関する設定はレコードとして保存されているた�
        → 第 2 部の情報をご準備ください
 ```
 
-## 参考リンク
+### 参考リンク
 
 | リソース | URL |
 |---|---|

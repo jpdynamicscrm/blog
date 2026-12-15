@@ -8,24 +8,10 @@ categories:
   - [Microsoft Copilot Studio]
 ---
 
-
 こんにちは、Power Platform サポートチームの網野です。  
 Copilot Studio にて作成されたエージェントは Dataverse または Dataverse for Teams に保存されます。本記事では Dataverse / Dataverse for Teams ならびに Power Platform 管理センターのレポートからエージェントの一覧を取得する方法をご案内いたします。
 
 <!-- more -->
-## 目次
-
-- [目次](#目次)
-- [1. 概要](#1-概要)
-- [2. 前提](#2-前提)
-- [3. 特定の環境のエージェントを一覧にする方法](#3-特定の環境のエージェントを一覧にする方法)
-  - [3-1. 詳細検索を利用する方法 (Dataverse のみ)](#3-1-詳細検索を利用する方法-Dataverse-のみ)
-  - [3-2. Dataverse コネクタを利用する方法](#3-2-Dataverse-コネクタを利用する方法)
-- [4. テナント内の環境のエージェントを一覧にする方法](#4-テナント内の環境のエージェントを一覧にする方法)
-  - [4-1. Power Platform 管理センターで用意されたレポートを利用する方法](#4-1-Power-Platform-管理センターで用意されたレポートを利用する方法)
-  - [4-2. CoE を利用する方法 (Dataverse のみ)](#4-2-CoE-を利用する方法-Dataverse-のみ)
-  - [4-3. Dataverse コネクタを利用する方法](#4-3-Dataverse-コネクタを利用する方法)
-- [5. よくある質問](#5-よくある質問)
 
 ## 1. 概要
 Copilot Studio は 2 つのルートでエージェントを作成することができます。
@@ -42,7 +28,6 @@ Teams アプリの Copilot Studio から作成したエージェントは Datave
 
 ## 2. 前提
 テナント内のエージェント一覧を取得するためには、取得する環境の Copilots テーブルに対して、組織レベルの読み取り権限が必要となります。  
-
 
 ## 3. 特定の環境のエージェントを一覧にする方法
 ### 3-1. 詳細検索を利用する方法 (Dataverse のみ)
@@ -64,8 +49,6 @@ Teams アプリの Copilot Studio から作成したエージェントは Datave
 ![](./how-to-list-copilot-agents/excel-list.png)
 1. 手順4の画面で所有者のメールアドレスを追加しますと、エクスポート時にメールアドレスを一緒に出力することができます。  
 ![](./how-to-list-copilot-agents/add-owner-email.png)
-
-
 
 ### 3-2. Dataverse コネクタを利用する方法
 Dataverse コネクタを利用し Copilots(bot) テーブルからエージェント情報を取得します。  
@@ -115,7 +98,6 @@ Dataverse コネクタを利用し Copilots(bot) テーブルからエージェ�
 フローを実行すると指定したフォルダに CSV が出力されます。  
 ![](./how-to-list-copilot-agents/dataverse9.png)
 
-
 ## 4. テナント内の環境のエージェントを一覧にする方法
 ### 4-1. Power Platform 管理センターで用意されたレポートを利用する方法
 [Power Platform 管理センター](https://admin.powerplatform.microsoft.com) の [管理] > [Copilot Studio] の画面よりご確認いただくことができます。
@@ -131,8 +113,6 @@ Dataverse for Teams 環境の Copilot につきましては 2025 年 2 月時点
 
 なお、 CoE Starter Kit は有志が作成するツールとなりますのでご不明点等ございましたら、[GitHub](https://aka.ms/coe-starter-kit-issues) へお問い合わせください。  
 関連リンク：[CoE Starter Kit に関するフィードバックとサポート](https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/feedback-support)
-
-
 
 ### 4-3. Dataverse コネクタを利用する方法
 上述のDataverse コネクタを利用する方法にて特定環境のエージェント一覧を取得する方法をご案内しました。その方法を全ての環境に対して行うことでテナント内の環境のエージェント一覧を取得することができます。  

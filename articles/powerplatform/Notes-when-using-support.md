@@ -9,8 +9,6 @@ categories:
   - [Dynamics 365]
 ---
 
-# Dynamics 365 Customer Engagement のクラウド サポートをご利用いただく際の留意点
-
 こんにちは、Power Platform サポートチームです。
 
 いつも Dynamics 365 をご利用いただきありがとうございます。
@@ -18,19 +16,6 @@ categories:
 ぜひお問い合わせの際にご確認をいただけますと幸いです。
 
 <!-- more -->
-
-## 目次
-
-1. [お問い合わせ番号について](#inquiry-number)
-2. [原因究明に関する調査について](#investigation)
-3. [長期的な修正項目として検討される事象について](#long-term-fix)
-4. [一問一答にてお問い合わせを承ります](#one-question)
-5. [カスタマイズに関するご相談について](#customization)
-6. [公開情報にない仕様の確認や、お客様運用における製品の動作について](#non-public-specification)
-7. [ライセンスに関するお問い合わせについて](#license)
-8. [お客様からご連絡をいただけない場合や、長期間お待ちする場合について](#no-contact)
-9. [お客様データの保護について](#data-protection)
-10. [参考](#reference)
 
 <a id='inquiry-number'></a>
 

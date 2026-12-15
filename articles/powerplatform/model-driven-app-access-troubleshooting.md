@@ -17,15 +17,6 @@ categories:
 
 <!-- more -->
 
-## 目次
-
-- [App Access Checker を使ってユーザーがアプリにアクセスできるか確認する](#anchor-app-access-checker)
-- [ライセンスの割り当て](#anchor-license)
-- [セキュリティ ロールの割り当て](#anchor-security-role)
-- [補足](#anchor-supplement)
-- [注釈](#anchor-notes)
-- [参考情報](#anchor-references)
-
 <a id='anchor-app-access-checker'></a>
 
 ## App Access Checker を使ってユーザーがアプリにアクセスできるか確認する

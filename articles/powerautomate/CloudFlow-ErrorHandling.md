@@ -14,13 +14,6 @@ categories:
   
   <!-- more -->
 
-## 目次  
----
-1. [実行条件を構成してエラーを検知する](#anchor-configure-runafter)
-2. [アクションの成否によって後続のアクションを変更する](#anchor-configure-parallel-actions)
-3. [エラー情報を取得する](#anchor-get-error-message)
-4. [スコープを用いてフロー全体を監視する](#anchor-try-catch)
-
 <a id='anchor-configure-runafter'></a>
 
 ## 実行条件を構成してエラーを検知する    
@@ -103,7 +96,6 @@ https://japan.flow.microsoft.com/manage/environments/{環境ID}/flows/{FlowName}
 1. Try スコープ内に、メインとなるアクションを挿入します。  
 2. Catch スコープの実行条件は Try ブロックが失敗した際に実行するように設定されています。Try ブロックが失敗した際は、Catch スコープ内のアクションによりメールが送信されます。  
 3. Finally スコープ内には、前のアクションの成否にかかわらず実行されるアクションを挿入します。  
-
 
 ### 参考情報  
 [Error handling steps, counters, a new flow details experience and more](https://powerautomateweb.microsoft.com/en-us/blog/error-handling/)

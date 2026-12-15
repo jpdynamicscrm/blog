@@ -33,7 +33,6 @@ categories:
 また、Power Automate ポータル画面からデスクトップ フローを確認する方法については以下に記載されています。  
 [デスクトップ フローの共有と管理 - Power Automate | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-automate/desktop-flows/manage#list-of-desktop-flows)
 
-
 ## b. Dataverse 内のテーブルから確認する
 デスクトップ フローの所有者等の情報は、Dataverse のプロセス テーブルに格納されています。  
 環境の管理者権限のあるユーザーが以下の手順を行うことで、環境ごとのデスクトップ フローの基礎情報を一括で取得いただけます。  

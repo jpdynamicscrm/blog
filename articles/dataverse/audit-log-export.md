@@ -21,9 +21,7 @@ Dataverse の監査ログの取得や、確認方法については下記公開�
 そこで、今回は XrmToolBox というサードパーティ製のツールを使用したエクスポート方法をご紹介します。  
 XrmToolBox は当社提供のツールではないため、詳細な使用方法やエラーへの対処は提供元へご確認ください。あらかじめご了承のうえ、ご利用ください。  
 
-
 <!-- more -->
-
 
 ## 事前準備  
 
@@ -52,21 +50,16 @@ XrmToolBox とは、Dataverse に接続し、操作できる Windows アプリ�
 
 これで、XrmToolBox のインストールと Dataverse 環境への接続が完了です。  
 
-
-
 ## ツールのインストール
 
 XrmToolBox には、様々なツールが存在しますが、今回は監査ログをエクスポートするための、Attribute Audit Explorer というツールを使用します。  
 Attribute Audit Explorer の詳細については、下記をご参照ください。  
 (ご参考 : [Audit Explorer Plugin](https://www.xrmtoolbox.com/plugins/MESquare.XrmToolBox.AuditExplorer/))  
 
-
 1. Configuration > Tool Library を開き、Audit Explorer Plugin にチェックし Install を選択します。  
     ![](./audit-log-export/image04.png)
 
 2. Tool Library ウィンドウを閉じます。  
-
-
 
 ## Audit Explorer Plugin を使用して、Dataverse の監査ログをエクスポートする  
 
@@ -85,19 +78,13 @@ Attribute Audit Explorer の詳細については、下記をご参照くださ�
 5. Export to Excel を選択すると、監査ログが CSV ファイル形式で出力されます。  
    ![](./audit-log-export/image08.png)
 
-
 なお、出力する列は、オプションで選択できます。  
    ![](./audit-log-export/image09.png)
-
-
 
 ## エクスポートした監査ログの確認
 
 エクスポートした csv ファイルでは、各列の値を一覧で確認できます。  
    ![](./audit-log-export/image10.png)
-
-
-
 
 ## おわりに
 

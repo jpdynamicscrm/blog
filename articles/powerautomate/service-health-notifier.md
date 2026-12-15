@@ -10,26 +10,18 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Power Automate クラウド フローを使用して、Microsoft のサービス正常性に関する更新情報を取得する方法
-
 こんにちは、Power Platform サポートチームの竹内です。
 この記事では、Power Automate クラウドフローと Microsoft Graph API を使用して、Microsoft 365 管理センター内にて発信されるサービス正常性の更新情報を取得する方法についてご紹介いたします。
 
 <!-- more -->
-# 目次
-
-1. [はじめに](#anchor-intro)
-2. [本記事で構築するフローの概要](#anchor-overview-of-the-flow)
-3. [Microsoft Graph API を使用して、サービス正常性情報を取得する](#anchor-retrieve-health-data)
-4. [取得したサービス正常性情報を活用する](#anchor-use-health-data)
 
 <br>
 
 <a id='anchor-Intro'></a>
 
-# はじめに
+## はじめに
 ---
-## Microsoft 365 管理センターのサービス正常性情報とは
+### Microsoft 365 管理センターのサービス正常性情報とは
 Microsoft 365 管理センターのサービス正常性（[リンク](https://admin.microsoft.com/Adminportal/Home?#/servicehealth)） とは、利用者のサブスクリプションで利用可能なすべてのサービスの問題と正常性ステータスを表示することができます。
 
 下画像のように各サービスで発生している問題の有無を表すステータスや、何か問題がある場合にはその問題の内容と Microsoft がその問題に対して取り組んでいることを Microsoft が公表しています。  
@@ -38,13 +30,13 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 <br>
 
-## 今回の目的
+### 今回の目的
 本記事では利便性向上のため、クラウドフローを用いて、サービス正常性の情報の中から特定のサービスに発生した問題の情報のみを取得する方法についてご紹介します。更新情報を定期的に監視するフローを構築することで、常に最新の正常性情報を取得することができます。また Microsoft Teams 等の他のコネクタを用いることにより、取得した情報を通知するなどの応用をすることも可能となります。  
 サービス正常性情報の取得には標準のコネクタが用意されておりませんので、 今回は Microsoft Graph APIを用います。Power Automate における Microsoft Graph API の利用方法等についての詳細はこちらの記事（[Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#HTTP-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) ）をご参照ください。  
 
 <br>
 
-## 必要なライセンス
+### 必要なライセンス
 ---
 今回作成するフローではプレミアム コネクタを使用します。そのため、本記事でご紹介するフローを使用するためにはプレミアム コネクタが使用可能なライセンスをお持ちいただく必要がございます。ライセンスの詳細についてはこちらのドキュメント（[Power Automate の価格 | Microsoft Power Platform](https://www.microsoft.com/ja-jp/power-platform/products/power-automate/pricing)）をご参照ください。  
 
@@ -52,7 +44,7 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 <a id='anchor-overview-of-the-flow'></a>
 
-# 本記事で構築するフローの概要
+## 本記事で構築するフローの概要
 ---
 今回は定期的にフローを実行して更新情報の有無を確認するためのフローを作成します。
 そのため、スケジュール済みクラウドフローを構築します。
@@ -73,9 +65,9 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 <a id='anchor-retrieve-health-data'></a>
 
-# Microsoft Graph API を使用して、サービス正常性情報を取得する
+## Microsoft Graph API を使用して、サービス正常性情報を取得する
 ---
-## サービス正常性情報の一覧表示を取得する
+### サービス正常性情報の一覧表示を取得する
 今回は、[問題の一覧表示](https://learn.microsoft.com/ja-jp/graph/api/serviceannouncement-list-issues?view=graph-rest-1.0&preserve-view=true&tabs=http) という API を利用します。この API に対するアクセス許可は下画像のようになっております。
 
 ![](./service-health-notifier/image01.png)  
@@ -84,7 +76,7 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 アクセス許可や、それによるコネクタの選択についての詳細については、[こちらの記事（Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法）](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#HTTP-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) をご参照ください。  
 
-## 取得した一覧情報にフィルタをかけて、所望の情報のみを取得する
+### 取得した一覧情報にフィルタをかけて、所望の情報のみを取得する
 上述の方法で取得した一覧情報は全サービスの問題情報になります。この中から、所望のサービスに関する情報のみを抽出する方法についてご紹介いたします。
 
 Microsoft Graph では、[こちらのドキュメント](https://learn.microsoft.com/ja-jp/graph/query-parameters) に記載があるように、クエリパラメーターを使用して応答をカスタマイズすることができます。クエリパラメーターとは、取得した応答情報に対して操作を加えるためのパラメータであり、必要な情報のみを抽出したり、データの簡単な加工を行うことができるものです。  
@@ -99,10 +91,10 @@ Microsoft Graph では、[こちらのドキュメント](https://learn.microsof
 https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/issues?$filter=startDateTime gt @{body('過去の時間の取得')} and (contains(service, 'Dynamics') or contains(service,'Power ') or not contains(service, 'Power BI'))
 `
 
-## 取得できるサービス正常性情報
+### 取得できるサービス正常性情報
 ここまでの方法で取得できるサービス正常性の情報（JSON データ）は以下のようになります。
 （[問題の一覧表示 - 応答](https://learn.microsoft.com/ja-jp/graph/api/serviceannouncement-list-issues?view=graph-rest-1.0&preserve-view=true&tabs=http#response-1) から引用）
-```{JSON}
+```json
 {
   "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#admin/serviceAnnouncement/issues",
   "@odata.nextLink": "https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/issues?$skip=100",
@@ -148,7 +140,7 @@ https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/issues?$filter=startD
 
 <a id='anchor-use-health-data'></a>
 
-# 取得したサービス正常性情報を活用する
+## 取得したサービス正常性情報を活用する
 ---
 ここまでで取得したサービス正常性の応答情報 JSON データをクラウドフローで活用したい場合、[JSONの解析] コネクタを使用して解析します。
 なお、JSONの解析コネクタの詳細についてはこちらのドキュメント（[データの操作の実行 - Azure Logic Apps | Microsoft Learn](https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-perform-data-operations?tabs=standard#parse-json-action)） をご参照ください。
@@ -158,7 +150,7 @@ https://graph.microsoft.com/v1.0/admin/serviceAnnouncement/issues?$filter=startD
 <br>
 
 ---
-# おわりに
+## おわりに
 
 Power Automate を用いて情報の収集時に必要な一連の操作を自動化することで、業務の効率化を図ることができます。
 今回紹介した例は Graph API を利用してサービス正常性情報の取得をしましたが、取得する情報を変更したりすることによって様々な応用をすることができます。 ぜひ、色々なシーンで活用してみてください。

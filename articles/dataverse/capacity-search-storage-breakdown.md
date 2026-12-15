@@ -116,7 +116,6 @@ Xrm.WebApi.retrieveMultipleRecords(
 
 【リスク軽減】本操作は環境に影響しますので、検証環境での事前確認や変更管理の手続きを行ったうえで実施してください。
 
-
 ＜参考資料＞
 - [モデル駆動型アプリの Copilot チャット の有効/無効化](https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-ai-copilot#disable-copilot-chat-for-a-model-driven-app)
 - [環境内のモデル駆動型アプリの Copilot の有効/無効化](https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-ai-copilot#enable-copilot-for-model-driven-apps-in-your-environment)
@@ -127,7 +126,6 @@ Xrm.WebApi.retrieveMultipleRecords(
   - サポートエクスペリエンス > 生産性 > 質問やメールに使用する Copilot
   - サポートエクスペリエンス > 生産性 > 要約
   ※画面下部に「この機能のオプトアウト」の設定があります。
-
 
 <a id='q4'></a>
 
@@ -159,7 +157,6 @@ Xrm.WebApi.retrieveMultipleRecords(
   - → 正しくは: グローバル検索用は抑制されますが、Copilot など他機能向けの索引は個別設定により維持される場合があります。
 - 誤解: アプリで Copilot をオフにすると環境全体の索引が消える。
   - → 正しくは: アプリ単位の影響に限定されます。環境や他アプリ・エージェントの設定は別途管理が必要です。
-
 
 <a id='summary'></a>
 

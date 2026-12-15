@@ -13,24 +13,6 @@ categories:
 
 <!-- more -->
 
-## 目次  
----
-1. [フローの所有者・実行専用ユーザーとは？](#anchor-about-flowowner)
-2. [フロー作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？](#anchor-about-flowowner-retire)
-3. [ソリューション フローと非ソリューション フロー](#anchor-solution-flow-or-not)
-4. [フローの所有者を追加するにはどうしたらいいか？](#anchor-add-flow-co-owner)  
-    - [PowerShell で所有者を追加する方法](#anchor-add-flow-co-owner-ps)
-    - [Power Platform 管理センターで所有者を追加する方法](#anchor-add-flow-co-owner-ppac)
-    - [フロー編集画面で所有者を追加する方法](#anchor-add-flow-co-owner-portal)
-5. [フロー作成者 (所有者) を変更したい場合はどうしたらいいか？](#anchor-change-flow-owner)
-    - 非ソリューションフロー
-        - [所有者が「名前をつけて保存」する方法](#anchor-change-flow-owner-rename)
-        - [フローの「コピーを送信」する方法](#anchor-change-flow-owner-cp)
-        - [フローのエクスポートを行い、新たなユーザーでインポートする方法](#anchor-change-flow-export)
-    - ソリューションフロー
-        - [フロー詳細画面からフローの所有者を変更する方法](#anchor-change-flow-solution)
-
-
 <a id='anchor-about-flowowner'></a>
 
 ## フローの所有者・実行専用ユーザーとは？
@@ -48,7 +30,6 @@ categories:
 > 自動フローやスケジュール フローの場合は作成者のライセンスにより、また、
 > インスタント フローの場合は実行者のライセンスによりパフォーマンスプロファイルが決定します。
 > フローの所有者が複数存在する場合、作成者以外の所有者のライセンスはフローのパフォーマンスに影響いたしません。
-
 
 <a id='anchor-about-flowowner-retire'></a>
 
@@ -73,7 +54,6 @@ categories:
 - Power Platform 管理センター
 - フロー編集画面
 
-
 <a id='anchor-solution-flow-or-not'></a>
 
 ## ソリューション フローと非ソリューション フロー
@@ -83,7 +63,6 @@ Power Platform では、Power Platform 上で構築するアプリやフロー�
 
 本記事ではソリューション対応フローを「ソリューション フロー」、それ以外のフローを「非ソリューションフロー」として記載しています。<br/>
 ソリューション フローであるか否かにより、フローの所有者を追加する方法、フローの所有者を変更する方法が一部異なりますためご留意ください。
-
 
 <a id='anchor-add-flow-co-owner'></a>
 
@@ -223,7 +202,6 @@ Set-AdminFlowOwnerRole -EnvironmentName <環境ID> -FlowName <フローID> -Prin
 2. 新たな所有者で「インポート」を実行します
     ![](./change-flow-owner/image16.png) 
 
-
 <a id='anchor-change-flow-solution'></a>
 
 ### ＜ソリューション フロー＞　フロー詳細画面からフローの所有者を変更する方法
@@ -240,10 +218,8 @@ Set-AdminFlowOwnerRole -EnvironmentName <環境ID> -FlowName <フローID> -Prin
 3. 所有者を変更します<br/>
     ![](./change-flow-owner/image19.png) 
 
-
 ## 補足
 本手順は執筆時点でのユーザー インターフェイスをもとに紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。
-
 
 ## 参考情報
 - [パフォーマンスプロファイルについて](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config#performance-profiles)

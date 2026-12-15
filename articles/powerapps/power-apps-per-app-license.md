@@ -41,7 +41,6 @@ categories:
 [アプリのライセンス指定の確認方法 ](https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/license-designation#check-app-license-designation-from-app-settings)    
 <br/><br/>
 
-
 ## 2. アプリごとの Power Apps プランライセンスとは  
 Power Apps の全ての機能を利用可能でございます。  
 1 ライセンスで 1 ユーザーが 1 アプリを利用可能でございます。

@@ -15,27 +15,16 @@ categories:
 本記事では Power Automate for desktop で作成したデスクトップ フローをクラウド フローから呼び出して、アテンド型 (有人) でフローを実行する方法についてご案内いたします。  
 
 <!-- more -->
-# 目次
-
-1. [概要](#anchor-intro)
-1. [有人実行(アテンド型)と無人実行(非アテンド型)の違い](#anchor-attend-and-unattended-automation)
-1. [有人実行に必要なライセンスについて](#anchor-licence-for-attended-automation)
-1. [デスクトップ フローを有人実行する方法](#anchor-attended-automation)
-    1. [端末の登録方法](#anchor-register-computers)
-    1. [クラウド フローからデスクトップ フローを呼び出す方法](#anchor-call-desktopflow-from-cloudflow)
-    1. [有人実行の際の注意事項について](#anchor-notes-on-attended-automation)
-    1. [実行結果](#anchor-result-of-attended-automation-flow)
 
 <a id='anchor-intro'></a>
 
-# 概要
+## 概要
 
 クラウド フローから Power Automate for desktop を呼び出して、デスクトップ フローを有人実行する方法についてご案内いたします。  
 
-
 <a id='anchor-attend-and-unattended-automation'></a>
 
-# 有人実行 (アテンド型) と無人実行 (非アテンド型) の違い
+## 有人実行 (アテンド型) と無人実行 (非アテンド型) の違い
 クラウド フローから Power Automate for desktop を呼び出す方法として以下の 2 種類がございます。  
 * 有人実行 (アテンド型) ：  
   ユーザーが端末にサインインしている状態でデスクトップ フローを実行します。デスクトップ フローの実行時に画面をリアルタイムで確認することができます。  
@@ -45,29 +34,24 @@ categories:
 有人実行と無人実行の違いについて、公開情報もございますのでご確認いただけますと幸いです。  
 [プロセス自動化のための有人および無人のシナリオ - Power Automate | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-automate/guidance/planning/attended-unattended)
 
-
 <a id='anchor-licence-for-attended-automation'></a>
 
-# 有人実行に必要なライセンスについて
+## 有人実行に必要なライセンスについて
 クラウド フローからデスクトップ フローを有人実行で呼び出す際には、下記のいずれかの Power Automate 有償ライセンスが必要になります。  
 * Power Automate Premium  
 * 従量課金制  
 
-
-
 <a id='anchor-attended-automation'></a>
 
-# デスクトップ フローを有人実行する方法
+## デスクトップ フローを有人実行する方法
 以下の方法について、順にご案内いたします。  
 * 端末の登録方法  
 * クラウド フローからデスクトップ フローを呼び出す方法  
 
-
 <a id='anchor-register-computers'></a>
 
-## 端末の登録方法
+### 端末の登録方法
 Power Automate コンピュータ ランタイム アプリを使用して、該当の環境にデスクトップ フローを実行する端末の登録を行います。  
-
 
 1. 事前準備  
     * セキュリティ ロール  
@@ -96,7 +80,7 @@ Power Automate コンピュータ ランタイム アプリを使用して、該
 
 <a id='anchor-call-desktopflow-from-cloudflow'></a>
 
-## クラウド フローからデスクトップ フローを呼び出す方法
+### クラウド フローからデスクトップ フローを呼び出す方法
 デスクトップ フローをクラウド フローから有人実行で呼び出す方法についてご案内いたします。  
 
 1. デスクトップ フローを作成します。  
@@ -127,25 +111,22 @@ Power Automate コンピュータ ランタイム アプリを使用して、該
 
 <a id='anchor-notes-on-attended-automation'></a>
 
-## 有人実行の際の注意事項について
+### 有人実行の際の注意事項について
 有人実行でデスクトップ フローを呼び出す際は、フローを問題なく実行するために以下の点をご確認いただけますと幸いです。  
 * 端末にログオンしていること：接続を設定した際に指定したユーザーでログオンしているかどうかご確認ください。  
 * 画面をロックしていないこと：有人実行する際に画面をロックしているとフローが実行できませんので、画面がロックされていないことをご確認ください。  
 
-
 <a id='anchor-result-of-attended-automation-flow'></a>
 
-## 実行結果  
+### 実行結果  
 Power Automate for desktop で作成したデスクトップ フローをクラウド フローからアテンド型 (有人) で呼び出して実行することができました。  
 ![](./power-automate-desktop-attend-automation/result-of-attended-automation-flow.png)  
 
 ---
 
-## 補足
+### 補足
 
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。  バージョンアップによって若干の UI の遷移など異なる場合があります。  その場合は画面の指示に従って進めてください。  
-
-
 
 ---
 

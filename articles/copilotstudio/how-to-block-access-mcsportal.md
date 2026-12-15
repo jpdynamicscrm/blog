@@ -6,11 +6,6 @@ tags:
   - Microsoft Copilot Studio
 categories:
   - [Microsoft Copilot Studio]
-toc:
-  enabled: true
-  min_depth: 1
-  max_depth: 2
-  list_number: false
 ---
 
 こんにちは。Power Platform サポートチームの 網野 です。
@@ -41,8 +36,6 @@ Copilot Studio ポータルにアクセスするためには、ユーザーに�
 > ※ 従量課金のみのライセンスでエージェントを作成する際に必要なロールです。
 > 詳細は[アクセス権の詳細](#アクセス権の詳細)で説明します。
 
-
-
 ### 対象環境でリソースを作成するためのセキュリティロール
 エージェントを作成するためには、エージェントを作成する環境に対してセキュリティロールが必要となります。  
 リソースを作成するために必要なセキュリティロールは以下になります。
@@ -53,7 +46,6 @@ Copilot Studio ポータルにアクセスするためには、ユーザーに�
 
 >※ 詳細は公開情報を参照ください。
 > https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/sign-in-to-power-apps#filter-environments-by-role
-
 
 ## アクセス権の詳細
 
@@ -88,7 +80,6 @@ Copilot Studio でエージェントを作成したいユーザーをセキュ�
 1. [Power Platform 管理センターのテナント設定](https://admin.powerplatform.microsoft.com/manage/tenantsettings)を開きます。
 1. 「Copilot Studio 作成者」を選択し、作成したセキュリティグループを設定します。
 ![](./how-to-block-access-mcsportal/tenant-setting.png)
-
 
 ## よくある質問
 ### テナント設定の「Copilot Studio 作成者」に設定したセキュリティグループに属さないユーザーは、Copilot Studio にアクセスできないようになりますか。

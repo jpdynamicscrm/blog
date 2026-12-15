@@ -18,43 +18,12 @@ categories:
 
 <!-- more -->
 
-# 目次
-
-1. [概要](#anchor-overview)
-1. [Power Automate の標準の実行履歴](#anchor-standard-history)
-   1. [ログの概要](#anchor-standard-overview)
-   1. [ログの取得方法](#anchor-standard-retrieval)
-      1. [ポータルで確認する](#anchor-action-details)
-      1. [CSV でエクスポートする](#anchor-csv-export)
-      1. [PowerShell の Get-FlowRun で取得する](#anchor-get-flowrun)
-1. [Application Insights のテレメトリ](#anchor-app-insights)
-   1. [ログの概要](#anchor-app-insights-overview)
-   1. [ログの取得方法](#anchor-app-insights-retrieval)
-1. [Dataverse の FlowRun テーブル](#anchor-flowrun)
-   1. [ログの概要](#anchor-flowrun-overview)
-      1. [対象となるクラウド フロー](#anchor-prerequisites)
-      1. [保存される列](#anchor-flowrun-data)
-      1. [保存されない情報とポータルとの比較](#anchor-flowrun-limitations)
-      1. [保持期間](#anchor-retention)
-      1. [実行履歴が記録されない主な条件](#anchor-ingestion-failures)
-   1. [ログの取得方法](#anchor-flowrun-retrieval)
-      1. [オートメーション センターで確認する](#anchor-automation-center)
-      1. [Excel の OData フィードから取得する](#anchor-excel)
-         1. [Web API エンドポイントを確認する](#anchor-excel-endpoint)
-         1. [Excel から接続する](#anchor-excel-connect)
-         1. [flowruns テーブルを読み込む](#anchor-excel-load)
-      1. [Dataverse Web API から取得する](#anchor-web-api)
-
-- [まとめ](#anchor-summary)
-- [参考情報](#anchor-references)
-- [サンプルコード免責事項](#anchor-sample-disclaimer)
-
 ---
 
 <a id='anchor-overview'></a>
 <a id='anchor-methods'></a>
 
-# 1. 概要
+## 1. 概要
 
 管理者が利用できる主なログは、以下の 3 種類です。用途や確認できる内容、保持期間、取得方法が異なるため、まずは全体像を把握し、目的に合ったログを選んでください。
 
@@ -68,11 +37,11 @@ categories:
 
 <a id='anchor-standard-history'></a>
 
-# 2. Power Automate の標準の実行履歴
+## 2. Power Automate の標準の実行履歴
 
 <a id='anchor-standard-overview'></a>
 
-## 2-1. ログの概要
+### 2-1. ログの概要
 
 Power Automate ポータルでは、アクセス権のあるクラウド フローの実行履歴を確認できます。ソリューション対応クラウド フローと、ソリューションに含まれないクラウド フローの両方が対象です。
 
@@ -80,13 +49,13 @@ Power Automate ポータルでは、アクセス権のあるクラウド フロ�
 
 <a id='anchor-standard-retrieval'></a>
 
-## 2-2. ログの取得方法
+### 2-2. ログの取得方法
 
 標準の実行履歴は、Power Automate ポータルで確認できるほか、CSV でエクスポートしたり、PowerShell の `Get-FlowRun` で取得したりできます。個別の問題調査にはポータル、一覧での取得には CSV や PowerShell が適しています。
 
 <a id='anchor-action-details'></a>
 
-### 2-2-1. ポータルで確認する
+#### 2-2-1. ポータルで確認する
 
 個別の問題を調査する場合は、はじめに Power Automate ポータルの実行履歴から対象の実行を特定します。
 
@@ -114,7 +83,7 @@ URL の `<実行 ID>` は `FlowRun` テーブルの `name` に対応するため
 
 <a id='anchor-csv-export'></a>
 
-### 2-2-2. CSV でエクスポートする
+#### 2-2-2. CSV でエクスポートする
 
 実行履歴を CSV として取得する場合は、次の手順で操作します。
 
@@ -126,7 +95,7 @@ URL の `<実行 ID>` は `FlowRun` テーブルの `name` に対応するため
 
 <a id='anchor-get-flowrun'></a>
 
-### 2-2-3. PowerShell の Get-FlowRun で取得する
+#### 2-2-3. PowerShell の Get-FlowRun で取得する
 
 標準の実行履歴は、`Microsoft.PowerApps.PowerShell` モジュールの `Get-FlowRun` でも取得できます。管理者向けモジュールではなく、作成者向けモジュールに含まれるコマンドです。
 
@@ -144,11 +113,11 @@ Get-FlowRun -EnvironmentName '<環境 ID>' -FlowName '<クラウド フロー ID
 
 <a id='anchor-app-insights'></a>
 
-# 3. Application Insights のテレメトリ
+## 3. Application Insights のテレメトリ
 
 <a id='anchor-app-insights-overview'></a>
 
-## 3-1. ログの概要
+### 3-1. ログの概要
 
 個別の調査ではなく、**アクション単位のテレメトリを長期的に保持して監視・分析したい**場合は、Application Insights へのエクスポートをご検討ください。
 
@@ -166,7 +135,7 @@ Application Insights に保存されるのは、エクスポート対象とし�
 
 <a id='anchor-app-insights-retrieval'></a>
 
-## 3-2. ログの取得方法
+### 3-2. ログの取得方法
 
 設定から確認までの流れは以下のとおりです。画面付きの詳しい手順は、各リンク先の公開情報を参照してください。
 
@@ -176,17 +145,17 @@ Application Insights に保存されるのは、エクスポート対象とし�
 
 <a id='anchor-flowrun'></a>
 
-# 4. Dataverse の FlowRun テーブル
+## 4. Dataverse の FlowRun テーブル
 
 <a id='anchor-flowrun-overview'></a>
 
-## 4-1. ログの概要
+### 4-1. ログの概要
 
 `FlowRun` は Dataverse のエラスティック テーブルで、クラウド フローの実行単位の情報が保存されます。実行結果を一覧で取得・集計する用途に適しています。
 
 <a id='anchor-prerequisites'></a>
 
-### 4-1-1. 対象となるクラウド フロー
+#### 4-1-1. 対象となるクラウド フロー
 
 `FlowRun` テーブルに実行履歴が保存される対象は、ソリューション対応クラウド フロー（定義が Dataverse に保存されているクラウド フロー）です。
 
@@ -200,13 +169,13 @@ GET https://<組織 URL>/api/data/v9.2/workflows(<クラウド フロー ID>)?$s
 
 <a id='anchor-flowrun-data'></a>
 
-### 4-1-2. 保存される列
+#### 4-1-2. 保存される列
 
 保存される列の詳細は、[Dataverse でクラウド フロー実行履歴を管理する](https://learn.microsoft.com/ja-jp/power-automate/dataverse/cloud-flow-run-metadata) を参照してください。
 
 <a id='anchor-flowrun-limitations'></a>
 
-### 4-1-3. 保存されない情報とポータルとの比較
+#### 4-1-3. 保存されない情報とポータルとの比較
 
 以下のようなアクション単位の情報は `FlowRun` テーブルに保存されません。
 
@@ -239,7 +208,7 @@ GET https://<組織 URL>/api/data/v9.2/workflows(<クラウド フロー ID>)?$s
 
 <a id='anchor-retention'></a>
 
-### 4-1-4. 保持期間
+#### 4-1-4. 保持期間
 
 `FlowRun` レコードの既定の保持期間は 28 日です。
 
@@ -263,7 +232,7 @@ Power Platform 管理センターから保持期間を変更する手順は以�
 
 <a id='anchor-ingestion-failures'></a>
 
-### 4-1-5. 実行履歴が記録されない主な条件
+#### 4-1-5. 実行履歴が記録されない主な条件
 
 `FlowRun` に実行が記録されない代表的な条件は以下のとおりです。
 
@@ -287,13 +256,13 @@ Power Platform 管理センターから保持期間を変更する手順は以�
 
 <a id='anchor-flowrun-retrieval'></a>
 
-## 4-2. ログの取得方法
+### 4-2. ログの取得方法
 
 環境内の複数のクラウド フローの実行状況をまとめて監視する場合はオートメーション センター、コードを書かずに一覧を取得・集計する場合は Excel の OData フィード、自動処理に組み込む場合は Dataverse Web API が適しています。いずれも、クラウド フローの実行データとして `FlowRun` を参照します。
 
 <a id='anchor-automation-center'></a>
 
-### 4-2-1. オートメーション センターで確認する
+#### 4-2-1. オートメーション センターで確認する
 
 オートメーション センターでは、ダッシュボードから実行ログ、エラー、パフォーマンスなどを確認できます。クラウド フローについては、ソリューション対応クラウド フローが対象です。オートメーション センターは `FlowRun` のデータを表示するため、本記事では `FlowRun` の確認方法の一つとして紹介します。
 
@@ -303,13 +272,13 @@ Power Platform 管理センターから保持期間を変更する手順は以�
 
 <a id='anchor-excel'></a>
 
-### 4-2-2. Excel の OData フィードから取得する
+#### 4-2-2. Excel の OData フィードから取得する
 
 `FlowRun` の内容は、Excel の OData フィードから取得することもできます。コードを書かずに一覧を取得できるため、定期的な集計やレポートの作成に適しています。
 
 <a id='anchor-excel-endpoint'></a>
 
-#### 4-2-2-1. Web API エンドポイントを確認する
+##### 4-2-2-1. Web API エンドポイントを確認する
 
 1. [Power Apps](https://make.powerapps.com/) で対象の環境へ切り替えます。
 1. 右上の歯車アイコンから **開発者リソース** を選択します。
@@ -319,7 +288,7 @@ Power Platform 管理センターから保持期間を変更する手順は以�
 
 <a id='anchor-excel-connect'></a>
 
-#### 4-2-2-2. Excel から接続する
+##### 4-2-2-2. Excel から接続する
 
 1. Excel で空白のブックを開きます。
 1. **データ** タブ > **データの取得** > **その他のデータ ソースから** > **OData フィードから** を選択します。
@@ -339,7 +308,7 @@ Power Platform 管理センターから保持期間を変更する手順は以�
 
 <a id='anchor-excel-load'></a>
 
-#### 4-2-2-3. flowruns テーブルを読み込む
+##### 4-2-2-3. flowruns テーブルを読み込む
 
 1. ナビゲーターの検索ボックスに `flowruns` と入力し、表示されたテーブルを選択します。
 1. プレビューの内容を確認し、**読み込み** を選択します。
@@ -358,7 +327,7 @@ Excel のワークシートに `FlowRun` のレコードが読み込まれます
 
 <a id='anchor-web-api'></a>
 
-### 4-2-3. Dataverse Web API から取得する
+#### 4-2-3. Dataverse Web API から取得する
 
 ここでは、Dataverse Web API を使ってデータを読み取る例を紹介します。API の実行には、対象環境の `FlowRun` テーブルを読み取る権限と、Dataverse Web API 用のアクセストークンが必要です。システム管理者ロールなど、環境内のすべての `FlowRun` レコードを読み取れる権限があれば、自分が所有していないクラウド フローの実行履歴も取得できます。
 
@@ -421,7 +390,7 @@ $response.value
 
 <a id='anchor-summary'></a>
 
-# まとめ
+## まとめ
 
 管理者がクラウド フローの実行履歴を確認するときは、目的に応じて次のように使い分けてください。
 
@@ -433,7 +402,7 @@ $response.value
 
 <a id='anchor-references'></a>
 
-# 参考情報
+## 参考情報
 
 - [Dataverse でクラウド フロー実行履歴を管理する](https://learn.microsoft.com/ja-jp/power-automate/dataverse/cloud-flow-run-metadata)
 - [FlowRun テーブル/エンティティ参照](https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/reference/entities/flowrun)
@@ -451,7 +420,7 @@ $response.value
 
 <a id='anchor-sample-disclaimer'></a>
 
-# サンプルコード免責事項
+## サンプルコード免責事項
 
 > [!IMPORTANT]
 > ===サンプルコード免責事項===

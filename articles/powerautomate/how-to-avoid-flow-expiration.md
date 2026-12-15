@@ -9,8 +9,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Power Automate におけるフローの有効期限切れを防ぐ
-
 こんにちは、 Power Platform サポートの竹内です。  
 今回は、 Power Automate で一定期間フローを実行していない場合に有効期限が切れてしまい自動的に無効化される事象を防ぐために、どのように対応すればよいのかをご紹介します。
 
@@ -22,7 +20,6 @@ categories:
 対象のプランや詳細については以下の公開文書を併せてご確認ください。
 
 [制限と構成 - Power Automate | Microsoft Learn](https://learn.microsoft.com/ja-jp/power-automate/limits-and-config?WT.mc_id=BA-MVP-5003233#expiration-limits)
-
 
 ## [フローの無効化を回避する方法]
 

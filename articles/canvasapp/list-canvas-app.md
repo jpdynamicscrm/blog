@@ -16,20 +16,9 @@ categories:
 
 <!-- more -->
 
-# 目次
-
-- [1. 概要](#overview)
-- [2. キャンバスアプリの一覧を取得する方法](#how_to_list_canvas_app)
-  - [2-1. テナントレベルの分析を利用する](#with_analytics_feature)
-    - [2-1‐1. 分析レポート画面を利用する](#with_analytics_ui)
-    - [2-1-2. 分析データのエクスポート機能を利用する](#with_analytics_export)
-  - [2-2. PowerShell を利用する](#with_powershell)
-  - [2-3. Power Apps for Admins コネクタを利用する](#with_connector)
-- [まとめ](#まとめ)
-
 <a id='overview'></a>
 
-# 1. 概要
+## 1. 概要
 Power Apps をご利用頂いているお客様より、テナント内で作成されたすべてのキャンバスアプリを管理者にて確認したいというお問い合わせを多く頂いております。
 本記事では、テナント全体のキャンバスアプリを一覧化するための具体的な方法を解説します。(※ [Microsoft Power Platform CoE キット](https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/starter-kit) は除いております。)
 
@@ -40,7 +29,7 @@ Power Apps をご利用頂いているお客様より、テナント内で作成
 
 <a id='how_to_list_canvas_app'></a>
 
-# 2. キャンバスアプリ一覧を取得する方法
+## 2. キャンバスアプリ一覧を取得する方法
 本記事では、キャンバスアプリの一覧を取得する具体的な方法として以下の3つを説明します。
 
 - [テナントレベル分析](#with_analytics_feature)
@@ -49,7 +38,7 @@ Power Apps をご利用頂いているお客様より、テナント内で作成
 
 <a id='with_analytics_feature'></a>
 
-## 2-1. テナントレベルの分析を利用する
+### 2-1. テナントレベルの分析を利用する
 
 > [!IMPORTANT]
 > この方法は事前にテナントレベルの分析を有効にする必要がございます。
@@ -58,7 +47,7 @@ Power Apps をご利用頂いているお客様より、テナント内で作成
 
 <a id='with_analytics_ui'></a>
 
-### 2-1‐1. 分析レポート画面を利用する
+#### 2-1‐1. 分析レポート画面を利用する
 
 Power Platform 管理センターに用意されたレポートを参照する方法です。
 [Power Platform 管理センター](https://admin.powerplatform.microsoft.com) の [管理] > [Power Apps] の画面よりご確認いただくことができます。
@@ -71,7 +60,7 @@ Power Platform 管理センターに用意されたレポートを参照する�
 
 <a id='with_analytics_export'></a>
 
-### 2-1-2. 分析データのエクスポート機能を利用する
+#### 2-1-2. 分析データのエクスポート機能を利用する
 
 Power Platform 管理センターの分析レポートの基となるデータをエクスポートし、そのデータを利用することでご利用者様の用途に合わせて利用状況を分析頂く事ができます。
 
@@ -87,13 +76,13 @@ Power Platform 管理センターの分析レポートの基となるデータ�
 
 <a id='with_powershell'></a>
 
-## 2-2. PowerShell を利用する
+### 2-2. PowerShell を利用する
 PowerShellを使用すると、詳細なキャンバスアプリ情報をCSV形式でエクスポートし、分析に役立てることができます。
 
 1. PowerShell を管理者権限で開きます。
 2. 以下のコマンドを順番に実行します。
 
-```PowerShell
+```powershell
 Install-Module -Name Microsoft.PowerApps.Administration.PowerShell
 Add-PowerAppsAccount # ここで管理者アカウントでログインしてください。
 Get-AdminPowerApp | Export-Csv -Path "app.csv" -Encoding UTF8
@@ -111,7 +100,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 
 各キャンバスアプリの詳細な情報の取得がご入用である場合、対象のキャンバスアプリの AppName と、そのキャンバスアプリが存在する環境の EnvironmentName を代入の上、実行してください。
 
-```PowerShell
+```powershell
 Get-AdminPowerApp -AppName *<AppName>* -EnvironmentName *<EnvironmentName>*
 ```
 
@@ -124,7 +113,7 @@ Get-AdminPowerApp -AppName *<AppName>* -EnvironmentName *<EnvironmentName>*
 ご要件に合わせてご調整頂けましたら幸いでございます。
 ※あくまでサンプルとなりますため、ご実行の前には本記事末尾の免責事項をご確認ください。
 
-```PowerShell
+```powershell
 # 出力先ファイル作成
 $outputFile=".\powerappsinventory.csv"
 # 結果格納用変数作成
@@ -181,7 +170,7 @@ $powerappsObjects | Export-Csv $outputFile -NoTypeInformation -Encoding UTF8
 
 <a id='with_connector'></a>
 
-## 2-3. Power Apps for Admins コネクタを利用する
+### 2-3. Power Apps for Admins コネクタを利用する
 この方法では Power Automate クラウドフローを用いて、テナント内のキャンバスアプリを一覧化いたします。
 
 1. Power Automate で新規クラウドフローを作成します。
@@ -206,10 +195,9 @@ $powerappsObjects | Export-Csv $outputFile -NoTypeInformation -Encoding UTF8
 
 <a id='まとめ'></a>
 
-# まとめ
+## まとめ
 上記三つの方法から、ご要件に応じて適切な方法をご選択いただき、ご利用ください。
 本記事が適切な管理の一助となりましたら幸いでございます。
-
 
 > [!IMPORTANT]
 > ===サンプルコード免責事項===

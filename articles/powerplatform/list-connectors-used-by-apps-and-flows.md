@@ -10,8 +10,6 @@ categories:
   - [Power Apps, Canvas app]
 ---
 
-# キャンバス アプリ・クラウド フローで使用しているコネクタの一覧取得
-
 こんにちは、Power Platform サポートチームの藤田、網野です。  
 
 よくお問合せをいただく、Power Apps キャンバス アプリ・Power Automate クラウド フローで使用されているコネクタの一覧取得方法についてご案内いたします。
@@ -55,10 +53,6 @@ $powerPlatObjects | Export-Csv $outputFile -NoTypeInformation -Encoding UTF8
 "Tier" 列が "Premium" となっているコネクタがプレミアムコネクタとなります。
 ![](./list-connectors-used-by-apps-and-flows/csv-premium.png)
 
-
 ### 留意点
 本方法は接続に基づいて出力を行うため、HTTP コネクタなど接続が作られないコネクタは出力することができません。
-
-
-
 

@@ -25,7 +25,6 @@ Dynamics 365 では、Dynamics 365 と Exchange Online を同期できます。�
 メールボックスを有効化するためには、承認とテストが既定では必須となっています。
 メールボックスの承認・テストと有効化を手動で行う方法については、[Exchange Online への接続](https://learn.microsoft.com/ja-jp/power-platform/admin/connect-exchange-online)をご参照ください。<br>
 
-
 <a id='anchor-powershell'></a>
 ## PowerShell を使用して実行する
 メールボックスの承認やテストと有効化は PowerShell で下記コマンドを入力することで実施できます。<br>

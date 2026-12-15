@@ -12,20 +12,11 @@ categories:
   - [Power Apps, Canvas app]
 ---
 
-
-# Power Platform における Copilot の無効化方法
-
 こんにちは、Power Platform サポートチームの竹内です。  
 Microsoft の提供する生成 AI の Copilot は Power Platform の随所で使用することができます。  
 今回は、それらの機能の一部、あるいは全部を無効化、制御する方法についてご案内いたします。  
 
 <!-- more -->
-# 目次
-
-1. [Power Platform 環境設定で環境レベルで Copilot 機能を無効化する](#disable-in-power-platform)
-2. [Power Automate における Copilot の無効化](#disable-in-power-automate)
-3. [Power Apps における Copilot の無効化](#disable-in-power-apps)
-4. [Copilot Connector や AI Builder の無効化](#disable-connector-aibuilder)
 
 <a id='disable-in-power-platform'></a>
 
@@ -60,7 +51,6 @@ Microsoft の提供する生成 AI の Copilot は Power Platform の随所で�
 無効化できる機能の詳細については下記の公開文書をご参照ください。  
 [コパイロットと生成 AI 機能は、地域をまたいだデータ移動を可能にした場合に利用できます](https://learn.microsoft.com/ja-jp/power-platform/admin/geographical-availability-copilot#copilots-and-generative-ai-features-that-are-available-when-you-enable-data-movement-across-regions)
 
-
 具体的な手順は下記のとおりです。  
 [Power Platform 管理センター (Power Platform Admin Center)](https://admin.powerplatform.microsoft.com/) で特定の環境を選択し、環境の「生成AI機能」カードを編集します。  
 「リージョン間データ移動 (the Move data across regions)」のチェックボックスをオフにします。  
@@ -72,7 +62,7 @@ Microsoft の提供する生成 AI の Copilot は Power Platform の随所で�
 
 <!--
 <div align="center">
-<img src="./pp-copilot-disable/img04.png" width="50%">
+![](./pp-copilot-disable/img04.png)
 </div>
 -->
 
@@ -131,7 +121,6 @@ Power Apps における Copilot 機能の無効化についてはこちらの公
 <!--
 ![](./pp-copilot-disable/img07.png) 
 
-
 ![](./pp-copilot-disable/img08.png) 
 
 -->
@@ -166,7 +155,7 @@ Connector や AI Builder 等の機能は上記の設定では無効化できま�
 <br>
 
 ---
-# おわりに
+## おわりに
 
 生成 AI である Copilot を Power Platform 内部で無効化する方法についてご紹介いたしました。
 
