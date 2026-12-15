@@ -101,16 +101,14 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
 
             <div class="article-dates" data-pagefind-ignore>
               <span>
-                公開:{' '}
-                <time datetime={post.data.date.toISOString()}>
+                公開：<time datetime={post.data.date.toISOString()}>
                   {formatDate(post.data.date)}
                 </time>
               </span>
               {
                 post.data.updated && (
                   <span>
-                    更新:{' '}
-                    <time datetime={post.data.updated.toISOString()}>
+                    更新：<time datetime={post.data.updated.toISOString()}>
                       {formatDate(post.data.updated)}
                     </time>
                   </span>
@@ -134,6 +132,10 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
             }
           </header>
 
+          <div class="prose">
+            <Content />
+          </div>
+
           {
             !post.data.disableDisclaimer && (
               <div class="disclaimer-box" data-pagefind-ignore>
@@ -141,10 +143,6 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
               </div>
             )
           }
-
-          <div class="prose">
-            <Content />
-          </div>
 
           <div class="article-footer-actions" data-pagefind-ignore>
             <a href={githubEditUrl} target="_blank" rel="noopener noreferrer">

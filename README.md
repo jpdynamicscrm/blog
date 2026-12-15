@@ -1,6 +1,6 @@
-# Japan Dynamics CRM & Power Platform Support Blog
+# Japan Power Platform Support Blog
 
-日本マイクロソフト Dynamics CRM & Power Platform サポート チームのブログです。
+日本マイクロソフト Power Platform サポート チームのブログです。
 
 公開先: [https://jpdynamicscrm.github.io/blog/](https://jpdynamicscrm.github.io/blog/)
 

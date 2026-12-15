@@ -373,18 +373,9 @@ img {
 
 /* Intro Band (Home) */
 .intro-band {
-  padding: 48px 0 32px;
+  padding: 36px 0 28px;
   background: linear-gradient(180deg, var(--bg-intro-start) 0%, var(--bg-page) 100%);
   border-bottom: 1px solid var(--border-color);
-}
-
-.intro-eyebrow {
-  margin: 0 0 8px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--brand);
 }
 
 .intro-title {
@@ -705,7 +696,7 @@ img {
 }
 
 .disclaimer-box {
-  margin-bottom: 28px;
+  margin-top: 32px;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
   background: var(--bg-subtle);

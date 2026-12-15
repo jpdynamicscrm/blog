@@ -8,7 +8,6 @@ export const SITE_URL = siteConfig.siteUrl;
 export const SITE_BASE_PATH = siteConfig.basePath;
 export const SITE_TITLE = siteConfig.title;
 export const SITE_HEADER_TITLE = siteConfig.headerTitle || siteConfig.title;
-export const SITE_EYEBROW = siteConfig.eyebrow;
 export const SITE_SUBTITLE = siteConfig.subtitle;
 export const SITE_TEAM_NAME = siteConfig.teamName;
 export const DISCLAIMER = siteConfig.disclaimer;

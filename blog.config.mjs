@@ -8,19 +8,17 @@ export const siteConfig = {
   basePath: '/blog',
 
   /** トップページの見出し・<title>・RSS に使われる正式タイトル */
-  title: 'Japan Dynamics CRM & Power Platform Support Blog',
+  title: 'Japan Power Platform Support Blog',
   /** ヘッダー左上用の短縮タイトル（省略時は title を使用・長すぎる場合は自動で省略記号） */
   headerTitle: 'Power Platform サポートブログ',
-  /** トップページ上部のラベル */
-  eyebrow: 'Microsoft Japan Support',
   /** トップページの説明文・meta description */
   subtitle:
-    '日本マイクロソフトの Dynamics CRM & Power Platform テクニカル サポート チームより、情報をお届けします！',
+    '日本マイクロソフトの Power Platform テクニカル サポート チームより、情報をお届けします！',
   /** フッターのコピーライト表示名 */
-  teamName: 'Japan Dynamics CRM & Power Platform Support Team',
-  /** 記事上部の免責事項 */
+  teamName: 'Japan Power Platform Support Team',
+  /** 記事末尾の免責事項 */
   disclaimer:
-    '※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。',
+    '※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。',
 
   /** 記事ソースの GitHub リポジトリ情報 */
   githubUrl: 'https://github.com/jpdynamicscrm/blog',
