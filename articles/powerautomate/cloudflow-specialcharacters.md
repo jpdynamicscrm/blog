@@ -1,5 +1,6 @@
 ---
 title: Power Automate で Teams コネクタを使う際に改行を反映する方法
+description: Power Automate の Teams コネクタでメッセージを投稿した際に文字列の改行が反映されない事象について、replace 関数や pre タグを使って改行を表示する方法を解説します。
 date: 2025-08-28 12:00:00
 tags:
   - How to

@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop お問い合わせ前のトラブルシューティング
+description: Power Automate for desktop で問題が発生した際に、サポートへお問い合わせいただく前にご自身で試せるトラブルシューティング（バージョンアップ・キャッシュ削除・通信確認・診断）を案内します。
 date: 2026-08-18 12:00
 tags:
   - Power Automate

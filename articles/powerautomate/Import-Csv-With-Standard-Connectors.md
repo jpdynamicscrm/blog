@@ -1,5 +1,6 @@
 ---
 title: Power Automate で CSV ファイルを取り込む
+description: Power Automate の標準コネクタのみを使って UTF-8 形式の CSV ファイルを行・列ごとに分割し、データを取り込むサンプル フローの構築手順と前提条件を解説します。
 date: 2022-08-19 18:40:17
 tags:
   - Power Automate

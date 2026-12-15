@@ -1,5 +1,6 @@
 ---
 title: Power Platform Ideasサイトのご紹介
+description: Power Apps・Power Automate・Copilot Studio などの製品チームへ直接機能改善や新機能の要望を届けられる「Ideas」サイトのサインイン・投稿方法と注意事項を紹介します。
 date: 2024-11-20 00:00:00
 tags:
   - Power Platform

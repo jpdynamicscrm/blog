@@ -1,5 +1,6 @@
 ---
 title: 環境内のデスクトップ フローの所有者、作成日、修正日を確認する方法
+description: 環境内にある Power Automate for desktop のデスクトップ フローについて、所有者・作成日・修正日などの基本情報をポータル画面および Dataverse テーブルから確認する方法を解説します。
 date: 2022-11-15 12:00
 tags:
   - Power Automate

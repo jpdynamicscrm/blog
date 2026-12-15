@@ -1,5 +1,6 @@
 ---
 title: Power Automate でテキストファイルの文字化けを回避する
+description: Power Automate で作成した CSV を Excel で開く際の文字化け防止策や、Shift_JIS (ANSI) 形式のテキスト ファイルを文字化けせずに扱うための原因と対処法を解説します。
 date: 2022-09-21 09:07:00
 tags:
   - Power Automate

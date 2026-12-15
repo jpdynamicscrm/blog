@@ -1,5 +1,6 @@
 ---
 title: 【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について
+description: Copilot Studio (Standard Harness) のエージェントを Teams チャネルに展開した際に発生しがちなトラブルの特徴、エラー時の切り分け手順、実装時の対策をまとめています。
 date: 2026-09-18
 categories:
   - [Microsoft Copilot Studio]

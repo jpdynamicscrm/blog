@@ -1,5 +1,6 @@
 ---
 title: "Power Pages で外部 ID プロバイダー連携時にクレームが取引先担当者に反映されない場合の考慮事項"
+description: Power Pages と Microsoft Entra External ID を OIDC 連携した際に氏名が取引先担当者に反映されない事象の原因（クレーム マッピング）と、オプション クレーム追加手順・注意点を解説します。
 date: 2026-07-16 00:00:00
 tags:
   - Power Pages

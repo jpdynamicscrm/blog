@@ -1,5 +1,6 @@
 ---
 title: Power Automate / Power Platform 要求数制限
+description: Power Automate で消費される Power Platform 要求数（PPR）の仕組み、ライセンスごとの 24 時間あたり上限、複数ライセンス保有時の考え方、テナント内の確認方法を解説します。
 date: 2024-12-24 09:00:00
 tags:
   - Power Platform

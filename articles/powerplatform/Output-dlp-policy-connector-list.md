@@ -1,5 +1,6 @@
 ---
 title: DLP ポリシーに設定されているコネクタの一覧を出力する
+description: Power Platform のデータ損失防止 (DLP) ポリシーに設定されている多数のコネクタ一覧を CSV ファイルへ出力する手順と、画面上の件数と異なる場合の確認ポイントを解説します。
 date: 2022-10-12 19:23:09
 tags:
   - Power Platform

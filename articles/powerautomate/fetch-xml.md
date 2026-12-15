@@ -1,5 +1,6 @@
 ---
 title: Dataverse テーブルに登録されている 5,000 件を超えるデータを FetchXML クエリを使用して取得する
+description: Power Automate の Dataverse コネクタで 5,000 件を超えるレコードを取得するため、FetchXML クエリとページング Cookie を用いて繰り返し取得するサンプル フローを解説します。
 date: 2023-05-31 09:00:00
 tags:
   - Power Automate

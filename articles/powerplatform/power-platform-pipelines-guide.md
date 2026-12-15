@@ -1,5 +1,6 @@
 ---
 title: Power Platform パイプライン機能の概要・権限・運用ガイド
+description: Power Platform パイプライン機能の概要、プラットフォーム ホストとカスタム ホストの違い、作成・実行に必要なロールと権限、運用時の注意点を Q&A 形式で解説します。
 date: 2026-04-07
 tags:
   - Power Platform

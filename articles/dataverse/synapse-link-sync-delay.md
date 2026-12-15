@@ -1,5 +1,6 @@
 ---
 title: Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法
+description: Dataverse の Azure Synapse Link で同期遅延が発生する仕組みと主な原因（長時間トランザクションの影響など）、遅延発生時の復旧方法を Q&A 形式で解説します。
 date: 2026-05-19 17:00:00
 tags:
   - Dataverse

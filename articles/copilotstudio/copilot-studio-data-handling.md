@@ -1,5 +1,6 @@
 ---
 title: Copilot studio の生成 AI 機能を利用する際のデータのお取り扱いについて
+description: Copilot Studio の生成 AI 機能を利用する際のお客様データの取り扱い、コンプライアンスやプライバシー保護、Power Platform やデータ ゲートウェイのセキュリティについて案内します。
 date: 2024-06-14 13:30:00
 tags:
   - Power Platform

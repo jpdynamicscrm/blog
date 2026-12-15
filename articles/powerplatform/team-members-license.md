@@ -1,5 +1,6 @@
 ---
 title: Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法
+description: Dynamics 365 Team Members ライセンスでアプリに追加できるテーブル数上限（15 個）のカウント基準、超過時の代替手段、許可される操作範囲と活用方法を解説します。
 date: 2026-05-01 12:00:00
 tags:
   - Power Platform

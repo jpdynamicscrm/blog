@@ -7,6 +7,7 @@ tags:
   - Power Automate for desktop
 categories:
   - [Power Automate, Desktop flow]
+description: Power Automate for desktop にサインインした際「フローなし」エラーが表示される場合に確認すべき、ネットワーク環境・既定環境・ライセンス・バージョンの 4 ポイントを解説します。
 ---
 
 こんにちは。Power Automate サポートの清水です。

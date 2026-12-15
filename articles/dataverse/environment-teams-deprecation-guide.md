@@ -1,5 +1,6 @@
 ---
 title: Dataverse for Teams 環境の廃止予定と必要な対応ガイド
+description: Dataverse for Teams 環境の廃止スケジュール、新規作成終了後にできなくなった操作、対象環境の確認方法、アプリやデータを残すための Dataverse アップグレード手順を解説します。
 date: 2026-12-04 10:00
 tags:
   - Power Platform

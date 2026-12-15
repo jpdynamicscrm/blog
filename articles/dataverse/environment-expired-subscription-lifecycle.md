@@ -1,5 +1,6 @@
 ---
 title: サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー
+description: サブスクリプション有効期限切れ後に Power Platform の実稼働・サンドボックス環境が無効化・削除されるタイムラインとフロー図、ライセンス更新時や削除後の回復手順を解説します。
 date: 2026-04-16 12:00:00
 tags:
   - Power Platform

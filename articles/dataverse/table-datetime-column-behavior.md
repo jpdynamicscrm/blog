@@ -1,5 +1,6 @@
 ---
 title: Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について
+description: Dataverse の日付列が JST 環境で 1 日ずれる原因となる「ユーザー ローカル」や「タイムゾーンに依存しない」等の動作設定の違いと、設定変更時の注意点・対処策を解説します。
 date: 2025-12-15 00:00:00
 tags:
   - Model-driven app

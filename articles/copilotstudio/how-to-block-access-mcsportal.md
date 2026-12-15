@@ -1,5 +1,6 @@
 ---
 title: 【Standard Harness】Copilot Studio エージェントの作成に必要な権限について
+description: Copilot Studio (Standard Harness) でエージェントを作成できるユーザーに必要なアクセス権、対象環境のセキュリティ ロール、ライセンス要件について整理して解説します。
 date: 2025-09-10 13:30:00
 tags:
   - Power Platform

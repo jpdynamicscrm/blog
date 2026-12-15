@@ -1,5 +1,6 @@
 ---
 title: Power Automate からPower Apps へのデータ送信について
+description: Power Automate のクラウド フローで取得したデータを Power Apps キャンバス アプリへ返却・表示する方法を、プレミアム コネクタ使用時と標準コネクタ使用時に分けて解説します。
 date: 2022-08-31 12:00:00
 tags:
   - Power Apps

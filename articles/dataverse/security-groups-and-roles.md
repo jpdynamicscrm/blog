@@ -1,5 +1,6 @@
 ---
 title: セキュリティ グループとセキュリティ ロールによる Dataverse 環境のアクセス権制御方法
+description: Dataverse 環境へのアクセスを Microsoft Entra セキュリティ グループとセキュリティ ロールで制御する仕組み、ロールのカスタマイズやチーム単位での割り当て方法を解説します。
 date: 2025-02-26 00:00:00
 tags:
   - Dataverse

@@ -1,5 +1,6 @@
 ﻿---
 title: Power Platform 管理者向け PowerShell でできること代表例まとめ
+description: Power Platform 管理者向け PowerShell モジュールの導入・サインインから、環境の作成・一覧取得・詳細確認など管理業務でよく使う代表的な操作例を Q&A 形式でまとめています。
 date: 2026-02-10 00:00:00
 tags:
   - Power Platform

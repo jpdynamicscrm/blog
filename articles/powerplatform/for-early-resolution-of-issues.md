@@ -1,5 +1,6 @@
 ---
 title: Dynamics 365 Customer Engagement サポートチームより問題の早期解決に向けたお客様へのお願い
+description: Dynamics 365 Customer Engagement のお問い合わせを早期解決につなげるための、事象の正確な整理・切り分け情報・業務影響・サポート インスタンス活用などのポイントを案内します。
 date: 2022-11-28 09:00:00
 tags:
   - Dynamics

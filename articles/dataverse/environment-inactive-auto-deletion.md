@@ -1,5 +1,6 @@
 ---
 title: 非アクティブな Power Platform 環境の自動削除について
+description: 一定期間利用されていない開発者・既定・Dataverse for Teams 環境が自動無効化・削除される条件とスケジュール、削除を防ぐための対策を Q&A 形式でまとめています。
 date: 2026-12-04 10:00
 tags:
   - Power Platform

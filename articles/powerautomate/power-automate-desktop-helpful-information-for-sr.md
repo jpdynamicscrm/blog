@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop お問い合わせの際の情報取得手順
+description: Power Automate for desktop に関するサポートお問い合わせ時に必要なバージョン情報、コンピューター ログ、診断結果、イベント ログなどの情報取得手順をまとめています。
 date: 2025-10-29 12:00
 tags:
   - Power Automate

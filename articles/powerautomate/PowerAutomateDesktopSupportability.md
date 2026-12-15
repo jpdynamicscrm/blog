@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop のサポート範囲について
+description: Windows 向け RPA ツール Power Automate for desktop におけるサポート対象範囲の考え方と、お問い合わせ時にご提供いただきたい情報採取手順について案内します。
 date: 2022-11-11 12:00
 tags:
   - Power Automate

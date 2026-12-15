@@ -1,5 +1,6 @@
 ---
 title: Power Automate におけるフローの有効期限切れを防ぐ
+description: 一定期間未実行の Power Automate フローが有効期限切れで自動無効化される条件と、ライセンス購入や定期実行・更新によって無効化を回避する 3 つの対策を解説します。
 date: 2023-03-03 15:00:00
 tags:
   - Power Automate

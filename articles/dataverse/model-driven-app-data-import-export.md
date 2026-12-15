@@ -1,5 +1,6 @@
 ---
 title: モデル駆動型アプリで Dataverse のデータをインポート・エクスポートする方法
+description: モデル駆動型アプリで Dataverse テーブルのデータを Excel・CSV・XML 形式でエクスポート・インポートする手順、Excel Online での編集、制限事項や注意点を解説します。
 date: 2026-10-30 14:00:00
 tags:
   - Dataverse

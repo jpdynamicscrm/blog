@@ -1,5 +1,6 @@
 ﻿---
 title: Power Pages 認証キーの更新ガイド
+description: 有効期限が切れると Web サイトにアクセスできなくなる Power Pages 認証キーの概要と、有効期限切れを防いで安全に更新するための確認・更新手順を解説します。
 date: 2026-02-16 00:00:00
 tags:
     - Power Pages

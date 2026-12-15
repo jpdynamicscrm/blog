@@ -1,5 +1,6 @@
 ---
 title: Power Apps/Power Automate/Copilot Studio お問い合わせ時の留意事項
+description: Power Apps・Power Automate・Copilot Studio についてサポートへお問い合わせいただく際の留意事項や、迅速な問題解決に向けてご協力いただきたい情報提供・分割起票のポイントを案内します。
 date: 2023-04-20 15:00:00
 tags:
   - Power Platform

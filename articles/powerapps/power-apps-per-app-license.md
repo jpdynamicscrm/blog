@@ -1,5 +1,6 @@
 ---
 title: アプリごとの Power Apps プラン (per app plan) ライセンスについて 
+description: アプリごとの Power Apps プラン (Per App Plan) ライセンスの前提、含まれる Power Automate 使用権、割り当て・解除手順、対象ユーザーやレポート機能を詳しく解説します。
 date: 2022-11-18 12:00:00
 tags:
   - Power Apps

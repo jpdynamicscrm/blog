@@ -1,5 +1,6 @@
 ---
 title: キャンバス アプリ・クラウド フローで使用しているコネクタの一覧取得
+description: PowerShell コマンドを用いて、Power Apps キャンバス アプリや Power Automate クラウド フローで使用されているコネクタやプレミアム コネクタの利用状況を一覧出力する手順を解説します。
 date: 2024-12-27 11:30:00
 tags:
   - Power Platform
