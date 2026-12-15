@@ -42,6 +42,7 @@
    | `date` | `YYYY-MM-DD`、`YYYY-MM-DD HH:mm`、`YYYY-MM-DD HH:mm:ss` のいずれか |
    | `tags` | 1 つ以上 |
    | `categories` | 1 つ以上。最大 2 階層 (`- [大カテゴリ]` または `- [大カテゴリ, サブカテゴリ]`) で、[`blog.config.mjs`](blog.config.mjs) の `categoryOrder` にあるもの |
+   | 本文見出し | 本文で `# ` (H1) を使わない (タイトルは front matter の `title` のみに記載し、本文の見出しは `##` から始める) |
 
 Pull Request が `master` にマージされると、GitHub Actions でビルドされサイトに自動で公開されます。
 

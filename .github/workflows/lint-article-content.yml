@@ -40,6 +40,7 @@ jobs:
           #   4. categories — must have at least one entry,
           #                    each must be in the allowed list (blog.config.mjs)
           #   5. YAML indentation — no literal tab characters in front matter
+          #   6. no H1 (# ) — body headings must start from H2 (##)
           # ---------------------------------------------------------
 
           # --- Collect changed article files (A/M/R) ---
@@ -197,6 +198,38 @@ jobs:
               bad=1
             elif ! $has_cats; then
               echo "::error file=$path::No 'categories' entries found. Add 'categories:' followed by '  - [category name]'."
+              bad=1
+            fi
+
+            # --- 5. no H1 (# ) headings in body (outside fenced code blocks) ---
+            h1_lines=$(node -e '
+              const fs = require("fs");
+              const lines = fs.readFileSync(process.argv[1], "utf8").replace(/^\uFEFF/, "").split(/\r?\n/);
+              let fm = 0;
+              let fenceChar = "";
+              let fenceLen = 0;
+              for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+                if (i === 0 && /^---\s*$/.test(line)) { fm = 1; continue; }
+                if (fm === 1) { if (/^---\s*$/.test(line)) fm = 2; continue; }
+                if (!fenceChar) {
+                  const m = line.match(/^\s*(`{3,}|~{3,})/);
+                  if (m) { fenceChar = m[1][0]; fenceLen = m[1].length; continue; }
+                  if (/^#\s+/.test(line)) console.log(`${i + 1}:${line}`);
+                } else {
+                  const trimmed = line.trim();
+                  if (trimmed.length >= fenceLen && [...trimmed].every((c) => c === fenceChar)) {
+                    fenceChar = "";
+                    fenceLen = 0;
+                  }
+                }
+              }
+            ' "$path")
+            if [[ -n "$h1_lines" ]]; then
+              while IFS= read -r h1_hit; do
+                line_no="${h1_hit%%:*}"
+                echo "::error file=$path,line=$line_no::H1 heading ('# ') is not allowed in article body. Put the title in front matter 'title:' and start body headings from '##' (H2)."
+              done <<< "$h1_lines"
               bad=1
             fi
 
