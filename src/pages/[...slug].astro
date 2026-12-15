@@ -44,7 +44,12 @@ const tocConfig = post.data.toc;
 const tocEnabled =
   typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;
 const tocMinDepth = typeof tocConfig === 'object' ? Math.max(2, tocConfig.min_depth ?? 2) : 2;
-const tocMaxDepth = typeof tocConfig === 'object' ? (tocConfig.max_depth ?? 3) : 3;
+const h2Count = headings.filter((h) => h.depth === 2 && h.text.trim() !== '目次').length;
+const defaultMaxDepth = h2Count >= 3 ? 2 : 3;
+const tocMaxDepth =
+  typeof tocConfig === 'object' && typeof tocConfig.max_depth === 'number'
+    ? tocConfig.max_depth
+    : defaultMaxDepth;
 const tocHeadings = headings.filter(
   (h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth && h.text.trim() !== '目次'
 );
@@ -197,6 +202,33 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
 
   <script is:inline>
     (function () {
+      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
+      const linkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+      const checkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+
+      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${heading.id}`;
+        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
+        a.title = 'このセクションへのリンクをコピー';
+        a.innerHTML = linkSvg;
+        a.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+          navigator.clipboard?.writeText(shareUrl).then(() => {
+            a.innerHTML = checkSvg;
+            a.classList.add('copied');
+            setTimeout(() => {
+              a.innerHTML = linkSvg;
+              a.classList.remove('copied');
+            }, 1500);
+          }).catch(() => {});
+        });
+        heading.prepend(a);
+      });
+
       // Add Copy buttons to code blocks
       document.querySelectorAll('.prose pre').forEach((pre) => {
         const btn = document.createElement('button');
@@ -217,6 +249,7 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
       });
 
       // Highlight active TOC heading while scrolling
+      const tocPanel = document.querySelector('.toc-panel');
       const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
       if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
         const headingEls = tocLinks
@@ -227,9 +260,22 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
           (entries) => {
             for (const entry of entries) {
               if (entry.isIntersecting) {
-                tocLinks.forEach((a) =>
-                  a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`)
-                );
+                let activeLink = null;
+                tocLinks.forEach((a) => {
+                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
+                  a.classList.toggle('active', isActive);
+                  if (isActive) activeLink = a;
+                });
+                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
+                  const panelRect = tocPanel.getBoundingClientRect();
+                  const linkRect = activeLink.getBoundingClientRect();
+                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
+                    tocPanel.scrollTo({
+                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
+                      behavior: 'smooth',
+                    });
+                  }
+                }
                 break;
               }
             }
