@@ -14,6 +14,7 @@
    ```markdown
    ---
    title: 記事のタイトル
+   description: 記事の要約 (任意・80〜120 文字程度が目安。記事一覧や SNS 共有時の説明文に使用されます)
    date: 2026-11-12 10:00
    tags:
      - Power Apps
@@ -25,12 +26,11 @@
 
    本記事では、〇〇についてご案内します。
 
-   <!-- more -->
-
    (本文)
    ```
 
    - 注意書きなどのコールアウトには GitHub Alerts 記法 (`> [!NOTE]`、`> [!TIP]`、`> [!IMPORTANT]`、`> [!WARNING]`、`> [!CAUTION]`) が使えます。
+   - `description` は記事一覧では最大 2 行で表示されます。省略した場合は、本文の冒頭から自動で抜粋されます。
 
 3. Pull Request を作成すると、次の項目が CI で自動チェックされます。
 
@@ -42,7 +42,6 @@
    | `date` | `YYYY-MM-DD`、`YYYY-MM-DD HH:mm`、`YYYY-MM-DD HH:mm:ss` のいずれか |
    | `tags` | 1 つ以上 |
    | `categories` | 1 つ以上。最大 2 階層 (`- [大カテゴリ]` または `- [大カテゴリ, サブカテゴリ]`) で、[`blog.config.mjs`](blog.config.mjs) の `categoryOrder` にあるもの |
-   | `<!-- more -->` | 本文に必須 (記事一覧ページの抜粋生成に使用) |
 
 Pull Request が `master` にマージされると、GitHub Actions でビルドされサイトに自動で公開されます。
 

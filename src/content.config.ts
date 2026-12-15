@@ -11,6 +11,7 @@ const articles = defineCollection({
   }),
   schema: z.object({
     title: z.string(),
+    description: z.string().optional(),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.union([z.array(z.string()), z.string()]).optional().default([]),

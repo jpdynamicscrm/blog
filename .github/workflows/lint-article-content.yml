@@ -39,8 +39,7 @@ jobs:
           #   3. tags       — must have at least one entry
           #   4. categories — must have at least one entry,
           #                    each must be in the allowed list (blog.config.mjs)
-          #   5. <!-- more --> — must exist (for article list page truncation)
-          #   6. YAML indentation — no literal tab characters in front matter
+          #   5. YAML indentation — no literal tab characters in front matter
           # ---------------------------------------------------------
 
           # --- Collect changed article files (A/M/R) ---
@@ -198,12 +197,6 @@ jobs:
               bad=1
             elif ! $has_cats; then
               echo "::error file=$path::No 'categories' entries found. Add 'categories:' followed by '  - [category name]'."
-              bad=1
-            fi
-
-            # --- 5. <!-- more --> marker ---
-            if ! grep -qE '<!--[[:space:]]*more[[:space:]]*-->' "$path"; then
-              echo "::error file=$path::Missing '<!-- more -->' marker. Required for article list page truncation."
               bad=1
             fi
 

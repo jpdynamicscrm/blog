@@ -5,9 +5,9 @@ import {
   articleUrl,
   categoryUrl,
   DISCLAIMER,
-  extractExcerpt,
   formatDate,
   getAllPosts,
+  getArticleSummary,
   getRelatedPosts,
   GITHUB_BRANCH,
   GITHUB_REPO_URL,
@@ -39,7 +39,7 @@ const { Content, headings } = await render(post);
 
 const categories = normalizeCategories(post.data.categories);
 const tags = normalizeTags(post.data.tags);
-const excerpt = extractExcerpt(post.body, 160);
+const excerpt = getArticleSummary(post, 160);
 const tocConfig = post.data.toc;
 const tocEnabled =
   typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;

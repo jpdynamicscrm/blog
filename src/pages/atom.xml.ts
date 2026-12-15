@@ -1,8 +1,8 @@
 import type { APIRoute } from 'astro';
 import {
   articleUrl,
-  extractExcerpt,
   getAllPosts,
+  getArticleSummary,
   SITE_SUBTITLE,
   SITE_TITLE,
   SITE_URL,
@@ -28,7 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
   const entries = posts
     .map((post) => {
       const link = `${origin}${articleUrl(post.id)}`;
-      const summary = extractExcerpt(post.body, 220);
+      const summary = getArticleSummary(post, 220);
       return `  <entry>
     <title>${escapeXml(post.data.title)}</title>
     <link href="${escapeXml(link)}"/>

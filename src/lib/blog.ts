@@ -102,6 +102,16 @@ export function extractExcerpt(body: string | undefined, maxLength = 190): strin
 }
 
 /**
+ * Return explicit front matter `description` if provided,
+ * otherwise fall back to an auto-truncated plain-text excerpt.
+ */
+export function getArticleSummary(post: ArticleEntry, maxLength = 140): string {
+  const desc = post.data.description?.trim();
+  if (desc) return desc;
+  return extractExcerpt(post.body, maxLength);
+}
+
+/**
  * Extract H2/H3 heading texts from Markdown body for higher search relevance.
  */
 export function extractHeadingTexts(body: string | undefined): string[] {

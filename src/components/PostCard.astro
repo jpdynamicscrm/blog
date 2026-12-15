@@ -2,8 +2,8 @@
 import {
   articleUrl,
   categoryUrl,
-  extractExcerpt,
   formatDate,
+  getArticleSummary,
   normalizeCategories,
   type ArticleEntry,
 } from '../lib/blog';
@@ -14,7 +14,7 @@ interface Props {
 
 const { post } = Astro.props;
 const categories = normalizeCategories(post.data.categories);
-const excerpt = extractExcerpt(post.body, 140);
+const summary = getArticleSummary(post, 140);
 ---
 
 <article class="post-item">
@@ -39,5 +39,5 @@ const excerpt = extractExcerpt(post.body, 140);
     <a href={articleUrl(post.id)}>{post.data.title}</a>
   </h2>
 
-  {excerpt && <p class="post-excerpt">{excerpt}</p>}
+  {summary && <p class="post-excerpt">{summary}</p>}
 </article>
