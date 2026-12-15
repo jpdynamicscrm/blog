@@ -1425,6 +1425,49 @@ img {
   color: var(--brand);
 }
 
+/* Mobile collapsible TOC (shown below article title on <= 1024px) */
+.mobile-toc {
+  display: none;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.mobile-toc-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.mobile-toc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.mobile-toc-chevron {
+  color: var(--text-muted);
+  transition: transform 0.15s;
+}
+
+.mobile-toc[open] .mobile-toc-chevron {
+  transform: rotate(180deg);
+}
+
+.mobile-toc .toc-list {
+  padding: 0 16px 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.mobile-toc .toc-list li:first-child {
+  margin-top: 12px;
+}
+
 /* Responsive */
 @media (max-width: 1024px) {
   .article-grid {
@@ -1433,14 +1476,11 @@ img {
   }
 
   .toc-panel {
-    position: static;
-    max-height: none;
-    order: -1;
-    padding: 14px 16px;
-    border-left: none;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    background: var(--bg-subtle);
+    display: none;
+  }
+
+  .mobile-toc {
+    display: block;
   }
 }
 
@@ -1449,13 +1489,51 @@ img {
     padding: 0 16px;
   }
 
+  .header-inner {
+    gap: 10px;
+  }
+
+  .header-left {
+    gap: 10px;
+  }
+
+  .header-right {
+    gap: 8px;
+  }
+
+  .brand-divider {
+    display: none;
+  }
+
+  .brand-name {
+    font-size: 13.5px;
+    max-width: 38vw;
+  }
+
+  .cat-dropdown {
+    position: static;
+  }
+
+  .cat-dropdown-menu {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    top: calc(100% + 6px);
+  }
+
   .header-ext-link {
     display: none;
   }
 
   .search-trigger {
-    width: auto;
-    padding: 0 12px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .search-trigger-label {
+    display: none;
   }
 
   .intro-band {

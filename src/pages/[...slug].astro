@@ -134,6 +134,26 @@ const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent
             }
           </header>
 
+          {
+            showToc && (
+              <details class="mobile-toc" data-pagefind-ignore>
+                <summary class="mobile-toc-summary">
+                  <span>目次</span>
+                  <svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
+                <ul class="toc-list">
+                  {tocHeadings.map((h) => (
+                    <li class={`depth-${h.depth}`}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )
+          }
+
           <div class="prose">
             <Content />
           </div>
