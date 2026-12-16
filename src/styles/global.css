@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --bg-page: #ffffff;
+  --bg-page: #f3f5f7;
   --bg-surface: #ffffff;
   --bg-header: rgba(255, 255, 255, 0.92);
   --bg-intro-start: #f8fafc;
@@ -41,11 +41,11 @@
   --bg-surface: #161b22;
   --bg-header: rgba(13, 17, 23, 0.92);
   --bg-intro-start: #121720;
-  --bg-subtle: #161b22;
+  --bg-subtle: #1e2632;
   --bg-hover: #1f2733;
-  --bg-code: #161b22;
+  --bg-code: #1e2632;
   --bg-inline-code: #1e2632;
-  --bg-table-head: #161b22;
+  --bg-table-head: #1f2733;
   --bg-copy-btn: rgba(22, 27, 34, 0.92);
   --border-color: #27303f;
   --border-strong: #394558;
@@ -553,11 +553,20 @@ img {
 .feed-list {
   display: flex;
   flex-direction: column;
+  margin-top: 24px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
 }
 
 .post-item {
-  padding: 24px 0;
+  padding: 24px 32px;
   border-bottom: 1px solid var(--border-color);
+  overflow-wrap: anywhere;
+}
+
+.post-item:last-child {
+  border-bottom: none;
 }
 
 .post-meta {
@@ -665,21 +674,34 @@ img {
 }
 
 /* Article Page */
+.article-page {
+  max-width: 1200px;
+}
+
 .article-grid {
   display: grid;
-  grid-template-columns: minmax(0, 760px) 230px;
+  grid-template-columns: minmax(0, 840px) 230px;
   justify-content: center;
-  gap: 48px;
+  gap: 40px;
   align-items: start;
   padding-top: 36px;
 }
 
 .article-grid.no-toc {
-  grid-template-columns: minmax(0, 780px);
+  grid-template-columns: minmax(0, 840px);
+}
+
+.article-grid > div {
+  min-width: 0;
 }
 
 .article-shell {
   min-width: 0;
+  padding: 40px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
 }
 
 .article-cats {
@@ -1091,9 +1113,11 @@ img {
 }
 
 .related-section {
-  margin-top: 44px;
-  padding-top: 28px;
-  border-top: 1px solid var(--border-color);
+  margin-top: 24px;
+  padding: 24px 40px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
 }
 
 .related-heading {
@@ -1485,6 +1509,10 @@ img {
 }
 
 @media (max-width: 700px) {
+  :root:not([data-theme='dark']) {
+    --bg-page: #ffffff;
+  }
+
   .container {
     padding: 0 16px;
   }
@@ -1540,8 +1568,29 @@ img {
     padding: 32px 0 24px;
   }
 
+  .feed-list,
+  .article-shell,
+  .related-section {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .feed-list {
+    margin-top: 0;
+  }
+
+  .post-item {
+    padding: 24px 0;
+  }
+
   .post-title {
     font-size: 18px;
+  }
+
+  .article-grid {
+    padding-top: 24px;
   }
 
   .archive-item {
