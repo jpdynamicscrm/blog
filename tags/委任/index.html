@@ -1,212 +1,362 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>タグ: 委任 | Japan Dynamics CRM &amp; Power Platform Support Blog</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="日本マイクロソフトの Dynamics CRM &amp; Power Platform テクニカル サポート チームより、情報をお届けします！">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Japan Dynamics CRM &amp; Power Platform Support Blog">
-<meta property="og:url" content="https://jpdynamicscrm.github.io/blog/tags/%E5%A7%94%E4%BB%BB/index.html">
-<meta property="og:site_name" content="Japan Dynamics CRM &amp; Power Platform Support Blog">
-<meta property="og:description" content="日本マイクロソフトの Dynamics CRM &amp; Power Platform テクニカル サポート チームより、情報をお届けします！">
-<meta property="og:locale" content="ja_JP">
-<meta property="article:author" content="Japan Dynamics CRM &amp; Power Platform Support Team">
-<meta property="article:tag" content="PPAC">
-<meta property="article:tag" content="Power Apps">
-<meta property="article:tag" content="Power Apps Portal">
-<meta property="article:tag" content="Power Automate">
-<meta property="article:tag" content="キャンバス アプリ">
-<meta property="article:tag" content="モデル駆動型 アプリ">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="../../atom.xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" type="application/atom+xml">
-  
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>#委任 | Japan Power Platform Support Blog</title><meta name="description" content="日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/tags/%E5%A7%94%E4%BB%BB/"><meta property="og:type" content="website"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="#委任"><meta property="og:description" content="日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/tags/%E5%A7%94%E4%BB%BB/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="#委任"><meta name="twitter:description" content="日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.CVI8rYaN.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">21</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">24</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
 
-  <link rel="icon" href="../../favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
-  <link rel="manifest" href="../../site.webmanifest">
-  <link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
-  <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="theme-color" content="#ffffff">
-  
-    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
-  
-  
-<link rel="stylesheet" href="../../css/style.css">
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
 
-  <script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-<meta name="generator" content="Hexo 8.1.1"></head>
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
 
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="site-header-logo"></div>
-  <div id="site-header-blog-wrapper"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        <div id="ms-logo"></div>
-        
-          <a class="main-nav-link" href="/blog/">Home</a>
-        
-          <a class="main-nav-link" href="/blog/archives">Archives</a>
-        
-        <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
-      </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
-        
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//www.bing.com/search" method="get" accept-charset="UTF-8" name="bing-search" onsubmit="var f=this;if(f['q'].value){var searchUrl =  'https://www.bing.com/search?q=' +  encodeURIComponent(f['q'].value + ' site:' + f['sitesearch'].value) ;window.open(searchUrl, 'blank') };return false;" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="検索"><button type="submit" id="nav-search-btn" class="search-form-submit"></button><input type="hidden" name="sitesearch" value="https://jpdynamicscrm.github.io/blog"></form>
-      </div>
-    </div>
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="../../index.html" id="logo">Japan Dynamics CRM &amp; Power Platform Support Blog</a>
-      </h1>
-      
-        <h2 id="subtitle-wrap">
-          <a href="../../index.html" id="subtitle">日本マイクロソフトの Dynamics CRM &amp; Power Platform テクニカル サポート チームより、情報をお届けします！</a>
-        </h2>
-      
-    </div>
-  </div>
-</header>
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
 
-      <div class="outer">
-        <section id="main"><h2 class="widget-title" style="margin: 50px 0 -30px 20px; text-transform: none; letter-spacing: 0.05em; font-size: 1.2em; color: #505050;">タグ: 委任</h2>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
 
-  
-  
-    
-    
-      
-      
-      <section class="archives-wrap">
-        <div class="archive-year-wrap">
-          <a href="../../archives/2021" class="archive-year">2021</a>
-        </div>
-        <div class="archives">
-    
-    <article class="archive-article archive-type-post">
-  <div class="archive-article-inner">
-    <header class="archive-article-header">
-      <span class="archive-article-date">
-  <time datetime="2021-04-19T15:00:00.000Z" itemprop="datePublished">2021 / 4 / 20</time>
-</span>
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container narrow page-main" data-pagefind-ignore><header class="subpage-header"><nav class="back-link" aria-label="戻る"><a href="/blog/tags/">← タグ一覧</a></nav><h1>#委任</h1><p>1 件の記事</p></header><div class="feed-list"><article class="post-item"><div class="post-meta"><time class="post-date" datetime="2021-04-20T00:00:00.000Z">2021-04-20</time><div class="post-cats"><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div></div><h2 class="post-title"><a href="/blog/canvasapp/Canvas-app-delegation/">キャンバス アプリの委任について</a></h2><p class="post-excerpt">こんにちは、Power Platform サポートの清水です。 今回は、Power Apps のキャンバス アプリを使用する際に引っ掛かりがちな「委任」の制限について、かみ砕いてご説明いたします。 公開情報はこちら。</p></article></div></main><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
 
-      
-  
-    <h1 itemprop="name">
-      <a class="archive-article-title" href="../../canvasapp/Canvas-app-delegation/">キャンバス アプリの委任について</a>
-    </h1>
-  
+    const indexPath = backdrop.dataset.indexPath;
 
-    </header>
-  </div>
-</article>
-  
-  
-    </div></section>
-  
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">カテゴリ</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataflow/">Dataflow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataverse/">Dataverse</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dynamics-365/">Dynamics 365</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/">Power Apps</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Canvas-app/">Canvas app</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Model-driven-app/">Model-driven app</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/">Power Automate</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Cloud-flow/">Cloud flow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Desktop-flow/">Desktop flow</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Pages/">Power Pages</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Platform-Admin-Center/">Power Platform Admin Center</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/">サポートサービスのご利用について</a></li></ul>
-    </div>
-  </div>
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">タグ</h3>
-    <div class="widget">
-      <!-- <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../AI-Builder/" rel="tag">AI Builder</a></li><li class="tag-list-item"><a class="tag-list-link" href="../ALM/" rel="tag">ALM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Administration/" rel="tag">Administration</a></li><li class="tag-list-item"><a class="tag-list-link" href="../App-Access-Checker/" rel="tag">App Access Checker</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Audit-Log/" rel="tag">Audit Log</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Canvas-app/" rel="tag">Canvas app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Capacity/" rel="tag">Capacity</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Cloud-flow/" rel="tag">Cloud flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Connector/" rel="tag">Connector</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Connector-and-Connection/" rel="tag">Connector and Connection</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Copilot/" rel="tag">Copilot</a></li><li class="tag-list-item"><a class="tag-list-link" href="../DLP-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" rel="tag">DLP ポリシー</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dataflow/" rel="tag">Dataflow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dataverse/" rel="tag">Dataverse</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dataverse-for-Teams/" rel="tag">Dataverse for Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dataverse-%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">Dataverse ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Desktop-flow/" rel="tag">Desktop flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dynamics/" rel="tag">Dynamics</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Dynamics-365/" rel="tag">Dynamics 365</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Environment/" rel="tag">Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Exchange/" rel="tag">Exchange</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Export/" rel="tag">Export</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Governance/" rel="tag">Governance</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Graph-API/" rel="tag">Graph API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../How-to/" rel="tag">How to</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Ideas/" rel="tag">Ideas</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Import/" rel="tag">Import</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Information/" rel="tag">Information</a></li><li class="tag-list-item"><a class="tag-list-link" href="../License/" rel="tag">License</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Microsoft-Copilot-Studio/" rel="tag">Microsoft Copilot Studio</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Microsoft-Teams-%E9%80%A3%E6%90%BA/" rel="tag">Microsoft Teams 連携</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Mobile/" rel="tag">Mobile</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Model-driven-Apps/" rel="tag">Model-driven Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Model-driven-app/" rel="tag">Model-driven app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Office-365-Management-API/" rel="tag">Office 365 Management API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Paging/" rel="tag">Paging</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Apps/" rel="tag">Power Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Automate/" rel="tag">Power Automate</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Automate-for-desktop/" rel="tag">Power Automate for desktop</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-BI/" rel="tag">Power BI</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Pages/" rel="tag">Power Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Platform/" rel="tag">Power Platform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/" rel="tag">Power Platform 管理センター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Virtual-Agents/" rel="tag">Power Virtual Agents</a></li><li class="tag-list-item"><a class="tag-list-link" href="../PowerShell/" rel="tag">PowerShell</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Settings/" rel="tag">Settings</a></li><li class="tag-list-item"><a class="tag-list-link" href="../SharePoint/" rel="tag">SharePoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../TDS-endpoint/" rel="tag">TDS endpoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Team-Members/" rel="tag">Team Members</a></li><li class="tag-list-item"><a class="tag-list-link" href="../Troubleshooting/" rel="tag">Troubleshooting</a></li><li class="tag-list-item"><a class="tag-list-link" href="../VNetGateway/" rel="tag">VNetGateway</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/" rel="tag">お問い合わせ全般</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/" rel="tag">オンプレミス データ ゲートウェイ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">キャンバスアプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88/" rel="tag">サポート</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティ ロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/" rel="tag">テナント移行</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/" rel="tag">トラブルシューティング</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" rel="tag">パイプライン</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/" rel="tag">マネージド環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/" rel="tag">モニター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%AE%A1%E7%90%86/" rel="tag">ユーザー管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/" rel="tag">ライセンス</a></li><li class="tag-list-item"><a class="tag-list-link" href="" rel="tag">委任</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E5%BD%B9%E5%89%B2/" rel="tag">役割</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/" rel="tag">情報採取</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E6%A4%9C%E7%B4%A2/" rel="tag">検索</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E7%92%B0%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">環境管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/" rel="tag">開発者環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../%E9%9D%9E%E6%8E%A8%E5%A5%A8/" rel="tag">非推奨</a></li></ul>  -->
-      <ul class="tag-list"><li class="tag-list-item"><a class="tag-list-link" href="../Power-Apps/">Power Apps</a><span class="tag-list-count">21</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">お問い合わせ全般</a><span class="tag-list-count">14</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../PowerShell/">PowerShell</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Automate/">Power Automate</a><span class="tag-list-count">41</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Platform/">Power Platform</a><span class="tag-list-count">38</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Governance/">Governance</a><span class="tag-list-count">16</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../How-to/">How to</a><span class="tag-list-count">28</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../License/">License</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Microsoft-Teams-%E9%80%A3%E6%90%BA/">Microsoft Teams 連携</a><span class="tag-list-count">2</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Model-driven-app/">Model-driven app</a><span class="tag-list-count">6</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Dynamics/">Dynamics</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Dataverse/">Dataverse</a><span class="tag-list-count">23</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Dynamics-365/">Dynamics 365</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Information/">Information</a><span class="tag-list-count">3</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Network/">Network</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Connector-and-Connection/">Connector and Connection</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Automate-for-desktop/">Power Automate for desktop</a><span class="tag-list-count">9</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../Power-Pages/">Power Pages</a><span class="tag-list-count">4</span><ul></ul></li></ul>
-    </div>
-  </div>
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
 
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最近の投稿</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="../../dataverse/user-deletion/">Dataverse 環境からユーザーを削除する方法</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/capacity-basics-and-faq/">Dataverse のストレージ容量について</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/environment-inactive-auto-deletion/">非アクティブな Power Platform 環境の自動削除について</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-          <li>
-            <a href="../../powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
 
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      <a href="https://privacy.microsoft.com/ja-jp/privacystatement" target="_blank" rel=”noopener”>Privacy & Cookies</a> |  
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/copyright" target="_blank" rel=”noopener”>Terms of use</a> |
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/trademarks" target="_blank" rel=”noopener”>Trademarks</a> |
-      &copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team<br>
-      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="../../index.html" class="mobile-nav-link">Home</a>
-  
-    <a href="../../archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
 
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
 
-<script src="../../js/script.js"></script>
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
 
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
 
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
 
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
 
-  </div>
-</body>
-</html>
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

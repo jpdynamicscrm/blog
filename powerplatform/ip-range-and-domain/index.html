@@ -1,236 +1,152 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>キャンバスアプリ / Power Automate 利用時の通信要件 | Japan Dynamics CRM &amp; Power Platform Support Blog</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="こんにちは、Power Platform サポートチームの網野、大友です。今回は キャンバスアプリ &#x2F; Power Automate  利用時の通信要件についてご案内します。Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となりますのでご留意ください。  [!IMPORTANT]通信に利用するドメイ">
-<meta property="og:type" content="article">
-<meta property="og:title" content="キャンバスアプリ &#x2F; Power Automate 利用時の通信要件">
-<meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/index.html">
-<meta property="og:site_name" content="Japan Dynamics CRM &amp; Power Platform Support Blog">
-<meta property="og:description" content="こんにちは、Power Platform サポートチームの網野、大友です。今回は キャンバスアプリ &#x2F; Power Automate  利用時の通信要件についてご案内します。Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となりますのでご留意ください。  [!IMPORTANT]通信に利用するドメイ">
-<meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/network.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/powerapps-domain.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/connector-outbound.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/builtin-action.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/builtin-outbound.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/builtin-inbound.png">
-<meta property="og:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/region.png">
-<meta property="article:published_time" content="2024-11-10T00:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T10:54:51.811Z">
-<meta property="article:author" content="Japan Dynamics CRM &amp; Power Platform Support Team">
-<meta property="article:tag" content="Canvas app">
-<meta property="article:tag" content="Governance">
-<meta property="article:tag" content="Network">
-<meta property="article:tag" content="Power Apps">
-<meta property="article:tag" content="Power Automate">
-<meta property="article:tag" content="Power Platform">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/network.png">
-  
-    <link rel="alternate" href="../../atom.xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" type="application/atom+xml">
-  
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>キャンバスアプリ / Power Automate 利用時の通信要件 | Japan Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの網野、大友です。 今回は キャンバスアプリ / Power Automate 利用時の通信要件についてご案内します。 Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となり…"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="キャンバスアプリ / Power Automate 利用時の通信要件"><meta property="og:description" content="こんにちは、Power Platform サポートチームの網野、大友です。 今回は キャンバスアプリ / Power Automate 利用時の通信要件についてご案内します。 Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となり…"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2024-11-10T09:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="キャンバスアプリ / Power Automate 利用時の通信要件"><meta name="twitter:description" content="こんにちは、Power Platform サポートチームの網野、大友です。 今回は キャンバスアプリ / Power Automate 利用時の通信要件についてご案内します。 Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となり…"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.CVI8rYaN.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">21</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">24</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
 
-  <link rel="icon" href="../../favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
-  <link rel="manifest" href="../../site.webmanifest">
-  <link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
-  <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="theme-color" content="#ffffff">
-  
-    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
-  
-  
-<link rel="stylesheet" href="../../css/style.css">
-
-  <script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-<meta name="generator" content="Hexo 8.1.1"></head>
-
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="site-header-logo"></div>
-  <div id="site-header-blog-wrapper"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        <div id="ms-logo"></div>
-        
-          <a class="main-nav-link" href="/blog/">Home</a>
-        
-          <a class="main-nav-link" href="/blog/archives">Archives</a>
-        
-        <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
-      </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
-        
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//www.bing.com/search" method="get" accept-charset="UTF-8" name="bing-search" onsubmit="var f=this;if(f['q'].value){var searchUrl =  'https://www.bing.com/search?q=' +  encodeURIComponent(f['q'].value + ' site:' + f['sitesearch'].value) ;window.open(searchUrl, 'blank') };return false;" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="検索"><button type="submit" id="nav-search-btn" class="search-form-submit"></button><input type="hidden" name="sitesearch" value="https://jpdynamicscrm.github.io/blog"></form>
-      </div>
-    </div>
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="../../index.html" id="logo">Japan Dynamics CRM &amp; Power Platform Support Blog</a>
-      </h1>
-      
-        <h2 id="subtitle-wrap">
-          <a href="../../index.html" id="subtitle">日本マイクロソフトの Dynamics CRM &amp; Power Platform テクニカル サポート チームより、情報をお届けします！</a>
-        </h2>
-      
-    </div>
-  </div>
-</header>
-
-      <div class="outer">
-        <section id="main"><article id="post-powerplatform/ip-range-and-domain" class="article article-type-post" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-    
-    
-      <header class="article-header-single">
-        
-  
-    <h1 class="article-title" itemprop="name">
-      キャンバスアプリ / Power Automate 利用時の通信要件
-    </h1>
-  
-
-      </header>
-      <div class="article-share">
-        Published: 
-        <span class="article-date-single">
-  <time datetime="2024-11-10T00:00:00.000Z" itemprop="datePublished">2024-11-10</time>
-</span>
-
-        
-          / Last update: <a id="update-time" class="article-date-single"></a>
-/ Contributors: <ul style="display: inline-block; list-style:none" id="contributors" class="github-contributors"> </ul>
-
-<script type="text/javascript">
-  const sourceUrl = "https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/ip-range-and-domain.md";
-  const urlParts = sourceUrl.split("/");
-  const user = urlParts[3];
-  const repo = urlParts[4];
-  const filePath = urlParts.slice(7).join("/");
-  const apiUrl = `https://api.github.com/repos/${user}/${repo}/commits?path=${filePath}`;
-  function formatDate(date) {
-    let year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    if (month < 10) {
-      month = '0' + month;
-    }
-    if (day < 10) {
-      day = '0' + day;
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
     }
 
-    return year + '-' + month + '-' + day;
-  }
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
 
-  $.getJSON(apiUrl, function (data) {
-    const commit = data[0];
-    const updateDate = new Date(commit.commit.author.date);
-    const localDate = formatDate(updateDate);
-    const contributors = new Map();
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
 
-    data.reverse().forEach(function (commit) {
-      if (commit.author == null) {
-        return;
-      } else {
-        const name = commit.author.login;
-        const url = commit.author.html_url;
-        const avatar = commit.author.avatar_url;
-        contributors.set(name, { name, url, avatar });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
       }
     });
-
-    $("#update-time").text(localDate);
-    $("#update-time").href = commit.html_url;
-    Array.from(contributors, ([_, value]) => value).reverse().forEach(function (contributor) {
-      $("#contributors").append(`<li class="contributor-avatar"><a href="https://github.com/${contributor.name}" title="${contributor.name}"><img src="${contributor.avatar}" alt="${contributor.name}"/></a></li>`);
-    });
-  });
-</script>
-        
-        
-  <div class="article-category">
-    <a class="article-category-link" href="../../categories/Power-Apps/">Power Apps</a>►<a class="article-category-link" href="../../categories/Power-Apps/Canvas-app/">Canvas app</a>►<a class="article-category-link" href="../../categories/Power-Automate/">Power Automate</a>►<a class="article-category-link" href="../../categories/Power-Automate/Cloud-flow/">Cloud flow</a>►<a class="article-category-link" href="../../categories/Power-Automate/Desktop-flow/">Desktop flow</a>
-  </div>
-
-        
-        <a href="https://github.com/jpdynamicscrm/blog/issues/new?title=&body=%3C%21--+%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%3C%21--+%E3%81%93%E3%81%AE+Issue+%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB+%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%0A%0A%0A---%0A%0A-+%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A+%5B%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA+%2F+Power+Automate+%E5%88%A9%E7%94%A8%E6%99%82%E3%81%AE%E9%80%9A%E4%BF%A1%E8%A6%81%E4%BB%B6%5D%28https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Fip-range-and-domain%2F%29%0A-+%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A+%5Barticles%2Fpowerplatform%2Fip-range-and-domain.md%5D%28https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Fip-range-and-domain.md%29%0A" class="article-github-issue-link" target="_blank" rel="noopener noreferrer">feedback</a>
-        
-        <a data-url="https://jpdynamicscrm.github.io/blog/powerplatform/ip-range-and-domain/" data-id="cuid2uiilt0J07E8yX24VbhXH" class="article-share-link">共有</a>
-      </div>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        
-        <div class="toc-wrapper">
-          <h2 id="toc-header" class="toc-header">この記事の内容</h2>
-          <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%9A%E4%BF%A1%E8%A6%81%E4%BB%B6%E3%81%A8%E3%81%AF"><span class="toc-text">通信要件とは</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%81%A8%E3%81%AE%E9%80%9A%E4%BF%A1"><span class="toc-text">クライアントとの通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA"><span class="toc-text">キャンバスアプリ</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Power-Automate"><span class="toc-text">Power Automate</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4"><span class="toc-text">オンプレミス データ ゲートウェイ</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8E%A5%E7%B6%9A%E5%85%88%E3%81%A8%E3%81%AE%E9%80%9A%E4%BF%A1"><span class="toc-text">接続先との通信</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF"><span class="toc-text">コネクタ</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B5%84%E8%BE%BC%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC"><span class="toc-text">組込アクション・トリガー</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%81%BE%E3%81%A8%E3%82%81"><span class="toc-text">まとめ</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F"><span class="toc-text">よくある質問</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%81%A9%E3%81%AE%E5%9C%B0%E5%9F%9F%E3%82%92%E9%81%B8%E3%81%B9%E3%81%B0%E3%81%84%E3%81%84%E3%81%A7%E3%81%99%E3%81%8B"><span class="toc-text">どの地域を選べばいいですか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Microsoft-365-%E3%82%84-Azure-%E3%81%A8%E3%81%AF%E5%88%A5%E3%81%AB-IP-%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%82%84%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%99%E3%82%8B%E5%BF%85%E8%A6%81%E3%81%8C%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B"><span class="toc-text">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A4%BE%E5%86%85%E3%81%AE%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%81%AE%E6%8E%A5%E7%B6%9A%E5%85%88%E3%81%AE%E9%80%9A%E4%BF%A1%E3%82%92%E8%A8%B1%E5%8F%AF%E3%81%99%E3%82%8B%E5%BF%85%E8%A6%81%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B"><span class="toc-text">社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%81%8C%E9%99%90%E3%82%89%E3%82%8C%E3%81%A6%E3%81%84%E3%82%8B%E3%81%9F%E3%82%81%E3%80%81%E7%89%B9%E5%AE%9A%E3%81%AE%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%81%8C%E5%88%A9%E7%94%A8%E3%81%99%E3%82%8B%E9%80%9A%E4%BF%A1%E3%81%A0%E3%81%91%E8%A8%B1%E5%8F%AF%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%AF%E3%81%A7%E3%81%8D%E3%81%BE%E3%81%99%E3%81%8B"><span class="toc-text">利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IP-%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%82%84%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%81%AE%E5%A4%89%E6%9B%B4%E3%81%AF%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E7%AD%89%E3%81%A7%E9%80%9A%E7%9F%A5%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%81%8B"><span class="toc-text">IP アドレスやドメインの変更はメッセージセンター等で通知されますか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%81%A9%E3%82%8C%E3%81%8F%E3%82%89%E3%81%84%E3%81%AE%E9%A0%BB%E5%BA%A6%E3%81%A7%E7%A2%BA%E8%AA%8D%E3%81%97%E3%81%9F%E3%81%BB%E3%81%86%E3%81%8C%E3%81%84%E3%81%84%E3%81%A7%E3%81%99%E3%81%8B"><span class="toc-text">どれくらいの頻度で確認したほうがいいですか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#IP-%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%82%84%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%92%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88%E3%83%AA%E3%82%B9%E3%83%88%E3%81%AB%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%AA%E3%81%84%E7%8A%B6%E6%85%8B%E3%81%A7%E4%BD%BF%E3%81%86%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8C%E3%80%81%E8%BF%BD%E5%8A%A0%E3%81%97%E3%81%AA%E3%81%8F%E3%81%A6%E3%82%82%E3%81%84%E3%81%84%E3%81%A7%E3%81%99%E3%81%8B"><span class="toc-text">IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E3%83%89%E3%83%A1%E3%82%A4%E3%83%B3%E6%8C%87%E5%AE%9A%E6%99%82%E3%81%AB-%E3%82%92%E6%8C%87%E5%AE%9A%E3%81%97%E3%81%AA%E3%81%84%E6%96%B9%E6%B3%95%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B"><span class="toc-text">ドメイン指定時に * を指定しない方法はありますか</span></a></li></ol></li></ol>
-        </div>
-          
-        <p>こんにちは、Power Platform サポートチームの網野、大友です。<br>今回は キャンバスアプリ &#x2F; Power Automate  利用時の通信要件についてご案内します。<br>Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となりますのでご留意ください。</p>
-<div class="alert is-important"><p class="alert-title">重要</p><p>通信に利用するドメインや IP アドレスは定期的に変更されるため</p><p>必ず <a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements">最新の公開情報</a> を参照し設定を行ってください。</p><p>公開情報は翻訳までに一定の時間がかかりますので、本ブログでは英語の公開情報へリンクを貼っています。</p></div>
-<span id="more"></span>
-
-<h2 id="通信要件とは"><a href="#通信要件とは" class="headerlink" title="通信要件とは"></a>通信要件とは</h2><p>キャンバスアプリ &#x2F; Power Automate  はクラウド上に展開されたサービスであり、クラウドサービスへアクセスする、またはクラウドサービスからアクセスされる際に、特定のドメインや IP アドレスへ片方向または双方向の通信が発生します。<br>Power Platform では通信に必要な要件を定義し、通信要件として Power Platform の公開情報に記載しています。</p>
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div><h1 class="article-title" data-pagefind-meta="title">キャンバスアプリ / Power Automate 利用時の通信要件</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time></span></div><meta data-pagefind-meta="date:2024-11-10"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow, Power Apps / Canvas app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Network/">#Network</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#通信要件とは">通信要件とは</a></li><li class="depth-2"><a href="#クライアントとの通信">クライアントとの通信</a></li><li class="depth-3"><a href="#キャンバスアプリ">キャンバスアプリ</a></li><li class="depth-3"><a href="#power-automate">Power Automate</a></li><li class="depth-3"><a href="#オンプレミス-データ-ゲートウェイ">オンプレミス データ ゲートウェイ</a></li><li class="depth-2"><a href="#接続先との通信">接続先との通信</a></li><li class="depth-3"><a href="#コネクタ">コネクタ</a></li><li class="depth-3"><a href="#組込アクショントリガー">組込アクション・トリガー</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li><li class="depth-3"><a href="#どの地域を選べばいいですか">どの地域を選べばいいですか</a></li><li class="depth-3"><a href="#microsoft-365-や-azure-とは別に-ip-アドレスやドメインを指定する必要がありますか">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</a></li><li class="depth-3"><a href="#社内のネットワークとコネクタの接続先の通信を許可する必要はありますか">社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</a></li><li class="depth-3"><a href="#利用するコネクタが限られているため特定のコネクタが利用する通信だけ許可することはできますか">利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</a></li><li class="depth-3"><a href="#ip-アドレスやドメインの変更はメッセージセンター等で通知されますか">IP アドレスやドメインの変更はメッセージセンター等で通知されますか</a></li><li class="depth-3"><a href="#どれくらいの頻度で確認したほうがいいですか">どれくらいの頻度で確認したほうがいいですか</a></li><li class="depth-3"><a href="#ip-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが追加しなくてもいいですか">IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</a></li><li class="depth-3"><a href="#ドメイン指定時に--を指定しない方法はありますか">ドメイン指定時に * を指定しない方法はありますか</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野、大友です。
+今回は キャンバスアプリ / Power Automate  利用時の通信要件についてご案内します。
+Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となりますのでご留意ください。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>
+通信に利用するドメインや IP アドレスは定期的に変更されるため
+必ず <a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements">最新の公開情報</a> を参照し設定を行ってください。
+公開情報は翻訳までに一定の時間がかかりますので、本ブログでは英語の公開情報へリンクを貼っています。</p>
+</div>
+<!-- more -->
+<h2 id="通信要件とは">通信要件とは</h2>
+<p>キャンバスアプリ / Power Automate  はクラウド上に展開されたサービスであり、クラウドサービスへアクセスする、またはクラウドサービスからアクセスされる際に、特定のドメインや IP アドレスへ片方向または双方向の通信が発生します。
+Power Platform では通信に必要な要件を定義し、通信要件として Power Platform の公開情報に記載しています。</p>
 <p>プロキシサーバー等を用いてネットワークに制限をかけている場合、製品利用に必要な通信がブロックされると問題が生じる恐れがあるため、必要な通信許可の設定を行ってください。</p>
-<p>通信の種類には 2 種類があります。<br><b>①クライアントとの通信</b><br>クライアント端末とマイクロソフトクラウドサーバーとの通信です。<br>クライアント端末から Power Automate ポータルにアクセスするときや、キャンバスアプリを実行するときなどに利用されます。</p>
-<p><b>②接続先との通信</b><br>マイクロソフトクラウドサーバーとコネクタ接続先との通信です。<br>フローやアプリにてコネクタを通じてデータに接続するときに利用されます。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/network.png"></p>
-<p>① クライアントとの通信に必要な要件は  <a href="#anchor-canvasapp">キャンバスアプリ</a>、<a href="#anchor-powerautomate">Power Automate</a> および <a href="#anchor-onpremisedatagateway">オンプレミスデータゲートウェイ</a> を参照してください。<br>② 接続先との通信に必要な要件は <a href="#anchor-connector">コネクタ</a> を参照してください。</p>
-<h2 id="クライアントとの通信"><a href="#クライアントとの通信" class="headerlink" title="クライアントとの通信"></a>クライアントとの通信</h2><p><a id='anchor-canvasapp'></a></p>
-<h3 id="キャンバスアプリ"><a href="#キャンバスアプリ" class="headerlink" title="キャンバスアプリ"></a>キャンバスアプリ</h3><ol>
-<li><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">必要なサービス</a>に記載されているすべてのドメインを許可してください。<br><br>  <img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png"></li>
-</ol>
-<p><a id='anchor-powerautomate'></a></p>
-<h3 id="Power-Automate"><a href="#Power-Automate" class="headerlink" title="Power Automate"></a>Power Automate</h3><ol>
-<li><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">IP アドレスの構成</a> に記載されているドメインを許可してください。<br>モバイルアプリやデスクトップフローなど利用するサービスに応じて設定してください。<br><img src="/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png"></li>
-</ol>
-<p><a id='anchor-onpremisedatagateway'></a></p>
-<h3 id="オンプレミス-データ-ゲートウェイ"><a href="#オンプレミス-データ-ゲートウェイ" class="headerlink" title="オンプレミス データ ゲートウェイ"></a>オンプレミス データ ゲートウェイ</h3><ol>
-<li><p><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ゲートウェイが機能するために必要なポート</a>に記載されているすべてのドメインを許可してください。<br><img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png"></p>
-<div class="alert is-info"><p class="alert-title">Note</p><p>ドメインに加え、ポートも指定されています。</p><p>オンプレミス データ ゲートウェイではお客様からマイクロソフト向きのリクエストにより通信を確立します。</p><p>そのため、お客様のコンピューターをインターネット上に公開していただく必要はございません。</p></div>
-<p>端末にインストール済のオンプレミス データ ゲートウェイアプリにて組織アカウントでのサインインに成功している場合には、診断メニューからネットワーク ポートのテストを実施頂く事で、問題なく通信が成功するか確認頂く事も可能です。<br><img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png"><br><img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png"></p>
-</li>
-</ol>
-<h2 id="接続先との通信"><a href="#接続先との通信" class="headerlink" title="接続先との通信"></a>接続先との通信</h2><p><a id='anchor-connector'></a></p>
-<h3 id="コネクタ"><a href="#コネクタ" class="headerlink" title="コネクタ"></a>コネクタ</h3><ol>
-<li><p><a href="https://learn.microsoft.com/en-us/connectors/common/outbound-ip-addresses#power-platform">コネクターの送信 IP アドレス</a> の Power Platform セクションに記載されているサービスタグおよびすべての IP アドレスを許可してください。<br>各サービスタグには IP アドレスがグルーピングされているので、サービスタグを指定できない場合は、サービスタグに紐づく IP アドレスを許可してください。<br>サービスタグに紐づく IP アドレスは、<a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#use-the-service-tag-discovery-api">PowerShell</a> または <a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#discover-service-tags-by-using-downloadable-json-files">ダウンロードしたJSON ファイル</a> から確認できます。</p>
-<p>多くのコネクタはこちらの IP アドレスから通信を行います。<br><img src="/blog/powerplatform/ip-range-and-domain/connector-outbound.png"></p>
-</li>
-</ol>
-<p><a id='anchor-builtin'></a></p>
-<h3 id="組込アクション・トリガー"><a href="#組込アクション・トリガー" class="headerlink" title="組込アクション・トリガー"></a>組込アクション・トリガー</h3><p>組込アクションやトリガーは Power Automate サービスから直接通信を行うため、前述のコネクタとは異なる許可を構成頂く必要がございます。<br>要求を送信するアクションと要求を受信して動作するトリガーで異なるネットワーク設定が必要です。<br><img src="/blog/powerplatform/ip-range-and-domain/builtin-action.png"></p>
+<p>通信の種類には 2 種類があります。
+<b>①クライアントとの通信</b>
+クライアント端末とマイクロソフトクラウドサーバーとの通信です。
+クライアント端末から Power Automate ポータルにアクセスするときや、キャンバスアプリを実行するときなどに利用されます。</p>
+<p><b>②接続先との通信</b>
+マイクロソフトクラウドサーバーとコネクタ接続先との通信です。
+フローやアプリにてコネクタを通じてデータに接続するときに利用されます。</p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/network.png" alt="" loading="lazy"></p>
+<p>① クライアントとの通信に必要な要件は  <a href="#anchor-canvasapp">キャンバスアプリ</a>、<a href="#anchor-powerautomate">Power Automate</a> および <a href="#anchor-onpremisedatagateway">オンプレミスデータゲートウェイ</a> を参照してください。
+② 接続先との通信に必要な要件は <a href="#anchor-connector">コネクタ</a> を参照してください。</p>
+<h2 id="クライアントとの通信">クライアントとの通信</h2>
+<p><a id="anchor-canvasapp"></a></p>
+<h3 id="キャンバスアプリ">キャンバスアプリ</h3>
 <ol>
-<li><p>HTTP、’HTTP + Swagger’ 等、対向サービスへ要求を送信する組込アクション<br><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">Power Automate の IP アドレスの構成</a> の <strong>サービスへの ‘HTTP’ および ‘HTTP + Swagger’ 呼び出しを許可リストに載せる</strong> セクションに記載されているサービスタグを許可してください。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-outbound.png"></p>
-</li>
-<li><p>HTTP 要求受信時トリガー等、対向サービスからの要求を受信する組込トリガー<br>サービスタグのご用意はありません。<br><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-users-on-your-network-to-use-when-an-http-request-is-received-trigger">Power Automate の IP アドレスの構成</a> の <strong>ネットワーク上のユーザーが “HTTP 要求が受け取った時” トリガーを使用するのを許可する</strong> セクションに記載されているドメインを許可してください。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-inbound.png"></p>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">必要なサービス</a>に記載されているすべてのドメインを許可してください。<br>
+<img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png" alt="" loading="lazy"></li>
+</ol>
+<p><a id="anchor-powerautomate"></a></p>
+<h3 id="power-automate">Power Automate</h3>
+<ol>
+<li><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">IP アドレスの構成</a> に記載されているドメインを許可してください。
+モバイルアプリやデスクトップフローなど利用するサービスに応じて設定してください。
+<img src="/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png" alt="" loading="lazy"></li>
+</ol>
+<p><a id="anchor-onpremisedatagateway"></a></p>
+<h3 id="オンプレミス-データ-ゲートウェイ">オンプレミス データ ゲートウェイ</h3>
+<ol>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ゲートウェイが機能するために必要なポート</a>に記載されているすべてのドメインを許可してください。
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png" alt="" loading="lazy"></p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+ドメインに加え、ポートも指定されています。
+オンプレミス データ ゲートウェイではお客様からマイクロソフト向きのリクエストにより通信を確立します。
+そのため、お客様のコンピューターをインターネット上に公開していただく必要はございません。</p>
+</div>
+<p>端末にインストール済のオンプレミス データ ゲートウェイアプリにて組織アカウントでのサインインに成功している場合には、診断メニューからネットワーク ポートのテストを実施頂く事で、問題なく通信が成功するか確認頂く事も可能です。
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png" alt="" loading="lazy">
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png" alt="" loading="lazy"></p>
 </li>
 </ol>
-<div class="alert is-info"><p class="alert-title">Note</p><p>許可する IP アドレスまたはサービスタグ、ドメインは、ご利用の Power Platform 環境の地域に対応するものをご選択頂く事が可能です。</p></div>
-<p><a id='anchor-summary'></a></p>
-<h2 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h2><table>
+<h2 id="接続先との通信">接続先との通信</h2>
+<p><a id="anchor-connector"></a></p>
+<h3 id="コネクタ">コネクタ</h3>
+<ol>
+<li>
+<p><a href="https://learn.microsoft.com/en-us/connectors/common/outbound-ip-addresses#power-platform">コネクターの送信 IP アドレス</a> の Power Platform セクションに記載されているサービスタグおよびすべての IP アドレスを許可してください。
+各サービスタグには IP アドレスがグルーピングされているので、サービスタグを指定できない場合は、サービスタグに紐づく IP アドレスを許可してください。
+サービスタグに紐づく IP アドレスは、<a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#use-the-service-tag-discovery-api">PowerShell</a> または <a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#discover-service-tags-by-using-downloadable-json-files">ダウンロードしたJSON ファイル</a> から確認できます。</p>
+<p>多くのコネクタはこちらの IP アドレスから通信を行います。
+<img src="/blog/powerplatform/ip-range-and-domain/connector-outbound.png" alt="" loading="lazy"></p>
+</li>
+</ol>
+<p><a id="anchor-builtin"></a></p>
+<h3 id="組込アクショントリガー">組込アクション・トリガー</h3>
+<p>組込アクションやトリガーは Power Automate サービスから直接通信を行うため、前述のコネクタとは異なる許可を構成頂く必要がございます。
+要求を送信するアクションと要求を受信して動作するトリガーで異なるネットワーク設定が必要です。
+<img src="/blog/powerplatform/ip-range-and-domain/builtin-action.png" alt="" loading="lazy"></p>
+<ol>
+<li>
+<p>HTTP、‘HTTP + Swagger’ 等、対向サービスへ要求を送信する組込アクション
+<a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">Power Automate の IP アドレスの構成</a> の <strong>サービスへの ‘HTTP’ および ‘HTTP + Swagger’ 呼び出しを許可リストに載せる</strong> セクションに記載されているサービスタグを許可してください。</p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-outbound.png" alt="" loading="lazy"></p>
+</li>
+<li>
+<p>HTTP 要求受信時トリガー等、対向サービスからの要求を受信する組込トリガー
+サービスタグのご用意はありません。
+<a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-users-on-your-network-to-use-when-an-http-request-is-received-trigger">Power Automate の IP アドレスの構成</a> の <strong>ネットワーク上のユーザーが “HTTP 要求が受け取った時” トリガーを使用するのを許可する</strong> セクションに記載されているドメインを許可してください。</p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-inbound.png" alt="" loading="lazy"></p>
+</li>
+</ol>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>
+許可する IP アドレスまたはサービスタグ、ドメインは、ご利用の Power Platform 環境の地域に対応するものをご選択頂く事が可能です。</p>
+</div>
+<p><a id="anchor-summary"></a></p>
+<h2 id="まとめ">まとめ</h2>
+<div class="table-wrapper"><table>
 <thead>
 <tr>
 <th align="left">サービス</th>
@@ -240,38 +156,39 @@
 <th align="left">マイクロソフト視点</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td align="left">キャンバスアプリ</td>
 <td align="left"><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">ドメイン</a></td>
 <td align="left">-</td>
 <td align="left">クライアント ⇔ マイクロソフト</td>
-<td align="left">送信&#x2F;受信</td>
+<td align="left">送信/受信</td>
 </tr>
 <tr>
 <td align="left">Power Automate</td>
 <td align="left"><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">ドメイン</a></td>
 <td align="left">-</td>
 <td align="left">クライアント ⇔ マイクロソフト</td>
-<td align="left">送信&#x2F;受信</td>
+<td align="left">送信/受信</td>
 </tr>
 <tr>
 <td align="left">オンプレミス<br>データ ゲートウェイ</td>
-<td align="left"><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ドメイン&#x2F;ポート</a></td>
+<td align="left"><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ドメイン/ポート</a></td>
 <td align="left">-</td>
 <td align="left">クライアント ⇒ マイクロソフト</td>
 <td align="left">受信</td>
 </tr>
 <tr>
 <td align="left">Power Platform コネクタ</td>
-<td align="left"><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-connector-calls-to-your-services">IP アドレス&#x2F;サービス タグ</a></td>
+<td align="left"><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-connector-calls-to-your-services">IP アドレス/サービス タグ</a></td>
 <td align="left">AzureConnectors</td>
 <td align="left">接続先サービス ⇔ マイクロソフト</td>
-<td align="left">送信&#x2F;受信</td>
+<td align="left">送信/受信</td>
 </tr>
 <tr>
 <td align="left">組込アクション</td>
-<td align="left"><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">IP アドレス&#x2F;サービス タグ</a></td>
-<td align="left">LogicApps<br/>PowerPlatformPlex<br/>PowerPlatformInfra</td>
+<td align="left"><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">IP アドレス/サービス タグ</a></td>
+<td align="left">LogicApps<br>PowerPlatformPlex<br>PowerPlatformInfra</td>
 <td align="left">マイクロソフト ⇒ 接続先サービス</td>
 <td align="left">送信</td>
 </tr>
@@ -282,147 +199,421 @@
 <td align="left">接続先サービス ⇒ マイクロソフト</td>
 <td align="left">受信</td>
 </tr>
-</tbody></table>
-<h2 id="よくある質問"><a href="#よくある質問" class="headerlink" title="よくある質問"></a>よくある質問</h2><h3 id="どの地域を選べばいいですか"><a href="#どの地域を選べばいいですか" class="headerlink" title="どの地域を選べばいいですか"></a>どの地域を選べばいいですか</h3><p>フローやアプリを作成している Power Platform 環境の地域を選んでください。<br>  <img src="/blog/powerplatform/ip-range-and-domain/region.png"></p>
-<h3 id="Microsoft-365-や-Azure-とは別に-IP-アドレスやドメインを指定する必要がありますか"><a href="#Microsoft-365-や-Azure-とは別に-IP-アドレスやドメインを指定する必要がありますか" class="headerlink" title="Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか"></a>Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</h3><p>はい、別で指定する必要があります。<br>公開情報も分かれていますので、Power Platform を利用する場合は Power Platform の公開情報を元に設定を行ってください。</p>
-<h3 id="社内のネットワークとコネクタの接続先の通信を許可する必要はありますか"><a href="#社内のネットワークとコネクタの接続先の通信を許可する必要はありますか" class="headerlink" title="社内のネットワークとコネクタの接続先の通信を許可する必要はありますか"></a>社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</h3><p>コネクタを利用する場合は、マイクロソフトのクラウドサーバーを経由して通信するため、社内ネットワークとコネクタ接続先の通信を許可する必要はありません。</p>
-<h3 id="利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか"><a href="#利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか" class="headerlink" title="利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか"></a>利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</h3><p>恐れ入りますが、現時点では特定のコネクタの通信のみ許可する方法はございません。<br>利用すると記載のある IP アドレスすべてを許可してください。</p>
-<h3 id="IP-アドレスやドメインの変更はメッセージセンター等で通知されますか"><a href="#IP-アドレスやドメインの変更はメッセージセンター等で通知されますか" class="headerlink" title="IP アドレスやドメインの変更はメッセージセンター等で通知されますか"></a>IP アドレスやドメインの変更はメッセージセンター等で通知されますか</h3><p>影響範囲の大きい変更がある場合は通知されることもありますが、基本的には通知されませんのでお客様にて定期的な監視をお願いしています。<br>IP アドレスについてはサービスタグや<a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements#ip-addresses-required">パブリック IP アドレス</a> ファイルを提供していますので、こちらをご利用ください。ドメインについてはお手数ですが定期的に公開情報にて増減がないか確認をお願いいたします。今後、確認作業の簡易化について取り組んでいく予定です。</p>
-<h3 id="どれくらいの頻度で確認したほうがいいですか"><a href="#どれくらいの頻度で確認したほうがいいですか" class="headerlink" title="どれくらいの頻度で確認したほうがいいですか"></a>どれくらいの頻度で確認したほうがいいですか</h3><p>最低でも月に 1 度はご確認をお願いいたします。</p>
-<h3 id="IP-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか"><a href="#IP-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか" class="headerlink" title="IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか"></a>IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</h3><p>いいえ、ホワイトリストに追加し、接続できるようにしてください。<br>未利用の機能で使われているため新しく機能を使うときにエラーが出る可能性があります。<br>また、機能変更で新しい接続先を使うようになり、急にエラーとなる可能性があります。</p>
-<h3 id="ドメイン指定時に-を指定しない方法はありますか"><a href="#ドメイン指定時に-を指定しない方法はありますか" class="headerlink" title="ドメイン指定時に * を指定しない方法はありますか"></a>ドメイン指定時に * を指定しない方法はありますか</h3><p>いいえ、FQDNs は公開されていないため * を指定せずにドメインを許可する方法はありません。</p>
-<hr>
+</tbody>
+</table></div>
+<h2 id="よくある質問">よくある質問</h2>
+<h3 id="どの地域を選べばいいですか">どの地域を選べばいいですか</h3>
+<p>フローやアプリを作成している Power Platform 環境の地域を選んでください。
+<img src="/blog/powerplatform/ip-range-and-domain/region.png" alt="" loading="lazy"></p>
+<h3 id="microsoft-365-や-azure-とは別に-ip-アドレスやドメインを指定する必要がありますか">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</h3>
+<p>はい、別で指定する必要があります。
+公開情報も分かれていますので、Power Platform を利用する場合は Power Platform の公開情報を元に設定を行ってください。</p>
+<h3 id="社内のネットワークとコネクタの接続先の通信を許可する必要はありますか">社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</h3>
+<p>コネクタを利用する場合は、マイクロソフトのクラウドサーバーを経由して通信するため、社内ネットワークとコネクタ接続先の通信を許可する必要はありません。</p>
+<h3 id="利用するコネクタが限られているため特定のコネクタが利用する通信だけ許可することはできますか">利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</h3>
+<p>恐れ入りますが、現時点では特定のコネクタの通信のみ許可する方法はございません。
+利用すると記載のある IP アドレスすべてを許可してください。</p>
+<h3 id="ip-アドレスやドメインの変更はメッセージセンター等で通知されますか">IP アドレスやドメインの変更はメッセージセンター等で通知されますか</h3>
+<p>影響範囲の大きい変更がある場合は通知されることもありますが、基本的には通知されませんのでお客様にて定期的な監視をお願いしています。
+IP アドレスについてはサービスタグや<a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements#ip-addresses-required">パブリック IP アドレス</a> ファイルを提供していますので、こちらをご利用ください。ドメインについてはお手数ですが定期的に公開情報にて増減がないか確認をお願いいたします。今後、確認作業の簡易化について取り組んでいく予定です。</p>
+<h3 id="どれくらいの頻度で確認したほうがいいですか">どれくらいの頻度で確認したほうがいいですか</h3>
+<p>最低でも月に 1 度はご確認をお願いいたします。</p>
+<h3 id="ip-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが追加しなくてもいいですか">IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</h3>
+<p>いいえ、ホワイトリストに追加し、接続できるようにしてください。
+未利用の機能で使われているため新しく機能を使うときにエラーが出る可能性があります。
+また、機能変更で新しい接続先を使うようになり、急にエラーとなる可能性があります。</p>
+<h3 id="ドメイン指定時に--を指定しない方法はありますか">ドメイン指定時に * を指定しない方法はありますか</h3>
+<p>いいえ、FQDNs は公開されていないため * を指定せずにドメインを許可する方法はありません。</p>
+<hr></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/ip-range-and-domain.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%20%2F%20Power%20Automate%20%E5%88%A9%E7%94%A8%E6%99%82%E3%81%AE%E9%80%9A%E4%BF%A1%E8%A6%81%E4%BB%B6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%20%2F%20Power%20Automate%20%E5%88%A9%E7%94%A8%E6%99%82%E3%81%AE%E9%80%9A%E4%BF%A1%E8%A6%81%E4%BB%B6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Fip-range-and-domain%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Fip-range-and-domain.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Fip-range-and-domain.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/list-connectors-used-by-apps-and-flows/"><span class="related-meta"><time datetime="2024-12-27T11:30:00.000Z">2024-12-27</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバス アプリ・クラウド フローで使用しているコネクタの一覧取得</span></a></li><li><a class="related-item" href="/blog/powerplatform/pp-copilot-disable/"><span class="related-meta"><time datetime="2024-07-05T12:00:00.000Z">2024-07-05</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Platform における Copilot の無効化方法</span></a></li><li><a class="related-item" href="/blog/powerapps/Send_data_from_automate_to_apps/"><span class="related-meta"><time datetime="2022-08-31T12:00:00.000Z">2022-08-31</time><span>· Power Apps</span></span><span class="related-title">Power Automate からPower Apps へのデータ送信について</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#通信要件とは">通信要件とは</a></li><li class="depth-2"><a href="#クライアントとの通信">クライアントとの通信</a></li><li class="depth-3"><a href="#キャンバスアプリ">キャンバスアプリ</a></li><li class="depth-3"><a href="#power-automate">Power Automate</a></li><li class="depth-3"><a href="#オンプレミス-データ-ゲートウェイ">オンプレミス データ ゲートウェイ</a></li><li class="depth-2"><a href="#接続先との通信">接続先との通信</a></li><li class="depth-3"><a href="#コネクタ">コネクタ</a></li><li class="depth-3"><a href="#組込アクショントリガー">組込アクション・トリガー</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li><li class="depth-3"><a href="#どの地域を選べばいいですか">どの地域を選べばいいですか</a></li><li class="depth-3"><a href="#microsoft-365-や-azure-とは別に-ip-アドレスやドメインを指定する必要がありますか">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</a></li><li class="depth-3"><a href="#社内のネットワークとコネクタの接続先の通信を許可する必要はありますか">社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</a></li><li class="depth-3"><a href="#利用するコネクタが限られているため特定のコネクタが利用する通信だけ許可することはできますか">利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</a></li><li class="depth-3"><a href="#ip-アドレスやドメインの変更はメッセージセンター等で通知されますか">IP アドレスやドメインの変更はメッセージセンター等で通知されますか</a></li><li class="depth-3"><a href="#どれくらいの頻度で確認したほうがいいですか">どれくらいの頻度で確認したほうがいいですか</a></li><li class="depth-3"><a href="#ip-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが追加しなくてもいいですか">IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</a></li><li class="depth-3"><a href="#ドメイン指定時に--を指定しない方法はありますか">ドメイン指定時に * を指定しない方法はありますか</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
+      const linkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+      const checkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
-      
-      
-        <div class="article-disclaimer">
-        
-          <p>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</p>
-        
-        </div>
-      
-    </div>
-    <footer class="article-footer">
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Canvas-app/" rel="tag">Canvas app</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Governance/" rel="tag">Governance</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Network/" rel="tag">Network</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Power-Apps/" rel="tag">Power Apps</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Power-Automate/" rel="tag">Power Automate</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li></ul>
+      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${heading.id}`;
+        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
+        a.title = 'このセクションへのリンクをコピー';
+        a.innerHTML = linkSvg;
+        a.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+          navigator.clipboard?.writeText(shareUrl).then(() => {
+            a.innerHTML = checkSvg;
+            a.classList.add('copied');
+            setTimeout(() => {
+              a.innerHTML = linkSvg;
+              a.classList.remove('copied');
+            }, 1500);
+          }).catch(() => {});
+        });
+        heading.prepend(a);
+      });
 
-        
-        <a href="https://github.com/jpdynamicscrm/blog/edit/master/articles/powerplatform/ip-range-and-domain.md" class="article-github-edit-link" target="_blank" rel="noopener noreferrer">GitHub で編集</a>
-        
-    </footer>
-  </div>
-  
-    
-<nav id="article-nav">
-  
-    <a href="../Power-platform-Ideas/" id="article-nav-newer" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">次の記事</strong>
-      <div class="article-nav-title">
-        
-          Power Platform Ideasサイトのご紹介
-        
-      </div>
-    </a>
-  
-  
-    <a href="../../copilotstudio/helpful-information-for-copilotstudio-sr/" id="article-nav-older" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">前の記事</strong>
-      <div class="article-nav-title">Copilot Studio お問い合わせの際の情報取得手順</div>
-    </a>
-  
-</nav>
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
 
-  
-</article>
+      // Highlight active TOC heading while scrolling
+      const tocPanel = document.querySelector('.toc-panel');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
 
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">カテゴリ</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataflow/">Dataflow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataverse/">Dataverse</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dynamics-365/">Dynamics 365</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/">Power Apps</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Canvas-app/">Canvas app</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Model-driven-app/">Model-driven app</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/">Power Automate</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Cloud-flow/">Cloud flow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Desktop-flow/">Desktop flow</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Pages/">Power Pages</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Platform-Admin-Center/">Power Platform Admin Center</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/">サポートサービスのご利用について</a></li></ul>
-    </div>
-  </div>
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                let activeLink = null;
+                tocLinks.forEach((a) => {
+                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
+                  a.classList.toggle('active', isActive);
+                  if (isActive) activeLink = a;
+                });
+                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
+                  const panelRect = tocPanel.getBoundingClientRect();
+                  const linkRect = activeLink.getBoundingClientRect();
+                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
+                    tocPanel.scrollTo({
+                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
+                      behavior: 'smooth',
+                    });
+                  }
+                }
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
 
+    const indexPath = backdrop.dataset.indexPath;
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">タグ</h3>
-    <div class="widget">
-      <!-- <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/AI-Builder/" rel="tag">AI Builder</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/ALM/" rel="tag">ALM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Administration/" rel="tag">Administration</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/App-Access-Checker/" rel="tag">App Access Checker</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Audit-Log/" rel="tag">Audit Log</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Canvas-app/" rel="tag">Canvas app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Capacity/" rel="tag">Capacity</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Cloud-flow/" rel="tag">Cloud flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector/" rel="tag">Connector</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/" rel="tag">Connector and Connection</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Copilot/" rel="tag">Copilot</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/DLP-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" rel="tag">DLP ポリシー</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataflow/" rel="tag">Dataflow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/" rel="tag">Dataverse</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-for-Teams/" rel="tag">Dataverse for Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">Dataverse ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Desktop-flow/" rel="tag">Desktop flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/" rel="tag">Dynamics</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/" rel="tag">Dynamics 365</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Environment/" rel="tag">Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Exchange/" rel="tag">Exchange</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Export/" rel="tag">Export</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/" rel="tag">Governance</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Graph-API/" rel="tag">Graph API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/" rel="tag">How to</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Ideas/" rel="tag">Ideas</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Import/" rel="tag">Import</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/" rel="tag">Information</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/" rel="tag">License</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/" rel="tag">Microsoft Copilot Studio</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/" rel="tag">Microsoft Teams 連携</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Mobile/" rel="tag">Mobile</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-Apps/" rel="tag">Model-driven Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/" rel="tag">Model-driven app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Office-365-Management-API/" rel="tag">Office 365 Management API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Paging/" rel="tag">Paging</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/" rel="tag">Power Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/" rel="tag">Power Automate</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/" rel="tag">Power Automate for desktop</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-BI/" rel="tag">Power BI</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/" rel="tag">Power Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/" rel="tag">Power Platform 管理センター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Virtual-Agents/" rel="tag">Power Virtual Agents</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/" rel="tag">PowerShell</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Settings/" rel="tag">Settings</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/SharePoint/" rel="tag">SharePoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/TDS-endpoint/" rel="tag">TDS endpoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Team-Members/" rel="tag">Team Members</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Troubleshooting/" rel="tag">Troubleshooting</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/VNetGateway/" rel="tag">VNetGateway</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/" rel="tag">お問い合わせ全般</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/" rel="tag">オンプレミス データ ゲートウェイ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">キャンバスアプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88/" rel="tag">サポート</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティ ロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/" rel="tag">テナント移行</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/" rel="tag">トラブルシューティング</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" rel="tag">パイプライン</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/" rel="tag">マネージド環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/" rel="tag">モニター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%AE%A1%E7%90%86/" rel="tag">ユーザー管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/" rel="tag">ライセンス</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%A7%94%E4%BB%BB/" rel="tag">委任</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%BD%B9%E5%89%B2/" rel="tag">役割</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/" rel="tag">情報採取</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A4%9C%E7%B4%A2/" rel="tag">検索</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E7%92%B0%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">環境管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/" rel="tag">開発者環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/" rel="tag">非推奨</a></li></ul>  -->
-      <ul class="tag-list"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/">Power Apps</a><span class="tag-list-count">21</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">お問い合わせ全般</a><span class="tag-list-count">14</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/">PowerShell</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/">Power Automate</a><span class="tag-list-count">41</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/">Power Platform</a><span class="tag-list-count">38</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/">Governance</a><span class="tag-list-count">16</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/">How to</a><span class="tag-list-count">28</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/">License</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/">Microsoft Teams 連携</a><span class="tag-list-count">2</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/">Model-driven app</a><span class="tag-list-count">6</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/">Dynamics</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/">Dataverse</a><span class="tag-list-count">23</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/">Dynamics 365</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/">Information</a><span class="tag-list-count">3</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/">Network</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/">Connector and Connection</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/">Power Automate for desktop</a><span class="tag-list-count">9</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/">Power Pages</a><span class="tag-list-count">4</span><ul></ul></li></ul>
-    </div>
-  </div>
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最近の投稿</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="../../dataverse/user-deletion/">Dataverse 環境からユーザーを削除する方法</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/capacity-basics-and-faq/">Dataverse のストレージ容量について</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/environment-inactive-auto-deletion/">非アクティブな Power Platform 環境の自動削除について</a>
-          </li>
-        
-          <li>
-            <a href="../../dataverse/environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-          <li>
-            <a href="../unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      <a href="https://privacy.microsoft.com/ja-jp/privacystatement" target="_blank" rel=”noopener”>Privacy & Cookies</a> |  
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/copyright" target="_blank" rel=”noopener”>Terms of use</a> |
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/trademarks" target="_blank" rel=”noopener”>Trademarks</a> |
-      &copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team<br>
-      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="../../index.html" class="mobile-nav-link">Home</a>
-  
-    <a href="../../archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
 
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
 
-<script src="../../js/script.js"></script>
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
 
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
 
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
 
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
 
-  </div>
-</body>
-</html>
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

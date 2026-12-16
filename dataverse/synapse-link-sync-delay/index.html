@@ -1,175 +1,60 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  
-  
-  <title>Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法 | Japan Dynamics CRM &amp; Power Platform Support Blog</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <meta name="description" content="こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組み">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法">
-<meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/index.html">
-<meta property="og:site_name" content="Japan Dynamics CRM &amp; Power Platform Support Blog">
-<meta property="og:description" content="こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組み">
-<meta property="og:locale" content="ja_JP">
-<meta property="article:published_time" content="2026-05-19T08:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T10:54:51.660Z">
-<meta property="article:author" content="Japan Dynamics CRM &amp; Power Platform Support Team">
-<meta property="article:tag" content="Dataverse">
-<meta property="article:tag" content="How to">
-<meta property="article:tag" content="Power Platform">
-<meta name="twitter:card" content="summary">
-  
-    <link rel="alternate" href="../../atom.xml" title="Japan Dynamics CRM &amp; Power Platform Support Blog" type="application/atom+xml">
-  
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法 | Japan Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境におい…"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法"><meta property="og:description" content="こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境におい…"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2026-05-19T17:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法"><meta name="twitter:description" content="こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境におい…"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.CVI8rYaN.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">28</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">7</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">29</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">21</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">24</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
 
-  <link rel="icon" href="../../favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../../favicon-16x16.png">
-  <link rel="manifest" href="../../site.webmanifest">
-  <link rel="mask-icon" href="../../safari-pinned-tab.svg" color="#5bbad5">
-  <meta name="msapplication-TileColor" content="#ffffff">
-  <meta name="theme-color" content="#ffffff">
-  
-    <link href="//fonts.googleapis.com/css?family=Source+Code+Pro" rel="stylesheet" type="text/css">
-  
-  
-<link rel="stylesheet" href="../../css/style.css">
-
-  <script src="//ajax.googleapis.com/ajax/libs/jquery/2.0.3/jquery.min.js"></script>
-<meta name="generator" content="Hexo 8.1.1"></head>
-
-<body>
-  <div id="container">
-    <div id="wrap">
-      <header id="header">
-  <div id="site-header-logo"></div>
-  <div id="site-header-blog-wrapper"></div>
-  <div id="header-outer" class="outer">
-    <div id="header-inner" class="inner">
-      <nav id="main-nav">
-        <a id="main-nav-toggle" class="nav-icon"></a>
-        <div id="ms-logo"></div>
-        
-          <a class="main-nav-link" href="/blog/">Home</a>
-        
-          <a class="main-nav-link" href="/blog/archives">Archives</a>
-        
-        <a class="main-nav-link" href="https://cssjpn.github.io/">サポート情報</a>
-      </nav>
-      <nav id="sub-nav">
-        
-          <a id="nav-rss-link" class="nav-icon" href="../../atom.xml" title="RSSフィード"></a>
-        
-      </nav>
-      <div id="search-form-wrap">
-        <form action="//www.bing.com/search" method="get" accept-charset="UTF-8" name="bing-search" onsubmit="var f=this;if(f['q'].value){var searchUrl =  'https://www.bing.com/search?q=' +  encodeURIComponent(f['q'].value + ' site:' + f['sitesearch'].value) ;window.open(searchUrl, 'blank') };return false;" class="search-form"><input type="search" name="q" class="search-form-input" placeholder="検索"><button type="submit" id="nav-search-btn" class="search-form-submit"></button><input type="hidden" name="sitesearch" value="https://jpdynamicscrm.github.io/blog"></form>
-      </div>
-    </div>
-    <div id="header-title" class="inner">
-      <h1 id="logo-wrap">
-        <a href="../../index.html" id="logo">Japan Dynamics CRM &amp; Power Platform Support Blog</a>
-      </h1>
-      
-        <h2 id="subtitle-wrap">
-          <a href="../../index.html" id="subtitle">日本マイクロソフトの Dynamics CRM &amp; Power Platform テクニカル サポート チームより、情報をお届けします！</a>
-        </h2>
-      
-    </div>
-  </div>
-</header>
-
-      <div class="outer">
-        <section id="main"><article id="post-dataverse/synapse-link-sync-delay" class="article article-type-post" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-    
-    
-      <header class="article-header-single">
-        
-  
-    <h1 class="article-title" itemprop="name">
-      Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法
-    </h1>
-  
-
-      </header>
-      <div class="article-share">
-        Published: 
-        <span class="article-date-single">
-  <time datetime="2026-05-19T08:00:00.000Z" itemprop="datePublished">2026-05-19</time>
-</span>
-
-        
-          / Last update: <a id="update-time" class="article-date-single"></a>
-/ Contributors: <ul style="display: inline-block; list-style:none" id="contributors" class="github-contributors"> </ul>
-
-<script type="text/javascript">
-  const sourceUrl = "https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/synapse-link-sync-delay.md";
-  const urlParts = sourceUrl.split("/");
-  const user = urlParts[3];
-  const repo = urlParts[4];
-  const filePath = urlParts.slice(7).join("/");
-  const apiUrl = `https://api.github.com/repos/${user}/${repo}/commits?path=${filePath}`;
-  function formatDate(date) {
-    let year = date.getFullYear();
-    let month = date.getMonth() + 1;
-    let day = date.getDate();
-
-    if (month < 10) {
-      month = '0' + month;
-    }
-    if (day < 10) {
-      day = '0' + day;
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
     }
 
-    return year + '-' + month + '-' + day;
-  }
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
 
-  $.getJSON(apiUrl, function (data) {
-    const commit = data[0];
-    const updateDate = new Date(commit.commit.author.date);
-    const localDate = formatDate(updateDate);
-    const contributors = new Map();
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
 
-    data.reverse().forEach(function (commit) {
-      if (commit.author == null) {
-        return;
-      } else {
-        const name = commit.author.login;
-        const url = commit.author.html_url;
-        const avatar = commit.author.avatar_url;
-        contributors.set(name, { name, url, avatar });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
       }
     });
-
-    $("#update-time").text(localDate);
-    $("#update-time").href = commit.html_url;
-    Array.from(contributors, ([_, value]) => value).reverse().forEach(function (contributor) {
-      $("#contributors").append(`<li class="contributor-avatar"><a href="https://github.com/${contributor.name}" title="${contributor.name}"><img src="${contributor.avatar}" alt="${contributor.name}"/></a></li>`);
-    });
-  });
-</script>
-        
-        
-  <div class="article-category">
-    <a class="article-category-link" href="../../categories/Dataverse/">Dataverse</a>
-  </div>
-
-        
-        <a href="https://github.com/jpdynamicscrm/blog/issues/new?title=&body=%3C%21--+%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%3C%21--+%E3%81%93%E3%81%AE+Issue+%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB+%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82+--%3E%0A%0A%0A%0A---%0A%0A-+%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A+%5BDataverse+%E3%81%AE+Azure+Synapse+Link+%E3%81%A7%E5%90%8C%E6%9C%9F%E9%81%85%E5%BB%B6%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%8E%9F%E5%9B%A0%E3%81%A8%E5%AF%BE%E5%87%A6%E6%96%B9%E6%B3%95%5D%28https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fsynapse-link-sync-delay%2F%29%0A-+%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A+%5Barticles%2Fdataverse%2Fsynapse-link-sync-delay.md%5D%28https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fsynapse-link-sync-delay.md%29%0A" class="article-github-issue-link" target="_blank" rel="noopener noreferrer">feedback</a>
-        
-        <a data-url="https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/" data-id="cuid__iU0VoIvMaa6ju0HZD7L" class="article-share-link">共有</a>
-      </div>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>こんにちは、Power Platform サポート チームの河津です。</p>
-<p>本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組みと原因、対処方法を Q&amp;A 形式でご案内いたします。</p>
-<span id="more"></span>
-
+  })();
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-05-19T17:00:00.000Z">2026-05-19</time></span></div><meta data-pagefind-meta="date:2026-05-19"><meta data-pagefind-meta="categories:Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#synapse-link-のニアリアルタイム同期とはどのような仕組みですか-q1">Synapse Link のニアリアルタイム同期とはどのような仕組みですか？ (Q1)</a></li><li class="depth-2"><a href="#同期遅延が発生する主な原因は何ですか-q2">同期遅延が発生する主な原因は何ですか？ (Q2)</a></li><li class="depth-2"><a href="#長時間トランザクションがあるとなぜ全テーブルの同期が止まるのですか-q3">長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？ (Q3)</a></li><li class="depth-2"><a href="#遅延した同期はどのように復旧しますか-q4">遅延した同期はどのように復旧しますか？ (Q4)</a></li><li class="depth-2"><a href="#同期遅延を防止軽減するにはどうすればよいですか-q5">同期遅延を防止・軽減するにはどうすればよいですか？ (Q5)</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの河津です。</p>
+<p>本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組みと原因、対処方法を Q&#x26;A 形式でご案内いたします。</p>
+<!-- more -->
 <ul>
 <li><a href="#q1">Q1: Synapse Link のニアリアルタイム同期とはどのような仕組みですか？</a></li>
 <li><a href="#q2">Q2: 同期遅延が発生する主な原因は何ですか？</a></li>
@@ -179,15 +64,17 @@
 <li><a href="#faq">よくあるお問い合わせ</a></li>
 <li><a href="#summary">まとめ</a></li>
 </ul>
-<h2 id="この記事でわかること"><a href="#この記事でわかること" class="headerlink" title="この記事でわかること"></a>この記事でわかること</h2><ul>
+<h2 id="この記事でわかること">この記事でわかること</h2>
+<ul>
 <li>Synapse Link のニアリアルタイム同期の仕組みと、遅延が発生し得る条件がわかります。</li>
 <li>長時間トランザクションが変更追跡（Change Tracking）に与える影響がわかります。</li>
 <li>1 つのテーブルのトランザクションが全テーブルの同期に影響する理由がわかります。</li>
 <li>フォールバック同期ジョブによる自動復旧の仕組みがわかります。</li>
 <li>同期遅延の検知方法や緩和策の考え方がわかります。</li>
 </ul>
-<p><a id='q1'></a></p>
-<h2 id="Synapse-Link-のニアリアルタイム同期とはどのような仕組みですか？-Q1"><a href="#Synapse-Link-のニアリアルタイム同期とはどのような仕組みですか？-Q1" class="headerlink" title="Synapse Link のニアリアルタイム同期とはどのような仕組みですか？ (Q1)"></a>Synapse Link のニアリアルタイム同期とはどのような仕組みですか？ (Q1)</h2><p>【結論】Synapse Link は Dataverse のデータ変更を「ニアリアルタイム」で ADLS Gen2 や Fabric に同期する機能ですが、リアルタイム性が常に保証されるものではありません。同期のパフォーマンスは複数の要因に依存しており、特にトランザクション量の多い環境ではデータの反映に時間がかかる場合があります。</p>
+<p><a id="q1"></a></p>
+<h2 id="synapse-link-のニアリアルタイム同期とはどのような仕組みですか-q1">Synapse Link のニアリアルタイム同期とはどのような仕組みですか？ (Q1)</h2>
+<p>【結論】Synapse Link は Dataverse のデータ変更を「ニアリアルタイム」で ADLS Gen2 や Fabric に同期する機能ですが、リアルタイム性が常に保証されるものではありません。同期のパフォーマンスは複数の要因に依存しており、特にトランザクション量の多い環境ではデータの反映に時間がかかる場合があります。</p>
 <p>Synapse Link の差分同期（DeltaSync）は、Dataverse のバックエンドにある SQL Server の <strong>変更追跡（Change Tracking）</strong> 機能を利用しています。前回の同期以降に追加・更新・削除されたレコードを検出し、ADLS Gen2 上のファイルとして出力する仕組みです。</p>
 <p>Append モード（CSV 形式）をご利用の場合、インクリメンタル更新フォルダーが最短 <strong>5 分間隔</strong> で作成され、その時間内に発生した変更データが格納されます。</p>
 <p>ただし、公式ドキュメントでは以下のように記載されています。</p>
@@ -199,8 +86,9 @@
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/azure-synapse-link-synapse#access-near-real-time-data-and-read-only-snapshot-data">Azure Synapse ワークスペースを使用して Dataverse の Azure Synapse リンクを作成する - ほぼリアルタイムのデータと読み取り専用スナップショット データにアクセスする (Docs)</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/azure-synapse-incremental-updates">Azure Synapse Link の増分更新 (Docs)</a></li>
 </ul>
-<p><a id='q2'></a></p>
-<h2 id="同期遅延が発生する主な原因は何ですか？-Q2"><a href="#同期遅延が発生する主な原因は何ですか？-Q2" class="headerlink" title="同期遅延が発生する主な原因は何ですか？ (Q2)"></a>同期遅延が発生する主な原因は何ですか？ (Q2)</h2><p>【結論】同期遅延の主な原因として、Dataverse 上で <strong>長時間にわたるトランザクション</strong> が実行されていることにより、変更追跡で管理されるバージョン番号が一時的に固定され、変更レコードが更新されなくなるケースが挙げられます。</p>
+<p><a id="q2"></a></p>
+<h2 id="同期遅延が発生する主な原因は何ですか-q2">同期遅延が発生する主な原因は何ですか？ (Q2)</h2>
+<p>【結論】同期遅延の主な原因として、Dataverse 上で <strong>長時間にわたるトランザクション</strong> が実行されていることにより、変更追跡で管理されるバージョン番号が一時的に固定され、変更レコードが更新されなくなるケースが挙げられます。</p>
 <p>Dataverse のバックエンド SQL Server では、変更追跡のためにデータベース全体で共通の行バージョン番号が管理されています。この変更追跡の性質として、長時間実行中のトランザクションが存在すると、そのトランザクションが完了するまでバージョン番号の進行が止まり、変更レコードが更新されない動作となっています。</p>
 <p>具体的には、以下のような流れで同期遅延が発生する場合があります。</p>
 <ol>
@@ -210,17 +98,19 @@
 <li>Synapse Link の差分同期処理自体は正常に動作し続けますが、取得可能な変更レコードが 0 件となるため、ファイルへの出力が行われない状態となります</li>
 <li>長時間トランザクションが完了するとバージョン番号が進行し、それまでに溜まっていた変更が一斉にエクスポートされます</li>
 </ol>
-<h3 id="長時間トランザクションが発生しやすいケース"><a href="#長時間トランザクションが発生しやすいケース" class="headerlink" title="長時間トランザクションが発生しやすいケース"></a>長時間トランザクションが発生しやすいケース</h3><p>以下のような操作は、長時間にわたるトランザクションを発生させる可能性があります。</p>
-<table>
+<h3 id="長時間トランザクションが発生しやすいケース">長時間トランザクションが発生しやすいケース</h3>
+<p>以下のような操作は、長時間にわたるトランザクションを発生させる可能性があります。</p>
+<div class="table-wrapper"><table>
 <thead>
 <tr>
 <th>シナリオ</th>
 <th>例</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>大量レコードの一括操作</td>
-<td><code>CreateMultiple</code> &#x2F; <code>UpdateMultiple</code> で数万件を一括処理するプラグイン</td>
+<td><code>CreateMultiple</code> / <code>UpdateMultiple</code> で数万件を一括処理するプラグイン</td>
 </tr>
 <tr>
 <td>複雑なプラグインチェーン</td>
@@ -238,14 +128,16 @@
 <td>ロールアップフィールドの定期再計算</td>
 <td>Dataverse のシステムジョブ「Calculate Rollup Field」がロールアップフィールドの再計算を実行する際、対象レコード数が多いと長時間トランザクションとなる場合があります</td>
 </tr>
-</tbody></table>
+</tbody>
+</table></div>
 <p>なお、ロールアップフィールドの再計算ジョブは Dataverse のシステムジョブとして自動的に実行されるため、<strong>お客様が明示的に操作を行っていない場合でも長時間トランザクションの原因となる可能性があります</strong>。特に、マネージドソリューション（Dynamics 365 のアプリケーションなど）によって導入されたロールアップフィールドが業務上使用されていない場合でも、バックログ（未処理の再計算キュー）が蓄積し、再計算ジョブの実行時間が長期化するケースが確認されています。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/azure-synapse-link-synapse#access-near-real-time-data-and-read-only-snapshot-data">Azure Synapse ワークスペースを使用して Dataverse の Azure Synapse リンクを作成する - ほぼリアルタイムのデータと読み取り専用スナップショット データにアクセスする (Docs)</a></li>
 </ul>
-<p><a id='q3'></a></p>
-<h2 id="長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？-Q3"><a href="#長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？-Q3" class="headerlink" title="長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？ (Q3)"></a>長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？ (Q3)</h2><p>【結論】変更追跡で使用されるバージョン番号はデータベース（組織）レベルで共通のシーケンスとして管理されているため、いずれか 1 つのテーブルで長時間トランザクションが存在すると、すべてのテーブルの同期に影響が及ぶ仕組みとなっています。</p>
+<p><a id="q3"></a></p>
+<h2 id="長時間トランザクションがあるとなぜ全テーブルの同期が止まるのですか-q3">長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？ (Q3)</h2>
+<p>【結論】変更追跡で使用されるバージョン番号はデータベース（組織）レベルで共通のシーケンスとして管理されているため、いずれか 1 つのテーブルで長時間トランザクションが存在すると、すべてのテーブルの同期に影響が及ぶ仕組みとなっています。</p>
 <p>具体的には、以下のような仕組みです。</p>
 <ol>
 <li><strong>変更追跡のバージョン番号はデータベース全体で共通</strong> — テーブルごとに独立しているわけではありません</li>
@@ -258,8 +150,9 @@
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/azure-synapse-link-synapse#access-near-real-time-data-and-read-only-snapshot-data">Azure Synapse ワークスペースを使用して Dataverse の Azure Synapse リンクを作成する - ほぼリアルタイムのデータと読み取り専用スナップショット データにアクセスする (Docs)</a></li>
 </ul>
-<p><a id='q4'></a></p>
-<h2 id="遅延した同期はどのように復旧しますか？-Q4"><a href="#遅延した同期はどのように復旧しますか？-Q4" class="headerlink" title="遅延した同期はどのように復旧しますか？ (Q4)"></a>遅延した同期はどのように復旧しますか？ (Q4)</h2><p>【結論】Synapse Link には、設計上 <strong>フォールバック同期ジョブ（automated hourly fallback synchronization job）</strong> が定期的に自動実行される仕組みが組み込まれています。通常の差分同期で取得できなかった変更データがあった場合でも、このフォールバック同期ジョブが検知し回収します。</p>
+<p><a id="q4"></a></p>
+<h2 id="遅延した同期はどのように復旧しますか-q4">遅延した同期はどのように復旧しますか？ (Q4)</h2>
+<p>【結論】Synapse Link には、設計上 <strong>フォールバック同期ジョブ（automated hourly fallback synchronization job）</strong> が定期的に自動実行される仕組みが組み込まれています。通常の差分同期で取得できなかった変更データがあった場合でも、このフォールバック同期ジョブが検知し回収します。</p>
 <p>フォールバック同期ジョブの想定動作は以下のとおりです。</p>
 <ol>
 <li>通常の差分同期は約 5 分間隔で実行されますが、変更追跡のバージョン番号が固定されている間は変更レコードが 0 件となります</li>
@@ -268,16 +161,19 @@
 </ol>
 <p>このため、長時間トランザクションが単発で発生した場合、同期遅延はおおむね <strong>約 1 時間～2 時間程度</strong> で自然に復旧します。遅延中のデータが失われることはありませんので、ご安心ください。</p>
 <p>ただし、<strong>長時間トランザクションが連続的・断続的に発生する場合</strong>（例: ロールアップフィールドの再計算ジョブが大量のバックログを処理し続ける場合など）は、変更追跡のバージョン番号の固定が繰り返され、<strong>遅延が数時間に及ぶ可能性があります</strong>。このようなケースでは、長時間トランザクションの発生源を特定し、根本的な対処を行うことが重要です。対処方法については <a href="#q5">Q5</a> をご参照ください。</p>
-<p><a id='q5'></a></p>
-<h2 id="同期遅延を防止・軽減するにはどうすればよいですか？-Q5"><a href="#同期遅延を防止・軽減するにはどうすればよいですか？-Q5" class="headerlink" title="同期遅延を防止・軽減するにはどうすればよいですか？ (Q5)"></a>同期遅延を防止・軽減するにはどうすればよいですか？ (Q5)</h2><p>【結論】同期遅延の根本的な原因は Dataverse 上の長時間トランザクションにあるため、対策としてはソースシステム側での長時間トランザクションの発生を抑制する方向が基本となります。</p>
-<h3 id="対策-1-長時間トランザクションの特定と抑制"><a href="#対策-1-長時間トランザクションの特定と抑制" class="headerlink" title="対策 1: 長時間トランザクションの特定と抑制"></a>対策 1: 長時間トランザクションの特定と抑制</h3><table>
+<p><a id="q5"></a></p>
+<h2 id="同期遅延を防止軽減するにはどうすればよいですか-q5">同期遅延を防止・軽減するにはどうすればよいですか？ (Q5)</h2>
+<p>【結論】同期遅延の根本的な原因は Dataverse 上の長時間トランザクションにあるため、対策としてはソースシステム側での長時間トランザクションの発生を抑制する方向が基本となります。</p>
+<h3 id="対策-1-長時間トランザクションの特定と抑制">対策 1: 長時間トランザクションの特定と抑制</h3>
+<div class="table-wrapper"><table>
 <thead>
 <tr>
 <th>確認ポイント</th>
 <th>対策の方向性</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>大量レコードを一括処理するプラグイン</td>
 <td>バッチサイズを小さくし、トランザクションを分割する</td>
 </tr>
@@ -289,18 +185,22 @@
 <td>大量データの Excel エクスポート</td>
 <td>エクスポート対象を絞り込む、またはビューを最適化する</td>
 </tr>
-</tbody></table>
-<h3 id="対策-2-Synapse-Link-プロファイルの分割"><a href="#対策-2-Synapse-Link-プロファイルの分割" class="headerlink" title="対策 2: Synapse Link プロファイルの分割"></a>対策 2: Synapse Link プロファイルの分割</h3><p>同期対象テーブル数が多い場合、複数の Synapse Link プロファイルに分割することで、処理の競合を低減できる可能性があります。ただし、変更追跡のバージョン番号はデータベースレベルで管理されているため、長時間トランザクションによる遅延そのものはプロファイルの分割では防止できない点にご留意ください。</p>
-<h3 id="対策-3-ロールアップフィールドの管理"><a href="#対策-3-ロールアップフィールドの管理" class="headerlink" title="対策 3: ロールアップフィールドの管理"></a>対策 3: ロールアップフィールドの管理</h3><p>Dataverse のロールアップフィールドは、システムジョブ「Calculate Rollup Field」により定期的に再計算されます。対象レコード数が多い場合、この再計算処理が長時間トランザクションとなり、同期遅延の原因となることがあります。</p>
+</tbody>
+</table></div>
+<h3 id="対策-2-synapse-link-プロファイルの分割">対策 2: Synapse Link プロファイルの分割</h3>
+<p>同期対象テーブル数が多い場合、複数の Synapse Link プロファイルに分割することで、処理の競合を低減できる可能性があります。ただし、変更追跡のバージョン番号はデータベースレベルで管理されているため、長時間トランザクションによる遅延そのものはプロファイルの分割では防止できない点にご留意ください。</p>
+<h3 id="対策-3-ロールアップフィールドの管理">対策 3: ロールアップフィールドの管理</h3>
+<p>Dataverse のロールアップフィールドは、システムジョブ「Calculate Rollup Field」により定期的に再計算されます。対象レコード数が多い場合、この再計算処理が長時間トランザクションとなり、同期遅延の原因となることがあります。</p>
 <p>以下の対応をご検討ください。</p>
-<table>
+<div class="table-wrapper"><table>
 <thead>
 <tr>
 <th>対応</th>
 <th>内容</th>
 </tr>
 </thead>
-<tbody><tr>
+<tbody>
+<tr>
 <td>再計算ジョブの一時停止・間隔変更</td>
 <td>[設定] → [システムジョブ] → [定期的なシステムジョブ] から「Calculate Rollup Field」ジョブの一時停止（Pause）や再計算間隔の変更ができます</td>
 </tr>
@@ -308,159 +208,423 @@
 <td>未使用ロールアップフィールドの確認</td>
 <td>マネージドソリューション（Dynamics 365 アプリケーションなど）により導入されたロールアップフィールドが業務上使用されていない場合、不要なフィールドの削除をご検討ください。ただし、マネージドソリューションの標準フィールドは削除できない場合があります</td>
 </tr>
-</tbody></table>
+</tbody>
+</table></div>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/define-rollup-fields#modify-rollup-job-recurrence">ロールアップ列の定義 - ロールアップ ジョブの繰り返しを変更する (Docs)</a></li>
 </ul>
-<h3 id="同期遅延が許容されない要件について"><a href="#同期遅延が許容されない要件について" class="headerlink" title="同期遅延が許容されない要件について"></a>同期遅延が許容されない要件について</h3><p>Synapse Link のニアリアルタイム同期は、前述のとおり遅延時間に関する具体的な SLA や保証が提供されておらず、Dataverse 上のトランザクション状況によっては数十分～1 時間程度の遅延が発生する可能性があります。そのため、リアルタイム性が厳密に求められるデータ連携の要件においては、別途、Dataverse Web API を直接利用した連携など、ご要件に応じた別のデータ連携手段をご検討ください。</p>
+<h3 id="同期遅延が許容されない要件について">同期遅延が許容されない要件について</h3>
+<p>Synapse Link のニアリアルタイム同期は、前述のとおり遅延時間に関する具体的な SLA や保証が提供されておらず、Dataverse 上のトランザクション状況によっては数十分～1 時間程度の遅延が発生する可能性があります。そのため、リアルタイム性が厳密に求められるデータ連携の要件においては、別途、Dataverse Web API を直接利用した連携など、ご要件に応じた別のデータ連携手段をご検討ください。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/export-data-lake-faq">Azure Synapse Link for Dataverse に関してよく寄せられる質問 (Docs)</a></li>
 </ul>
-<p><a id='faq'></a></p>
-<h2 id="よくあるお問い合わせ"><a href="#よくあるお問い合わせ" class="headerlink" title="よくあるお問い合わせ"></a>よくあるお問い合わせ</h2><p>サポートへ実際にお寄せいただくお問い合わせの中から、関連性の高いものを Q&amp;A 形式でご紹介いたします。</p>
-<h3 id="Q-Append-モード（CSV）でインクリメンタルフォルダーは作成されているのに、中にデータが入っていないことがあります。なぜですか？"><a href="#Q-Append-モード（CSV）でインクリメンタルフォルダーは作成されているのに、中にデータが入っていないことがあります。なぜですか？" class="headerlink" title="Q. Append モード（CSV）でインクリメンタルフォルダーは作成されているのに、中にデータが入っていないことがあります。なぜですか？"></a>Q. Append モード（CSV）でインクリメンタルフォルダーは作成されているのに、中にデータが入っていないことがあります。なぜですか？</h3><p><strong>A.</strong> インクリメンタルフォルダーは約 5 分ごとに作成されますが、フォルダーの作成と実際のデータ出力は非同期で行われます。長時間トランザクションにより変更追跡のバージョン番号が固定されている場合、フォルダーは作成されるもののデータが 0 件のため CSV ファイルが出力されないケースがあります。長時間トランザクションが完了しバージョン番号が進行すると、以降のフォルダーにまとめてデータが出力されます。</p>
-<h3 id="Q-同期遅延はどの程度の頻度で発生しますか？-SLA-はありますか？"><a href="#Q-同期遅延はどの程度の頻度で発生しますか？-SLA-はありますか？" class="headerlink" title="Q. 同期遅延はどの程度の頻度で発生しますか？ SLA はありますか？"></a>Q. 同期遅延はどの程度の頻度で発生しますか？ SLA はありますか？</h3><p><strong>A.</strong> Synapse Link のニアリアルタイム同期について、遅延時間に関する具体的な SLA は公式に提供されていません。遅延の発生頻度は、環境ごとのデータ変更量やトランザクションのパターンによって異なります。同期遅延が業務に影響を与える場合は、<a href="#q5">Q5</a> でご紹介した対策をご検討ください。</p>
-<p><a id='summary'></a></p>
-<h2 id="まとめ"><a href="#まとめ" class="headerlink" title="まとめ"></a>まとめ</h2><ul>
+<p><a id="faq"></a></p>
+<h2 id="よくあるお問い合わせ">よくあるお問い合わせ</h2>
+<p>サポートへ実際にお寄せいただくお問い合わせの中から、関連性の高いものを Q&#x26;A 形式でご紹介いたします。</p>
+<h3 id="q-append-モードcsvでインクリメンタルフォルダーは作成されているのに中にデータが入っていないことがありますなぜですか">Q. Append モード（CSV）でインクリメンタルフォルダーは作成されているのに、中にデータが入っていないことがあります。なぜですか？</h3>
+<p><strong>A.</strong> インクリメンタルフォルダーは約 5 分ごとに作成されますが、フォルダーの作成と実際のデータ出力は非同期で行われます。長時間トランザクションにより変更追跡のバージョン番号が固定されている場合、フォルダーは作成されるもののデータが 0 件のため CSV ファイルが出力されないケースがあります。長時間トランザクションが完了しバージョン番号が進行すると、以降のフォルダーにまとめてデータが出力されます。</p>
+<h3 id="q-同期遅延はどの程度の頻度で発生しますか-sla-はありますか">Q. 同期遅延はどの程度の頻度で発生しますか？ SLA はありますか？</h3>
+<p><strong>A.</strong> Synapse Link のニアリアルタイム同期について、遅延時間に関する具体的な SLA は公式に提供されていません。遅延の発生頻度は、環境ごとのデータ変更量やトランザクションのパターンによって異なります。同期遅延が業務に影響を与える場合は、<a href="#q5">Q5</a> でご紹介した対策をご検討ください。</p>
+<p><a id="summary"></a></p>
+<h2 id="まとめ">まとめ</h2>
+<ul>
 <li>Synapse Link のニアリアルタイム同期は Dataverse の変更追跡（Change Tracking）を基盤としており、高トランザクション環境ではデータの反映に遅延が生じる場合があります。</li>
 <li>同期遅延の主な原因は、Dataverse 上の長時間トランザクションが変更追跡のバージョン番号の進行を止めることによるものです。</li>
 <li>変更追跡のバージョン番号はデータベースレベルで管理されるため、1 つのテーブルの長時間トランザクションが全テーブルの同期に影響を及ぼします。</li>
 <li>遅延した同期はフォールバック同期ジョブにより自動的に復旧し、データの欠落は発生しません。</li>
 <li>根本的な対策としては、長時間トランザクションの特定と抑制をご検討ください。</li>
-</ul>
+</ul></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/synapse-link-sync-delay.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%81%AE%20Azure%20Synapse%20Link%20%E3%81%A7%E5%90%8C%E6%9C%9F%E9%81%85%E5%BB%B6%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%8E%9F%E5%9B%A0%E3%81%A8%E5%AF%BE%E5%87%A6%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20%E3%81%AE%20Azure%20Synapse%20Link%20%E3%81%A7%E5%90%8C%E6%9C%9F%E9%81%85%E5%BB%B6%E3%81%8C%E7%99%BA%E7%94%9F%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%8E%9F%E5%9B%A0%E3%81%A8%E5%AF%BE%E5%87%A6%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fsynapse-link-sync-delay%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fsynapse-link-sync-delay.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fsynapse-link-sync-delay.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li><li><a class="related-item" href="/blog/dataverse/capacity-basics-and-faq/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">Dataverse のストレージ容量について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#synapse-link-のニアリアルタイム同期とはどのような仕組みですか-q1">Synapse Link のニアリアルタイム同期とはどのような仕組みですか？ (Q1)</a></li><li class="depth-2"><a href="#同期遅延が発生する主な原因は何ですか-q2">同期遅延が発生する主な原因は何ですか？ (Q2)</a></li><li class="depth-2"><a href="#長時間トランザクションがあるとなぜ全テーブルの同期が止まるのですか-q3">長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？ (Q3)</a></li><li class="depth-2"><a href="#遅延した同期はどのように復旧しますか-q4">遅延した同期はどのように復旧しますか？ (Q4)</a></li><li class="depth-2"><a href="#同期遅延を防止軽減するにはどうすればよいですか-q5">同期遅延を防止・軽減するにはどうすればよいですか？ (Q5)</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
+      const linkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+      const checkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
 
-      
-      
-        <div class="article-disclaimer">
-        
-          <p>※本情報の内容（添付文書、リンク先などを含む）は、作成日時点でのものであり、予告なく変更される場合があります。</p>
-        
-        </div>
-      
-    </div>
-    <footer class="article-footer">
-      
-      
-  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Dataverse/" rel="tag">Dataverse</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/How-to/" rel="tag">How to</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li></ul>
+      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${heading.id}`;
+        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
+        a.title = 'このセクションへのリンクをコピー';
+        a.innerHTML = linkSvg;
+        a.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+          navigator.clipboard?.writeText(shareUrl).then(() => {
+            a.innerHTML = checkSvg;
+            a.classList.add('copied');
+            setTimeout(() => {
+              a.innerHTML = linkSvg;
+              a.classList.remove('copied');
+            }, 1500);
+          }).catch(() => {});
+        });
+        heading.prepend(a);
+      });
 
-        
-        <a href="https://github.com/jpdynamicscrm/blog/edit/master/articles/dataverse/synapse-link-sync-delay.md" class="article-github-edit-link" target="_blank" rel="noopener noreferrer">GitHub で編集</a>
-        
-    </footer>
-  </div>
-  
-    
-<nav id="article-nav">
-  
-    <a href="../../canvasapp/canvas-app-data-without-source-permission/" id="article-nav-newer" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">次の記事</strong>
-      <div class="article-nav-title">
-        
-          Power Apps キャンバスアプリで利用者に Excel や SharePoint の権限を付与せずにデータを表示する方法
-        
-      </div>
-    </a>
-  
-  
-    <a href="../security-custom-role-support-scope/" id="article-nav-older" class="article-nav-link-wrap">
-      <strong class="article-nav-caption">前の記事</strong>
-      <div class="article-nav-title">カスタム セキュリティ ロールの作成に関するサポート範囲について</div>
-    </a>
-  
-</nav>
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
 
-  
-</article>
+      // Highlight active TOC heading while scrolling
+      const tocPanel = document.querySelector('.toc-panel');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
 
-</section>
-        
-          <aside id="sidebar">
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">カテゴリ</h3>
-    <div class="widget">
-      <ul class="category-list"><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataflow/">Dataflow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dataverse/">Dataverse</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Dynamics-365/">Dynamics 365</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/">Power Apps</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Canvas-app/">Canvas app</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Apps/Model-driven-app/">Model-driven app</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/">Power Automate</a><ul class="category-list-child"><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Cloud-flow/">Cloud flow</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Automate/Desktop-flow/">Desktop flow</a></li></ul></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Pages/">Power Pages</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/Power-Platform-Admin-Center/">Power Platform Admin Center</a></li><li class="category-list-item"><a class="category-list-link" href="../../categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/">サポートサービスのご利用について</a></li></ul>
-    </div>
-  </div>
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                let activeLink = null;
+                tocLinks.forEach((a) => {
+                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
+                  a.classList.toggle('active', isActive);
+                  if (isActive) activeLink = a;
+                });
+                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
+                  const panelRect = tocPanel.getBoundingClientRect();
+                  const linkRect = activeLink.getBoundingClientRect();
+                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
+                    tocPanel.scrollTo({
+                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
+                      behavior: 'smooth',
+                    });
+                  }
+                }
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
 
+    const indexPath = backdrop.dataset.indexPath;
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">タグ</h3>
-    <div class="widget">
-      <!-- <ul class="tag-list" itemprop="keywords"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/AI-Builder/" rel="tag">AI Builder</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/ALM/" rel="tag">ALM</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Administration/" rel="tag">Administration</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/App-Access-Checker/" rel="tag">App Access Checker</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Audit-Log/" rel="tag">Audit Log</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Canvas-app/" rel="tag">Canvas app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Capacity/" rel="tag">Capacity</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Cloud-flow/" rel="tag">Cloud flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector/" rel="tag">Connector</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/" rel="tag">Connector and Connection</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Copilot/" rel="tag">Copilot</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/DLP-%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC/" rel="tag">DLP ポリシー</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataflow/" rel="tag">Dataflow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/" rel="tag">Dataverse</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-for-Teams/" rel="tag">Dataverse for Teams</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse-%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">Dataverse ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Desktop-flow/" rel="tag">Desktop flow</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/" rel="tag">Dynamics</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/" rel="tag">Dynamics 365</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Environment/" rel="tag">Environment</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Exchange/" rel="tag">Exchange</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Export/" rel="tag">Export</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/" rel="tag">Governance</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Graph-API/" rel="tag">Graph API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/" rel="tag">How to</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Ideas/" rel="tag">Ideas</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Import/" rel="tag">Import</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/" rel="tag">Information</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/" rel="tag">License</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/" rel="tag">Microsoft Copilot Studio</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/" rel="tag">Microsoft Teams 連携</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Mobile/" rel="tag">Mobile</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-Apps/" rel="tag">Model-driven Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/" rel="tag">Model-driven app</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/" rel="tag">Network</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Office-365-Management-API/" rel="tag">Office 365 Management API</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Paging/" rel="tag">Paging</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/" rel="tag">Power Apps</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/" rel="tag">Power Automate</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/" rel="tag">Power Automate for desktop</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-BI/" rel="tag">Power BI</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/" rel="tag">Power Pages</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/" rel="tag">Power Platform</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform-%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC/" rel="tag">Power Platform 管理センター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Virtual-Agents/" rel="tag">Power Virtual Agents</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/" rel="tag">PowerShell</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Security/" rel="tag">Security</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Settings/" rel="tag">Settings</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/SharePoint/" rel="tag">SharePoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/TDS-endpoint/" rel="tag">TDS endpoint</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Team-Members/" rel="tag">Team Members</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Troubleshooting/" rel="tag">Troubleshooting</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/VNetGateway/" rel="tag">VNetGateway</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/" rel="tag">お問い合わせ全般</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AA%E3%83%B3%E3%83%97%E3%83%AC%E3%83%9F%E3%82%B9-%E3%83%87%E3%83%BC%E3%82%BF-%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4/" rel="tag">オンプレミス データ ゲートウェイ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA/" rel="tag">キャンバスアプリ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88/" rel="tag">サポート</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/" rel="tag">ストレージ</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3-%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティ ロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%AD%E3%83%BC%E3%83%AB/" rel="tag">セキュリティロール</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/" rel="tag">テナント移行</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/" rel="tag">トラブルシューティング</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3/" rel="tag">パイプライン</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/" rel="tag">マネージド環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/" rel="tag">モニター</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E7%AE%A1%E7%90%86/" rel="tag">ユーザー管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9/" rel="tag">ライセンス</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%A7%94%E4%BB%BB/" rel="tag">委任</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E5%BD%B9%E5%89%B2/" rel="tag">役割</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/" rel="tag">情報採取</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E6%A4%9C%E7%B4%A2/" rel="tag">検索</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E7%92%B0%E5%A2%83%E7%AE%A1%E7%90%86/" rel="tag">環境管理</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/" rel="tag">開発者環境</a></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/" rel="tag">非推奨</a></li></ul>  -->
-      <ul class="tag-list"><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Apps/">Power Apps</a><span class="tag-list-count">21</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">お問い合わせ全般</a><span class="tag-list-count">14</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/PowerShell/">PowerShell</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate/">Power Automate</a><span class="tag-list-count">41</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Platform/">Power Platform</a><span class="tag-list-count">38</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Governance/">Governance</a><span class="tag-list-count">16</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/How-to/">How to</a><span class="tag-list-count">28</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Copilot-Studio/">Microsoft Copilot Studio</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/License/">License</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Microsoft-Teams-%E9%80%A3%E6%90%BA/">Microsoft Teams 連携</a><span class="tag-list-count">2</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Model-driven-app/">Model-driven app</a><span class="tag-list-count">6</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics/">Dynamics</a><span class="tag-list-count">8</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dataverse/">Dataverse</a><span class="tag-list-count">23</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Dynamics-365/">Dynamics 365</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Information/">Information</a><span class="tag-list-count">3</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Network/">Network</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Connector-and-Connection/">Connector and Connection</a><span class="tag-list-count">4</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Automate-for-desktop/">Power Automate for desktop</a><span class="tag-list-count">9</span><ul></ul></li><li class="tag-list-item"><a class="tag-list-link" href="../../tags/Power-Pages/">Power Pages</a><span class="tag-list-count">4</span><ul></ul></li></ul>
-    </div>
-  </div>
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
-  
-    
-  <div class="widget-wrap">
-    <h3 class="widget-title">最近の投稿</h3>
-    <div class="widget">
-      <ul>
-        
-          <li>
-            <a href="../user-deletion/">Dataverse 環境からユーザーを削除する方法</a>
-          </li>
-        
-          <li>
-            <a href="../capacity-basics-and-faq/">Dataverse のストレージ容量について</a>
-          </li>
-        
-          <li>
-            <a href="../environment-inactive-auto-deletion/">非アクティブな Power Platform 環境の自動削除について</a>
-          </li>
-        
-          <li>
-            <a href="../environment-teams-deprecation-guide/">Dataverse for Teams 環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-          <li>
-            <a href="../../powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a>
-          </li>
-        
-      </ul>
-    </div>
-  </div>
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
 
-  
-</aside>
-        
-      </div>
-      <footer id="footer">
-  
-  <div class="outer">
-    <div id="footer-info" class="inner">
-      <a href="https://privacy.microsoft.com/ja-jp/privacystatement" target="_blank" rel=”noopener”>Privacy & Cookies</a> |  
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/copyright" target="_blank" rel=”noopener”>Terms of use</a> |
-      <a href="https://www.microsoft.com/ja-jp/legal/intellectualproperty/trademarks" target="_blank" rel=”noopener”>Trademarks</a> |
-      &copy; 2026 Japan Dynamics CRM &amp; Power Platform Support Team<br>
-      Powered by <a href="http://hexo.io/" target="_blank">Hexo</a>
-    </div>
-  </div>
-</footer>
-    </div>
-    <nav id="mobile-nav">
-  
-    <a href="../../index.html" class="mobile-nav-link">Home</a>
-  
-    <a href="../../archives" class="mobile-nav-link">Archives</a>
-  
-</nav>
-    
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
 
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
 
-<script src="../../js/script.js"></script>
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
 
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
 
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
 
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
 
-  </div>
-</body>
-</html>
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>
