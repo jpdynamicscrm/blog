@@ -28,7 +28,9 @@ export default defineConfig({
         [remarkFixRelativeAssets, { basePath: siteConfig.basePath }],
         remarkAlert,
       ],
-      rehypePlugins: [rehypeEnhanceArticleHtml],
+      rehypePlugins: [
+        [rehypeEnhanceArticleHtml, { basePath: siteConfig.basePath }],
+      ],
     }),
   },
 });
