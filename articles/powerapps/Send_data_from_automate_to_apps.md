@@ -14,8 +14,6 @@ categories:
 こんにちは、Power Apps サポートの深津です。
 今回は、Power Automate から Power Apps キャンバス アプリへデータを送信する方法についてご説明いたします。
 
-<!-- more -->
-
 <a id='anchor-Intro'></a>
 
 ---

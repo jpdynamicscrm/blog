@@ -18,8 +18,6 @@ Dataverse では、Microsoft Entra ID のセキュリティ グループや Micr
 
 本記事では、グループ チームの概要・作成手順と、サポートへよくお寄せいただくご質問についてまとめています。
 
-<!-- more -->
-
 <a id='team-types'></a>
 
 ## Dataverse のチームの種類

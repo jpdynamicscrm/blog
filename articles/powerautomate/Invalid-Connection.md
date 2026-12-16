@@ -13,8 +13,6 @@ categories:
 
 今回は、Power Automate で Microsoft Entra ID 認証の「接続」が無効になってしまうケースとその仕組みについてご説明いたします。
 
-<!-- more -->
-
 ## はじめに
 
 Power Automate を業務で使用するうえで、気になるのが「接続」の有効期限です。

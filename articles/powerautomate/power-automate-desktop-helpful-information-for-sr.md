@@ -16,8 +16,6 @@ categories:
 こんにちは。Power Platform サポートの大友、林、竹内です。  
 本記事では Power Automate for desktop 関連のお問い合わせの際の、情報取得手順についてご案内いたします。
 
-<!-- more -->
-
 <a id='anchor-intro'></a>
 
 ## 概要

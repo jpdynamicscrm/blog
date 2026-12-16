@@ -21,8 +21,6 @@ categories:
 [仮想ネットワーク データ ゲートウェイと Power Platform の Azure Virtual Network サポートの違いは何ですか?](https://learn.microsoft.com/en-in/power-platform/admin/vnet-support-overview#whats-the-difference-between-a-virtual-network-data-gateway-and-azure-virtual-network-support-for-power-platform)
 [Announcing public preview of virtual network support for Power Platform Dataverse plug-ins and Connectors](https://powerapps.microsoft.com/en-us/blog/announcing-public-preview-of-virtual-network-support-for-power-platform-dataverse-plug-ins-and-connectors/)
 
-<!-- more -->
-
 <!-- ここに Read more 以降の文章 -->
 > [!IMPORTANT]
 > 本記事は弊社公式ドキュメントの公開情報を元に構成しておりますが、 本記事編集時点と実際の機能に相違がある場合がございます。

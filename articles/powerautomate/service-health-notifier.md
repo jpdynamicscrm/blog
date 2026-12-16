@@ -14,8 +14,6 @@ categories:
 こんにちは、Power Platform サポートチームの竹内です。
 この記事では、Power Automate クラウドフローと Microsoft Graph API を使用して、Microsoft 365 管理センター内にて発信されるサービス正常性の更新情報を取得する方法についてご紹介いたします。
 
-<!-- more -->
-
 <br>
 
 <a id='anchor-Intro'></a>

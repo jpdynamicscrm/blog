@@ -13,8 +13,6 @@ categories:
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、クラウド フローで、なるべく少ない手順で集計をしたいときに活用いただける Tips をご紹介いたします。
 
-<!-- more -->
-
 ## 基本的な集計方法
 例えば、下図のような数値の列を持つ SharePoint リストがあるとします。
 ![](aggregation-using-xpath/image01.png)

@@ -18,8 +18,6 @@ categories:
 
 現在 Power Automate はテキスト ファイルの文字コードを UTF-8 として扱います。Power Automate で Shift_JIS  など他の文字コードでのテキスト ファイルを作成することはできません。
 
-<!-- more -->
-
 ## ① Power Automate 内で作成した CSV ファイルを Excel で開く際に文字化けを起こさない方法  
 
 ### [事象]

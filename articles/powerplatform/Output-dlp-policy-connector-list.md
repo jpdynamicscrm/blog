@@ -16,8 +16,6 @@ categories:
 
 この記事では、データ損失防止 (DLP) ポリシー に設定されたコネクタの一覧を、CSV ファイルに出力する方法をご案内いたします。
 
-<!-- more -->
-
 ## DLP ポリシーとコネクタ
 データ損失防止 (DLP) ポリシーとは、テナントや環境単位でコネクタの利用を制限できる、管理者向けの機能です。
 [Power Platform 管理センター](https://admin.powerplatform.microsoft.com/home) よりアクセスいただけます。

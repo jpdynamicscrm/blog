@@ -13,8 +13,6 @@ categories:
 こんにちは。Power Platform サポート チームの 王 です。  
 今日は Power Automate for desktop のサポート範囲についてご案内いたします。  
 
-<!-- more -->
-
 ## 初めに
 
 Power Automate for desktop は Windows をご利用のお客様であればどなたでも追加費用なしでご利用いただける RPA ツールです。2021 年 3 月 3日 (日本時間) に公開されました。  

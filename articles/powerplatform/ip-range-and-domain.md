@@ -24,8 +24,6 @@ Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で�
 > 必ず [最新の公開情報](https://learn.microsoft.com/en-us/power-platform/admin/online-requirements) を参照し設定を行ってください。
 > 公開情報は翻訳までに一定の時間がかかりますので、本ブログでは英語の公開情報へリンクを貼っています。
 
-<!-- more -->
-
 ## 通信要件とは
 
 キャンバスアプリ / Power Automate  はクラウド上に展開されたサービスであり、クラウドサービスへアクセスする、またはクラウドサービスからアクセスされる際に、特定のドメインや IP アドレスへ片方向または双方向の通信が発生します。

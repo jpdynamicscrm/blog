@@ -21,8 +21,6 @@ categories:
 - [Q4: テキストデータインデックス（TextData）の中身と削減のコツは？](#q4)
 - [Q5: 画面で見えない内訳をどう管理すればよいですか？](#q5)
 
-<!-- more -->
-
 ### この記事でわかること
 - PPAC に表示される Dataverse Search ストレージの意味
 - 3 種類のインデックス（Search / Structured / TextData）の役割

@@ -13,8 +13,6 @@ categories:
 こんにちは、Power Platform サポートチームのヤサルです。
 本記事では Copilot Studio (旧称 Power Virtual Agents) の試用版について下記項目の順にご説明いたします。
 
-<!-- more -->
-
 <a id='1-概要'></a>
 
 ## 1. 概要

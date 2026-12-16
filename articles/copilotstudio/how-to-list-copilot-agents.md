@@ -12,8 +12,6 @@ categories:
 こんにちは、Power Platform サポートチームの網野です。  
 Copilot Studio にて作成されたエージェントは Dataverse または Dataverse for Teams に保存されます。本記事では Dataverse / Dataverse for Teams ならびに Power Platform 管理センターのレポートからエージェントの一覧を取得する方法をご案内いたします。
 
-<!-- more -->
-
 ## 1. 概要
 Copilot Studio は 2 つのルートでエージェントを作成することができます。
 1. [Copilot Studio ポータル](https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing-subscriptions#standalone-copilot-studio-subscription)

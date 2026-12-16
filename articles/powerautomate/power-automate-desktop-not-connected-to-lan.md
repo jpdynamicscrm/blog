@@ -12,8 +12,6 @@ categories:
 こんにちは。Power Platform サポートの櫻井です。  
 本記事では Power Automate for desktop のインストール後に LAN が繋がらない場合の対応方法についてご案内いたします。
 
-<!-- more -->
-
 <br/><br/>
 
 <a id='anchor-intro'></a>

@@ -28,8 +28,6 @@ Power BI Desktop、SQL Server Management Studio (SSMS)、Excel などの外部�
 > [!NOTE]
 > 特に Power BI Desktop からの接続に関するお問い合わせが多いため、本記事では Power BI Desktop を主な例として記載していますが、TDS endpoint を利用する他のアプリケーション (SSMS、Excel、Azure Data Factory など) にも共通する内容です。
 
-<!-- more -->
-
 > [!IMPORTANT]
 > 通信要件や IP アドレスは変更される可能性があります。実際の設定にあたっては、記事末尾の公式ドキュメントもあわせてご確認ください。
 

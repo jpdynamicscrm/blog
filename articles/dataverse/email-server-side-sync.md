@@ -15,8 +15,6 @@ categories:
 Dynamics 365 で使用される Dataverse と Outlook のメール サーバーである Exchange サーバーを同期させることで、予定、連絡先、およびタスクを Dynamics 365 と Outlook でシームレスに連携できます。
 本記事では、Dataverse と Exchange Online のサーバー側同期についてご案内いたします。
 
-<!-- more -->
-
 <a id='content'></a>
 
 <a id='sync-mailbox-to-power-platform-environment'></a>

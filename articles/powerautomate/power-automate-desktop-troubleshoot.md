@@ -15,8 +15,6 @@ categories:
 こんにちは。Power Platform サポートの林です。  
 本記事では Power Automate for desktop で問題が発生した際にユーザー側で問題を解消するためのトラブルシューティングについてご案内いたします。  
 
-<!-- more -->
-
 <a id='anchor-version-up'></a>
 
 ## 1. バージョンアップ  

@@ -14,8 +14,6 @@ categories:
 こんにちは、Power Platform サポートチームの清水、竹内です。
 この記事では、Power Automate を使用して、Microsoft Graph API を実行する方法についてご紹介いたします。
 
-<!-- more -->
-
 <a id='anchor-Intro'></a>
 
 ## はじめに
