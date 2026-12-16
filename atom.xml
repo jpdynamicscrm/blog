@@ -4,8 +4,16 @@
   <subtitle>日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。</subtitle>
   <link href="https://jpdynamicscrm.github.io/blog/atom.xml" rel="self"/>
   <link href="https://jpdynamicscrm.github.io/blog/"/>
-  <updated>2026-12-16T14:00:00.000Z</updated>
+  <updated>2026-12-16T16:00:00.000Z</updated>
   <id>https://jpdynamicscrm.github.io/blog/</id>
+  <entry>
+    <title>Dataverse テーブルの 5,000 件を超えるデータを FetchXML とページング Cookie で取得する方法</title>
+    <link href="https://jpdynamicscrm.github.io/blog/powerautomate/dataverse-fetchxml-paging/"/>
+    <id>https://jpdynamicscrm.github.io/blog/powerautomate/dataverse-fetchxml-paging/</id>
+    <published>2026-12-16T16:00:00.000Z</published>
+    <updated>2026-12-16T16:00:00.000Z</updated>
+    <summary>Power Automate の Dataverse「行を一覧にする」アクションで改ページ設定が使えない FetchXML クエリ利用時に、ページング Cookie と Do until を使って 5,000 件超 (50,000 件超含む) のデータを取得する手順を解説します。</summary>
+  </entry>
   <entry>
     <title>従来の高度な検索の非推奨と最新の高度な検索 (フィルター編集・個人用ビュー) の使い方</title>
     <link href="https://jpdynamicscrm.github.io/blog/dataverse/model-driven-app-modern-advanced-find/"/>
@@ -157,13 +165,5 @@
     <published>2026-05-13T14:00:00.000Z</published>
     <updated>2026-05-13T14:00:00.000Z</updated>
     <summary>Dataverse の既定セキュリティ ロールとカスタム セキュリティ ロールの違い、およびカスタム ロール設計に関してサポートでご案内できる範囲・難しい範囲の方針を解説します。</summary>
-  </entry>
-  <entry>
-    <title>Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法</title>
-    <link href="https://jpdynamicscrm.github.io/blog/powerplatform/team-members-license/"/>
-    <id>https://jpdynamicscrm.github.io/blog/powerplatform/team-members-license/</id>
-    <published>2026-05-01T12:00:00.000Z</published>
-    <updated>2026-05-01T12:00:00.000Z</updated>
-    <summary>Dynamics 365 Team Members ライセンスでアプリに追加できるテーブル数上限（15 個）のカウント基準、超過時の代替手段、許可される操作範囲と活用方法を解説します。</summary>
   </entry>
 </feed>
