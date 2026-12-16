@@ -56,27 +56,6 @@
 <p>Dataverse 環境の不要なユーザー (退職者やライセンスを外したユーザー、環境のセキュリティ グループから除外したユーザーなど) は、環境内で「無効」状態のまま残ります。
 これらのユーザーを環境から削除するには <strong>論理削除 → 完全削除</strong> の 2 段階の手順が必要であり、さらに <strong>Microsoft Entra ID 上にアカウントが残っているかどうか</strong> によって事前設定 (<code>OrganizationSettingsEditor</code> による設定変更) や一括削除時の条件が異なります。</p>
 <p>関連する手順が複数の公開ドキュメントにまたがっており、<code>OrganizationSettingsEditor</code> ソリューションの導入やフィルター条件などつまずきやすい箇所が多いため、本記事では Dataverse 環境からユーザーを削除する流れをひとまとめにご案内します。</p>
-<!-- more -->
-<!-- no toc -->
-<ul>
-<li><a href="#overview">Dataverse のユーザー削除の全体像 (2 つのパターン)</a></li>
-<li><a href="#soft-vs-hard-delete">論理削除と完全削除の違い</a></li>
-<li><a href="#prerequisites">手順 1：事前準備</a>
-<ul>
-<li><a href="#prep-feature-flag">共通：Power Platform 管理センターで「無効なユーザーの削除」を有効にする</a></li>
-<li><a href="#prep-org-setting">パターン B のみ：OrganizationSettingsEditor で AuthorizationSkipAadUserStateValidation を true にする</a></li>
-</ul>
-</li>
-<li><a href="#step-soft-delete">手順 2：対象ユーザーを一括で論理削除する</a>
-<ul>
-<li><a href="#filter-pitfalls">パターン B のフィルター条件の仕組みと注意点</a></li>
-</ul>
-</li>
-<li><a href="#step-verify-and-reassign">手順 3：ジョブ結果の確認と所有レコードの再割り当て</a></li>
-<li><a href="#step-hard-delete">手順 4：論理削除済みユーザーを一括で完全削除する</a></li>
-<li><a href="#caveats">実施時の注意点・よくあるつまずきポイント</a></li>
-<li><a href="#references">参考情報</a></li>
-</ul>
 <p><a id="overview"></a></p>
 <h2 id="dataverse-のユーザー削除の全体像-2-つのパターン">Dataverse のユーザー削除の全体像 (2 つのパターン)</h2>
 <p>Dataverse 環境から削除できるのは <strong>無効</strong> 状態のユーザーです。

@@ -56,7 +56,6 @@
 <p>こんにちは、Power Platform サポートチームの 早川 です。
 本記事では、Power Pages と外部 ID プロバイダー (Microsoft Entra External ID) を OpenID Connect (OIDC) で連携する際に、サインアップ時に入力した氏名が取引先担当者 (Contact) に反映されないという事象を題材に、外部 ID プロバイダーが既定で発行するクレームの考え方と、必要なクレームを追加するための構成についてご案内いたします。</p>
 <p>「サインアップ時に氏名を入力したのに Contact に氏名が引き継がれない」「診断ログに <code>Claim given_name is null in token</code> と出力される」といったお問い合わせをいただくことがございます。本記事では、その原因と対処方法を整理してお伝えいたします。</p>
-<!-- more -->
 <h2 id="背景-power-pages-のクレームマッピングの仕組み">背景: Power Pages のクレームマッピングの仕組み</h2>
 <p>Power Pages で OpenID Connect による外部 ID プロバイダー連携を構成する場合、外部 ID プロバイダーが発行するトークン内のクレームを、取引先担当者 (Contact) の列にマッピングできます。</p>
 <p>このマッピングは、以下のサイト設定で構成します。</p>
