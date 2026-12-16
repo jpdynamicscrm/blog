@@ -1,5 +1,6 @@
 ---
 title: Dataverse 環境からユーザーを削除する方法
+description: Dataverse 環境の無効ユーザー（退職者・ライセンス解除済み等）を論理削除・完全削除する手順を解説。Entra ID 上のアカウント状態別の事前設定（OrganizationSettingsEditor）や一括削除のフィルター条件もまとめています。
 date: 2026-12-08 10:00
 tags:
   - Power Platform

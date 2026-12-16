@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, getTagCounts, tagUrl } from '../../lib/blog';
+
+const allPosts = await getAllPosts();
+const tags = getTagCounts(allPosts);
+---
+
+<BaseLayout title="タグ一覧">
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <header class="subpage-header">
+      <h1>タグ一覧</h1>
+      <p>全 {tags.length} 個のタグ</p>
+    </header>
+
+    <div class="tag-cloud">
+      {
+        tags.map(({ tag, count }) => (
+          <a class="tag-chip" href={tagUrl(tag)}>
+            #{tag} <span>({count})</span>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+</BaseLayout>

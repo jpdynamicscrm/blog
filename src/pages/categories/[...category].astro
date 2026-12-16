@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CategoryBar from '../../components/CategoryBar.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  getAllCategoryPaths,
+  getAllPosts,
+  normalizeCategories,
+  SITE_SUBTITLE,
+  SITE_TITLE,
+  type ArticleEntry,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getAllPosts();
+  const catPaths = getAllCategoryPaths(allPosts);
+
+  return catPaths.map((segments) => {
+    const filtered = allPosts.filter((post) =>
+      normalizeCategories(post.data.categories).some(
+        (cat) =>
+          cat.length >= segments.length &&
+          segments.every((seg, i) => cat[i] === seg)
+      )
+    );
+    return {
+      params: { category: segments.join('/') },
+      props: { segments, posts: filtered, allPosts },
+    };
+  });
+}
+
+interface Props {
+  segments: string[];
+  posts: ArticleEntry[];
+  allPosts: ArticleEntry[];
+}
+
+const { segments, posts, allPosts } = Astro.props;
+const label = segments.join(' / ');
+---
+
+<BaseLayout title={label}>
+  <section class="intro-band" data-pagefind-ignore>
+    <div class="container narrow">
+      <h1 class="intro-title">{SITE_TITLE}</h1>
+      <p class="intro-subtitle">{SITE_SUBTITLE}</p>
+    </div>
+  </section>
+
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <CategoryBar posts={allPosts} activeSegments={segments} />
+
+    <div class="feed-list">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </main>
+</BaseLayout>

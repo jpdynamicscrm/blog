@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import {
+  getAllPosts,
+  getTagCounts,
+  normalizeTags,
+  url,
+  type ArticleEntry,
+} from '../../lib/blog';
+
+export async function getStaticPaths() {
+  const allPosts = await getAllPosts();
+  const tags = getTagCounts(allPosts);
+
+  return tags.map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: allPosts.filter((post) => normalizeTags(post.data.tags).includes(tag)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: ArticleEntry[];
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`}>
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <header class="subpage-header">
+      <nav class="back-link" aria-label="戻る">
+        <a href={url('tags/')}>← タグ一覧</a>
+      </nav>
+      <h1>#{tag}</h1>
+      <p>{posts.length} 件の記事</p>
+    </header>
+
+    <div class="feed-list">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </main>
+</BaseLayout>

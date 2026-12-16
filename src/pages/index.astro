@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryBar from '../components/CategoryBar.astro';
+import PostCard from '../components/PostCard.astro';
+import {
+  getAllPosts,
+  POSTS_PER_PAGE,
+  SITE_SUBTITLE,
+  SITE_TITLE,
+  url,
+} from '../lib/blog';
+
+const allPosts = await getAllPosts();
+const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+const posts = allPosts.slice(0, POSTS_PER_PAGE);
+---
+
+<BaseLayout>
+  <section class="intro-band" data-pagefind-ignore>
+    <div class="container narrow">
+      <h1 class="intro-title">{SITE_TITLE}</h1>
+      <p class="intro-subtitle">{SITE_SUBTITLE}</p>
+    </div>
+  </section>
+
+  <main class="container narrow page-main" data-pagefind-ignore>
+    <CategoryBar posts={allPosts} />
+
+    <div class="feed-list">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+
+    {
+      totalPages > 1 && (
+        <nav class="pagination" aria-label="ページネーション">
+          <span class="page-btn current">1</span>
+          {Array.from({ length: totalPages - 1 }, (_, i) => i + 2).map((p) => (
+            <a class="page-btn" href={url(`page/${p}/`)}>
+              {p}
+            </a>
+          ))}
+          <a class="page-btn" href={url('page/2/')}>
+            次へ →
+          </a>
+        </nav>
+      )
+    }
+  </main>
+</BaseLayout>

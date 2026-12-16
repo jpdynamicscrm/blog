@@ -1,0 +1,309 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  articleUrl,
+  categoryUrl,
+  DISCLAIMER,
+  formatDate,
+  getAllPosts,
+  getArticleSummary,
+  getRelatedPosts,
+  GITHUB_BRANCH,
+  GITHUB_REPO_URL,
+  normalizeCategories,
+  normalizeTags,
+  SITE_URL,
+  tagUrl,
+  type ArticleEntry,
+} from '../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      relatedPosts: getRelatedPosts(post, posts, 3),
+    },
+  }));
+}
+
+interface Props {
+  post: ArticleEntry;
+  relatedPosts: ArticleEntry[];
+}
+
+const { post, relatedPosts } = Astro.props;
+const { Content, headings } = await render(post);
+
+const categories = normalizeCategories(post.data.categories);
+const tags = normalizeTags(post.data.tags);
+const excerpt = getArticleSummary(post, 160);
+const tocConfig = post.data.toc;
+const tocEnabled =
+  typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;
+const tocMinDepth = typeof tocConfig === 'object' ? Math.max(2, tocConfig.min_depth ?? 2) : 2;
+const h2Count = headings.filter((h) => h.depth === 2 && h.text.trim() !== '目次').length;
+const defaultMaxDepth = h2Count >= 3 ? 2 : 3;
+const tocMaxDepth =
+  typeof tocConfig === 'object' && typeof tocConfig.max_depth === 'number'
+    ? tocConfig.max_depth
+    : defaultMaxDepth;
+const tocHeadings = headings.filter(
+  (h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth && h.text.trim() !== '目次'
+);
+const showToc = tocEnabled && tocHeadings.length > 0;
+
+const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');
+const articleFullUrl = `${SITE_URL.replace(/\/$/, '')}${articleUrl(post.id)}`;
+const githubEditUrl = `${GITHUB_REPO_URL}/blob/${GITHUB_BRANCH}/articles/${post.id}.md`;
+const issueBody = [
+  '<!-- 記事の誤りのご指摘やご意見を、この下にご記入ください。 -->',
+  '<!-- この Issue は公開されます。テナント名やメール アドレスなどの個人情報・機密情報は記載しないでください。個別の技術的なお問い合わせは、サポート窓口をご利用ください。 -->',
+  '',
+  '',
+  '',
+  '---',
+  '',
+  `- 対象記事: [${post.data.title}](${articleFullUrl})`,
+  `- 記事のソース: [articles/${post.id}.md](${githubEditUrl})`,
+].join('\n');
+const githubIssueUrl = `${GITHUB_REPO_URL}/issues/new?title=${encodeURIComponent(
+  `記事へのフィードバック: ${post.data.title}`
+)}&body=${encodeURIComponent(issueBody)}`;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={excerpt}
+  ogType="article"
+  publishedTime={post.data.date.toISOString()}
+>
+  <main class="container page-main">
+    <div class:list={['article-grid', !showToc && 'no-toc']}>
+      <div>
+        <article class="article-shell" data-pagefind-body>
+          <header class="article-header">
+            {
+              categories.length > 0 && (
+                <div class="post-cats article-cats" data-pagefind-ignore>
+                  {categories.map((segs) => (
+                    <a class="cat-label" href={categoryUrl(segs)}>
+                      {segs.join(' / ')}
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+
+            <h1 class="article-title" data-pagefind-meta="title">
+              {post.data.title}
+            </h1>
+
+            <div class="article-dates" data-pagefind-ignore>
+              <span>
+                公開：<time datetime={post.data.date.toISOString()}>
+                  {formatDate(post.data.date)}
+                </time>
+              </span>
+              {
+                post.data.updated && (
+                  <span>
+                    更新：<time datetime={post.data.updated.toISOString()}>
+                      {formatDate(post.data.updated)}
+                    </time>
+                  </span>
+                )
+              }
+            </div>
+
+            <meta data-pagefind-meta={`date:${formatDate(post.data.date)}`} />
+            {categoriesMeta && <meta data-pagefind-meta={`categories:${categoriesMeta}`} />}
+
+            {
+              tags.length > 0 && (
+                <div class="tag-row" data-pagefind-ignore>
+                  {tags.map((tag) => (
+                    <a class="tag-chip" href={tagUrl(tag)}>
+                      #{tag}
+                    </a>
+                  ))}
+                </div>
+              )
+            }
+          </header>
+
+          {
+            showToc && (
+              <details class="mobile-toc" data-pagefind-ignore>
+                <summary class="mobile-toc-summary">
+                  <span>目次</span>
+                  <svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </summary>
+                <ul class="toc-list">
+                  {tocHeadings.map((h) => (
+                    <li class={`depth-${h.depth}`}>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )
+          }
+
+          <div class="prose">
+            <Content />
+          </div>
+
+          {
+            !post.data.disableDisclaimer && (
+              <div class="disclaimer-box" data-pagefind-ignore>
+                {DISCLAIMER}
+              </div>
+            )
+          }
+
+          <div class="article-footer-actions" data-pagefind-ignore>
+            <a href={githubEditUrl} target="_blank" rel="noopener noreferrer">
+              GitHub でソースを見る ↗
+            </a>
+            <a href={githubIssueUrl} target="_blank" rel="noopener noreferrer">
+              この記事についてフィードバックする ↗
+            </a>
+          </div>
+        </article>
+
+        {
+          relatedPosts.length > 0 && (
+            <section class="related-section" aria-label="関連記事" data-pagefind-ignore>
+              <h2 class="related-heading">関連記事</h2>
+              <ul class="related-list">
+                {relatedPosts.map((item) => {
+                  const itemCats = normalizeCategories(item.data.categories);
+                  return (
+                    <li>
+                      <a class="related-item" href={articleUrl(item.id)}>
+                        <span class="related-meta">
+                          <time datetime={item.data.date.toISOString()}>
+                            {formatDate(item.data.date)}
+                          </time>
+                          {itemCats[0] && <span>· {itemCats[0].join(' / ')}</span>}
+                        </span>
+                        <span class="related-title">{item.data.title}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+
+      {
+        showToc && (
+          <aside class="toc-panel" aria-label="目次" data-pagefind-ignore>
+            <h2 class="widget-title">目次</h2>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={`depth-${h.depth}`}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )
+      }
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
+      const linkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+      const checkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+
+      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${heading.id}`;
+        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
+        a.title = 'このセクションへのリンクをコピー';
+        a.innerHTML = linkSvg;
+        a.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+          navigator.clipboard?.writeText(shareUrl).then(() => {
+            a.innerHTML = checkSvg;
+            a.classList.add('copied');
+            setTimeout(() => {
+              a.innerHTML = linkSvg;
+              a.classList.remove('copied');
+            }, 1500);
+          }).catch(() => {});
+        });
+        heading.prepend(a);
+      });
+
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocPanel = document.querySelector('.toc-panel');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                let activeLink = null;
+                tocLinks.forEach((a) => {
+                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
+                  a.classList.toggle('active', isActive);
+                  if (isActive) activeLink = a;
+                });
+                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
+                  const panelRect = tocPanel.getBoundingClientRect();
+                  const linkRect = activeLink.getBoundingClientRect();
+                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
+                    tocPanel.scrollTo({
+                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
+                      behavior: 'smooth',
+                    });
+                  }
+                }
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,164 @@
+---
+import {
+  buildCategoryTree,
+  categoryUrl,
+  getAllPosts,
+  PORTAL_CONFIG,
+  SITE_HEADER_TITLE,
+  SITE_TITLE,
+  url,
+} from '../lib/blog';
+
+const allPosts = await getAllPosts();
+const categories = buildCategoryTree(allPosts);
+---
+
+<header class="site-header" data-pagefind-ignore>
+  <div class="container header-inner">
+    <div class="header-left">
+      <a class="brand-link" href={url('')} title={SITE_TITLE}>
+        <span class="ms-logo" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-divider" aria-hidden="true"></span>
+        <span class="brand-name">{SITE_HEADER_TITLE}</span>
+      </a>
+
+      <div class="cat-dropdown" data-cat-dropdown>
+        <button
+          type="button"
+          class="cat-dropdown-btn"
+          aria-expanded="false"
+          aria-haspopup="true"
+          data-cat-toggle
+        >
+          <span>カテゴリ</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </button>
+
+        <div class="cat-dropdown-menu" data-cat-menu hidden>
+          <div class="cat-dropdown-list">
+            {
+              categories.map((cat) => (
+                <div class="cat-dropdown-group">
+                  <a class="cat-dropdown-root" href={categoryUrl(cat.segments)}>
+                    <span>{cat.name}</span>
+                    <span class="cat-dropdown-count">{cat.count}</span>
+                  </a>
+                  {cat.children.length > 0 && (
+                    <div class="cat-dropdown-children">
+                      {cat.children.map((child) => (
+                        <a class="cat-dropdown-child" href={categoryUrl(child.segments)}>
+                          <span>{child.name}</span>
+                          <span class="cat-dropdown-count">{child.count}</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button
+        type="button"
+        class="search-trigger"
+        data-open-search
+        aria-label="記事を検索"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="m20 20-3.8-3.8"></path>
+        </svg>
+        <span class="search-trigger-label">記事を検索</span>
+      </button>
+
+      <button
+        type="button"
+        class="theme-toggle-btn"
+        data-theme-toggle
+        aria-label="ダークモードとライトモードを切り替え"
+        title="テーマ切り替え"
+      >
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+      </button>
+
+      {
+        PORTAL_CONFIG?.url && (
+          <a
+            class="header-ext-link"
+            href={PORTAL_CONFIG.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {PORTAL_CONFIG.headerLabel}
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script>
