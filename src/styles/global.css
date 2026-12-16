@@ -41,11 +41,11 @@
   --bg-surface: #161b22;
   --bg-header: rgba(13, 17, 23, 0.92);
   --bg-intro-start: #121720;
-  --bg-subtle: #161b22;
+  --bg-subtle: #1e2632;
   --bg-hover: #1f2733;
-  --bg-code: #161b22;
+  --bg-code: #1e2632;
   --bg-inline-code: #1e2632;
-  --bg-table-head: #161b22;
+  --bg-table-head: #1f2733;
   --bg-copy-btn: rgba(22, 27, 34, 0.92);
   --border-color: #27303f;
   --border-strong: #394558;
@@ -1509,6 +1509,10 @@ img {
 }
 
 @media (max-width: 700px) {
+  :root:not([data-theme='dark']) {
+    --bg-page: #ffffff;
+  }
+
   .container {
     padding: 0 16px;
   }
@@ -1564,8 +1568,21 @@ img {
     padding: 32px 0 24px;
   }
 
+  .feed-list,
+  .article-shell,
+  .related-section {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
+  .feed-list {
+    margin-top: 0;
+  }
+
   .post-item {
-    padding: 20px 16px;
+    padding: 24px 0;
   }
 
   .post-title {
@@ -1574,14 +1591,6 @@ img {
 
   .article-grid {
     padding-top: 24px;
-  }
-
-  .article-shell {
-    padding: 24px 16px;
-  }
-
-  .related-section {
-    padding: 20px 16px;
   }
 
   .archive-item {
