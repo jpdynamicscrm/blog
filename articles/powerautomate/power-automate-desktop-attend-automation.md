@@ -15,8 +15,6 @@ categories:
 こんにちは。Power Platform サポートの原野です。
 本記事では Power Automate for desktop で作成したデスクトップ フローをクラウド フローから呼び出して、アテンド型 (有人) でフローを実行する方法についてご案内いたします。  
 
-<!-- more -->
-
 <a id='anchor-intro'></a>
 
 ## 概要

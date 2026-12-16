@@ -78,17 +78,16 @@ export async function getAllPosts(): Promise<ArticleEntry[]> {
 }
 
 /**
- * Extract plain-text excerpt from the Markdown body (preferring content before <!-- more -->).
+ * Extract plain-text excerpt from the Markdown body (fallback when `description` is omitted).
  */
 export function extractExcerpt(body: string | undefined, maxLength = 190): string {
   if (!body) return '';
-  const withoutH1 = body.replace(/^# .*\r?\n+/m, '');
-  const beforeMore = withoutH1.split(/<!--\s*more\s*-->/i)[0] ?? withoutH1;
 
-  const plain = beforeMore
+  const plain = body
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/^>\s*\[!(NOTE|IMPORTANT|WARNING|TIP|CAUTION)\]\s*/gim, '')
     .replace(/^#{1,6}\s+/gm, '')
@@ -125,7 +124,7 @@ export function extractHeadingTexts(body: string | undefined): string[] {
       .replace(/<[^>]+>/g, '')
       .replace(/[*_`~]/g, '')
       .trim();
-    if (clean && clean !== '目次') {
+    if (clean) {
       headings.push(clean);
     }
   }

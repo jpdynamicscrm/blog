@@ -6,23 +6,6 @@ function normalizeBasePath(basePath = '/blog') {
   return basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
 }
 
-/**
- * Strip the first top-level H1 heading (# ...) in the article body,
- * matching existing gulpfile.js behavior so titles are not duplicated.
- */
-export function remarkStripFirstH1() {
-  return (tree) => {
-    let stripped = false;
-    tree.children = tree.children.filter((node) => {
-      if (!stripped && node.type === 'heading' && node.depth === 1) {
-        stripped = true;
-        return false;
-      }
-      return true;
-    });
-  };
-}
-
 function getArticleDirPrefix(vfile) {
   const filePath = vfile?.history?.[0] || vfile?.path || '';
   if (!filePath) return null;
@@ -50,7 +33,7 @@ function rewriteRelativeUrl(url, areaDir, basePrefix) {
 
 /**
  * Rewrite relative image/attachment URLs (e.g. ./Canvas-app-delegation/img00.png)
- * and inline HTML <img src="./..."> to <basePath>/<area>/<slug>/img00.png.
+ * to <basePath>/<area>/<slug>/img00.png.
  */
 export function remarkFixRelativeAssets(options = {}) {
   const basePrefix = normalizeBasePath(options.basePath);
@@ -62,21 +45,6 @@ export function remarkFixRelativeAssets(options = {}) {
       if (node.url) {
         node.url = rewriteRelativeUrl(node.url, areaDir, basePrefix);
       }
-    });
-
-    visit(tree, 'code', (node) => {
-      if (node.lang) {
-        const lower = node.lang.replace(/^\{|\}$/g, '').toLowerCase();
-        node.lang = lower === 'powerfx' || lower === 'onselect' || lower === 'outputs' ? 'text' : lower;
-      }
-    });
-
-    visit(tree, 'html', (node) => {
-      if (!node.value) return;
-      node.value = node.value.replace(
-        /(<(?:img|a|source)\b[^>]*?\b(?:src|href)=["'])(\.\/[^"']+)(["'])/gi,
-        (_, prefix, relUrl, suffix) => `${prefix}${rewriteRelativeUrl(relUrl, areaDir, basePrefix)}${suffix}`
-      );
     });
   };
 }

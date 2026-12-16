@@ -19,21 +19,6 @@ Dataverse 環境の不要なユーザー (退職者やライセンスを外し�
 
 関連する手順が複数の公開ドキュメントにまたがっており、`OrganizationSettingsEditor` ソリューションの導入やフィルター条件などつまずきやすい箇所が多いため、本記事では Dataverse 環境からユーザーを削除する流れをひとまとめにご案内します。
 
-<!-- more -->
-
-<!-- no toc -->
-- [Dataverse のユーザー削除の全体像 (2 つのパターン)](#overview)
-- [論理削除と完全削除の違い](#soft-vs-hard-delete)
-- [手順 1：事前準備](#prerequisites)
-  - [共通：Power Platform 管理センターで「無効なユーザーの削除」を有効にする](#prep-feature-flag)
-  - [パターン B のみ：OrganizationSettingsEditor で AuthorizationSkipAadUserStateValidation を true にする](#prep-org-setting)
-- [手順 2：対象ユーザーを一括で論理削除する](#step-soft-delete)
-  - [パターン B のフィルター条件の仕組みと注意点](#filter-pitfalls)
-- [手順 3：ジョブ結果の確認と所有レコードの再割り当て](#step-verify-and-reassign)
-- [手順 4：論理削除済みユーザーを一括で完全削除する](#step-hard-delete)
-- [実施時の注意点・よくあるつまずきポイント](#caveats)
-- [参考情報](#references)
-
 <a id='overview'></a>
 
 ## Dataverse のユーザー削除の全体像 (2 つのパターン)

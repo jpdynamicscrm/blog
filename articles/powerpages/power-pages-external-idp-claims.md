@@ -17,8 +17,6 @@ categories:
 
 「サインアップ時に氏名を入力したのに Contact に氏名が引き継がれない」「診断ログに `Claim given_name is null in token` と出力される」といったお問い合わせをいただくことがございます。本記事では、その原因と対処方法を整理してお伝えいたします。
 
-<!-- more -->
-
 ## 背景: Power Pages のクレームマッピングの仕組み
 
 Power Pages で OpenID Connect による外部 ID プロバイダー連携を構成する場合、外部 ID プロバイダーが発行するトークン内のクレームを、取引先担当者 (Contact) の列にマッピングできます。

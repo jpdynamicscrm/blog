@@ -13,8 +13,6 @@ categories:
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、Power Automate で出来る再試行のやり方の 1 つをご紹介します。
 
-<!-- more -->
-
 Power Automate のアクションには、再試行ポリシーという仕組みがあります。
 再試行ポリシーとは、そのアクションが一時的な不具合等でエラーになったときに、アクションをもう一度実行してくれるものです。対象のレスポンス コードは、408 (Request Timeout)、429 (Too Many Requests)、5xx (サーバー エラー) です。
 

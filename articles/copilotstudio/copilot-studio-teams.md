@@ -17,8 +17,6 @@ categories:
 > 本記事は **Copilot Studio の Standard Harness** を使用した場合を前提としています。
 >
 
-<!-- more -->
-
 <a id='1-概要'></a>
 
 ## 1. 概要

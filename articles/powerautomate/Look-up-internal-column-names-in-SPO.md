@@ -23,7 +23,6 @@ categories:
 - SharePoint リストと Power Automate の連携に興味のある方
 
 Power Automate を使って、一緒にビジネスを加速させましょう！
-<!-- more -->
 
 ---
 

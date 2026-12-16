@@ -15,8 +15,6 @@ categories:
 
 公開情報は[こちら](https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/delegation-overview)。
 
-<!-- more -->
-
 ## そもそも委任って何？
 「委任」とは、Power Apps 上でのデータ操作 (Filter クエリなど) をアプリ上で行わず、データソース側で行い、キャンバス アプリはその結果のみを取得することで、アプリのパフォーマンスを向上させる仕組みのことを言います。
 

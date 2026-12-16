@@ -22,18 +22,7 @@ const articles = defineCollection({
       ])
       .optional()
       .default([]),
-    toc: z
-      .union([
-        z.boolean(),
-        z.object({
-          enabled: z.boolean().optional(),
-          min_depth: z.number().optional(),
-          max_depth: z.number().optional(),
-          list_number: z.boolean().optional(),
-        }),
-      ])
-      .optional()
-      .default(true),
+    toc: z.boolean().optional().default(true),
     disableDisclaimer: z.boolean().optional().default(false),
   }),
 });

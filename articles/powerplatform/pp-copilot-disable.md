@@ -17,8 +17,6 @@ categories:
 Microsoft の提供する生成 AI の Copilot は Power Platform の随所で使用することができます。  
 今回は、それらの機能の一部、あるいは全部を無効化、制御する方法についてご案内いたします。  
 
-<!-- more -->
-
 <a id='disable-in-power-platform'></a>
 
 ## Power Platform 環境設定で環境レベルで Copilot 機能を無効化する

@@ -13,8 +13,6 @@ categories:
 こんにちは、Power Platform サポートチームの竹内、原です。  
 本記事では Microsoft Copilot Studio (旧称 Power Virtual Agents) 関連のお問い合わせの際に、調査のために必要となる情報について、その取得手順をご案内致します。
 
-<!-- more -->
-
 <a id='anchor-intro'></a>
 
 ## 概要

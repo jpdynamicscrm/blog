@@ -16,8 +16,6 @@ categories:
 > [!IMPORTANT]
 > [公開情報](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations) が正となりますので、ライセンスをご用意する際は必ず最新の公開情報を確認してください。
 
-<!-- more -->
-
 ## Power Platform 要求数とは
 Power Automate ではコネクタのアクションを組み合わせることで、複数の製品をまたいだ処理を自動化することができます。  
 アクションやトリガーでは、Power Platform 内部で実行するアクションを含め、API でデータのやり取りを行っており、Power Automate ではその API リクエストを Power Platform 要求数と呼びます。

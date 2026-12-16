@@ -9,8 +9,6 @@ categories:
     - [Power Pages]
 ---
 
-<!-- more -->
-
 ## はじめに
 
 こんにちは、Power Platformサポートチームの吉永です。

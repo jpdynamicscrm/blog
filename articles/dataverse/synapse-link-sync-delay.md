@@ -14,8 +14,6 @@ categories:
 
 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組みと原因、対処方法を Q&A 形式でご案内いたします。
 
-<!-- more -->
-
 - [Q1: Synapse Link のニアリアルタイム同期とはどのような仕組みですか？](#q1)
 - [Q2: 同期遅延が発生する主な原因は何ですか？](#q2)
 - [Q3: 長時間トランザクションがあると、なぜ全テーブルの同期が止まるのですか？](#q3)

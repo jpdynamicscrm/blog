@@ -15,8 +15,6 @@ categories:
 こんにちは、Power Platform サポートチームの大友です。
 本記事では、Power Apps のキャンバスアプリの一覧を取得する方法を詳しくご案内します。
 
-<!-- more -->
-
 <a id='overview'></a>
 
 ## 1. 概要

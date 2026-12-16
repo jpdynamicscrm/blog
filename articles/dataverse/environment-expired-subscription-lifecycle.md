@@ -20,8 +20,6 @@ categories:
 [Automatic deletion of Power Platform environments (英語)](https://learn.microsoft.com/en-us/power-platform/admin/automatic-environment-cleanup)  
 [Power Platform 環境の自動削除 (日本語)](https://learn.microsoft.com/ja-jp/power-platform/admin/automatic-environment-cleanup)
 
-<!-- more -->
-
 <a id='anchor-target-environments'></a>
 
 ## 1. 対象となる環境

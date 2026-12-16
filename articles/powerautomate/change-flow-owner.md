@@ -12,8 +12,6 @@ categories:
 こんにちは、Power Platform サポートの谷です。<br/>
 クラウド フロー所有者の退職・異動に際し、 クラウド フローの所有者を管理する方法についてご説明します。
 
-<!-- more -->
-
 <a id='anchor-about-flowowner'></a>
 
 ## フローの所有者・実行専用ユーザーとは？

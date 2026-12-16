@@ -14,8 +14,6 @@ categories:
 こんにちは、Power Platform サポートチームの宮﨑です。  
 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。
 
-<!-- more -->
-
 <a id='anchor-intro'></a>
 
 ## 概要

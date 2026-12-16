@@ -18,7 +18,6 @@ categories:
 4. Microsoft 365 (Office 365) ライセンスとの機能の違い  
 5. Power Apps 有償ライセンスについて
 
-<!-- more --> 
 ## 1. 試用版ライセンスの概要  
 試用版ライセンスでは、プレミアム機能 (プレミアム コネクタやオンプレミス データ ゲートウェイなど) を含む Power Apps の全ての機能をご利用いただけます。  
 試用版ライセンスはユーザー毎に 1 回 30 日間のご利用が可能でございます。  
@@ -66,7 +65,7 @@ Power Apps 管理 コマンドをご実行いただくとライセンス利用�
 　`Install-Module -Name Microsoft.PowerApps.Administration.PowerShell -Force`  
 
 ① 下記 Power Apps 管理コマンドを実行  
-  ```CMD
+  ```cmd
 　Get-AdminPowerAppLicenses -OutputFilePath '<licenses.csv>'  
   ```   
     

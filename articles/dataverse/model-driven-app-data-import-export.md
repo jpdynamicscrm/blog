@@ -21,8 +21,6 @@ categories:
 - Excel Online でデータを編集し、変更内容を Dataverse に保存する方法
 - 操作時の主な制限事項と注意点
 
-<!-- more -->
-
 <a id='anchor-overview'></a>
 
 ## 全体像

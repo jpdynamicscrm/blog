@@ -19,8 +19,6 @@ categories:
 本記事は上記公開情報の制限内容を補足・説明したものとなります。  
 実際の制限値などは上記公開情報をご確認ください。
 
-<!-- more -->
-
 ---  
 
 <a id='anchor-throughput-limits'></a>
