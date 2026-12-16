@@ -1,5 +1,6 @@
 ---
 title: Power Automate で Teams のチーム作成とメンバー追加を自動化
+description: Excel のメンバー表をもとに、Power Automate クラウド フローで Microsoft Teams の新規チーム作成とメンバー追加を一括自動化するフロー構築手順を紹介します。
 date: 2023-01-12 00:00:00
 tags:
   - Power Automate

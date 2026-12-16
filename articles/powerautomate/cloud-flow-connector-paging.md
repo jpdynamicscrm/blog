@@ -1,5 +1,6 @@
 ---
 title: Power Automate のクラウド フローでコネクタの nextLink を使用して続きのデータを取得する方法
+description: クラウド フローの一覧取得アクションで一部レコードしか取得できない理由と、「改ページ」設定を使う方法および応答の nextLink をフローでたどる 2 つの対処法を解説します。
 date: 2026-08-03 22:00:00
 tags:
   - Power Automate

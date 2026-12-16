@@ -1,5 +1,6 @@
 ---
 title: Power Automate/Power Appsの試用版・無償版を利用不可にする方法
+description: Power Automate および Power Apps の無償版・試用版ライセンスのセルフサービス利用を組織で制限・ブロックするための PowerShell モジュール導入と設定手順・FAQ を解説します。
 date: 2021-08-31 11:30:00
 tags:
   - Power Platform

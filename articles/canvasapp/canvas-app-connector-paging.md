@@ -1,5 +1,6 @@
 ---
 title: Power Apps キャンバスアプリでコネクタの nextLink を使用して続きのデータを取得する方法
+description: Power Apps キャンバス アプリでコネクタの一覧取得が一部レコードしか返さない理由と、応答の nextLink から $skiptoken を抽出して続きのページを取得する実装例を解説します。
 date: 2026-07-24 12:00:00
 tags:
   - Power Apps

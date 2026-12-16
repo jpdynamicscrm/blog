@@ -1,5 +1,6 @@
 ﻿---
 title: Dataverse Search のストレージ内訳と削減の考え方（Q&Aガイド）
+description: Power Platform 管理センターの「Dataverse Search」ストレージの内訳（Search・Structured・TextData の 3 領域）と、それぞれの削減の考え方を Q&A 形式で解説します。
 date: 2026-01-19 00:00:00
 tags:
   - Dataverse

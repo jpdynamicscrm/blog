@@ -1,5 +1,6 @@
 ---
 title: Power Platform における Copilot の無効化方法
+description: Power Platform 環境設定・Power Automate・Power Apps・Copilot Connector・AI Builder ごとに、生成 AI の Copilot 機能を制御・無効化するための手順をまとめています。
 date: 2024-07-05 12:00:00
 tags:
   - Power Platform

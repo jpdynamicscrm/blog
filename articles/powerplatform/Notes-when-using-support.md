@@ -1,5 +1,6 @@
 ---
 title: Dynamics 365 Customer Engagement のクラウド サポートをご利用いただく際の留意点
+description: Dynamics 365 Customer Engagement のクラウド サポートをご利用いただく際の留意点（お問い合わせ番号・原因究明・一問一答・カスタマイズ相談の扱い等）をご案内します。
 date: 2022-11-28 09:00:00
 tags:
   - Dynamics

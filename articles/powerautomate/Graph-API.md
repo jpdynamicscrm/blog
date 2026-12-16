@@ -1,5 +1,6 @@
 ---
 title: Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法
+description: Power Automate クラウド フローから Microsoft Graph API を呼び出す際の必要ライセンス、API とアクセス許可の確認方法、HTTP with Microsoft Entra ID／HTTP コネクタの使い方を解説します。
 date: 2024-06-24 14:00:00
 tags:
   - Power Automate

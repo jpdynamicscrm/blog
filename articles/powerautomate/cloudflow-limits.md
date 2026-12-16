@@ -1,5 +1,6 @@
 ---
 title: Power Automate クラウドフローの制限事項
+description: Power Automate クラウド フローのスループット制限や Power Platform 要求数・同時実行数・ランタイム エンドポイント要求などの各制限事項を、具体例とともにわかりやすく補足します。
 date: 2025-01-31 00:00:00
 tags:
   - Power Automate

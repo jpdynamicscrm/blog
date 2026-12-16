@@ -1,5 +1,6 @@
 ---
 title: ユーザーの個人設定を管理者が変更する方法
+description: 通常はユーザー本人のみ変更可能なタイムゾーンや言語などの Dataverse 個人設定を、管理者が XrmToolBox や API を使って他ユーザー分まとめて変更する代替手順を解説します。
 date: 2023-08-23 12:00:00
 tags:
   - Power Platform

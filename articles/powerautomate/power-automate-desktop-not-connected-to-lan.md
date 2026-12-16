@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop のインストール後に LAN が繋がらない場合の対応方法
+description: Power Automate for desktop のインストール後に無線・有線 LAN に接続できなくなる原因と、端末ごとまたはグループ ポリシーによる証明書フィルタリング設定の対処手順を解説します。
 date: 2023-06-03 12:00:00
 tags:
   - Power Automate

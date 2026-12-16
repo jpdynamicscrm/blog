@@ -1,5 +1,6 @@
 ---
 title: Power Automate お問い合わせの際の情報取得手順
+description: Power Automate クラウド フローに関するサポートお問い合わせ時に必要な、事象動画・フロー パッケージ（マイフロー／ソリューション等）・フロー識別子の取得手順をまとめています。
 date: 2022-03-16 00:00:00
 tags:
   - Power Automate

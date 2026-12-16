@@ -1,5 +1,6 @@
 ---
 title: デスクトップ フローを複製・共有する方法
+description: Power Automate for desktop で作成したデスクトップ フローを複製・共有する方法（アプリからのコピー、デザイナーでのコピー、共有設定、ソリューション移行）を案内します。
 date: 2023-05-18 18:00
 tags:
   - Power Automate for desktop

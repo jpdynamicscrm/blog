@@ -1,5 +1,6 @@
 ---
 title: XPath を活用した集計
+description: Power Automate クラウド フローで Apply to each を使わずに、XML 変換と XPath 式を活用してリストの数値列を高速・簡潔に集計するフロー構築テクニックを紹介します。
 date: 2023-05-16 00:00
 tags:
   - Power Automate

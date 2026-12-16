@@ -1,5 +1,6 @@
 ---
 title: Dataverse グループ チームによるユーザー・ロールの一元管理
+description: Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成とロール割り当て手順、運用時によくあるお問い合わせをまとめています。
 date: 2022-01-07 13:45:00
 updated: 2026-03-19
 tags:

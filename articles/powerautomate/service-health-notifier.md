@@ -1,5 +1,6 @@
 ---
 title: Power Automate クラウド フローを使用して、Microsoft のサービス正常性に関する更新情報を取得する方法
+description: Power Automate クラウド フローと Microsoft Graph API を使い、Microsoft 365 管理センターのサービス正常性の更新情報を自動取得して通知するフローの構築手順を解説します。
 date: 2022-06-18 13:40:00
 tags:
   - Power Automate

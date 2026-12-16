@@ -1,5 +1,6 @@
 ---
 title: Copilot Studio のエージェントを一覧にする方法
+description: Dataverse や Dataverse for Teams に保存されている Copilot Studio エージェントの一覧を、詳細検索・Dataverse コネクタ・Power Platform 管理センターから取得する方法を解説します。
 date: 2025-03-03 13:30:00
 tags:
   - Microsoft Copilot Studio

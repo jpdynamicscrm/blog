@@ -1,5 +1,6 @@
 ---
 title: Copilot Studio 試用版ライセンスについて
+description: Copilot Studio の個人用・組織用試用版ライセンスの違いと概要、組織で試用版をブロックする方法、セルフサービス サインアップで取得したユーザーを確認する手順を解説します。
 date: 2026-08-12 10:00:00
 tags:
   - Microsoft Copilot Studio

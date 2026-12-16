@@ -1,5 +1,6 @@
 ---
 title: 【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法
+description: Copilot Studio (Standard Harness) でエージェント単位の Copilot クレジット消費量を予測・管理する方法を、見積もりツールや監視タブ、テスト実行時の注意点とあわせて解説します。
 date: 2026-07-15
 categories:
   - [Microsoft Copilot Studio]

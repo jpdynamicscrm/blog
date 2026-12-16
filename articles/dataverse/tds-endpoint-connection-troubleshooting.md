@@ -1,5 +1,6 @@
 ---
 title: 外部アプリから Dataverse の TDS endpoint に接続できないときの確認ポイント
+description: Power BI Desktop や SSMS、Excel 等から Dataverse の TDS endpoint に接続できないときの確認ポイント（URL・有効化設定・認証キャッシュ・TCP ポート疎通）をまとめています。
 date: 2026-03-16 18:00:00
 tags:
   - Power Platform

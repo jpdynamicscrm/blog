@@ -1,5 +1,6 @@
 ---
 title: Dataverse と Exchange Online のサーバー側同期
+description: Dataverse と Exchange Online を連携するサーバー側同期の概要、メールボックスの同期設定、Dynamics 365 App for Outlook でのメール・予定の追跡と個人設定を解説します。
 date: 2024-12-09 00:00:00
 tags:
   - Dataverse

@@ -1,5 +1,6 @@
 ---
 title: Japan Dynamics CRM & Power Platform Support Blog 開設のお知らせ
+description: 日本マイクロソフト Dynamics CRM & Power Platform テクニカル サポート チームによる公式技術ブログ開設のご案内と、発信内容についてのお知らせです。
 date: 2021-04-01 00:00:00
 tags:
   - Information

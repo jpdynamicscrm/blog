@@ -1,5 +1,6 @@
 ---
 title: Power Automate から PowerShell を実行する方法
+description: Power Automate クラウド フローから Azure Automation Runbook を経由して PowerShell スクリプトを実行するための必要ライセンス、事前準備、フロー構築手順を解説します。
 date: 2021-08-16 11:30:00
 tags:
   - Power Automate

@@ -1,5 +1,6 @@
 ﻿---
 title: Power Automate で接続が「無効な接続」になる原因
+description: Power Automate で Microsoft Entra ID 認証の接続が「無効な接続」になる原因とトークン認証の仕組み、時間経過で接続が無効化されるケースについてわかりやすく解説します。
 date: 2021-07-21 09:30:00
 tags:
   - Power Automate

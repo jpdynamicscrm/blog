@@ -1,5 +1,6 @@
 ---
 title: 管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～
+description: 管理者が Power Automate クラウド フローの実行履歴を取得・監視・集計する 3 つの手段（標準履歴・Application Insights・Dataverse FlowRun テーブル）を目的別に解説します。
 date: 2026-08-26 12:00:00
 tags:
   - Power Automate

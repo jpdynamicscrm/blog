@@ -1,5 +1,6 @@
 ---
 title: Do Until で再試行を繰り返す (リトライループ)
+description: Power Automate の標準再試行ポリシーでは対応できないエラーに対処するため、Do Until アクションと待機時間を組み合わせて柔軟にリトライ処理を組むフローの作り方を紹介します。
 date: 2023-02-03 00:00
 tags:
   - Power Automate

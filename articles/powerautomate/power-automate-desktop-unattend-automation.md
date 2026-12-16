@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (無人実行)
+description: Power Automate for desktop のデスクトップ フローをクラウド フローから無人実行（非アテンド型）するための必要ライセンス、無人 RPA アドオン割り当て、端末準備、呼び出し手順を解説します。
 date: 2023-04-20 17:00
 tags:
   - Power Automate

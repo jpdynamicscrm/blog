@@ -1,5 +1,6 @@
 ---
 title: Dataverse のストレージ容量について
+description: Dataverse ストレージ容量（データベース・ファイル・ログ）の仕組み、ライセンスによる既定・追加容量の付与、超過時の影響、容量削減やよくある質問を体系的に解説します。
 date: 2026-12-04 10:00
 tags:
   - Power Platform

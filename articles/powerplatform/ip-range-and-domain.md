@@ -1,5 +1,6 @@
 ---
 title: キャンバスアプリ / Power Automate 利用時の通信要件
+description: Power Apps キャンバス アプリや Power Automate、オンプレミス データ ゲートウェイ利用時に必要となるネットワーク通信要件（許可すべきドメイン・IP アドレス）の考え方を解説します。
 date: 2024-11-10 09:00:00
 tags:
   - Power Platform

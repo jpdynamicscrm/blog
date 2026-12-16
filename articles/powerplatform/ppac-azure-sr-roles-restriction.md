@@ -1,5 +1,6 @@
 ---
 title: Power Platform 管理センター からサポート リクエストを起票するために必要な権限について
+description: Power Platform 管理センター (PPAC) から Microsoft サポートへサポート リクエストを起票するために必要となる管理者ロールと、実際の起票手順をわかりやすく解説します。
 date: 2025-09-01 00:00
 tags:
   - サポート

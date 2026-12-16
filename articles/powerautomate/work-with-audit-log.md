@@ -1,5 +1,6 @@
 ---
 title: クラウド フローで Microsoft Purview の監査ログを取得する方法
+description: Office 365 Management API を利用して、Power Automate クラウド フローから Microsoft Purview の監査ログを自動取得するための必要ライセンス・権限・事前準備と構築手順を解説します。
 date: 2023-11-13 16:00:00
 tags:
   - Power Automate

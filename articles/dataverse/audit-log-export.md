@@ -1,5 +1,6 @@
 ---
 title: Dataverse の監査ログをエクスポートする方法
+description: 標準機能では直接エクスポートできない Dataverse の監査ログについて、Audit Explorer プラグインなどのツールを導入してエクスポート・確認する代替手順を案内します。
 date: 2023-04-01 12:00:00
 tags:
   - Model-driven app

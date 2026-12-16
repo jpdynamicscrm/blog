@@ -1,5 +1,6 @@
 ---
 title: Power Automate のフローで無限トリガーループが起きる際の対処法
+description: SharePoint リストの更新をトリガーとする Power Automate フローで「無限トリガー ループ」が発生する原因と、トリガー変更や条件設定による具体的な回避策を解説します。
 date: 2024-06-19 13:30:00
 tags:
   - Power Automate

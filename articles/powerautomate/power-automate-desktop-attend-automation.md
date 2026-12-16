@@ -1,5 +1,6 @@
 ---
 title: Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)
+description: Power Automate for desktop のデスクトップ フローをクラウド フローから有人実行（アテンド型）する方法について、無人実行との違い・必要ライセンス・端末登録・呼び出し手順を解説します。
 date: 2023-04-20 17:00
 tags:
   - Power Automate

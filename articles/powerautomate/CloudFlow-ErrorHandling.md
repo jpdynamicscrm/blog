@@ -1,5 +1,6 @@
 ---
 title: クラウド フローでのエラーハンドリングの方法
+description: Power Automate クラウド フローで「実行条件の構成」やスコープ（Try/Catch/Finally）を用いてエラーを検知し、実行履歴 URL やエラー メッセージを取得する手順を解説します。
 date: 2021-09-24 00:00:00
 tags:
   - Power Automate

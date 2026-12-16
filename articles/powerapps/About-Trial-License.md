@@ -1,5 +1,6 @@
 ---
 title: Power Apps 試用版ライセンスについて
+description: Power Apps 試用版ライセンスの概要と種類、PowerShell による利用状況の確認手順、Microsoft 365 ライセンスとの機能差、期限到来後の動作と有償版への移行について解説します。
 date: 2022-05-06 12:00:00
 tags:
   - Power Apps

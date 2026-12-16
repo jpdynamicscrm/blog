@@ -1,5 +1,6 @@
 ---
 title: Power Apps キャンバスアプリで利用者に Excel や SharePoint の権限を付与せずにデータを表示する方法
+description: Power Apps キャンバス アプリで、利用者に Excel や SharePoint の権限を付与せずデータを表示するため、クラウド フローの「実行のみのユーザー」設定を活用する手順を解説します。
 date: 2026-05-28 00:00:00
 tags:
   - Power Apps

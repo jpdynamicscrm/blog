@@ -1,5 +1,6 @@
 ---
 title: 環境のテナント移行について
+description: Dataverse ありの Power Platform 環境を別テナントへ移行する全体の流れ、事前準備、ユーザー マッピング ファイルの作成と検証手順、スケジュール計画のポイントを解説します。
 date: 2022-12-28 17:30:00
 tags:
   - Power Platform

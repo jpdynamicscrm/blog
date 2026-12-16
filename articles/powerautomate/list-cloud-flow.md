@@ -1,5 +1,6 @@
 ---
 title: Power Automate のクラウドフロー一覧を管理者が取得する方法
+description: 管理者がテナント内の Power Automate クラウド フロー一覧を効率よく取得する 3 つの方法（テナントレベルの分析・PowerShell・Power Automate Management コネクタ）を解説します。
 date: 2025-03-11 12:00:00
 tags:
   - Power Automate

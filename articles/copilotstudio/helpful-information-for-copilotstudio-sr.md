@@ -1,5 +1,6 @@
 ---
 title: Copilot Studio お問い合わせの際の情報取得手順
+description: Microsoft Copilot Studio に関するサポートお問い合わせ時に必要な調査情報（環境 ID・Bot ID・Conversation ID・エラー画面など）の取得手順をまとめています。
 date: 2024-10-10 15:00:00
 tags:
   - Microsoft Copilot Studio

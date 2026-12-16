@@ -1,5 +1,6 @@
 ---
 title: 【Standard Harness】Copilot Studio のエージェントを Teams に公開する方法
+description: Copilot Studio (Standard Harness) で作成したエージェントを Microsoft Teams に公開し、他のユーザーと共有して Teams 上で利用するまでの一連の手順を解説します。
 date: 2025-04-22 16:00:00
 tags:
   - Microsoft Copilot Studio

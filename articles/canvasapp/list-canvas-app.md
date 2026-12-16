@@ -1,5 +1,6 @@
 ---
 title: Power Apps のキャンバスアプリ一覧を管理者が取得する方法
+description: 管理者が Power Apps キャンバス アプリの一覧を取得する方法として、テナントレベルの分析レポート・エクスポート機能、PowerShell、管理コネクタの利用手順を紹介します。
 date: 2025-03-11 12:00:00
 tags:
   - Power Apps

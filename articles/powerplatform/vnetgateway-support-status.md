@@ -1,5 +1,6 @@
 ---
 title: Power Platform での仮想ネットワーク データ ゲートウェイについて
+description: Power Platform における仮想ネットワーク データ ゲートウェイの概要、対応している機能や Power Automate カスタム コネクタでの利用、プレビュー機能の位置づけについて解説します。
 date: 2024-01-20 00:00:00
 tags:
   - Power Platform

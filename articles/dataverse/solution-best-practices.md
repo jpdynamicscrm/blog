@@ -1,5 +1,6 @@
 ---
 title: "Power Platform ソリューション運用のベストプラクティス"
+description: Power Platform のマネージド／アンマネージド ソリューションの使い分け、発行元（パブリッシャー）とプレフィックスの統一など、変更管理と環境移行のベストプラクティスを解説します。
 date: 2026-02-10 12:00
 tags:
   - Power Platform

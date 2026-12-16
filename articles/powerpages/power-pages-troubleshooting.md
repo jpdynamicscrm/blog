@@ -1,5 +1,6 @@
 ---
 title: Power Pages トラブルシューティング ガイド
+description: Power Pages サイト作成・運用時の一般的なトラブルシューティング手順（サイト チェッカー・DevTools の活用等）と、サポートお問い合わせ時にご用意いただきたい情報をまとめています。
 date: 2026-04-20 00:00:00
 tags:
     - Power Pages
