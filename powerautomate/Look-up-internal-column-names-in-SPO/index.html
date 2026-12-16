@@ -222,7 +222,7 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 決まりなので覚えていきましょう。<br></p>
 <br>
 以下の列を持つリストを例にして、確認していきます。
-<p><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/spo-list.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/spo-list.png" alt="" loading="lazy" width="903" height="110"></p>
 <br>
 各列の内部列名を確認していくと、以下のようになります。<br>
 <ul>
@@ -289,15 +289,15 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 </li>
 <li>
 <p>歯車アイコンからリストの設定を開きます。
-<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-list-setting.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-list-setting.png" alt="" loading="lazy" width="1820" height="457"></p>
 </li>
 <li>
 <p>列の一覧から、確認したい列を選択します。
-<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-column-setting.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-column-setting.png" alt="" loading="lazy" width="700" height="408"></p>
 </li>
 <li>
 <p>URL の <strong>Field= </strong>以降の値が内部列名となります。
-<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-internal-name.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-internal-name.png" alt="" loading="lazy" width="1373" height="551"></p>
 </li>
 <li>
 <p>最後に以下の表の規則に従い、アルファベットからはじまる場合以外は OData_ を付与します。</p>
@@ -316,42 +316,42 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 <td align="center">アルファベット</td>
 <td align="center">Details</td>
 <td align="center">Details</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-alphabet.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-alphabet.png" alt="" loading="lazy" width="150" height="54"></td>
 <td align="center">Details</td>
 </tr>
 <tr>
 <td align="center">アルファベット×日本語</td>
 <td align="center">Details_承認内容</td>
 <td align="center">Details__x627f__x8a8d__x5185__x5</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-alphabet-japanese.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-alphabet-japanese.png" alt="" loading="lazy" width="279" height="32"></td>
 <td align="center">Details__x627f__x8a8d__x5185__x5</td>
 </tr>
 <tr>
 <td align="center">日本語</td>
 <td align="center">承認期限</td>
 <td align="center">_x627f__x8a8d__x671f__x9650_</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-deadline.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-deadline.png" alt="" loading="lazy" width="362" height="42"></td>
 <td align="center"><strong>OData_</strong>_x627f__x8a8d__x671f__x9650_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 2byte )</td>
 <td align="center">・</td>
 <td align="center">_x30fb_</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-mark-2byte.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-mark-2byte.png" alt="" loading="lazy" width="150" height="52"></td>
 <td align="center"><strong>OData_</strong>_x30fb_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 1byte )</td>
 <td align="center">///</td>
 <td align="center">_x002f__x002f__x002f_</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-slash.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-slash.png" alt="" loading="lazy" width="277" height="53"></td>
 <td align="center"><strong>OData_</strong>_x002f__x002f__x002f_</td>
 </tr>
 <tr>
 <td align="center">数値</td>
 <td align="center">123456</td>
 <td align="center">_x0031_23456</td>
-<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-num.png" alt="" loading="lazy"></td>
+<td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-num.png" alt="" loading="lazy" width="209" height="55"></td>
 <td align="center"><strong>OData_</strong>_x0031_23456</td>
 </tr>
 </tbody>

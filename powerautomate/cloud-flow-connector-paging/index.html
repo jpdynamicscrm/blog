@@ -105,9 +105,9 @@
 </tbody>
 </table></div>
 <p>改ページ設定がオフ (既定) の状態では、アクションは 1 ページ分の応答をそのまま返します。次の画像は、環境が 3 つ存在するテナントでページ サイズに <code>1</code> を指定して実行した結果です。結果を確認しやすくするため、アクションの後に <strong>作成</strong> を置き、配列の件数を数える <code>length()</code> 関数で取得件数を出力しています。取得できたのは 1 件です。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/01-pagination-off-run.png" alt="改ページがオフのときの実行結果。取得できた件数が 1 で nextLink が返っている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/01-pagination-off-run.png" alt="改ページがオフのときの実行結果。取得できた件数が 1 で nextLink が返っている" loading="lazy" width="1400" height="950"></p>
 <p>アクションの未加工出力を確認すると、1 ページ目のデータを含む <code>value</code> に加えて、次のページを示す <code>nextLink</code> が返っています。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/05-pagination-off-raw-output.png" alt="環境一覧を管理者として作成するアクションの未加工出力に nextLink が含まれている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/05-pagination-off-raw-output.png" alt="環境一覧を管理者として作成するアクションの未加工出力に nextLink が含まれている" loading="lazy" width="644" height="910"></p>
 <p><code>nextLink</code> は、<code>$skiptoken</code> を含むクエリ文字列付きの URL として返されます。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://&#x3C;host>/apim/powerplatformforadmins/&#x3C;connection>/environments?api-version=2018-10-01&#x26;%24top=1&#x26;%24skiptoken=&#x3C;トークン>&#x26;%24paginationId=&#x3C;ID></span></span></code></pre>
 <p><a id="2-対応方法-1-改ページ設定を使用する"></a></p>
@@ -121,7 +121,7 @@
 <li><strong>ネットワーキング</strong> の <strong>改ページ</strong> をオンにします。</li>
 <li><strong>しきい値</strong> に、取得したい件数を入力します。</li>
 </ol>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/02-pagination-on-setting.png" alt="アクションの設定タブで改ページをオンにし、しきい値を入力した画面" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/02-pagination-on-setting.png" alt="アクションの設定タブで改ページをオンにし、しきい値を入力した画面" loading="lazy" width="1400" height="950"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>しきい値は取得件数の上限ではないため、指定した件数を超えるレコードが返る場合があります。詳細は「<a href="#2-2-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">2-2. 動作確認</a>」の補足をご覧ください。<br>
@@ -188,7 +188,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/03-pagination-on-run.png" alt="改ページをオンにしたときの実行結果。取得できた件数が 3 で nextLink が返っていない" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/03-pagination-on-run.png" alt="改ページをオンにしたときの実行結果。取得できた件数が 3 で nextLink が返っていない" loading="lazy" width="1400" height="950"></p>
 <p>改ページがオフの場合は 1 件だけでしたが、改ページをオンにすると、環境数と同じ 3 件が 1 つの応答として返りました。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -198,7 +198,7 @@
 <h2 id="3-対応方法-2-フローで-nextlink-をたどる">3. 対応方法 2: フローで nextLink をたどる</h2>
 <p>設定タブに <strong>改ページ</strong> が表示されないアクションでは、応答に <code>nextLink</code> などの継続情報があり、次のページを呼び出せる場合に、フロー側で続きを取得できます。</p>
 <p>たとえば、HTTP with Microsoft Entra ID コネクタのアクションには、改ページの項目自体がありません。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/07-http-action-no-pagination-setting.png" alt="HTTP with Microsoft Entra ID のアクション設定。ネットワーキングに改ページの項目がない" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/07-http-action-no-pagination-setting.png" alt="HTTP with Microsoft Entra ID のアクション設定。ネットワーキングに改ページの項目がない" loading="lazy" width="1400" height="950"></p>
 <p><a id="3-1-nextLink の使用方法を確認する"></a></p>
 <h3 id="3-1-nextlink-の使用方法を確認する">3-1. nextLink の使用方法を確認する</h3>
 <p><code>nextLink</code> の使用方法は、次のページを取得するアクションの入力形式によって異なります。</p>
@@ -295,26 +295,26 @@
 </tr>
 </tbody>
 </table></div>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/04-dountil-designer.png" alt="Do until で nextLink をたどるフローのデザイナー画面" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/04-dountil-designer.png" alt="Do until で nextLink をたどるフローのデザイナー画面" loading="lazy" width="1400" height="950"></p>
 <p><code>Do until</code> は本体を実行してから条件を評価します。<code>varSkipToken</code> は初期値が空のため、1 周目は <code>$skiptoken</code> を指定しない状態で 1 ページ目を取得し、2 周目以降は前の周回で取り出したトークンを使用します。最終ページでは <code>nextLink</code> が返らないため <code>varSkipToken</code> が空になり、繰り返しが終了します。</p>
 <div class="markdown-alert markdown-alert-warning" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
 <p><code>Do until</code> には繰り返しの上限 (既定 60 回) とタイムアウト (既定 1 時間) があります。上限に達すると、途中までのデータしか取得できていない状態で <code>Do until</code> が終了します。想定するページ数に対して十分な上限を設定し、上限に達した場合を検知する処理をあわせて実装してください。</p>
 </div>
 <p>上記の構成で実行したところ、3 ページに分けて 3 件すべてを重複なく取得できました。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/06-dountil-decoded-success.png" alt="Do until で 3 ページ分を取得した実行結果" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/06-dountil-decoded-success.png" alt="Do until で 3 ページ分を取得した実行結果" loading="lazy" width="1400" height="950"></p>
 <p><a id="3-3-nextLink の URL をそのまま使用する"></a></p>
 <h3 id="3-3-nextlink-の-url-をそのまま使用する">3-3. nextLink の URL をそのまま使用する</h3>
 <p>HTTP with Microsoft Entra ID コネクタでは、要求 URL を入力できます。このため、<code>nextLink</code> からトークンを取り出さず、URL 全体を次の要求に使用します。</p>
 <p>最初に呼び出す URL を <code>varNextLink</code> へ設定します。次の例では、Flow Management API の一覧取得 URL を使用しています。<code>&#x3C;環境 ID></code> は取得対象の環境 ID に置き換えてください。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://api.flow.microsoft.com/providers/Microsoft.ProcessSimple/environments/&#x3C;環境 ID>/flows?api-version=2016-11-01&#x26;$top=50</span></span></code></pre>
 <p><code>Do until</code> 内の HTTP アクションは、メソッドを <code>GET</code>、要求の URL を <code>variables('varNextLink')</code> にします。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/11-http-request-nextlink.png" alt="HTTP アクションの要求 URL に varNextLink を指定した画面" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/11-http-request-nextlink.png" alt="HTTP アクションの要求 URL に varNextLink を指定した画面" loading="lazy" width="630" height="505"></p>
 <p>HTTP アクションの実行後、<code>varNextLink</code> を次の式で更新します。最終ページでは <code>nextLink</code> が返らないため、空文字を設定してループを終了します。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>coalesce(body('HTTP_Get_Flows')?['nextLink'], '')</span></span></code></pre>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/12-set-nextlink.png" alt="HTTP 応答の nextLink で varNextLink を更新する画面" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/12-set-nextlink.png" alt="HTTP 応答の nextLink で varNextLink を更新する画面" loading="lazy" width="630" height="289"></p>
 <p>この構成で、実行時に <code>nextLink</code> が返らなくなるまで取得したところ、2 ページ、合計 100 件を取得できました。</p>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/08-http-dountil-success.png" alt="HTTP アクションと Do until で 2 ページ 100 件を取得した実行結果" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/08-http-dountil-success.png" alt="HTTP アクションと Do until で 2 ページ 100 件を取得した実行結果" loading="lazy" width="1400" height="950"></p>
 <p><a id="4-2 つの方法の使い分け"></a></p>
 <h2 id="4-2-つの方法の使い分け">4. 2 つの方法の使い分け</h2>
 <div class="table-wrapper"><table>
@@ -371,7 +371,7 @@
 </tr>
 </tbody>
 </table></div>
-<p><img src="/blog/powerautomate/cloud-flow-connector-paging/09-listmyflows-vs-admin-run.png" alt="3 つのアクションの取得件数を出力した作成アクションの実行結果" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloud-flow-connector-paging/09-listmyflows-vs-admin-run.png" alt="3 つのアクションの取得件数を出力した作成アクションの実行結果" loading="lazy" width="1544" height="1428"></p>
 <p>この検証では、<strong>List My Flows</strong> の改ページをオンにし、しきい値を <code>5000</code> に設定しても、取得件数は 51 件のままでした。応答に <code>nextLink</code> がなかったため、改ページ設定では続きを取得できませんでした。一方、<strong>List Flows as Admin (V2)</strong> では 106 件が返りました。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>

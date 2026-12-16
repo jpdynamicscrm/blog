@@ -97,7 +97,7 @@
 <span class="line"><span style="color:#79B8FF">Get-AdminFlow</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> Export-Csv</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Path </span><span style="color:#9ECBFF">"flows.csv"</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Encoding UTF8</span></span></code></pre>
 <p>実行後に生成された <code>flows.csv</code> ファイルを利用し、フローの詳細を把握できます。
 CSVファイルには作成者、フロー名、作成日などの詳細な情報が含まれています。<br>
-<img src="/blog/powerautomate/list-cloud-flow/powershell-export-csv.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/list-cloud-flow/powershell-export-csv.png" alt="" loading="lazy" width="2305" height="1158"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>Power Platform の PowerShell コマンド実行についての詳細は下記の情報をご確認ください。<br>
@@ -112,7 +112,7 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 <p>各フローの詳細な情報の取得がご入用である場合、下記のコマンドに対象のフローの FlowName と、そのフローが存在する環境の EnvironmentName を代入の上、実行してください。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Get-AdminFlow</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">FlowName </span><span style="color:#F97583">*&#x3C;</span><span style="color:#E1E4E8">FlowName</span><span style="color:#F97583">>*</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">EnvironmentName </span><span style="color:#F97583">*&#x3C;</span><span style="color:#E1E4E8">EnvironmentName</span><span style="color:#F97583">>*</span><span style="color:#F97583"> |</span><span style="color:#F97583"> %</span><span style="color:#E1E4E8">{</span><span style="color:#79B8FF">$_</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> ConvertTo-Json</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Depth </span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">}</span></span></code></pre>
 <p>下記画面のように、フローの詳細な情報を確認することができます。</p>
-<p><img src="/blog/powerautomate/list-cloud-flow/powershell-detail-export.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/list-cloud-flow/powershell-detail-export.png" alt="" loading="lazy" width="2449" height="1173"></p>
 <p>また、共同所有者や実行専用ユーザーを含めた、フローに関係する人物を一覧化することがご入用である場合、下記の PowerShell コマンドのご利用をご検討ください。<br>
 <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powerapps.administration.powershell/get-adminflowownerrole?view=pa-ps-latest">Get-AdminFlowOwnerRole (Microsoft.PowerApps.Administration.PowerShell) | Microsoft Learn</a></p>
 <p>上記コマンドを用いて、テナント内のフローにループ処理をする際のサンプルコードを下記に記載いたします。<br>
@@ -143,7 +143,7 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>テナント内のフロー数が多い場合、処理完了までに長時間を要する可能性がございます。</p>
 </div>
-<p><img src="/blog/powerautomate/list-cloud-flow/powershell-export-people.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/list-cloud-flow/powershell-export-people.png" alt="" loading="lazy" width="999" height="112"></p>
 <p><a id="2-3-power-automate-management-コネクタを利用する"></a></p>
 <h3 id="2-3-power-automate-management-コネクタを利用する">2-3. Power Automate Management コネクタを利用する</h3>
 <p>この方法はクラウドフローを用いて、テナント内のクラウドフローを一覧化することが可能です。</p>
@@ -154,17 +154,17 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 <li>取得対象の環境を選択してください。</li>
 <li>アクション実行後、得られたフロー情報をExcelやメール通知など、適切な形で利用できます。</li>
 </ol>
-<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-connector.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-connector.png" alt="" loading="lazy" width="1372" height="541"></p>
 <p>テナント内の全環境を対象としてクラウドフローを実行する場合、「自分の環境の一覧表示」アクションと組み合わせてください。
 その場合、下記のように設定してください。</p>
 <p>「それぞれに適用する」：outputs(‘自分の環境の一覧表示’)?[‘body/value’]<br>
 「管理者としてフローの一覧を取得 (V2)」：items(‘それぞれに適用する’)?[‘name’]</p>
-<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-flow2.png" alt="" loading="lazy"><br>
-<img src="/blog/powerautomate/list-cloud-flow/flow-list-flow.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-flow2.png" alt="" loading="lazy" width="1354" height="1003"><br>
+<img src="/blog/powerautomate/list-cloud-flow/flow-list-flow.png" alt="" loading="lazy" width="1345" height="1006"></p>
 <p>「Power Automate Management」コネクタの詳細は下記の公開情報をご覧ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/connectors/flowmanagement/">Power Automate Management - Connectors | Microsoft Learn</a></p>
 <p>また、フローの定義情報等の詳細情報までご入用である場合、「フローを管理者として取得」アクションを組み合わせることで実現可能です。</p>
-<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-flow3.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/list-cloud-flow/flow-list-flow3.png" alt="" loading="lazy" width="1517" height="1366"></p>
 <blockquote>
 <p>この方法は削除済みのフローを取得することはできません。</p>
 </blockquote>

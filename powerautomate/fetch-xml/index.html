@@ -63,43 +63,43 @@
 <br>
 <br>
 アクションの 3 点メニュー > 設定 にて改ページの設定を行います。</p>
-<p><img src="/blog/powerautomate/fetch-xml/image01.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image01.png" alt="" loading="lazy" width="762" height="278"></p>
 <p>さて、Dataverse では FetchXML という独自の XML ベースのクエリ言語を使用することができます。<br>
 複雑なクエリでデータを検索したり、100,000 件を超える大量のデータを取得したり、柔軟できめ細やかな条件にてデータを取得することが可能になります。</p>
 <p>しかし、FetchXML クエリをコーディングしたり、フロー側で <code>Do until</code> アクションを使用して 5,000 件を超えるデータをページングして取得するようフローを構成する必要があります。<br>
 FetchXML を使用した実装方法をより身近に感じていただきたく、以降では、実際に FetchXML を使用して 5,000 件を超えるデータをページングしながら取得するサンプル フローをご紹介します。</p>
 <h2 id="fetchxml-クエリで5000-件を超えるデータを取得するサンプル-フロー">FetchXML クエリで5,000 件を超えるデータを取得するサンプル フロー</h2>
 <p>下図はサンプル フローの完成図です。 <code>Do until</code> アクションを使用して順次、対象ページのデータを取得します。</p>
-<p><img src="/blog/powerautomate/fetch-xml/image02.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image02.png" alt="" loading="lazy" width="572" height="1232"></p>
 <h3 id="0-fetchxml-クエリをビルドする">0. FetchXML クエリをビルドする</h3>
 <p>FetchXML クエリの作成方法は <a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/use-fetchxml-construct-query">公開情報</a> に記載があるとおり、FetchXML 言語のスキーマ定義に従います。<br></p>
 <p><a href="https://make.powerapps.com">Power Apps</a> や、環境の「詳細設定」から遷移できる従来の <a href="https://learn.microsoft.com/ja-jp/power-apps/user/advanced-find">高度な検索</a> を使用すると簡単にクエリをビルドできます。</p>
 <p>i.  Power Apps 作成者 ポータル > 歯車 アイコン > [詳細設定] を選択します
-<img src="/blog/powerautomate/fetch-xml/image00-01.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/fetch-xml/image00-01.png" alt="" loading="lazy" width="1434" height="484"></p>
 <p>ii. フィルター アイコンを選択します
-<img src="/blog/powerautomate/fetch-xml/image00-02.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/fetch-xml/image00-02.png" alt="" loading="lazy" width="1439" height="248"></p>
 <p>iii. 条件を設定し、[Fetch XML のダウンロード] を押下します
-<img src="/blog/powerautomate/fetch-xml/image00-03.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/fetch-xml/image00-03.png" alt="" loading="lazy" width="1012" height="324"></p>
 <h3 id="1-ページ番号を格納するための変数を定義する">1. ページ番号を格納するための変数を定義する</h3>
 <p>次に読み込むべき、対象ページのページ番号を識別するための変数を定義します。<br>
 1 ページ目からデータを取得するため初期値は <code>1</code> です。</p>
 <p>[名前] 任意の変数名を入力ください<br>
 [種類] 整数<br>
 [値] 1</p>
-<p><img src="/blog/powerautomate/fetch-xml/image03.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image03.png" alt="" loading="lazy" width="760" height="228"></p>
 <h3 id="2-データ件数を格納するための変数を定義する">2. データ件数を格納するための変数を定義する</h3>
 <p>「行を一覧にする」アクションにて取得されたデータ件数を識別するための変数を定義します。<br>
 取得されたデータ件数が 0 件になるまで後続のループ処理で Dataverse へのアクションを実行します。</p>
 <p>[名前] 任意の変数名を入力ください<br>
 [種類] 整数<br>
 [値] 0</p>
-<p><img src="/blog/powerautomate/fetch-xml/image04.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image04.png" alt="" loading="lazy" width="769" height="232"></p>
 <h3 id="3-全データを取得するよう繰り返しdataverseからデータを取得する">3. 全データを取得するよう繰り返しDataverseからデータを取得する</h3>
 <p>手順 2 で定義した、 Dataverse から取得されたデータ件数が 0 件と判定されるまでループを実行し続けます。</p>
 <p>[左辺] 手順 2 で定義した変数<br>
 [条件] 次の値に等しい<br>
 [右辺] 0</p>
-<p><img src="/blog/powerautomate/fetch-xml/image05.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image05.png" alt="" loading="lazy" width="814" height="234"></p>
 <h3 id="4-fetchxml-を使用して-dataverse-からデータを取得する">4. FetchXML を使用して Dataverse からデータを取得する</h3>
 <p>FetchXML クエリを使用して Dataverse への検索を行います。<br>
 <code>page</code> プロパティに、手順 1 で定義した変数に格納しておいたページ番号を指定して、取得対象のページのデータを取得します。<br>
@@ -113,19 +113,19 @@ FetchXML を使用した実装方法をより身近に感じていただきた�
 <span class="line"><span style="color:#E1E4E8">   &#x3C;/</span><span style="color:#85E89D">entity</span><span style="color:#E1E4E8">></span></span>
 <span class="line"><span style="color:#E1E4E8">&#x3C;/</span><span style="color:#85E89D">fetch</span><span style="color:#E1E4E8">></span></span></code></pre>
 <p><code>ページ番号</code>は動的コンテンツから手順 1 で定義した変数名をご指定ください</p>
-<p><img src="/blog/powerautomate/fetch-xml/image06.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image06.png" alt="" loading="lazy" width="768" height="694"></p>
 <h3 id="5-ページ番号をインクリメントする">5. ページ番号をインクリメントする</h3>
 <p>次に読み込むべきページ番号を 1 ずつ増分します。</p>
 <p>[名前] 手順 1 で定義した変数<br>
 [値] 1</p>
-<p><img src="/blog/powerautomate/fetch-xml/image07.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image07.png" alt="" loading="lazy" width="765" height="175"></p>
 <h3 id="6-データ件数を最新化する">6. データ件数を最新化する</h3>
 <p>今回の実行で取得されたデータ件数を格納します。<br>
 データ件数が 0 件の場合、ループを抜け処理を終了します。</p>
 <p>[名前] 手順 2 で定義した変数<br>
 [値] 式に以下の数式を設定ください。取得できたデータ件数で更新します。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>length(outputs('行を一覧にする')?['body/value'])</span></span></code></pre>
-<p><img src="/blog/powerautomate/fetch-xml/image08.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/fetch-xml/image08.png" alt="" loading="lazy" width="769" height="188"></p>
 <p>複雑な検索条件で Dataverse から取得したデータをもとにクラウド フローを実行されたい場合のご参考になりましたら幸いです。</p>
 <h2 id="参考情報">参考情報</h2>
 <p><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/webapi/use-fetchxml-web-api#paging-with-fetchxml">Web API で FetchXml を使用する</a></p>

@@ -115,7 +115,7 @@
 <li>以下のコマンドを実行します</li>
 </ol>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Set-AdminFlowOwnerRole -EnvironmentName &#x3C;環境ID> -FlowName &#x3C;フローID> -PrincipalType User -RoleName CanEdit -PrincipalObjectId &#x3C;新所有者のObjectID></span></span></code></pre>
-<p><img src="/blog/powerautomate/change-flow-owner/image01.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/change-flow-owner/image01.png" alt="" loading="lazy" width="1082" height="81"></p>
 <p><strong>&#x3C;環境ID>の確認方法</strong></p>
 <ul>
 <li>管理者用 Power Apps コマンドレット「 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell#display-a-list-of-all-environments">Get-AdminPowerAppEnvironment</a>」コマンドで対象の 環境ID をご確認ください。<br>
@@ -123,7 +123,7 @@
 <li>Get-AdminPowerAppEnvironment実行例<br>
 例えば、以下のとおり実行いただきますとテナント内の全環境について 環境ID が取得できます。<br>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  Get-AdminPowerAppEnvironment</span></span></code></pre>
-<img src="/blog/powerautomate/change-flow-owner/image02.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image02.png" alt="" loading="lazy" width="1106" height="410"></li>
 </ul>
 </li>
 </ul>
@@ -134,10 +134,10 @@
 <li>Get-AdminFlow実行例<br>
 例えば、以下のとおり実行いただきますと、環境内のすべてのフローが取得できます。<br>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  Get-AdminFlow -EnvironmentName &#x3C;環境ID></span></span></code></pre>
-<img src="/blog/powerautomate/change-flow-owner/image03.png" alt="" loading="lazy"><br></li>
+<img src="/blog/powerautomate/change-flow-owner/image03.png" alt="" loading="lazy" width="1110" height="277"><br></li>
 <li>フロー編集画面におけるフローIDの確認例<br>
 対象のフローの編集画面のURLの一部がフローIDでございます。<br>
-<img src="/blog/powerautomate/change-flow-owner/image04.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image04.png" alt="" loading="lazy" width="1355" height="50"></li>
 </ul>
 </li>
 </ul>
@@ -150,13 +150,13 @@
 <li>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>  Get-AzureADUser | Select DisplayName, UserPrincipalName, ObjectId</span></span></code></pre>
 </li>
-<li><img src="/blog/powerautomate/change-flow-owner/image05.png" alt="" loading="lazy"></li>
+<li><img src="/blog/powerautomate/change-flow-owner/image05.png" alt="" loading="lazy" width="1117" height="125"></li>
 </ul>
 </li>
 <li>Microsoft Entra 管理センターにおけるユーザーの ObjectID の確認例
 <ul>
 <li><a href="https://entra.microsoft.com">Microsoft Entra 管理センター</a> > ユーザー > 対象のユーザー</li>
-<li><img src="/blog/powerautomate/change-flow-owner/image06.png" alt="" loading="lazy"></li>
+<li><img src="/blog/powerautomate/change-flow-owner/image06.png" alt="" loading="lazy" width="440" height="396"></li>
 </ul>
 </li>
 </ul>
@@ -167,9 +167,9 @@
 <ol>
 <li>管理者アカウントで <a href="https://admin.powerplatform.com">Power Platform 管理センター</a> にアクセスします</li>
 <li>対象の環境の「設定」を表示し、「リソース」＞「フロー」を選択します
-<img src="/blog/powerautomate/change-flow-owner/image07.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image07.png" alt="" loading="lazy" width="503" height="369"></li>
 <li>対象のアプリの「…」メニューから、「共有」を選択します
-<img src="/blog/powerautomate/change-flow-owner/image08.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image08.png" alt="" loading="lazy" width="786" height="305"></li>
 <li>所有者として追加したいアカウントを追加します</li>
 </ol>
 <p><a id="anchor-add-flow-co-owner-portal"></a></p>
@@ -179,7 +179,7 @@
 <ol>
 <li>Power Automate 作成者ポータルにアクセスします</li>
 <li>対象のフローの「…」メニューから「共有」を選択します
-<img src="/blog/powerautomate/change-flow-owner/image09.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image09.png" alt="" loading="lazy" width="1018" height="376"></li>
 <li>所有者として追加したいアカウントを追加します</li>
 </ol>
 <p><a id="anchor-change-flow-owner"></a></p>
@@ -205,7 +205,7 @@
 <p><strong>実行例</strong></p>
 <ol>
 <li>フロー一覧画面から「名前を付けて保存」を実行します
-<img src="/blog/powerautomate/change-flow-owner/image11.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image11.png" alt="" loading="lazy" width="877" height="506"></li>
 </ol>
 <p><a id="anchor-change-flow-owner-cp"></a></p>
 <h3 id="非ソリューション-フローフローのコピーを送信する方法">＜非ソリューション フロー＞　フローの「コピーを送信」する方法</h3>
@@ -215,9 +215,9 @@
 <p><strong>実行例</strong></p>
 <ol>
 <li>フロー編集画面から「コピーの送信」を実行し、新たな所有者のメールアドレスを指定します
-<img src="/blog/powerautomate/change-flow-owner/image12.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image12.png" alt="" loading="lazy" width="970" height="168"></li>
 <li>メール内のリンクをクリックし、テンプレートにアクセスします
-<img src="/blog/powerautomate/change-flow-owner/image13.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image13.png" alt="" loading="lazy" width="617" height="546"></li>
 <li>フローを保存します</li>
 </ol>
 <p><a id="anchor-change-flow-export"></a></p>
@@ -228,9 +228,9 @@
 <p><strong>実行例</strong></p>
 <ol>
 <li>フロー編集画面から「エクスポート」を実行します
-<img src="/blog/powerautomate/change-flow-owner/image15.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image15.png" alt="" loading="lazy" width="1539" height="153"></li>
 <li>新たな所有者で「インポート」を実行します
-<img src="/blog/powerautomate/change-flow-owner/image16.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image16.png" alt="" loading="lazy" width="914" height="300"></li>
 </ol>
 <p><a id="anchor-change-flow-solution"></a></p>
 <h3 id="ソリューション-フローフロー詳細画面からフローの所有者を変更する方法">＜ソリューション フロー＞　フロー詳細画面からフローの所有者を変更する方法</h3>
@@ -242,11 +242,11 @@
 <p><strong>実行例</strong></p>
 <ol>
 <li>対象のソリューション 編集画面を表示し、対象のフローの「詳細」メニューを選択します
-<img src="/blog/powerautomate/change-flow-owner/image17.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image17.png" alt="" loading="lazy" width="4245" height="1826"></li>
 <li>フロー編集画面の「編集」を押下します
-<img src="/blog/powerautomate/change-flow-owner/image18.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image18.png" alt="" loading="lazy" width="2899" height="1861"></li>
 <li>所有者を変更します<br>
-<img src="/blog/powerautomate/change-flow-owner/image19.png" alt="" loading="lazy"></li>
+<img src="/blog/powerautomate/change-flow-owner/image19.png" alt="" loading="lazy" width="339" height="756"></li>
 </ol>
 <h2 id="補足">補足</h2>
 <p>本手順は執筆時点でのユーザー インターフェイスをもとに紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p>

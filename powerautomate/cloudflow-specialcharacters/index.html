@@ -61,9 +61,9 @@
 <p><a id="anchor-line-break-issue"></a></p>
 <h3 id="解決したい事象">解決したい事象</h3>
 <p>下のような SharePoint リストから、Power Automate のクラウドフローで複数行テキストを取得する際、</p>
-<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/list.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/list.png" alt="" loading="lazy" width="593" height="118"></p>
 <p>Teams に投稿すると改行が反映されないことがあります。</p>
-<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/notify-failure.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/notify-failure.png" alt="" loading="lazy" width="334" height="140"></p>
 <p>以降では、このような事象の解決方法をご案内いたします。<br>
 ※今回は Teams コネクタを使用している想定での事象となります。コネクタにより動作が異なる可能性がございますのでご留意ください。</p>
 <p><a id="anchor-line-break"></a></p>
@@ -77,21 +77,21 @@
 <p>トリガー：SharePoint リストにアイテムが追加されたとき<br>
 アクション：アイテムの内容を Teams に投稿する</p>
 <p>イメージ図<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/flow-image.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/flow-image.png" alt="" loading="lazy" width="377" height="144"></p>
 <p>フローの全体図は以下の通りです。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-flow-outline.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-flow-outline.png" alt="" loading="lazy" width="306" height="345"></p>
 <p>ここから、フローの詳細を順を追って解説いたします。</p>
 <h5 id="トリガーsharepoint-リストにアイテムが追加されたとき">トリガー：SharePoint リストにアイテムが追加されたとき</h5>
 <p>※こちらのトリガーはあくまでも一例となります。</p>
 <p>下画像のように、ご自身の SharePoint リストをご指定ください。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy" width="897" height="403"></p>
 <h5 id="アクションアイテムの内容を-teams-に投稿する">アクション：アイテムの内容を Teams に投稿する</h5>
 <p>下画像のように、投稿先の情報についてご指定ください。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/teams.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/teams.png" alt="" loading="lazy" width="892" height="382"></p>
 <h5 id="メッセージ部分">メッセージ部分</h5>
 <p>以下の式をアクション内で設定することで、投稿されたメッセージに改行を反映できるようになります。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>replace(改行を反映したい文字列, decodeUriComponent('%0A'), '&#x3C;br>')</span></span></code></pre>
-<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/message.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/message.png" alt="" loading="lazy" width="833" height="161"></p>
 <hr>
 <p><a id="anchor-line-break-replace-reason"></a></p>
 <h5 id="なぜこれで解消できるのか">なぜこれで解消できるのか</h5>
@@ -99,7 +99,7 @@
 改行部分を「&#x3C;br>」タグへ置換する必要がございます。</p>
 <p>特定の文字列を別の文字列に置換する replace 関数を用いることで、「&#x3C;br>」タグを挿入することが可能となります。</p>
 <h5 id="replace文字列-n-br-ではなぜ解消しないのか">replace(文字列, ‘\n’, ‘&#x3C;br>’) ではなぜ解消しないのか</h5>
-<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-json.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-json.png" alt="" loading="lazy" width="520" height="62"></p>
 <p>フロー内で文字列を扱う際、改行コードは「\n」と表示されますが、Power Automate で変換するときに特殊文字はそのまま扱えません。<br>
 そのため、replace( 文字列, ‘\n’, ‘&#x3C;br>’ ) では、Power Automate が認識する改行部分を取得・置換することができません。</p>
 <p>今回の方法では、decodeUriComponent 関数を使って「%0A」をデコードすることで、実際の改行文字（LF）を取得しています。<br>
@@ -148,20 +148,20 @@
 アクション 1：作成  pre タグの追加<br>
 アクション 2：作成した変数の内容を Teams に投稿する</p>
 <p>イメージ図<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/flow-image.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/flow-image.png" alt="" loading="lazy" width="377" height="144"></p>
 <p>フローの全体図は以下の通りです。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/pre-flow-outline.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/pre-flow-outline.png" alt="" loading="lazy" width="238" height="368"></p>
 <p>ここから、フローの詳細を順を追って解説いたします。</p>
 <h5 id="トリガーsharepoint-リストにアイテムが追加されたとき-1">トリガー：SharePoint リストにアイテムが追加されたとき</h5>
 <p>※こちらのトリガーはあくまでも一例となります。</p>
 <p>下画像のように、ご自身の SharePoint リストをご指定ください。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy" width="897" height="403"></p>
 <h5 id="アクション-1作成-pre-タグの追加">アクション 1：作成 pre タグの追加</h5>
 <p>下画像のように、取得したい文字列に &#x3C;pre> タグを追加してください。<br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/create.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/create.png" alt="" loading="lazy" width="874" height="238"></p>
 <h5 id="アクション-2作成した変数を-teams-に投稿する">アクション 2：作成した変数を Teams に投稿する</h5>
 <p>上で作成した変数をメッセージに設定することで、改行が反映されるようになります。<br><br>
-<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/teams.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/teams.png" alt="" loading="lazy" width="859" height="576"></p>
 <p><a id="anchor-line-break-pre-reason"></a></p>
 <h5 id="なぜこれで解消できるのか-1">なぜこれで解消できるのか</h5>
 <p>HTML における &#x3C;pre> タグは、整形済みのテキストとして表示するためのものになります。<br>

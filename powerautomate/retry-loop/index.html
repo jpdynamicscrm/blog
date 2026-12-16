@@ -56,25 +56,25 @@
 今回は、Power Automate で出来る再試行のやり方の 1 つをご紹介します。</p>
 <p>Power Automate のアクションには、再試行ポリシーという仕組みがあります。
 再試行ポリシーとは、そのアクションが一時的な不具合等でエラーになったときに、アクションをもう一度実行してくれるものです。対象のレスポンス コードは、408 (Request Timeout)、429 (Too Many Requests)、5xx (サーバー エラー) です。</p>
-<p><img src="/blog/powerautomate/retry-loop/image07.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image07.png" alt="" loading="lazy" width="613" height="552"></p>
 <p>再試行ポリシーは便利な機能ですが、実行する API によっては、上記以外のレスポンス コードを返す「ことがある」ものがあります。
 例えば Microsoft Teams コネクタの「チームの作成」アクションは、API の処理が完了しても実際にチームを使うための準備が整っていないことがあります。そのため、「チームの作成」アクション直後に関連する処理を実行すると、レスポンス コード 404 (Not Found) のエラーになることがあります。</p>
 <p>チーム作成の後すぐにサイト URL を取得しようとしてエラーになる例：<br>
-<img src="/blog/powerautomate/retry-loop/image01.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/retry-loop/image01.png" alt="" loading="lazy" width="1011" height="309"></p>
 <p>404 は再試行ポリシーの対象外です。
 こういう時は何秒か待機した後に次の処理をすればよいのですが、どれくらい待てばよいのかはその都度異なるため、「5 秒待って 1 回やってみる、だめだったらまた 5 秒待ってもう 1 回…」といった再試行と待機を繰り返したくなります。
 Power Automate でこうした再試行と待機を繰り返すときは、Do Until アクションをご活用いただけます。</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-control-flow-loops#until-loop">アクションを繰り返すループを追加する - Azure Logic Apps | Microsoft Learn</a></p>
 <p>Do Until アクションは、アクションの内側のアクションが失敗しても、繰り返しを中断しません。この特徴が、再試行に有用に働きます。</p>
 <p>エラーになる処理の繰り返し：<br>
-<img src="/blog/powerautomate/retry-loop/image02.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/retry-loop/image02.png" alt="" loading="lazy" width="643" height="555"></p>
 <p>上記の実行結果：<br>
-<img src="/blog/powerautomate/retry-loop/image03.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/retry-loop/image03.png" alt="" loading="lazy" width="644" height="334"></p>
 <h2 id="再試行の例">再試行の例</h2>
 <p>以下に、Do Until を使った再試行の例を記載します。各アクションの詳しい説明は後述します。</p>
-<p><img src="/blog/powerautomate/retry-loop/image04.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image04.png" alt="" loading="lazy" width="674" height="1012"></p>
 <h3 id="1-do-until">(1) Do Until</h3>
-<p><img src="/blog/powerautomate/retry-loop/image05.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image05.png" alt="" loading="lazy" width="643" height="290"></p>
 <p>再試行したいアクション「HTTP 要求 V2 を送信する」のステータスが「成功」になるまで、を繰り返しの終了条件にします。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -109,16 +109,16 @@ Power Automate でこうした再試行と待機を繰り返すときは、Do Un
 <p>※1 <code>HTTP_要求_V2_を送信する</code> は、再試行したいアクションのアクション名です。半角スペースは半角アンダーバーへ置き換えます。</p>
 <h3 id="2-待ち時間">(2) 待ち時間</h3>
 <p>「スケジュール」コネクタの「待機」アクションを使い、再試行1回ごとの待機を行います。</p>
-<p><img src="/blog/powerautomate/retry-loop/image06.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image06.png" alt="" loading="lazy" width="610" height="146"></p>
 <h3 id="do-until-の後">Do Until の後</h3>
 <p>Do Until が終わった後は、再試行したアクションの後の処理を続けます。</p>
 <h2 id="実行結果">実行結果</h2>
 <p>上記の例を実行した結果が、下図の通りです。</p>
-<p><img src="/blog/powerautomate/retry-loop/image08.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image08.png" alt="" loading="lazy" width="791" height="530"></p>
 <p>Do Until の繰り返し 1 ～ 7 回目の時点ではまだサイトの準備が終わっておらず、エラーになりました。
 しかし、8 回目の時点で準備が整ったようで、サイト URL を取得できました。</p>
 <p>同じフローをもう 1 度実行したところ、次は 3 回目で成功しました。</p>
-<p><img src="/blog/powerautomate/retry-loop/image09.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/retry-loop/image09.png" alt="" loading="lazy" width="497" height="231"></p>
 <p>このように、待機時間の見積もりが難しい処理を行うときに、「待ち時間が足りない」事態や「余裕をもって待ちすぎた」ことが防げます。</p>
 <h2 id="終わりに">終わりに</h2>
 <p>以上、Do Until を使った再試行の例をご案内いたしました。Power Automate で出来ることの幅が少しでも広がりましたら幸いです。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/retry-loop.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Do%20Until%20%E3%81%A7%E5%86%8D%E8%A9%A6%E8%A1%8C%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%20(%E3%83%AA%E3%83%88%E3%83%A9%E3%82%A4%E3%83%AB%E3%83%BC%E3%83%97)&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDo%20Until%20%E3%81%A7%E5%86%8D%E8%A9%A6%E8%A1%8C%E3%82%92%E7%B9%B0%E3%82%8A%E8%BF%94%E3%81%99%20(%E3%83%AA%E3%83%88%E3%83%A9%E3%82%A4%E3%83%AB%E3%83%BC%E3%83%97)%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fretry-loop%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fretry-loop.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fretry-loop.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerautomate/Graph-API/"><span class="related-meta"><time datetime="2024-06-24T14:00:00.000Z">2024-06-24</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#再試行の例">再試行の例</a></li><li class="depth-2"><a href="#実行結果">実行結果</a></li><li class="depth-2"><a href="#終わりに">終わりに</a></li></ul></aside></div></main><script>

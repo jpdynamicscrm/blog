@@ -57,22 +57,22 @@
 関連付けされたテーブル定義のことを、リレーションシップと呼びますが、今回はテーブル間のリレーションシップにおける、カスケード (伝播) 処理について、具体的な動作とともにご紹介します。</p>
 <h2 id="リレーションシップの確認">リレーションシップの確認</h2>
 <p>テーブル間のリレーションシップの作成、変更、確認は、Power Apps にて「テーブル」>「リレーションシップ」から行えます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image001.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image001.png" alt="" loading="lazy" width="1312" height="345"></p>
 <p>1:N の 1 側のテーブルから確認する場合も、N 側のテーブルから確認する場合も同じで、どちらか一方で設定を変更した場合は、もう一方の設定に引き継がれます。</p>
 <h2 id="カスケード設定について">カスケード設定について</h2>
 <p>各リレーションシップのカスケード処理は、リレーションシップをクリックして表示される詳細オプションから確認できます。</p>
 <p>動作の種類と選択可能なカスケード処理は、以下のとおりです。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image002.png" alt="" loading="lazy"><br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image003.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image002.png" alt="" loading="lazy" width="1312" height="538"><br>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image003.png" alt="" loading="lazy" width="1311" height="641"></p>
 <h3 id="親子-上位下位">親子 (上位下位)</h3>
 <p>リレーションシップが親子に設定されているときは、親レコードから子レコードへすべての処理がカスケードされます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image004.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image004.png" alt="" loading="lazy" width="812" height="61"></p>
 <h3 id="参照">参照</h3>
 <p>リレーションシップが参照に設定されているときは、削除処理のみ「リンクの削除」か「制限」を選択できます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image005.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image005.png" alt="" loading="lazy" width="815" height="80"></p>
 <h3 id="カスタム">カスタム</h3>
 <p>リレーションシップがカスタムに設定されているときは、各処理を自由に定義できます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image006.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image006.png" alt="" loading="lazy" width="811" height="115"></p>
 <h2 id="カスケード設定の各動作について">カスケード設定の各動作について</h2>
 <p>各カスケード処理について 1:N の場合の動作を説明します。</p>
 <h3 id="削除">削除</h3>
@@ -85,7 +85,7 @@
 <h4 id="制限">・制限</h4>
 <p>1 側のレコードを削除しようとすると、関連付けられた N 側のレコードが存在するため、削除できません。<br>
 以下のようなエラーメッセージが表示されます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image007.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image007.png" alt="" loading="lazy" width="430" height="287"></p>
 <h3 id="割り当て">割り当て</h3>
 <p>1 側のレコードの所有者を変更したときに、関連付けられた N 側の所有者はどうなるでしょうか。</p>
 <h4 id="すべてにカスケード-1">・すべてにカスケード</h4>
@@ -104,8 +104,8 @@ N 側のレコードの所有者が 1 側のレコードの元の所有者と異
 <h3 id="共有">共有</h3>
 <p>テーブルにアクセス権のないユーザーやチームに対して、レコードごとに共有設定を行うことができます。<br>
 レコードの「共有」>「アクセスの管理」から設定できます。<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image008.png" alt="" loading="lazy"><br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image009.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image008.png" alt="" loading="lazy" width="792" height="190"><br>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image009.png" alt="" loading="lazy" width="737" height="375"></p>
 <p>では、1 側のレコードを他者 (ユーザー A) に共有した場合、関連付けられた N 側のレコードへのアクセス権はどうなるでしょうか。</p>
 <h4 id="すべてにカスケード-2">・すべてにカスケード</h4>
 <p>1 側のレコードをユーザー A に共有すると、ユーザー A は N 側のレコードにもアクセス権をもちます。<br>
@@ -113,9 +113,9 @@ N 側のレコードの所有者が 1 側のレコードの元の所有者と異
 <div class="markdown-alert markdown-alert-tip" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>TIP</p>
 <p>1 側の共有設定 (共有設定から確認できます)<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image010.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image010.png" alt="" loading="lazy" width="728" height="366"></p>
 <p>N 側のアクセス権 (アクセスの確認からユーザーを検索して確認できます)<br>
-<img src="/blog/dataverse/table-relationship-cascade-behavior/image011.png" alt="" loading="lazy"></p>
+<img src="/blog/dataverse/table-relationship-cascade-behavior/image011.png" alt="" loading="lazy" width="822" height="435"></p>
 </div>
 <h4 id="アクティブにカスケード-1">・アクティブにカスケード</h4>
 <p>1 側のレコードをユーザー A に共有すると、ユーザー A は N 側のアクティブなレコードにもアクセス権をもちます。<br>

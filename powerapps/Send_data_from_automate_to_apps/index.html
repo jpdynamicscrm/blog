@@ -62,7 +62,7 @@
 ライセンス状況に基づいて方法を選択していただければと思います。</p>
 <h4 id="今回送信するデータ">今回送信するデータ</h4>
 <p>SharePoint のリストに格納されている商品名、金額、個数の3列からなるデータを Power Automate で取得し、 Power Apps に送信することを想定します。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/sample-sharepoint-list.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/sample-sharepoint-list.png" alt="" loading="lazy" width="781" height="248"></p>
 <hr>
 <p><a id="anchor-premium-connecter"></a></p>
 <h2 id="プレミアム-コネクタを使用する場合">プレミアム コネクタを使用する場合</h2>
@@ -70,7 +70,7 @@
 <p>今回作成するフローではプレミアム コネクタを使用するため、<a href="https://www.microsoft.com/ja-jp/power-platform/products/power-apps/pricing/">Power Appsの有償ライセンス</a>が必要です。</p>
 <h4 id="power-automate-の説明">Power Automate の説明</h4>
 <p>フローの全体図は下記の通りです。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/premium-connector-flow-1.png" alt="" loading="lazy"><img src="/blog/powerapps/Send_data_from_automate_to_apps/premium-connector-flow-2.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/premium-connector-flow-1.png" alt="" loading="lazy" width="519" height="1050"><img src="/blog/powerapps/Send_data_from_automate_to_apps/premium-connector-flow-2.png" alt="" loading="lazy" width="519" height="337"></p>
 <p>フローの流れについてご説明いたします。</p>
 <ol>
 <li>Power Apps からフローを呼び出せるように Power Apps (V2) トリガーを挿入します。</li>
@@ -81,22 +81,22 @@
 <li>「応答」のアクションで商品リストの情報を Power Apps に送信します。また、応答アクション内のパラメータは以下の手順で設定します。<br>
 　　6-1. まず、一度フローを実行し、手順 5 の実行結果の値をコピーします。</li>
 </ol>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/item-array.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/item-array.png" alt="" loading="lazy" width="903" height="719"></p>
 <p>　　6-2. 応答アクションのサンプルから生成をクリックし、先程コピーした値をペースト、完了ボタンを押します。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-parameter.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-parameter.png" alt="" loading="lazy" width="929" height="428"></p>
 <p>　　6-3. 完了すると以下の画像のように JSON スキーマが定義されていることが確認できます。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-flow.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-flow.png" alt="" loading="lazy" width="903" height="671"></p>
 <h2 id="power-apps-の説明">Power Apps の説明</h2>
 <p>今回、Power Apps で簡単なアプリを作成しました。ボタンをクリックすることで先程作成したフローが動き、商品リストが表示されるものです。
 ボタンの OnSelect プロパティに <code>ClearCollect (適当な変数名, Power Automate のフロー名.Run())</code> を記載することで変数にフローの出力データを格納することが可能です。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/power-apps-result.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/power-apps-result.png" alt="" loading="lazy" width="1028" height="580"></p>
 <p><a id="anchor-standard-connecter"></a></p>
 <hr>
 <h2 id="標準-コネクタを使用する場合">標準 コネクタを使用する場合</h2>
 <h4 id="power-automate-の説明-1">Power Automate の説明</h4>
 <p>次は、標準 コネクタを使用する場合についてご説明いたします。
 フローの全体図は下記の通りです。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-connector-flow.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-connector-flow.png" alt="" loading="lazy" width="585" height="1214"></p>
 <p>標準コネクタでは「応答」アクションの代わりに「PowerApp または Flow に応答する」アクションを使用します。<br>
 フロー作成手順についてはプレミアムコネクタの説明の 1 ~ 5 までは同様です。その続きは以下の手順になります。</p>
 <ol start="6">
@@ -105,10 +105,10 @@
 <li>「PowerApp または Flow に応答する」のアクションで商品リストの情報を Power Apps に送信します。
 パラメータとして名称には任意の値、式には「出力」（手順 7 の出力結果）を選択します。その際に、「出力」という動的なコンテンツが出てこない場合があります。その時は、以下の画像のように式で () を挿入してから動的なコンテンツに戻ることで「出力」という動的なコンテンツが出てきます。</li>
 </ol>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-standard-point.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-standard-point.png" alt="" loading="lazy" width="565" height="626"></p>
 <h4 id="power-apps-の説明-1">Power Apps の説明</h4>
 <p>プレミアム コネクタの時と同様にボタンをクリックすることで先程作成したフローが動き、商品リストが表示されるものを作成しました。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/power-apps-result.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/power-apps-result.png" alt="" loading="lazy" width="1028" height="580"></p>
 <p>プレミアムコネクタを使用する場合と比較して標準コネクタを使用する場合は Power Apps 上で文字列を正規表現で解析する必要があります。<br>
 作成手順は以下の通りです。</p>
 <ol>
@@ -118,16 +118,16 @@
 　　2-2. 次に、<code>MatchAll</code> 関数を用いて文字列を正規表現で解析し、テーブルに格納します。黄色の部分の正規表現は適宜ご変更ください。正規表現を作成の際のヒントをこの章の最下部に載せています。ご参考になれば幸いです。<br>
 　　2-3. 最後に、テーブルの行が 1 行以上ある場合、<code>ClearCollect</code> 関数を用いて必要な列からなるテーブルを作成します。紫色の部分についても必要な列に応じてご変更ください。</li>
 </ol>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-1.png" alt="" loading="lazy">
-<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-2.png" alt="" loading="lazy">
-<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-3.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-1.png" alt="" loading="lazy" width="586" height="30">
+<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-2.png" alt="" loading="lazy" width="1271" height="337">
+<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-3.png" alt="" loading="lazy" width="1263" height="693"></p>
 <p>正規表現作成の際のヒントを記載します。<br>
 下記画像の文字列 ① の情報をテーブルに変換する際の正規表現は正規表現①、文字列 ② の場合は正規表現 ② になります。<br>
 ここで注意していただきたいのが文字列の色がついている部分です。この部分は「取得したい文字列」の次にある文字を示しており、それに伴い正規表現のカラー部分も変更する必要があります。<br>
 例えば文字列 ① のように取得したい値の次の文字が「“」の場合、正規表現も緑の色のように「""」で表します。<br>
 また、文字列 ② の黄色の部分のように取得したい文字列の次の文字が「,」の場合、正規表現中の黄色の部分は「,」、水色の部分のように取得したい文字列の次の文字が「}」の場合、正規表現中の水色の部分は「\＋}」で表します。<br>
 ※水色の部分を「}」ではなく「\＋}」と表す理由は、正規表現では、「}」は特殊文字なので「}」自体として扱わず、「\＋}」と表記することで「}」それ自体を表すためです。</p>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/regex-hint.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/regex-hint.png" alt="" loading="lazy" width="1469" height="364"></p>
 <hr>
 <p><a id="anchor-finish"></a></p>
 <h2 id="おわりに">おわりに</h2>

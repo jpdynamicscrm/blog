@@ -88,13 +88,13 @@
 <p>Power Automate でデータ取得用のクラウドフローを作成します。
 「Power Apps がフローを呼び出したとき (V2)」トリガーを使ったフローを作成し、「Excel Online (Business) 」コネクタで対象のテーブルからデータを取得したうえで、「Power App またはフローに応答する」アクションで結果をアプリ側へ返します。<br>
 以下のサンプルでは、Excel テーブルから全行を取得し、JSON 文字列としてアプリに返却しています。</p>
-<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-1-flow-design.png" alt="データ取得用のクラウドフローを作成" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-1-flow-design.png" alt="データ取得用のクラウドフローを作成" loading="lazy" width="1874" height="922"></p>
 <p><a id="3-2-Power Apps キャンバスアプリからクラウドフローを呼び出してコレクションに格納する"></a></p>
 <h3 id="3-2-power-apps-キャンバスアプリからクラウドフローを呼び出してコレクションに格納する">3-2. Power Apps キャンバスアプリからクラウドフローを呼び出してコレクションに格納する</h3>
 <p>アプリ側では、作成したクラウドフローを呼び出し、戻り値をコレクションとして保持してギャラリー等から参照する形にします。
 フローの呼び出しは、例えば <code>OnSelect</code> などボタンをクリックしたときに実行する形が考えられます。
 以下は、3 列のデータを受け取ってコレクションに格納するサンプルです。</p>
-<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-2-app-onselect-formula.png" alt="OnSelect でクラウドフローを呼び出してコレクションに格納" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-2-app-onselect-formula.png" alt="OnSelect でクラウドフローを呼び出してコレクションに格納" loading="lazy" width="1874" height="922"></p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Set(FlowOutput, Text('Excelデータ取得'.Run().output));</span></span>
 <span class="line"><span>ClearCollect(</span></span>
 <span class="line"><span>    FlowOutput_Table,</span></span>
@@ -110,11 +110,11 @@
 <p><code>ParseJSON</code> 関数の詳細については、下記の公開情報をご参照ください。</p>
 <p><a href="https://learn.microsoft.com/ja-jp/power-platform/power-fx/reference/function-parsejson">ParseJSON 関数 - Microsoft Learn</a></p>
 <p>ギャラリーの <code>Items</code> など、データソースを参照する箇所で上記のコレクションを指定します。</p>
-<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-2-app-gallery-items.png" alt="ギャラリーの Items にコレクションを指定" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-2-app-gallery-items.png" alt="ギャラリーの Items にコレクションを指定" loading="lazy" width="1874" height="922"></p>
 <p><a id="3-3-「実行のみのユーザー」設定で接続を固定する"></a></p>
 <h3 id="3-3-実行のみのユーザー設定で接続を固定する">3-3. 「実行のみのユーザー」設定で接続を固定する</h3>
 <p>作成したフローの詳細画面を開き、<strong>「実行のみのユーザー」</strong> の編集画面で、Excel Online (Business) の使用する接続を <strong>「この接続 (XXXXX) を使用する」（＝データソースの権限を持つユーザーの接続に固定）</strong> に変更します。</p>
-<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-3-flow-connection.png" alt="実行専用アクセス許可で接続を固定" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-data-without-source-permission/3-3-flow-connection.png" alt="実行専用アクセス許可で接続を固定" loading="lazy" width="1874" height="922"></p>
 <p>この設定により、フローが呼び出された際の Excel への実際のアクセスは、常にここで固定した接続を経由して行われるようになります。</p>
 <p><a id="4-採用前に確認しておきたい注意点"></a></p>
 <h2 id="4-採用前に確認しておきたい注意点">4. 採用前に確認しておきたい注意点</h2>

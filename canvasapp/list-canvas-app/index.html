@@ -94,9 +94,9 @@
 <li><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> にサインインします。</li>
 <li>左側メニューの [管理] > [データ エクスポート] を選択します。</li>
 <li>画面上部 [(+)新しいデータ エクスポート] より Azure Data Lake Storage へのエクスポートを構成いたします。
-<img src="/blog/canvasapp/list-canvas-app/data-export-apps.png" alt="" loading="lazy"></li>
+<img src="/blog/canvasapp/list-canvas-app/data-export-apps.png" alt="" loading="lazy" width="832" height="248"></li>
 <li>構成した宛先の Azure Data Lake Storage へ、分析画面の基となるデータがエクスポートされます。
-<img src="/blog/canvasapp/list-canvas-app/data-export-apps-2.png" alt="" loading="lazy"></li>
+<img src="/blog/canvasapp/list-canvas-app/data-export-apps-2.png" alt="" loading="lazy" width="755" height="523"></li>
 </ol>
 <p>データ エクスポートの詳細については下記の公開情報をご参照ください。
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/self-service-analytics">Microsoft Power Platform セルフサービス分析</a></p>
@@ -112,7 +112,7 @@
 <span class="line"><span style="color:#79B8FF">Get-AdminPowerApp</span><span style="color:#F97583"> |</span><span style="color:#79B8FF"> Export-Csv</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Path </span><span style="color:#9ECBFF">"app.csv"</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Encoding UTF8</span></span></code></pre>
 <p>実行後に生成された <code>app.csv</code> ファイルを利用し、キャンバスアプリの詳細を把握できます。
 CSVファイルには作成者、キャンバスアプリ名、作成日などの詳細な情報が含まれています。
-<img src="/blog/canvasapp/list-canvas-app/powershell-export-csv.png" alt="" loading="lazy"></p>
+<img src="/blog/canvasapp/list-canvas-app/powershell-export-csv.png" alt="" loading="lazy" width="534" height="230"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>Power Platform の PowerShell コマンド実行についての詳細は下記の情報をご確認ください。
@@ -123,7 +123,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 <p>各キャンバスアプリの詳細な情報の取得がご入用である場合、対象のキャンバスアプリの AppName と、そのキャンバスアプリが存在する環境の EnvironmentName を代入の上、実行してください。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Get-AdminPowerApp</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">AppName </span><span style="color:#F97583">*&#x3C;</span><span style="color:#E1E4E8">AppName</span><span style="color:#F97583">>*</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">EnvironmentName </span><span style="color:#F97583">*&#x3C;</span><span style="color:#E1E4E8">EnvironmentName</span><span style="color:#F97583">>*</span></span></code></pre>
 <p>下記画面のように、キャンバスアプリの詳細な情報を確認することができます。</p>
-<p><img src="/blog/canvasapp/list-canvas-app/powershell-apps.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/list-canvas-app/powershell-apps.png" alt="" loading="lazy" width="962" height="329"></p>
 <p>上記コマンドを用いて、テナント内の全キャンバスアプリを取得する際のサンプルコードを下記に記載いたします。
 こちらのコードを実行すると、各キャンバスアプリにて利用されている接続や連携しているフローを確認頂けます。
 ご要件に合わせてご調整頂けましたら幸いでございます。
@@ -179,7 +179,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>テナント内のキャンバスアプリ数が多い場合、処理完了までに長時間を要する可能性がございます。</p>
 </div>
-<p><img src="/blog/canvasapp/list-canvas-app/powershell-apps-detail.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/list-canvas-app/powershell-apps-detail.png" alt="" loading="lazy" width="572" height="287"></p>
 <p><a id="with_connector"></a></p>
 <h3 id="2-3-power-apps-for-admins-コネクタを利用する">2-3. Power Apps for Admins コネクタを利用する</h3>
 <p>この方法では Power Automate クラウドフローを用いて、テナント内のキャンバスアプリを一覧化いたします。</p>
@@ -190,13 +190,13 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 <li>取得対象の環境 ID を入力してください。</li>
 <li>アクション実行後、得られたアプリ情報は後続のアクションでご利用頂けます。</li>
 </ol>
-<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps1.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps1.png" alt="" loading="lazy" width="877" height="228"></p>
 <p>テナント内の全環境を対象として実行したい場合、「管理者向け Power Platform」コネクタの「環境一覧を管理者として作成する」アクションと組み合わせてください。
 その場合、下記のように設定してください。</p>
 <p>「それぞれに適用する」：outputs(‘環境一覧を管理者として作成する’)?[‘body/value’]
 「アプリを管理者として取得する」：items(‘それぞれに適用する’)?[‘name’]</p>
-<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps2.png" alt="" loading="lazy">
-<img src="/blog/canvasapp/list-canvas-app/flow-list-apps3.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps2.png" alt="" loading="lazy" width="878" height="384">
+<img src="/blog/canvasapp/list-canvas-app/flow-list-apps3.png" alt="" loading="lazy" width="884" height="371"></p>
 <p>「Power Apps for Admins」コネクタの詳細は下記の公開情報をご覧ください。
 <a href="https://learn.microsoft.com/ja-jp/connectors/powerappsforadmins/">Power Apps for Admins - Connectors | Microsoft Learn</a></p>
 <p><a id="まとめ"></a></p>

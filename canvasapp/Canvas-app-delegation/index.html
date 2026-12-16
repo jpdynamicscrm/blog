@@ -66,7 +66,7 @@
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/connections/connection-common-data-service#power-apps-delegable-functions-and-operations-for-dataverse">Microsoft Dataverse (旧名: Common Data Service)</a>
 ※Dataverse では、プレビュー機能として CountRows, CountIf, First, in 演算子の委任もサポートしています。
-<img src="/blog/canvasapp/Canvas-app-delegation/img00.png" alt="" loading="lazy">
+<img src="/blog/canvasapp/Canvas-app-delegation/img00.png" alt="" loading="lazy" width="406" height="104">
 (この設定は、既定でオンになっています。)</li>
 <li><a href="https://learn.microsoft.com/ja-jp/connectors/sharepointonline/#power-apps-delegable-functions-and-operations-for-sharepoint">SharePoint</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/connectors/sql/#power-apps-functions-and-operations-delegable-to-sql-server">SQL Server</a></li>
@@ -76,11 +76,11 @@
 ただし、あまりにも大量のデータを取得すると、アプリのパフォーマンスに大きな影響が出るため、取得できるデータ量は限られています。</p>
 <p>一度に取得できるデータ件数の最大は、アプリの「委任できないクエリのデータ行の制限」の設定項目から確認できます。</p>
 <p>[ファイル] > [設定] > [詳細設定]
-<img src="/blog/canvasapp/Canvas-app-delegation/img01.png" alt="" loading="lazy"></p>
+<img src="/blog/canvasapp/Canvas-app-delegation/img01.png" alt="" loading="lazy" width="1021" height="436"></p>
 <p>データ行の制限は、既定で 500 、最大で 2000 まで変更可能ですので、キャンバス アプリに一度で取得できるデータの最大行数は 2000 行となります。</p>
 <p>つまり、委任できないデータソースを使用している場合、また委任できない関数や演算子を使用している場合、データソースから上位 2000 件のみを取得し、アプリ上でクエリ処理を実行することとなります。</p>
 <p>以下の例を見てみましょう。</p>
-<p><img src="/blog/canvasapp/Canvas-app-delegation/img02.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/Canvas-app-delegation/img02.png" alt="" loading="lazy" width="1206" height="866"></p>
 <p>データソースには全部で 510 件のデータがあり、「委任できないクエリのデータ行の制限」は 500 に設定されています。
 Filter 処理により、300 番目のデータと 510 番目のデータが取得されると仮定すると、</p>
 <ul>
@@ -97,7 +97,7 @@ Filter 処理により、300 番目のデータと 510 番目のデータが取�
 <p>「委任できないクエリのデータ行の制限」は、あくまでも<strong>一度に</strong>取得可能なデータ行の制限です。
 2000 行を超えるデータを取得したい場合は、複数回に分けてデータを取得し、コレクションに追加するようにしましょう。
 コレクションには、格納できるデータ件数に上限はございません。</p>
-<p><img src="/blog/canvasapp/Canvas-app-delegation/img03.png" alt="" loading="lazy"></p>
+<p><img src="/blog/canvasapp/Canvas-app-delegation/img03.png" alt="" loading="lazy" width="400" height="382"></p>
 <h3 id="tips---複数回に分けてデータをコレクションに取得">Tips - 複数回に分けてデータをコレクションに取得？</h3>
 <p>複数回に分けてデータを取得する動作は、例えば以下のような数式で実現できます。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>// 委任可能件数以上に格納するためのコレクション</span></span>
@@ -120,7 +120,7 @@ Filter 処理により、300 番目のデータと 510 番目のデータが取�
 <span class="line"><span>/*</span></span>
 <span class="line"><span>SharePoint の ID 列は数値だが=以外の演算子の委任をサポートしていないため、ID と同じ値を持つ IDCount 列を作成して使用。</span></span>
 <span class="line"><span>*/</span></span></code></pre>
-<p><img src="/blog/canvasapp/Canvas-app-delegation/img04.png" alt="" loading="lazy">
+<p><img src="/blog/canvasapp/Canvas-app-delegation/img04.png" alt="" loading="lazy" width="1031" height="186">
 ※サンプルコードなので、動作検証はしっかりと行ってください。</p>
 <p>ご参考まで。</p>
 <h2 id="おわりに">おわりに</h2>

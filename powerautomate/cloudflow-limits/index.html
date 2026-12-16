@@ -105,7 +105,7 @@
 <h3 id="ランタイムエンドポイント要求">ランタイムエンドポイント要求</h3>
 <p>ランタイムエンドポイントとは、フロー自体のエンドポイントを指します。 (例: <a href="https://prod-00.westus.logic.azure.com:443/">https://prod-00.westus.logic.azure.com:443/</a>)<br>
 例えば、下図の「HTTP要求の受信時」トリガー(manual)を使用するフローがある場合、「HTTP URL」に直接POSTリクエストを送信することで、フローを起動することが可能でございます。</p>
-<p><img src="/blog/powerautomate/cloudflow-limits/http-requests-receive.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-limits/http-requests-receive.png" alt="" loading="lazy" width="630" height="262"></p>
 <p>上記の例のように、フロー実行時のエンドポイントへ (から) の直接のアクセスをランタイムエンドポイント要求と呼びます。<br>
 エンドポイントごとに制限対象となり、制限に抵触した場合、フローの実行が失敗します。</p>
 <p>ランタイムエンドポイント要求には3つの制限がございます。</p>
@@ -123,7 +123,7 @@
 同時に実行する数を制限することで、同時着信の数を減らし、制限への抵触を回避いただけます。<br>
 または、ユーザー側で実行時間をずらす=ユーザー側でフローをトリガーするタイミングをずらすことも有効です。</p>
 <p>コンカレンシー制御=同時実行管理は、フロー編集画面でのトリガーの「設定」タブにてご利用いただけます。<br>
-<img src="/blog/powerautomate/cloudflow-limits/concurrency-limit.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-limits/concurrency-limit.png" alt="" loading="lazy" width="626" height="465"></p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>サービス保護の制限のため、緩和策はございません。<br>
@@ -138,7 +138,7 @@
 リンクをクリックすると、ランタイムエンドポイントへの要求が実行され、生データをブラウザにて直接確認することが可能となります。<br>
 この要求が、ランタイムエンドポイントへの読み取り要求にあたります。</p>
 <p>下図は「クリックしてダウンロードします」リンクをクリックした場合の例ですが、URL よりランタイムエンドポイントへの要求が実行されていることがわかります。</p>
-<p><img src="/blog/powerautomate/cloudflow-limits/read-calls-per-5-minutes.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-limits/read-calls-per-5-minutes.png" alt="" loading="lazy" width="659" height="154"></p>
 <p>制限に抵触した場合、フロー実行が失敗します。</p>
 <p>回避策としては、例えば、コンカレンシー制御=同時実行管理をオンにすることが挙げられます。<br>
 同時に実行する数を制限することで、5分ごとの読み取り数を削減し、制限への抵触を回避いただけます。<br>
@@ -240,7 +240,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 <p>緩和策として、通常は100MBまでとなりますが、下記条件を満たす場合、この制限は1GBとなります。<br>
 ・アクションがチャンクをサポートしている
 ・アクションの設定でチャンクを許可している</p>
-<p><img src="/blog/powerautomate/cloudflow-limits/message-size-with-chunking.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-limits/message-size-with-chunking.png" alt="" loading="lazy" width="630" height="316"></p>
 <p><a id="anchor-retry-policy"></a></p>
 <h3 id="再試行ポリシー">再試行ポリシー</h3>
 <p>フローが失敗した場合の再試行数の制限になります。<br>

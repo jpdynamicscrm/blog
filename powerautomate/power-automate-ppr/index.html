@@ -65,7 +65,7 @@
 <p>もう少し詳しくイメージをつかむために、単純なフローを用いて説明します。<br>
 指定のメールフォルダにメールが届いたときにメールの内容をエクセルに転記するフローを作成するとします。<br>
 このフローを実行すると、「新しいメールが届いたとき(V3)」トリガーと「表に行を追加」アクションでそれぞれ 1 回ずつ、合計 2 回分 Power Platform 要求数を消費します。
-<img src="/blog/powerautomate/power-automate-ppr/api-request.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/power-automate-ppr/api-request.png" alt="" loading="lazy" width="762" height="504"></p>
 <h2 id="power-platform-要求数の制限とは">Power Platform 要求数の制限とは</h2>
 <p>フローは上記のように、内部的に Power Platform 要求数を消費して実行されます。
 Power Platform 要求数はライセンスごとに上限値が決まっており、上限値を超えて利用するとフローが低速化する動作となります。<br>
@@ -235,13 +235,13 @@ Power Platform 要求数を 1 消費します。更新対象のレコード数�
 <li>フローの所有者</li>
 </ul>
 <p>詳細は下図を参照してください。
-<img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits.png" alt="" loading="lazy" width="1198" height="220"></p>
 <p>なお、親子フローの場合は単体のフローよりも複雑になります。<br>
 関連するフローのいずれかにフローライセンスが付与されていれば、フローライセンスが使用されます。<br>
 ユーザーライセンスで動作する場合は、単体のフローと同じルールで消費先が決まります。<br>
 留意点として、子フローのみ移行期間中は子フローの所有者のライセンスが利用されます。</p>
 <p>詳細は下図を参照してください。
-<img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits-process.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits-process.png" alt="" loading="lazy" width="1196" height="359"></p>
 <p>◆ 関連公開情報</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#whose-power-platform-request-limits-are-used-by-the-cloud-flow">クラウド フロー で使用されるリクエスト制限は誰のものですか?</a></li>
@@ -249,7 +249,7 @@ Power Platform 要求数を 1 消費します。更新対象のレコード数�
 </ul>
 <h3 id="自動フローとインスタントフローの見分け方">自動フローとインスタントフローの見分け方</h3>
 <p>「＋新しいフロー」から確認することができます。
-<img src="/blog/powerautomate/power-automate-ppr/automated-or-instant.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/power-automate-ppr/automated-or-instant.png" alt="" loading="lazy" width="1098" height="856"></p>
 <h2 id="power-platform-要求数の制限に抵触した時">Power Platform 要求数の制限に抵触した時</h2>
 <p>Power Automate において Power Platform 要求数の制限に抵触したときは以下の対応をご検討ください。</p>
 <ol>

@@ -55,7 +55,7 @@
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate で Teams のチーム作成とメンバー追加を自動化</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-01-12T00:00:00.000Z">2023-01-12</time></span></div><meta data-pagefind-meta="date:2023-01-12"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a><a class="tag-chip" href="/blog/tags/Microsoft%20Teams%20%E9%80%A3%E6%90%BA/">#Microsoft Teams 連携</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#メンバー表の例">メンバー表の例</a></li><li class="depth-2"><a href="#フローの例">フローの例</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートの瀬戸です。</p>
 <p>今回は、Teams の新しいチームの作成と、そのチームへのメンバー追加を、Power Automate で自動化する例をご紹介いたします。組織の方針でチーム作成を申請制にしている場合や、たくさんのチームを一度に作成しなければいけないときにご活用いただけます。</p>
 <h2 id="メンバー表の例">メンバー表の例</h2>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image01.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image01.png" alt="" loading="lazy" width="513" height="174"></p>
 <p>今回は、上図のような Excel ファイルのメンバー表を元に、チームのメンバーを追加すると想定しています。表はテーブル形式で、メンバーのメールアドレスと、チームに対する権限の列があります。このファイルを、既存の SharePoint サイトのドキュメント ライブラリへ保存しておきます。</p>
 <h2 id="フローの例">フローの例</h2>
 <p>ここから、フローのサンプルをご案内します。フローの大まかな流れは下記の通りです。</p>
@@ -66,9 +66,9 @@
 </ol>
 <h3 id="全体図">全体図</h3>
 <p>下図がフローの全体図です。それぞれのアクションの設定方法は後述します。</p>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image02.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image02.png" alt="" loading="lazy" width="800" height="1349"></p>
 <h3 id="1-チームの作成">(1) チームの作成</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image03.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image03.png" alt="" loading="lazy" width="614" height="220"></p>
 <p>Microsoft Teams コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/teams/#%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AE%E4%BD%9C%E6%88%90">チームの作成</a>」アクションを使用し、新しいチームを作成します。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -93,11 +93,11 @@
 </tbody>
 </table></div>
 <p>「チームの作成」アクションでチームを作成すると、フロー作成者 (≒このアクションの接続のアカウント) がチームの所有者となります。</p>
-<p>接続のアカウント：<br><img src="/blog/powerautomate/create-team-and-add-members/image18.png" alt="" loading="lazy"></p>
-<p>作成されたチームのメンバー：<br><img src="/blog/powerautomate/create-team-and-add-members/image19.png" alt="" loading="lazy"></p>
+<p>接続のアカウント：<br><img src="/blog/powerautomate/create-team-and-add-members/image18.png" alt="" loading="lazy" width="658" height="364"></p>
+<p>作成されたチームのメンバー：<br><img src="/blog/powerautomate/create-team-and-add-members/image19.png" alt="" loading="lazy" width="680" height="394"></p>
 <p>これは Teams で手作業でチームを作成した場合と同じ動作です。しかし、このままではメンバー表にいない人がチームに参加していることになってしまうため、後でチームを脱退する必要があります。このフローのサンプルでは、その脱退についても実施しています。</p>
 <h3 id="2-表内に存在する行を一覧表示">(2) 表内に存在する行を一覧表示</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image04.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image04.png" alt="" loading="lazy" width="613" height="260"></p>
 <p>Excel Online (Business) コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/excelonlinebusiness/#%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%E5%86%85%E3%81%AB%E5%AD%98%E5%9C%A8%E3%81%99%E3%82%8B%E8%A1%8C%E3%82%92%E4%B8%80%E8%A6%A7%E8%A1%A8%E7%A4%BA%E3%81%99%E3%82%8B">表内に存在する行を一覧表示</a>」アクションを使用し、メンバー表の値を取得します。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -126,13 +126,13 @@
 </tbody>
 </table></div>
 <h3 id="3-マイ-プロフィールの取得-v2">(3) マイ プロフィールの取得 (V2)</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image05.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image05.png" alt="" loading="lazy" width="612" height="149"></p>
 <p>※ 設定が必要なパラメータはありません。</p>
 <p>Office 365 Users コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365users/#%E8%87%AA%E5%88%86%E3%81%AE%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B-(v2)">マイ プロフィールの取得 (V2)</a>」アクションを使用し、自分 (フロー作成者) の情報を取得します。
 このアクションは、「(1) チームの作成」のアクションと接続のアカウントが同じである必要があります。</p>
 <p>前述したように、「(1) チームの作成」で作成したチームは、自分が所有者として追加されています。しかし、メンバー表に自分がいない場合はチームから脱退しておきたいので、それに必要な情報を取得しています。</p>
 <h3 id="4-アレイのフィルター処理-自分以外を抽出">(4) アレイのフィルター処理-自分以外を抽出</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image06.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image06.png" alt="" loading="lazy" width="610" height="230"></p>
 <p>データ操作 コネクタの「<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-filter-array-action">アレイのフィルター処理</a>」アクションを使用し、Excel ファイルから取得したメンバー表から、自分 (フロー作成者) を削除した一覧を作成します。
 この後メンバーをチームに追加しますが、前述したように自分はすでにメンバーとしてチームに参加しているため、追加の必要がないためです。</p>
 <div class="table-wrapper"><table>
@@ -163,7 +163,7 @@
 </table></div>
 <p>※ 「メールアドレス」は メンバー表の列の名前です。</p>
 <h3 id="5-apply-to-each">(5) Apply to each</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image07.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image07.png" alt="" loading="lazy" width="644" height="163"></p>
 <p>コントロール コネクタの「Apply to each」アクションを使用し、自分 (フロー作成者) 以外のメンバーをチームに追加する繰り返し処理を行います。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -180,7 +180,7 @@
 </tbody>
 </table></div>
 <h3 id="6-ユーザーの検索-v2">(6) ユーザーの検索 (V2)</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image08.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image08.png" alt="" loading="lazy" width="614" height="226"></p>
 <p>Office 365 Users コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365users/#%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%82%92%E6%A4%9C%E7%B4%A2%E3%81%99%E3%82%8B-(v2)">ユーザーの検索 (V2)</a>」アクションを使用し、メンバー表のメールアドレスから、ユーザー情報を取得します。この後の処理に UPN (ユーザー プリンシパル名) が必要なのでこのアクションを使用していますが、メールアドレスと UPN が必ず一致する環境であれば、このアクションは必要ありません。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -198,7 +198,7 @@
 </table></div>
 <p>※ 「メールアドレス」は メンバー表の列の名前です。</p>
 <h3 id="7-作成-検索結果の1行目">(7) 作成-検索結果の1行目</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image09.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image09.png" alt="" loading="lazy" width="614" height="112"></p>
 <p>データ操作 コネクタの「<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-compose-action">作成</a>」アクションを使用し、前のアクションのリスト形式の出力から、1行目を取り出します。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -216,7 +216,7 @@
 </table></div>
 <p>※ <code>ユーザーの検索_(V2)</code> は、「(6) ユーザーの検索 (V2)」のアクション名です。</p>
 <h3 id="8-チームにメンバーを追加する">(8) チームにメンバーを追加する</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image10.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image10.png" alt="" loading="lazy" width="610" height="228"></p>
 <p>Microsoft Teams コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/teams/#%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E3%82%92%E8%BF%BD%E5%8A%A0%E3%81%99%E3%82%8B">チームにメンバーを追加する</a>」アクションを使用し、新しく作成したチームにメンバーを追加します。また、メンバー表に「所有者」として記載されたメンバーを所有者として登録するようにします。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -243,7 +243,7 @@
 <p>※1 <code>作成-検索結果の1行目</code> は、「(7) 作成-検索結果の1行目」のアクション名です。<br>
 ※2 <code>権限</code> は、メンバー表の列名です。<code>所有者</code> は、メンバー表の権限の列に入力した値です。</p>
 <h3 id="9-待ち時間-遅延">(9) 待ち時間 (遅延)</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image11.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image11.png" alt="" loading="lazy" width="612" height="143"></p>
 <p>スケジュール コネクタの「遅延」アクションを使用し、メンバーの追加後少し待機します。待機無しで次の処理へ移ると、前の処理がまだ処理中で、まれにエラーになることがあるためです。
 実際に何秒待機するべきかは、サーバーの処理状況によって異なるため、個別に調整が必要です。</p>
 <div class="table-wrapper"><table>
@@ -265,7 +265,7 @@
 </tbody>
 </table></div>
 <h3 id="10-アレイのフィルター処理-自分を抽出">(10) アレイのフィルター処理-自分を抽出</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image12.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image12.png" alt="" loading="lazy" width="610" height="232"></p>
 <p>データ操作 コネクタの「<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-filter-array-action">アレイのフィルター処理</a>」アクションを使用し、メンバー表から自分 (フロー作成者) を抽出します。このアクションの出力を使い、既にチーム所有者として登録されている自分を削除するかどうか、権限を変更するかどうかを判定します。設定内容は、(4) のアクションとほぼ同じで、比較演算子が異なるのみです。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -295,7 +295,7 @@
 </table></div>
 <p>※ <code>メールアドレス</code> は、メンバー表の列名です。</p>
 <h3 id="11-条件-メンバー表に自分がないor所有者ではない">(11) 条件-メンバー表に自分がないor所有者ではない</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image13.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image13.png" alt="" loading="lazy" width="610" height="250"></p>
 <p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいない または メンバー表にはいるけど所有者ではないとき、で処理を分岐します。
 条件に一致するときのみ、自分から所有者の権限を削除します。
 メンバー表に自分がいないときはチームから自分を削除すればいいのですが、チームの所有者を削除するには、所有者権限の削除 → メンバーの削除、という 2 つの手順が必要です。</p>
@@ -347,7 +347,7 @@
 <p>※1 <code>アレイのフィルター処理-自分を抽出</code> は、「(10) アレイのフィルター処理-自分を抽出」のアクション名です。<code>権限</code> は、メンバー表の列名です。
 ※2 <code>所有者</code> は、メンバー表の権限の列に入力した値です。</p>
 <h3 id="12-http-要求-v2-を送信する">(12) HTTP 要求 V2 を送信する</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image14.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image14.png" alt="" loading="lazy" width="612" height="510"></p>
 <p>Office 365 Groups コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365groups/#http-%E8%A6%81%E6%B1%82%E3%82%92%E9%80%81%E4%BF%A1%E3%81%99%E3%82%8B-v2-(%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC)">HTTP 要求 V2 を送信する</a>」アクションを使用し、自分 (フロー作成者) から所有者権限を削除します。
 Teams のチームも Microsoft 365 グループの 1 つなので、メンバーの操作は Office 365 Groups コネクタのアクションからも行えます。しかし所有者権限を削除できるアクションは現時点では提供されていないため、「HTTP 要求 V2 を送信する」アクションを使用し Graph API を実行します。</p>
 <div class="table-wrapper"><table>
@@ -380,7 +380,7 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 ※2「(3) マイ プロフィールの取得 (V2)」アクションの出力「ID」</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/graph/api/group-delete-owners?view=graph-rest-1.0&#x26;tabs=http">グループ所有者を削除する - Microsoft Graph v1.0 | Microsoft Learn</a></p>
 <h3 id="13-待ち時間-2-遅延">(13) 待ち時間 2 (遅延)</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image15.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image15.png" alt="" loading="lazy" width="610" height="143"></p>
 <p>スケジュール コネクタの「遅延」アクションを使用し、少し処理を待機します。
 実際に何秒待機するべきかは、サーバーの処理状況によって異なるため、個別に調整が必要です。</p>
 <div class="table-wrapper"><table>
@@ -402,7 +402,7 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 </tbody>
 </table></div>
 <h3 id="14-条件-メンバー表に自分がいない">(14) 条件-メンバー表に自分がいない</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image16.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image16.png" alt="" loading="lazy" width="612" height="169"></p>
 <p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいないとき、で条件分岐します。条件に一致するときのみ、チームから自分を削除します。
 指定する条件は、(11) の条件式1と同じです。</p>
 <div class="table-wrapper"><table>
@@ -429,7 +429,7 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 </table></div>
 <p>※ <code>アレイのフィルター処理-自分を抽出</code> は、「(10) アレイのフィルター処理-自分を抽出」のアクション名です。</p>
 <h3 id="15-グループからメンバーを削除">(15) グループからメンバーを削除</h3>
-<p><img src="/blog/powerautomate/create-team-and-add-members/image17.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/create-team-and-add-members/image17.png" alt="" loading="lazy" width="614" height="152"></p>
 <p>Office 365 Groups コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365groups/#%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E3%82%92%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%81%8B%E3%82%89%E5%89%8A%E9%99%A4%E3%81%99%E3%82%8B">グループからメンバーを削除</a>」アクションを使用し、自分 (フロー作成者) をチームから削除します。</p>
 <div class="table-wrapper"><table>
 <thead>

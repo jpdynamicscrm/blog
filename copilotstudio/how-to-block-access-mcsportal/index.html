@@ -105,7 +105,7 @@ Copilot Studio だけでなく、Microsoft 365 Copilot の使用権が含まれ�
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>
 Copilot Studio にアクセスさせるためには、「Copilot Studio in Copilot for M365」サービスを有効にする必要があります。
-<img src="/blog/copilotstudio/how-to-block-access-mcsportal/m365copilot.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-block-access-mcsportal/m365copilot.png" alt="" loading="lazy" width="1358" height="510"></p>
 </div>
 <h3 id="power-platform-管理センター-テナント設定のcopilot-studio-作成者ロール">Power Platform 管理センター テナント設定の「Copilot Studio 作成者」ロール</h3>
 <p>従量課金環境のみを利用して Copilot Studio を利用するユーザー向けに用意された機能が「Copilot Studio 作成者」機能です。<br>
@@ -115,10 +115,10 @@ Copilot Studio でエージェントを作成したいユーザーをセキュ�
 <ol>
 <li>Azure ポータルでセキュリティグループを作成します。</li>
 <li>Copilot Studio へのアクセスを許可したいユーザーをセキュリティグループに追加します。
-<img src="/blog/copilotstudio/how-to-block-access-mcsportal/securitygroup.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-block-access-mcsportal/securitygroup.png" alt="" loading="lazy" width="1454" height="719"></li>
 <li><a href="https://admin.powerplatform.microsoft.com/manage/tenantsettings">Power Platform 管理センターのテナント設定</a>を開きます。</li>
 <li>「Copilot Studio 作成者」を選択し、作成したセキュリティグループを設定します。
-<img src="/blog/copilotstudio/how-to-block-access-mcsportal/tenant-setting.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-block-access-mcsportal/tenant-setting.png" alt="" loading="lazy" width="1424" height="819"></li>
 </ol>
 <h2 id="よくある質問">よくある質問</h2>
 <h3 id="テナント設定のcopilot-studio-作成者に設定したセキュリティグループに属さないユーザーはcopilot-studio-にアクセスできないようになりますか">テナント設定の「Copilot Studio 作成者」に設定したセキュリティグループに属さないユーザーは、Copilot Studio にアクセスできないようになりますか。</h3>
@@ -127,11 +127,11 @@ Copilot Studio でエージェントを作成したいユーザーをセキュ�
 <p>はい、利用できます。エージェントの利用者は、Copilot Studio にアクセスできる必要はありません。<br>
 ただし、Teams やカスタム Web サイトなど、エージェントを公開した場所にアクセスできる必要がございます。<br>
 <a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web</a>
-<img src="/blog/copilotstudio/how-to-block-access-mcsportal/c2licensing.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-block-access-mcsportal/c2licensing.png" alt="" loading="lazy" width="900" height="266"></p>
 <h3 id="環境ごとにエージェントの作成を制限することはできますか">環境ごとにエージェントの作成を制限することはできますか</h3>
 <p>現時点では、エージェントの作成を制御するための機能はありません。
 <a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization</a>
-<img src="/blog/copilotstudio/how-to-block-access-mcsportal/control.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-block-access-mcsportal/control.png" alt="" loading="lazy" width="593" height="208"></p>
 <p>ただし、既定環境以外の環境では、 [対象環境でリソースを作成するためのセキュリティロール]を付与しないことで、環境へのアクセスを制御することが可能です。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>

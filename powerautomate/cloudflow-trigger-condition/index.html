@@ -59,16 +59,16 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 <h2 id="トリガー条件の設定方法">トリガー条件の設定方法</h2>
 <p>例として、SharePoint ドキュメント ライブラリにファイルが作成され、指定したカスタム列に値が登録されている場合にのみフローが実行されるよう設定してみます。</p>
 <p>前提条件として、SharePoint ドキュメント ライブラリにカスタム列「カスタム1」、「MyColumn01」を追加しています。
-<img src="/blog/powerautomate/cloudflow-trigger-condition/image01.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-trigger-condition/image01.png" alt="" loading="lazy" width="862" height="139"></p>
 <ol>
 <li>「ファイルが作成または変更されたとき (プロパティのみ)」トリガーを使用してフローを作成します
 <ul>
-<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image02.png" alt="" loading="lazy"></li>
+<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image02.png" alt="" loading="lazy" width="364" height="134"></li>
 </ul>
 </li>
 <li>トリガー右上部の 3 点メニューを押下し、「設定」を選択します
 <ul>
-<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image03.png" alt="" loading="lazy"></li>
+<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image03.png" alt="" loading="lazy" width="554" height="141"></li>
 </ul>
 </li>
 <li>トリガーの条件を設定します
@@ -82,13 +82,13 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 <p><code>@not(empty(triggerBody()['OData__x30ab__x30b9__x30bf__x30e0__xff11_']))</code></p>
 <p>※<code>OData__x30ab__x30b9__x30bf__x30e0__xff11_</code> はカスタム1 列の内部列名です。</p>
 <p>　内部列名の確認方法については弊社ブログ記事「<a href="https://jpdynamicscrm.github.io/blog/powerautomate/Look-up-internal-column-names-in-SPO/">SharePoint リストの内部列名の確認方法</a>」でご紹介しています。</p>
-<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image04.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image04.png" alt="" loading="lazy" width="537" height="37"></p>
 </li>
 <li>
 <p>MyColumn01 列の値が「12345」の場合のみトリガーが実行されるように設定するには、以下の式を設定します。</p>
 <p>equals 関数は第一引数と第二引数の値が等しいかどうか評価し、等しい場合 true を返却します。</p>
 <p><code>@equals(triggerBody()['MyColumn1'], '12345')</code></p>
-<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image05.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image05.png" alt="" loading="lazy" width="540" height="35"></p>
 </li>
 </ul>
 </li>
@@ -96,7 +96,7 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 <h2 id="faq--tips">FAQ &#x26; Tips</h2>
 <h3 id="トリガー条件を複数設定できますか">トリガー条件を複数設定できますか？</h3>
 <p>トリガー条件は複数設定することができます。条件を全て満たす場合にフローが実行されます。<br>
-<img src="/blog/powerautomate/cloudflow-trigger-condition/image06.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-trigger-condition/image06.png" alt="" loading="lazy" width="569" height="149"></p>
 <h3 id="トリガー条件の式設定を簡単にする方法はありますか">トリガー条件の式設定を簡単にする方法はありますか？</h3>
 <p>以下の方法で条件式を取得することができます。</p>
 <ol>
@@ -108,16 +108,16 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 <ul>
 <li>
 <p>“選択肢” という列の値が “選択肢A” の場合の条件式
-<img src="/blog/powerautomate/cloudflow-trigger-condition/image07.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/cloudflow-trigger-condition/image07.png" alt="" loading="lazy" width="622" height="199"></p>
 <p>↓</p>
-<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image08.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/cloudflow-trigger-condition/image08.png" alt="" loading="lazy" width="618" height="187"></p>
 </li>
 </ul>
 </li>
 <li>
 <p>手順 2 でコピーした式をトリガー [… > 設定] より、トリガー条件に設定します</p>
 <ul>
-<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image09.png" alt="" loading="lazy"></li>
+<li><img src="/blog/powerautomate/cloudflow-trigger-condition/image09.png" alt="" loading="lazy" width="482" height="105"></li>
 </ul>
 </li>
 <li>

@@ -75,15 +75,15 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <ol>
 <li>
 <p><a href="https://make.powerapps.com/">Power Apps ポータル</a> に接続し、エージェントを取得する環境を選択します。
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/environment-picker.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/environment-picker.png" alt="" loading="lazy" width="1018" height="314"></p>
 </li>
 <li>
 <p>右上のギアアイコンより、[詳細設定] を選択します。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/setting.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/setting.png" alt="" loading="lazy" width="264" height="289"></p>
 </li>
 <li>
 <p>表示された Dynamics 365 画面右上のフィルタアイコンを選択します。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/filter.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/filter.png" alt="" loading="lazy" width="1021" height="53"></p>
 </li>
 <li>
 <p>「高度な検索」画面が開いたら以下の操作を行います。</p>
@@ -91,26 +91,26 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>検索対象テーブルに「Copilots/コパイロット」を選択します。</li>
 <li>必要に応じて、「列の編集/Edit Columns」から表示する列を編集します。</li>
 <li>「結果/Results」を押します。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/advanced-search.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/advanced-search.png" alt="" loading="lazy" width="608" height="195"></li>
 </ul>
 </li>
 <li>
 <p>エージェント一覧が表示されます。表示された検索結果をExcel にエクスポートが可能です。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/export-excel.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/export-excel.png" alt="" loading="lazy" width="762" height="357"></p>
 </li>
 <li>
 <p>エクスポートした Excel を開くと、エージェント名 (Name列) と所有者 (Owner) を確認することができます。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/excel-list.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/excel-list.png" alt="" loading="lazy" width="1145" height="213"></p>
 </li>
 <li>
 <p>手順4の画面で所有者のメールアドレスを追加しますと、エクスポート時にメールアドレスを一緒に出力することができます。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/add-owner-email.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/add-owner-email.png" alt="" loading="lazy" width="763" height="731"></p>
 </li>
 </ol>
 <h3 id="3-2-dataverse-コネクタを利用する方法">3-2. Dataverse コネクタを利用する方法</h3>
 <p>Dataverse コネクタを利用し Copilots(bot) テーブルからエージェント情報を取得します。</p>
 <h4 id="フロー全体図">フロー全体図</h4>
-<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse1.png" alt="" loading="lazy"></p>
+<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse1.png" alt="" loading="lazy" width="346" height="730"></p>
 <h4 id="フロー詳細">フロー詳細</h4>
 <ol>
 <li>任意のトリガーを設定します</li>
@@ -123,11 +123,11 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>クエリの展開：（任意）<br>
 サンプルではエージェント作成者＝CreatedBy の姓名とメールアドレスを取得しています。<br>
 値：createdby($select=internalemailaddress,lastname,firstname)<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse2.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse2.png" alt="" loading="lazy" width="472" height="598"></li>
 </ul>
 </li>
 <li>ここで一度フローを実行し、実行履歴から「選択した環境の行を一覧表示する」アクションの body をコピーします。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse6.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse6.png" alt="" loading="lazy" width="459" height="559"></li>
 <li>「JSON の解析」アクションを設定します。
 <ul>
 <li>Content：動的コンテンツ「選択した環境の行を一覧表示する」の本文</li>
@@ -136,9 +136,9 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>「サンプルペイロードを使用してスキーマを生成する」を選択します。</li>
 <li>一つ前の手順で取得した実行履歴の body の値を貼り付けます。</li>
 <li>「完了」を押します。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse8.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse8.png" alt="" loading="lazy" width="717" height="877"></li>
 <li>以下のように表示されていることを確認してください。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse3.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse3.png" alt="" loading="lazy" width="468" height="501"></li>
 </ol>
 </li>
 </ul>
@@ -149,7 +149,7 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>Columns： カスタム</li>
 <li>Columns Header： （CSV ヘッダーとして使用する任意の文字列）</li>
 <li>Columns Value：（動的コンテンツ「JSON の解析」の任意の項目）<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse4.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse4.png" alt="" loading="lazy" width="468" height="420"></li>
 </ul>
 </li>
 <li>任意のコネクタを利用し CSV ファイルを作成します。<br>
@@ -160,14 +160,14 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>ファイルコンテンツ：concat(decodeUriComponent(‘%EF%BB%BF’), body(‘CSV_テーブルの作成’))
 日本語が文字化けしないように、ファイルコンテンツの先頭に BOM=decodeUriComponent(‘%EF%BB%BF’) を追加します。<br>
 ※BOM とは文字コードが UTF-8 であることを示すものです。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse5.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse5.png" alt="" loading="lazy" width="469" height="274"></li>
 </ul>
 </li>
 </ol>
 <p>これでフローの作成は完了です。</p>
 <h4 id="フロー実行結果">フロー実行結果</h4>
 <p>フローを実行すると指定したフォルダに CSV が出力されます。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse9.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse9.png" alt="" loading="lazy" width="1368" height="463"></p>
 <h2 id="4-テナント内の環境のエージェントを一覧にする方法">4. テナント内の環境のエージェントを一覧にする方法</h2>
 <h3 id="4-1-power-platform-管理センターで用意されたレポートを利用する方法">4-1. Power Platform 管理センターで用意されたレポートを利用する方法</h3>
 <p><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> の [管理] > [Copilot Studio] の画面よりご確認いただくことができます。
@@ -175,16 +175,16 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-platform-inventory">Power Platform インベントリ (プレビュー)</a></p>
 <h3 id="4-2-coe-を利用する方法-dataverse-のみ">4-2. CoE を利用する方法 (Dataverse のみ)</h3>
 <p><a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/starter-kit">CoE Starter kit</a> を環境にインストールすることで、Dataverse に作成されたエージェントの一覧を確認することができます。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe.png" alt="" loading="lazy" width="850" height="597"></p>
 <p>Dataverse for Teams 環境の Copilot につきましては 2025 年 2 月時点で CoE Starter Kit から確認することはサポートされていません。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe2.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/coe2.png" alt="" loading="lazy" width="696" height="114"></p>
 <p>なお、 CoE Starter Kit は有志が作成するツールとなりますのでご不明点等ございましたら、<a href="https://aka.ms/coe-starter-kit-issues">GitHub</a> へお問い合わせください。<br>
 関連リンク：<a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/feedback-support">CoE Starter Kit に関するフィードバックとサポート</a></p>
 <h3 id="4-3-dataverse-コネクタを利用する方法">4-3. Dataverse コネクタを利用する方法</h3>
 <p>上述のDataverse コネクタを利用する方法にて特定環境のエージェント一覧を取得する方法をご案内しました。その方法を全ての環境に対して行うことでテナント内の環境のエージェント一覧を取得することができます。<br>
 具体的には「環境一覧を管理者として作成する」アクションを利用して取得した環境ごとに CSV を出力することで、 Copilot 情報を取得します。</p>
 <h4 id="フロー全体図-1">フロー全体図</h4>
-<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-flow-overview.png" alt="" loading="lazy"></p>
+<p><img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-flow-overview.png" alt="" loading="lazy" width="225" height="615"></p>
 <h4 id="前作業">前作業</h4>
 <p>全ての環境の Copilots テーブルにアクセスするために、自分自身を環境の管理者として追加します。<br>
 具体的な手順は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-high-privileged-admin-roles#self-elevate-through-powershell">PowerShell による自己昇格</a> を参照してください。</p>
@@ -193,16 +193,16 @@ Dataverse for Teams 環境は非推奨であり、2026 年 11 月 15 日に新�
 <li>管理者向け Power Platform コネクタの「環境一覧を管理者として作成する」アクションを追加します。</li>
 <li>「選択した環境の行を一覧表示する」アクションの「環境」を動的コンテンツ「リンクされたメタデータ インスタンス API の URL」に変更します。<br>
 環境：@item()?[‘properties/linkedEnvironmentMetadata/instanceApiUrl’]<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-environment-expression.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-environment-expression.png" alt="" loading="lazy" width="837" height="564"></li>
 <li>「選択した環境の行を一覧表示する」アクションが 「For each」 コントロールで囲まれることを確認し、後続のアクションもすべて 「For each」 コントロール内に追加します。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-for-each.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-for-each.png" alt="" loading="lazy" width="284" height="671"></li>
 <li>「ファイルの作成」アクションのファイル名に動的コンテンツ「リンクされたメタデータ フレンドリ名」を追加します。　　
 サンプルでは、フレンドリ名（＝環境名）を追加することで、環境ごとにファイルを作成し、他の環境のデータが上書きされる事を防ぎます。運用に合わせて任意の項目を設定してください。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-friendly-name.png" alt="" loading="lazy"></li>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-friendly-name.png" alt="" loading="lazy" width="849" height="636"></li>
 </ol>
 <h4 id="フロー実行結果-1">フロー実行結果</h4>
 <p>フローを実行すると指定したフォルダに環境ごとの CSV が出力されます。<br>
-<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-csv-output.png" alt="" loading="lazy"></p>
+<img src="/blog/copilotstudio/how-to-list-copilot-agents/dataverse-csv-output.png" alt="" loading="lazy" width="945" height="404"></p>
 <h2 id="5-よくある質問">5. よくある質問</h2>
 <h3 id="microsoft-365-copilot-を拡張した-copilot-の情報が取得できますか">Microsoft 365 Copilot を拡張した Copilot の情報が取得できますか</h3>
 <p>はい、取得できます。<br>

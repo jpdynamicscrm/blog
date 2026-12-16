@@ -149,7 +149,7 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#as-an-admin-what-tools-do-i-have-to-analyze-my-environments-usage">管理者が環境の使用状況を分析するためのどのようなツールがありますか?</a></li>
 </ul>
 <p>※ フローの分析のページの例 (上記公開情報より)<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image15.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image15.png" alt="" loading="lazy" width="1137" height="704"></p>
 <p>フローをまだ実行していない、または机上でアクション要求数を求めたい場合は、下記公開情報の Power Platform 要求数の数え方をご参照ください。(アクション要求数と Power Platform 要求数は数え方が同じです)</p>
 <p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-counts-as-an-action">何が Power Platform 要求と見なされますか?</a></p>
 <p>実際のアクション要求数は再試行やページングで増えるので、見積もりの時点でフローの制限値を超えている場合は、対策が必要です。</p>
@@ -166,7 +166,7 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 <p>繰り返しを行う前に対象のデータ件数を減らしておけば、繰り返しの回数を減らせます。
 SharePoint コネクタの「複数の項目の取得」アクションなど、フィルター クエリを指定できるアクションでは、できる限りフィルター クエリを使用して不要なデータを取得しないようにしましょう。</p>
 <p>※ フィルター クエリを使った例<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image06.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image06.png" alt="" loading="lazy" width="536" height="677"></p>
 <p>参考：</p>
 <ul>
 <li>SharePoint
@@ -198,16 +198,16 @@ SharePoint コネクタの「複数の項目の取得」アクションなど、
 <p>繰り返しで実行されるアクション要求数の削減には役に立ちますが、データ件数や列数が多い場合は、コンテンツ スループットの制限に抵触してしまう可能性があります。</p>
 </div>
 <p>※ アレイのフィルター処理を使った例<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image08.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image08.png" alt="" loading="lazy" width="533" height="670"></p>
 <p>「アレイのフィルター処理」アクションは、この他にも、処理が異なるリストをあらかじめ 2 つに分けておく、といった活用もできます。繰り返し処理内の「条件」アクションが必要なくなるので、アクション要求数の削減になります。</p>
 <p>※ 処理が異なるリストを分けておく例<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image09.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image09.png" alt="" loading="lazy" width="569" height="956"></p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-filter-array-action">Power Automate でデータ操作を使用する (ビデオを含む) - Power Automate | Microsoft Learn</a></p>
 <h4 id="1-度に繰り返す回数を減らす">1 度に繰り返す回数を減らす</h4>
 <p>例えば、1 度に全件処理するのではなく、10 件の データを 1 時間に 1 回処理するよう設計します。</p>
 <p>フローが制限に抵触しないよう、意図的に処理をゆっくりにする考え方です。フィルター クエリと合わせて使用し、未処理のデータだけを取得する必要があります。</p>
 <p>※ 10 件だけ処理する例
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image10.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image10.png" alt="" loading="lazy" width="544" height="779"></p>
 <h4 id="集計に-xpath-を活用する">集計に XPath を活用する</h4>
 <p>例えば SharePoint リストの特定の列の合計を求めたい場合、Power Automate には配列を 1 度に集計するようなアクションや関数が無いため、繰り返し処理で集計する必要があります。しかし、Power Automate の関数、xml と xpath を活用すると繰り返し処理無しで集計ができます。つまりアクション要求数の削減になります。
 詳しい実現方法は以下の記事で解説しています。</p>
@@ -238,7 +238,7 @@ SharePoint コネクタの「複数の項目の取得」アクションなど、
 <h3 id="フローを分割する">フローを分割する</h3>
 <p>2023 年 5 月時点の Power Automate の制限は、<strong>フローごと</strong>の制限となっています。1 つの長いフローが制限に抵触しているのであれば、それをいくつかに分割して順番に実行させることで制限を回避できる可能性があります。</p>
 <p>※ イメージ図<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image11.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image11.png" alt="" loading="lazy" width="674" height="619"></p>
 <p>注意点としては、非ソリューションフローの場合は子フローの実行などができないため、それぞれのフローの最後で、次のフローの起動トリガーとなるような処理をしてあげる必要があります。
 例えば、1番目のフローの最後に SharePoint リストへの「項目の作成」アクションを実行し、2番目のフローの「項目が作成されたとき」トリガーでその SharePoint リストを指定すれば、フローをつなげて実行する仕組みになります。</p>
 <h3 id="関数を活用する">関数を活用する</h3>
@@ -247,13 +247,13 @@ Power Automate には式の入力時に使用できる関数が色々ありま�
 <p><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference">式関数のリファレンス ガイド - Azure Logic Apps | Microsoft Learn</a></p>
 <p>意外と活用できる関数の例に、<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference#join">join</a> 関数があります。配列の全ての要素をくっつけて 1 つの文字列にする関数です。例えば、SharePoint リストに保存されているメールアドレスにメールを送りたいとき、行ごとのメールアドレスをセミコロンでくっつけて送信先アドレスとしたくなります。</p>
 <p>※ イメージ図<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image12.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image12.png" alt="" loading="lazy" width="759" height="399"></p>
 <p>join 関数を使わなくても、Apply to each と「文字列変数に追加」アクションを使えばやりたいことは実現できます。しかし、これまでに解説したように、繰り返しの処理はアクション要求数が多くなりがちなので避けたいところです。</p>
 <p>※ join 関数を使わない例<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image13.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image13.png" alt="" loading="lazy" width="479" height="807"></p>
 <p>そこで、join 関数を使うと、2 つのアクションのみでメールアドレスをセミコロンでくっつけることができます。join 関数を使う前に「選択」アクションを使う必要がありますが、メールアドレスを 1 つずつ繋げるよりは手順が減ります。</p>
 <p>※ join 関数を使う例<br>
-<img src="/blog/powerautomate/troubleshoot-throttling-flow/image14.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/troubleshoot-throttling-flow/image14.png" alt="" loading="lazy" width="524" height="559"></p>
 <p>このように、関数を使いこなせると、より効率のよいフローの作り方ができますし、それがアクション要求数を減らすことに繋がることがあります。</p>
 <h3 id="ライセンスを購入する">ライセンスを購入する</h3>
 <p>最初にご案内したように、制限値はパフォーマンス プロファイルによって決まり、パフォーマンス プロファイルはライセンスによって決まります。

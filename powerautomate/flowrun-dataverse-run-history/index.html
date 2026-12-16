@@ -123,7 +123,7 @@
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://make.powerautomate.com/environments/&#x3C;環境 ID>/solutions/&#x3C;ソリューション ID>/flows/&#x3C;クラウド フロー ID>/runs/&#x3C;実行 ID></span></span></code></pre>
 <p>URL の <code>&#x3C;実行 ID></code> は <code>FlowRun</code> テーブルの <code>name</code> に対応するため、<a href="#anchor-flowrun">4. Dataverse の FlowRun テーブル</a> で同じ実行を探すときの手がかりになります。</p>
 <p>失敗した実行を Power Automate ポータルで開くと、実行の詳細画面の上部にアクション名とエラーの詳細が表示されます。</p>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image04.png" alt="Power Automate の実行詳細画面。上部に「フロー実行に失敗しました。アクション &#x27;Divide_by_zero&#x27; に失敗しました」と失敗したアクション名とエラーの詳細が表示され、キャンバス上で該当アクションが失敗、後続アクションがスキップされている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image04.png" alt="Power Automate の実行詳細画面。上部に「フロー実行に失敗しました。アクション &#x27;Divide_by_zero&#x27; に失敗しました」と失敗したアクション名とエラーの詳細が表示され、キャンバス上で該当アクションが失敗、後続アクションがスキップされている" loading="lazy" width="1376" height="822"></p>
 <p><a id="anchor-csv-export"></a></p>
 <h4 id="2-2-2-csv-でエクスポートする">2-2-2. CSV でエクスポートする</h4>
 <p>実行履歴を CSV として取得する場合は、次の手順で操作します。</p>
@@ -247,9 +247,9 @@
 <li><strong>製品</strong> > <strong>機能</strong> を選択します。</li>
 <li><strong>Dataverse のクラウド フロー実行履歴</strong> の <strong>FlowRun エンティティの Time to Live</strong> を設定します。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image01.png" alt="Power Platform 管理センターの機能ページに表示される Dataverse のクラウド フロー実行履歴の設定" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image01.png" alt="Power Platform 管理センターの機能ページに表示される Dataverse のクラウド フロー実行履歴の設定" loading="lazy" width="616" height="274"></p>
 <p>選択できる値は、<strong>有効 - 28 日間保持 (既定)</strong>、<strong>有効 - 14 日間保持</strong>、<strong>有効 - 7 日間保持</strong>、<strong>無効</strong> の 4 つです。</p>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image02.png" alt="FlowRun エンティティの Time to Live で選択できる 4 つの値" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image02.png" alt="FlowRun エンティティの Time to Live で選択できる 4 つの値" loading="lazy" width="616" height="329"></p>
 <p>管理センターに用意されていない任意の値が必要な場合は、組織テーブルの <code>FlowRunTimeToLiveInSeconds</code> を直接変更します。値を <code>0</code> にすると、新しい実行が記録されなくなります。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
@@ -315,22 +315,22 @@
 <li>右上の歯車アイコンから <strong>開発者リソース</strong> を選択します。</li>
 <li><strong>Web API エンドポイント</strong> に表示されている URL を控えます。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image05.png" alt="Power Apps の開発者リソース画面。Web API エンドポイントの URL が表示されている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image05.png" alt="Power Apps の開発者リソース画面。Web API エンドポイントの URL が表示されている" loading="lazy" width="1600" height="900"></p>
 <p><a id="anchor-excel-connect"></a></p>
 <h5 id="4-2-2-2-excel-から接続する">4-2-2-2. Excel から接続する</h5>
 <ol>
 <li>Excel で空白のブックを開きます。</li>
 <li><strong>データ</strong> タブ > <strong>データの取得</strong> > <strong>その他のデータ ソースから</strong> > <strong>OData フィードから</strong> を選択します。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image06.png" alt="Excel のデータ タブで、データの取得からその他のデータ ソースからを展開し、OData フィードからが表示されている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image06.png" alt="Excel のデータ タブで、データの取得からその他のデータ ソースからを展開し、OData フィードからが表示されている" loading="lazy" width="1500" height="960"></p>
 <ol>
 <li><a href="#anchor-excel-endpoint">4-2-2-1. Web API エンドポイントを確認する</a> で控えた <strong>Web API エンドポイント</strong> の URL を入力し、<strong>OK</strong> を選択します。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image07.png" alt="OData フィード ダイアログに Web API エンドポイントの URL を入力した状態" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image07.png" alt="OData フィード ダイアログに Web API エンドポイントの URL を入力した状態" loading="lazy" width="742" height="262"></p>
 <ol>
 <li><strong>組織アカウント</strong> を選択し、環境に対する権限を持つユーザーでサインインします。サインイン後、<strong>接続</strong> を選択します。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image08.png" alt="OData フィードの認証画面。左側の一覧から組織アカウントが選択されている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image08.png" alt="OData フィードの認証画面。左側の一覧から組織アカウントが選択されている" loading="lazy" width="720" height="280"></p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>認証方法の既定は <strong>匿名</strong> です。<strong>組織アカウント</strong> を選択しないと接続できません。</p>
@@ -341,9 +341,9 @@
 <li>ナビゲーターの検索ボックスに <code>flowruns</code> と入力し、表示されたテーブルを選択します。</li>
 <li>プレビューの内容を確認し、<strong>読み込み</strong> を選択します。</li>
 </ol>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image09.png" alt="ナビゲーターで flowruns を検索して選択し、右側にプレビューが表示されている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image09.png" alt="ナビゲーターで flowruns を検索して選択し、右側にプレビューが表示されている" loading="lazy" width="910" height="730"></p>
 <p>Excel のワークシートに <code>FlowRun</code> のレコードが読み込まれます。</p>
-<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image10.png" alt="Excel に flowruns テーブルが読み込まれ、クエリと接続ウィンドウに読み込み済みの行数が表示されている" loading="lazy"></p>
+<p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image10.png" alt="Excel に flowruns テーブルが読み込まれ、クエリと接続ウィンドウに読み込み済みの行数が表示されている" loading="lazy" width="2000" height="908"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>接続時にテーブルの情報を読み込むため、完了までに時間がかかる場合があります。</p>

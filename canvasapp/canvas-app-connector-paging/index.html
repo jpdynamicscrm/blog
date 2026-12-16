@@ -275,7 +275,7 @@
 </tbody>
 </table></div>
 <p>環境の数が少なくてもページが分かれる状態を作るため、<code>$top</code> に <code>1</code> を指定しています。ボタンの <code>OnSelect</code> へ、1 ページ目の取得、<code>$skiptoken</code> の抽出、2 ページ目の取得を続けて記述しました。</p>
-<p><img src="/blog/canvasapp/canvas-app-connector-paging/01-onselect-paging-formula.png" alt="OnSelect に 1 ページ目の取得、skiptoken の抽出、2 ページ目の取得を設定した数式バー" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-connector-paging/01-onselect-paging-formula.png" alt="OnSelect に 1 ページ目の取得、skiptoken の抽出、2 ページ目の取得を設定した数式バー" loading="lazy" width="1440" height="738"></p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Set(</span></span>
 <span class="line"><span>    firstPageResponse,</span></span>
 <span class="line"><span>    PowerPlatformforAdmins.GetAdminEnvironment(</span></span>
@@ -319,7 +319,7 @@
 <li><code>nextPageToken</code> に <code>nextLink</code> から取り出したトークンが格納される</li>
 <li><code>secondPageResponse</code> に 2 ページ目の応答が格納される</li>
 </ul>
-<p><img src="/blog/canvasapp/canvas-app-connector-paging/02-paging-result-variables.png" alt="グローバル変数に 1 ページ目の応答、skiptoken、2 ページ目の応答が格納された状態" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-connector-paging/02-paging-result-variables.png" alt="グローバル変数に 1 ページ目の応答、skiptoken、2 ページ目の応答が格納された状態" loading="lazy" width="300" height="385"></p>
 <p><code>secondPageResponse</code> にも <code>value</code> が返っていることから、<code>$skiptoken</code> を指定した 2 回目の要求で続きのページを取得できていることが確認できます。最終ページに到達すると <code>nextLink</code> は空になるため、この値で繰り返しの終了を判定します。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
@@ -334,7 +334,7 @@
 <p><code>ForAll()</code> の中では <code>Set()</code>、<code>UpdateContext()</code>、<code>Clear()</code>、<code>ClearCollect()</code> を呼び出せません。数式バーに入力すると <strong>「この関数を ForAll 内で呼び出すことはできません。」</strong> というエラーになります。<br>
 そのため、「取り出した <code>$skiptoken</code> を変数に入れて次の周回で使う」という書き方はできません。</p>
 </div>
-<p><img src="/blog/canvasapp/canvas-app-connector-paging/03-forall-set-error.png" alt="ForAll 内で Set を使用したときに表示される数式エラー" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-connector-paging/03-forall-set-error.png" alt="ForAll 内で Set を使用したときに表示される数式エラー" loading="lazy" width="1060" height="90"></p>
 <p><code>Collect()</code> は <code>ForAll()</code> の中でも使用できます。そこで、応答をコレクションへ蓄積し、次の周回では <code>Last()</code> で直前の行の <code>nextLink</code> を読み取ることで、変数を使わずにトークンを引き継ぎます。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Clear(colPages);</span></span>
 <span class="line"><span></span></span>
@@ -395,7 +395,7 @@
 <span class="line"><span>);</span></span></code></pre>
 <h4 id="動作確認結果">動作確認結果</h4>
 <p>環境が 3 つ存在するテナントで、<code>$top</code> に <code>1</code>、<code>Sequence()</code> に <code>5</code> を指定して実行しました。結果を分かりやすくするため、画面には取得したページ数、重複しない環境の数、各ページの <code>nextLink</code> の有無を表示しています。</p>
-<p><img src="/blog/canvasapp/canvas-app-connector-paging/04-forall-sequence-result.png" alt="ForAll と Sequence で 3 ページを取得し、重複しない環境の数が 3 になった実行結果" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-connector-paging/04-forall-sequence-result.png" alt="ForAll と Sequence で 3 ページを取得し、重複しない環境の数が 3 になった実行結果" loading="lazy" width="530" height="250"></p>
 <ul>
 <li>取得したページ数は <strong>3</strong>、重複しない環境の数も <strong>3</strong> となり、各周回が直前のページの <code>$skiptoken</code> を使って <strong>順番に</strong> 実行されたことを確認できました。</li>
 <li>3 ページ目で <code>nextLink</code> が空になった後は、<code>If(!IsBlank(...))</code> により 4 回目、5 回目の要求が実行されず、余分な呼び出しが発生していません。</li>
@@ -501,7 +501,7 @@
 <span class="line"><span>Set(varLooping, true);</span></span></code></pre>
 <h4 id="動作確認結果-1">動作確認結果</h4>
 <p>3-5 と同じ環境で実行したところ、繰り返し回数を数式に書かなくても、<code>nextLink</code> が空になった時点でタイマーが自動的に停止し、3 ページすべてを重複なく取得できました。</p>
-<p><img src="/blog/canvasapp/canvas-app-connector-paging/05-timer-loop-result.png" alt="タイマー コントロールで nextLink が空になるまで繰り返し、3 ページを取得した実行結果" loading="lazy"></p>
+<p><img src="/blog/canvasapp/canvas-app-connector-paging/05-timer-loop-result.png" alt="タイマー コントロールで nextLink が空になるまで繰り返し、3 ページを取得した実行結果" loading="lazy" width="730" height="250"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>タイマーを使用する方法では、<code>Duration</code> の間隔で要求が繰り返されます。ページ数が多い場合は、<code>Duration</code> とコネクタの呼び出し回数の制限 (5-3 参照) を合わせてご確認ください。<br>

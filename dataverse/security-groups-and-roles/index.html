@@ -63,7 +63,7 @@
 <li><strong>セキュリティ グループ</strong> : テナントの各環境ごとに、<strong>ユーザーがその環境を利用できるか</strong>を決定します。</li>
 <li><strong>セキュリティ ロール</strong> : 環境の Dataverse 内の各テーブルごとに、<strong>環境における具体的なユーザーのアクセス権</strong>を決定します。</li>
 </ol>
-<p><img src="/blog/dataverse/security-groups-and-roles/img00-overall.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/security-groups-and-roles/img00-overall.png" alt="" loading="lazy" width="1320" height="723"></p>
 <p>たとえば上記の図のように、同じテナント内に複数のグループと複数の環境が存在し、それぞれの環境にグループが割り当てられているとします。</p>
 <ul>
 <li>グループ A (サポート部門) とグループ B (管理部門)</li>
@@ -95,7 +95,7 @@
 <li>アプリケーション ユーザーは、セキュリティ グループのメンバーでなくても追加することができます。</li>
 </ul>
 <p>参考: <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-user-access">環境へのユーザー アクセスのコントロール: セキュリティ グループおよびライセンス</a></p>
-<p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-group.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-group.png" alt="" loading="lazy" width="1320" height="738"></p>
 <h2 id="セキュリティ-ロールについて">セキュリティ ロールについて</h2>
 <p>上記でご説明したセキュリティ グループでは、ユーザーに対して環境単位でのアクセス可否を決定します。
 これに対して、ユーザーに割り当てることで、<strong>環境内でユーザーが行える操作を決定</strong>するのがセキュリティ ロールです。
@@ -112,7 +112,7 @@ Power Platform では、要件に合わせたさまざまな既定のセキュ�
 Power Platform 管理センターから環境を開き、[設定] > [ユーザーとアクセス許可] > [セキュリティ ロール] から特定のセキュリティ ロールを開くことで、下図のように特権がどのように付与されているかを確認することができます。<br>
 各特権の項目に対して、作成・読み取り・書き込みなどの動作ごとに、特権の種類を [なし / 部署 / 組織 / 部署配下 / ユーザー] に設定できます。<br>
 参考: <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/security-roles-privileges">セキュリティ ロールおよび特権</a></p>
-<p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-role-settings.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-role-settings.png" alt="" loading="lazy" width="1320" height="738"></p>
 <p>前述のように、システム管理者や Basic User といった定義済みのセキュリティ ロールが存在するものの、カスタマイズにより細かく特権を定義できます。これにより、お客様の使用シナリオやニーズに合わせて、柔軟なアクセス制御ができます。</p>
 <p>たとえば、</p>
 <ul>

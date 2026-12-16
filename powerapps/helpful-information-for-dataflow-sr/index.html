@@ -105,19 +105,19 @@
 <h3 id="データフローのデータソースの状況">データフローのデータソースの状況</h3>
 <p>以下の手順で、事象が発生しているデータフローのデータソースについてご確認ください。
 データフローの編集画面を開きます。</p>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-edit.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-edit.png" alt="" loading="lazy" width="756" height="480"></p>
 <p>画面右下にて、「ダイアグラム ビュー」をご選択ください。</p>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-diagram.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-diagram.png" alt="" loading="lazy" width="215" height="122"></p>
 <p>以下のような表示画面が出てきましたら、「ソース」にカーソルを合わせていただき、どのようなデータソースをご使用になっているかご教示ください。　
 （下画像では例として CSV ファイルを使用しております。）</p>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-datasource.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-datasource.png" alt="" loading="lazy" width="478" height="208"></p>
 <p><a id="anchor-about-onpremise-data-gateway"></a></p>
 <h3 id="オンプレミスデータゲートウェイの使用状況">オンプレミスデータゲートウェイの使用状況</h3>
 <p>事象が発生しているデータフローにおきまして、オンプレミスデータゲートウェイのご利用についてご確認ください。（データフロー作成時にご選択されていない場合は「していない」とお答えください。）</p>
 <p><a id="anchor-about-dataflow-type"></a></p>
 <h3 id="データフローの型">データフローの型</h3>
 <p>対象となるデータフローの「型」列の値についてご教示ください。</p>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-type.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-type.png" alt="" loading="lazy" width="1338" height="87"></p>
 <p><a id="anchor-network-trace"></a></p>
 <h3 id="エラー発生時のネットワークトレース">エラー発生時のネットワークトレース</h3>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -136,68 +136,68 @@
 <ol>
 <li>Power Apps ( <a href="https://make.powerapps.com/">https://make.powerapps.com/</a> ) を開き、[設定] – [開発者リソース] の順にクリックします。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/developer-resource.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/developer-resource.png" alt="" loading="lazy" width="348" height="412"></p>
 <ol start="2">
 <li>[Web API エンドポイント] を取得し、末尾に /msdyn_dataflows を追加したリンクを作成します。<br>
 例 : <a href="https://contoso.api.crm7.dynamics.com/api/data/v9.2/msdyn_dataflows">https://contoso.api.crm7.dynamics.com/api/data/v9.2/msdyn_dataflows</a></li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/webapi-endpoint.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/webapi-endpoint.png" alt="" loading="lazy" width="630" height="722"></p>
 <ol start="3">
 <li>項番 2 にて作成したリンクにアクセスし、保存します。<br>
 ※ 以下の画面は Edge での例となります。　
 ※ 保存時に、ファイル名に環境 ID などを記載いただけますと幸いです。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/access-link.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/access-link.png" alt="" loading="lazy" width="800" height="711"></p>
 <p><a id="anchor-dataflow-history"></a></p>
 <h3 id="データフローの更新履歴ファイル-csv-">データフローの更新履歴ファイル（ csv ）</h3>
 <p>対象のデータフローの更新履歴ファイル（ csv ）を開き、該当する問題の実行履歴をダウンロードしていただけますようお願いいたします。<br>
 また、過去に成功した実行履歴がある場合は、そちらも併せてダウンロードの上、ご提供いただけますと幸いです。</p>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-history.png" alt="" loading="lazy">
-<img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-download.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-history.png" alt="" loading="lazy" width="664" height="444">
+<img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-download.png" alt="" loading="lazy" width="752" height="179"></p>
 <p><a id="anchor-solution-export"></a></p>
 <h3 id="ソリューションのエクスポート">ソリューションのエクスポート</h3>
 <p>以下の手順にて対象のデータフローをソリューションに含めていただき、アンマネージドにてエクスポートをいただけますようお願いいたします。（実装の内容やご利用のコネクタについて確認をさせていただきます。）</p>
 <ol>
 <li>
 <p>Power Automate ( <a href="https://make.powerautomate.com/">https://make.powerautomate.com/</a> )を開き、「ソリューション」をご選択ください（環境名がデータフローのものと一致しているかご確認ください）。<br>
-<img src="/blog/powerapps/helpful-information-for-dataflow-sr/pa-solution.png" alt="" loading="lazy"></p>
+<img src="/blog/powerapps/helpful-information-for-dataflow-sr/pa-solution.png" alt="" loading="lazy" width="225" height="500"></p>
 </li>
 <li>
 <p>新しいソリューションをご作成ください。（既存のソリューションが存在する場合は、この項目を飛ばしてください。）</p>
 </li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/new-solution.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/new-solution.png" alt="" loading="lazy" width="1684" height="908"></p>
 <ol start="3">
 <li>作成したソリューションを開き、対象のデータフローを追加します。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/select-dataflow.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/select-dataflow.png" alt="" loading="lazy" width="600" height="653"></p>
 <ol start="4">
 <li>「マネージド」が「いいえ」になっているかをご確認いただいた上で、「追加」をご選択ください。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/add-dataflow.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/add-dataflow.png" alt="" loading="lazy" width="1479" height="902"></p>
 <ol start="5">
 <li>「ソリューションに戻る」をクリックします。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/back-to-solution.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/back-to-solution.png" alt="" loading="lazy" width="761" height="421"></p>
 <ol start="6">
 <li>作成したソリューションを選択し、「ソリューションをエクスポート」をお選びください。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/export-solution.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/export-solution.png" alt="" loading="lazy" width="830" height="264"></p>
 <ol start="7">
 <li>「エクスポート前画面」にて「次へ」をクリックした後、アンマネージドに切り替えてエクスポートしてください。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/unmanaged-export.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/unmanaged-export.png" alt="" loading="lazy" width="339" height="904"></p>
 <ol start="8">
 <li>しばらくするとエクスポートが完了しますので、ダウンロードして .zip フォルダをご取得ください。</li>
 </ol>
-<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/download.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/download.png" alt="" loading="lazy" width="1681" height="98"></p>
 <p><a id="anchor-user-account"></a></p>
 <h3 id="ユーザーアカウント">ユーザーアカウント</h3>
 <p>対象のデータフロー所有者のユーザーアカウントをご教示ください。
 もしご不明の場合は、対象のデータフローが含まれているソリューションをご選択いただき、
 下記画像の通りに表示名がございますので、そちらをご教示いただければ幸いです。
 ※所有者の UPN もしくはオブジェクト ID がわかる場合は、そちらも併せてご提供ください。</p>
-<h2 id=""><img src="/blog/powerapps/helpful-information-for-dataflow-sr/user-account.png" alt="" loading="lazy"></h2>
+<h2 id=""><img src="/blog/powerapps/helpful-information-for-dataflow-sr/user-account.png" alt="" loading="lazy" width="1617" height="220"></h2>
 <p><a id="補足"></a></p>
 <h2 id="補足">補足</h2>
 <p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって UI の遷移などが若干異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/helpful-information-for-dataflow-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerapps%2Fhelpful-information-for-dataflow-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/troubleshooting-general-canvasapp/"><span class="related-meta"><time datetime="2023-03-31T00:00:00.000Z">2023-03-31</time><span>· Power Apps / Canvas app</span></span><span class="related-title">Power Apps キャンバス アプリ お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/canvasapp/Canvas-app-monitor/"><span class="related-meta"><time datetime="2021-06-17T00:00:00.000Z">2021-06-17</time><span>· Power Apps / Canvas app</span></span><span class="related-title">キャンバス アプリのモニターログ取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/"><span class="related-meta"><time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time><span>· Power Apps</span></span><span class="related-title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li><li class="depth-2"><a href="#"></a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>

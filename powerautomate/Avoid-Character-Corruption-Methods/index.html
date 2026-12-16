@@ -61,24 +61,24 @@
 <h2 id="-power-automate-内で作成した-csv-ファイルを-excel-で開く際に文字化けを起こさない方法">① Power Automate 内で作成した CSV ファイルを Excel で開く際に文字化けを起こさない方法</h2>
 <h3 id="事象">[事象]</h3>
 <p>例として下図のように、Power Automate で JSON を CSV として変換して OneDrive for Business に保存するフローを考えます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image001.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image001.png" alt="" loading="lazy" width="917" height="819"></p>
 <p>このフローをそのまま実行し、 OneDrive for Business に保存された CSV ファイルを Excel Online で開いてみると、下図のように文字化けしてしまいます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image002.png" alt="" loading="lazy"><br>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image002.png" alt="" loading="lazy" width="287" height="160"><br>
 <br></p>
 <h3 id="原因">[原因]</h3>
 <p>これは Power Automate によって作成された CSV 形式のテキスト ファイルは文字コードが UTF-8 であるのに対し、 Excel Online は文字コードが ANSI (Shift_JIS) であると見なして処理してしまうためです。先ほどのフローで OneDrive for Business 上に保存された CSV ファイルをダウンロードして Windows 標準のメモ帳アプリで開くと、下図のように文字コードが UTF-8 であることが確認できます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image003.png" alt="" loading="lazy"><br>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image003.png" alt="" loading="lazy" width="486" height="489"><br>
 <br></p>
 <h3 id="対処法">[対処法]</h3>
 <p>Excel Online が文字コードを正しく判断できていないことが原因なので、文字コードが UTF-8 であることを教えてあげるための記号として、BOM (Byte Order Mark) を付けます。
 UTF-8 の BOM は「0xEF 0xBB 0xBF」の 3 バイトの文字列なので、これをテキスト ファイルの先頭に付与します。<br>
 <br>
 では、先ほどのフローを下図のように編集してみます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image004.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image004.png" alt="" loading="lazy" width="915" height="827"></p>
 <p>[OneDrive for Business] コネクタの [ファイルの作成] アクションの「ファイル コンテンツ」の入力項目を以下のように変更しました。</p>
 <p><code>concat(decodeUriComponent('%EF%BB%BF'),body('CSV_テーブルの作成'))</code></p>
 <p>これで BOM 付きの CSV ファイルを作成することができました。では、このフローを実行して作成されたファイルを開いてみましょう。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image005.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image005.png" alt="" loading="lazy" width="171" height="109"></p>
 <p>上図のように日本語が文字化けすることなく表示されている様子を確認することができます。<br>
 <br>
 ひとつ目の事例は以上となります。<br>
@@ -92,13 +92,13 @@ UTF-8 の BOM は「0xEF 0xBB 0xBF」の 3 バイトの文字列なので、こ�
 <li>日本語が含まれている。</li>
 <li>文字コードが ANSI (Shift_JIS) である。</li>
 </ol>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image006.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image006.png" alt="" loading="lazy" width="542" height="578"></p>
 <p>OneDrive for Business に格納してあるこの CSV ファイルを下図のようなフローで扱います。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image007.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image007.png" alt="" loading="lazy" width="912" height="793"></p>
 <p>このフローを実行し、出力されたファイルをダウンロードして表示すると、下図のように日本語が文字化けしている様子が見られます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image008.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image008.png" alt="" loading="lazy" width="498" height="497"></p>
 <p>フローの実行履歴を確認すると、下図のように [ファイル コンテンツの取得] のアクションで日本語が文字化けしていることが分かります。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image009.png" alt="" loading="lazy"><br>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image009.png" alt="" loading="lazy" width="908" height="829"><br>
 <br></p>
 <h3 id="原因-1">[原因]</h3>
 <p>Power Automate はテキスト ファイルのファイル コンテンツ取得時に、 “コンテンツ タイプの推測” オプションにより読み込むファイルが UTF-8 で符号化されているテキスト ファイルであると自動的に判断し、変換処理を行います。このため、 UTF-8 以外の文字コードで記述されているテキスト ファイルのコンテンツを読み込む際に正しく変換処理を行うことができず、文字化けが発生してしまいます。<br>
@@ -107,19 +107,19 @@ UTF-8 の BOM は「0xEF 0xBB 0xBF」の 3 バイトの文字列なので、こ�
 <p>“コンテンツ タイプの推測” オプションを無効にすることで、 UTF-8 であると自動的に判断して変換する動作を回避し、元のファイル コンテンツをそのまま扱うことができるようになります。
 以降ではその設定方法をご紹介します。<br>
 下図のように [OneDrive for Business] コネクタの [ファイル コンテンツの取得] アクションで、「詳細オプションを表示する」を選択してください。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image010.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image010.png" alt="" loading="lazy" width="909" height="255"></p>
 <p>すると、下図のように「コンテンツ タイプの推測」という項目が表示されます。これが既定では「はい」になっているところを、「いいえ」に変更してください。<br>
 <br>
 (変更前)</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image011.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image011.png" alt="" loading="lazy" width="910" height="349"></p>
 <p>(変更後)</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image012.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image012.png" alt="" loading="lazy" width="913" height="358"></p>
 <p>この状態で先ほどの下図のフローをもう一度実行してみます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image013.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image013.png" alt="" loading="lazy" width="908" height="892"></p>
 <p>実行履歴を確認してみると、下図のように結果が変化していることを確認できます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image014.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image014.png" alt="" loading="lazy" width="912" height="800"></p>
 <p>また、出力されたファイルを確認してみると、下図のように ①日本語が文字化けしていないこと ②文字コードが ANSI のままであること、を確認することができます。</p>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image015.png" alt="" loading="lazy">
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image015.png" alt="" loading="lazy" width="475" height="536">
 <br></p>
 <h3 id="注釈">[注釈]</h3>
 <p>上記では [OneDrive for Business] コネクタの [ファイル コンテンツの取得] アクションを例に取り上げましたが、類似のアクションでは同様の設定項目があります。以下に例を示します。<br>
@@ -127,11 +127,11 @@ UTF-8 の BOM は「0xEF 0xBB 0xBF」の 3 バイトの文字列なので、こ�
 <ol>
 <li>[SharePoint] コネクタの [ファイル コンテンツの取得]</li>
 </ol>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image016.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image016.png" alt="" loading="lazy" width="910" height="435"></p>
 <ol start="2">
 <li>[File System] コネクタの [ファイル コンテンツの取得]</li>
 </ol>
-<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image017.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Avoid-Character-Corruption-Methods/image017.png" alt="" loading="lazy" width="913" height="353"></p>
 <div class="markdown-alert markdown-alert-warning" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
 <p>本記事で紹介した設定は、UTF-8 以外のコンテンツを Base64 形式に変換しデータの破損 (文字化け) を防ぐ方法です。<br>

@@ -57,10 +57,10 @@
 <h2 id="dlp-ポリシーとコネクタ">DLP ポリシーとコネクタ</h2>
 <p>データ損失防止 (DLP) ポリシーとは、テナントや環境単位でコネクタの利用を制限できる、管理者向けの機能です。
 <a href="https://admin.powerplatform.microsoft.com/home">Power Platform 管理センター</a> よりアクセスいただけます。</p>
-<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-17-17-29-40.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-17-17-29-40.png" alt="" loading="lazy" width="825" height="380"></p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/wp-data-loss-prevention">データの損失防止ポリシー</a></p>
 <p>しかし、提供されているコネクタは非常に数が多く、DLP ポリシーを設定する画面ではすべてを把握するのが難しいのが現状です。</p>
-<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-16-35-50.png" alt="" loading="lazy"><br>
+<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-16-35-50.png" alt="" loading="lazy" width="665" height="151"><br>
 (2022年8月某日に確認した時点で800個以上)</p>
 <p>こんな時は、コネクタの一覧をファイルに出力できると、より把握しやすくなるのではないでしょうか。Power Platform の管理者向けの PowerShell コマンドレットを活用すれば、コネクタの一覧を CSV ファイルに出力できます。</p>
 <h2 id="事前準備">事前準備</h2>
@@ -127,9 +127,9 @@
 <span class="line"><span style="color:#E1E4E8">    }</span></span>
 <span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
 <p>サンプル中の <code>[DLPポリシーのID]</code> は DLP ポリシーの編集画面の URL から取得できます。</p>
-<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-17-24-45.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-17-24-45.png" alt="" loading="lazy" width="868" height="294"></p>
 <p>そして、サンプルを実行すると、以下のような CSV ファイルを出力できます。DLP ポリシーでどのようにコネクタを分類しているか、より把握しやすくなりました。<br>
-<img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-16-56-37.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/Output-dlp-policy-connector-list/2022-08-18-16-56-37.png" alt="" loading="lazy" width="835" height="243"></p>
 <h2 id="画面で確認できるコネクタと件数が異なるとき">画面で確認できるコネクタと件数が異なるとき</h2>
 <p>PowerShell の <code>Get-DlpPolicy</code> で取得できるコネクタの顔ぶれと Power Platform 管理センター で確認できるコネクタの顔ぶれが異なる場合があります。</p>
 <p>原因は以下の2つのいずれか、または両方が考えられます。</p>

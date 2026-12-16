@@ -56,7 +56,7 @@
 今回は、 Power Automate のフローで無限トリガーループが起きる際の対処法についてご紹介します。</p>
 <h2 id="1--無限トリガーループ事象">1 . 無限トリガーループ事象</h2>
 <p>Power Automate フローを実行した際、ないしはフローチェッカー上に、「このフローでの操作は、無限トリガーループを引き起こす可能性があります」という警告メッセージが表示されてしまうケースがあります。</p>
-<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-5.png" alt="alt text" loading="lazy"></p>
+<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-5.png" alt="alt text" loading="lazy" width="496" height="484"></p>
 <br>
 *無限トリガーループとは、ワークフローまたは自動化プロセスが無限にトリガーされる状態を指します。一度の動きを想定しているつもりが、フローをオフにしない限り、同じ動作が繰り返し起きてしまう状態です。
 <p><br><br></p>
@@ -65,7 +65,7 @@
 <p>① SharePoint コネクタの <strong>「アイテムが作成または変更されたとき」のトリガーを使用</strong> して SharePoint リストに登録<br>
 ② Teams のチャネルに①の内容を投稿<br>
 ③ ②のメッセージリンクを①のリンク列に追加</p>
-<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-7.png" alt="alt text" loading="lazy"></p>
+<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-7.png" alt="alt text" loading="lazy" width="1910" height="652"></p>
 <p>上記において、無限トリガーループの警告メッセージが表示される場合には、フロー内での更新に対してもフローが起動してしまうことで、再度 SharePoint のアイテムが更新される状況になっていることが考えられます。<br><br></p>
 <h3 id="事象の原因">事象の原因</h3>
 <p>無限トリガーループの原因は、トリガーで指定しているリスト（テーブル）と同一のリスト（テーブル）を更新する処理が入っているためです。</p>
@@ -77,13 +77,13 @@
 <p>無限トリガーループを回避するためには、トリガーで指定しているリストと同一のリストを更新するアクションを避けるか、適切な条件を設定して無限ループを防止する必要があります。<br><br></p>
 <h3 id="アイテム作成時のみのトリガーで要件を満たせる場合-sharepoint-リストアイテムの更新ではフローをトリガーする必要がない場合">アイテム作成時のみのトリガーで要件を満たせる場合（ SharePoint リストアイテムの更新ではフローをトリガーする必要がない場合）</h3>
 <p>下記の画像のように、①の段階で、<strong>「アイテムが作成または変更されたとき」</strong> のトリガーではなく、<strong>「項目が作成されたとき」</strong> という SharePoint のトリガーをご使用いただくと、当該の警告事象は起こらずにご利用いただけます。</p>
-<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-4.png" alt="alt text" loading="lazy"></p>
+<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-4.png" alt="alt text" loading="lazy" width="577" height="597"></p>
 <p><br><br></p>
 <h3 id="sharepoint-リストアイテムの作成更新どちらでもトリガーを必要とする場合">SharePoint リストアイテムの作成、更新どちらでもトリガーを必要とする場合</h3>
 <p>対策の手順は主に2つです。</p>
 <p><strong>①〈 SharePoint コネクタのアクション : 「アイテムやファイルの変更を取得する(プロパティのみ)」の追加〉</strong></p>
 <p>既存のフローに SharePoint コネクタ の「アイテムやファイルの変更を取得する(プロパティのみ)」のアクションを追加します。<br></p>
-<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-6.png" alt="alt text" loading="lazy"></p>
+<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-6.png" alt="alt text" loading="lazy" width="706" height="802"></p>
 <p>パラメーターの内容における設定例</p>
 <ul>
 <li>サイトのアドレスおよびリストやライブラリの名前 : 「アイテムが作成または変更されたとき」のアクションと同じ SharePoint サイト・リスト を指定します。</li>
@@ -95,7 +95,7 @@
 <p><strong>②〈条件分岐の追加〉</strong>　<br>
 次に条件分岐を追加します。
 リンクが更新された場合には Teams に投稿をせず、新規作成またはそれ以外の列が更新された場合には Teams に投稿をする、という条件を作成します。</p>
-<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-3.png" alt="alt text" loading="lazy"></p>
+<p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-3.png" alt="alt text" loading="lazy" width="947" height="518"></p>
 <p>パラメーターの内容における設定例</p>
 <ul>
 <li>左辺： 「アイテムやファイルの変更を取得する(プロパティのみ)」の動的コンテンツより、SharePoint のリンクを格納している列に該当するものを取得し設定します。</li>

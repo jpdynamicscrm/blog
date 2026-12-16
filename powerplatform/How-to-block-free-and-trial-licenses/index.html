@@ -97,9 +97,9 @@
 <li>以下のコマンドを実行し、無償版・試用版が無効化されているかどうか確認します。<br>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Get-AllowedConsentPlans</span></span></code></pre>
 ※Internal と Viral のライセンスが共に有効である場合 (＝無償版、試用版が利用可能な状態)<br>
-<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/get-allowed-consent-plans.png" alt="" loading="lazy"><br>
+<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/get-allowed-consent-plans.png" alt="" loading="lazy" width="379" height="84"><br>
 ※Internal と Viral のライセンスが共に無効である場合 (＝無償版、試用版が利用不可の状態)<br>
-<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/get-allowed-consent-plans-false.png" alt="" loading="lazy"><br>
+<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/get-allowed-consent-plans-false.png" alt="" loading="lazy" width="338" height="84"><br>
 <br>
 </li>
 <li>ライセンス一覧を表示するコマンドを実行し、テナント内に無償版、試用版ライセンスを利用しているユーザーがいるかどうかを確認します。<br>
@@ -112,7 +112,7 @@
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Remove-AllowedConsentPlans</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Types </span><span style="color:#9ECBFF">"Internal"</span></span>
 <span class="line"><span style="color:#79B8FF">Remove-AllowedConsentPlans</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Types </span><span style="color:#9ECBFF">"Viral"</span></span></code></pre>
 <p>以下のように確認メッセージが表示されるので、“y” と入力し、Enter キーを押してください。
-<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/confirmation-message.png" alt="" loading="lazy"><br></p>
+<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/confirmation-message.png" alt="" loading="lazy" width="1244" height="103"><br></p>
 <br>
 試用版、無償版の利用を許可する場合は、下記のコマンドを実行してください。
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Add-AllowedConsentPlans</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Types </span><span style="color:#9ECBFF">"Internal"</span></span>
@@ -120,9 +120,9 @@
 <p><a id="anchor-result"></a></p>
 <h2 id="実行結果">実行結果</h2>
 <p>ライセンスを持たないアカウントで Power Automate ポータルへ接続を試みます。</p>
-<p><img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/power-automate-portal.png" alt="" loading="lazy"><br>
+<p><img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/power-automate-portal.png" alt="" loading="lazy" width="1297" height="553"><br>
 以下のようにエラーが表示され、ポータル画面へアクセスすることができません<br>
-<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/error1.png" alt="" loading="lazy"><br></p>
+<img src="/blog/powerplatform/How-to-block-free-and-trial-licenses/error1.png" alt="" loading="lazy" width="729" height="482"><br></p>
 <p><a id="anchor-faq"></a></p>
 <h2 id="既知の問題と制限事項">既知の問題と制限事項</h2>
 <p>コマンド実行後、 Microsoft 365 管理センターからライセンス付与状況を確認すると無償版・試用版のライセンスが付与されているように見える場合がありますが、内部的には無償版・試用版のライセンスが無効化されております。<br>

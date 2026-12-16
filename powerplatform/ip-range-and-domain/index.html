@@ -73,7 +73,7 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 <p><b>②接続先との通信</b>
 マイクロソフトクラウドサーバーとコネクタ接続先との通信です。
 フローやアプリにてコネクタを通じてデータに接続するときに利用されます。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/network.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/network.png" alt="" loading="lazy" width="1014" height="580"></p>
 <p>① クライアントとの通信に必要な要件は  <a href="#anchor-canvasapp">キャンバスアプリ</a>、<a href="#anchor-powerautomate">Power Automate</a> および <a href="#anchor-onpremisedatagateway">オンプレミスデータゲートウェイ</a> を参照してください。
 ② 接続先との通信に必要な要件は <a href="#anchor-connector">コネクタ</a> を参照してください。</p>
 <h2 id="クライアントとの通信">クライアントとの通信</h2>
@@ -81,21 +81,21 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 <h3 id="キャンバスアプリ">キャンバスアプリ</h3>
 <ol>
 <li><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">必要なサービス</a>に記載されているすべてのドメインを許可してください。<br>
-<img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png" alt="" loading="lazy"></li>
+<img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png" alt="" loading="lazy" width="828" height="333"></li>
 </ol>
 <p><a id="anchor-powerautomate"></a></p>
 <h3 id="power-automate">Power Automate</h3>
 <ol>
 <li><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">IP アドレスの構成</a> に記載されているドメインを許可してください。
 モバイルアプリやデスクトップフローなど利用するサービスに応じて設定してください。
-<img src="/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png" alt="" loading="lazy"></li>
+<img src="/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png" alt="" loading="lazy" width="768" height="339"></li>
 </ol>
 <p><a id="anchor-onpremisedatagateway"></a></p>
 <h3 id="オンプレミス-データ-ゲートウェイ">オンプレミス データ ゲートウェイ</h3>
 <ol>
 <li>
 <p><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ゲートウェイが機能するために必要なポート</a>に記載されているすべてのドメインを許可してください。
-<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png" alt="" loading="lazy" width="671" height="573"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>
@@ -104,8 +104,8 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 そのため、お客様のコンピューターをインターネット上に公開していただく必要はございません。</p>
 </div>
 <p>端末にインストール済のオンプレミス データ ゲートウェイアプリにて組織アカウントでのサインインに成功している場合には、診断メニューからネットワーク ポートのテストを実施頂く事で、問題なく通信が成功するか確認頂く事も可能です。
-<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png" alt="" loading="lazy">
-<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png" alt="" loading="lazy" width="642" height="516">
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png" alt="" loading="lazy" width="848" height="350"></p>
 </li>
 </ol>
 <h2 id="接続先との通信">接続先との通信</h2>
@@ -117,25 +117,25 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 各サービスタグには IP アドレスがグルーピングされているので、サービスタグを指定できない場合は、サービスタグに紐づく IP アドレスを許可してください。
 サービスタグに紐づく IP アドレスは、<a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#use-the-service-tag-discovery-api">PowerShell</a> または <a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#discover-service-tags-by-using-downloadable-json-files">ダウンロードしたJSON ファイル</a> から確認できます。</p>
 <p>多くのコネクタはこちらの IP アドレスから通信を行います。
-<img src="/blog/powerplatform/ip-range-and-domain/connector-outbound.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/ip-range-and-domain/connector-outbound.png" alt="" loading="lazy" width="680" height="186"></p>
 </li>
 </ol>
 <p><a id="anchor-builtin"></a></p>
 <h3 id="組込アクショントリガー">組込アクション・トリガー</h3>
 <p>組込アクションやトリガーは Power Automate サービスから直接通信を行うため、前述のコネクタとは異なる許可を構成頂く必要がございます。
 要求を送信するアクションと要求を受信して動作するトリガーで異なるネットワーク設定が必要です。
-<img src="/blog/powerplatform/ip-range-and-domain/builtin-action.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/ip-range-and-domain/builtin-action.png" alt="" loading="lazy" width="610" height="282"></p>
 <ol>
 <li>
 <p>HTTP、‘HTTP + Swagger’ 等、対向サービスへ要求を送信する組込アクション
 <a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">Power Automate の IP アドレスの構成</a> の <strong>サービスへの ‘HTTP’ および ‘HTTP + Swagger’ 呼び出しを許可リストに載せる</strong> セクションに記載されているサービスタグを許可してください。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-outbound.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-outbound.png" alt="" loading="lazy" width="737" height="437"></p>
 </li>
 <li>
 <p>HTTP 要求受信時トリガー等、対向サービスからの要求を受信する組込トリガー
 サービスタグのご用意はありません。
 <a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-users-on-your-network-to-use-when-an-http-request-is-received-trigger">Power Automate の IP アドレスの構成</a> の <strong>ネットワーク上のユーザーが “HTTP 要求が受け取った時” トリガーを使用するのを許可する</strong> セクションに記載されているドメインを許可してください。</p>
-<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-inbound.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerplatform/ip-range-and-domain/builtin-inbound.png" alt="" loading="lazy" width="721" height="489"></p>
 </li>
 </ol>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -203,7 +203,7 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 <h2 id="よくある質問">よくある質問</h2>
 <h3 id="どの地域を選べばいいですか">どの地域を選べばいいですか</h3>
 <p>フローやアプリを作成している Power Platform 環境の地域を選んでください。
-<img src="/blog/powerplatform/ip-range-and-domain/region.png" alt="" loading="lazy"></p>
+<img src="/blog/powerplatform/ip-range-and-domain/region.png" alt="" loading="lazy" width="1151" height="297"></p>
 <h3 id="microsoft-365-や-azure-とは別に-ip-アドレスやドメインを指定する必要がありますか">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</h3>
 <p>はい、別で指定する必要があります。
 公開情報も分かれていますので、Power Platform を利用する場合は Power Platform の公開情報を元に設定を行ってください。</p>

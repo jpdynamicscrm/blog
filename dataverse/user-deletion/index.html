@@ -172,7 +172,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <li>[無効なユーザーの削除を有効にする] を <strong>オン</strong> に切り替えます。</li>
 <li>[保存] を選択します。</li>
 </ol>
-<p><img src="/blog/dataverse/user-deletion/ppac-enable-delete-disabled-users.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/user-deletion/ppac-enable-delete-disabled-users.png" alt="" loading="lazy" width="1114" height="584"></p>
 <p><a id="prep-org-setting"></a></p>
 <h3 id="パターン-b-のみorganizationsettingseditor-で-authorizationskipaaduserstatevalidation-を-true-にする">パターン B のみ：OrganizationSettingsEditor で AuthorizationSkipAadUserStateValidation を true にする</h3>
 <p>Microsoft Entra ID にアカウントが残っている無効ユーザーを削除する場合 (パターン B) は、Microsoft Entra ID 側のアクティブ状態チェックをスキップするため、環境のデータベース設定 <code>AuthorizationSkipAadUserStateValidation</code> を <code>true</code> に設定します。</p>
@@ -188,7 +188,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <li>左側のナビゲーションで [ソリューション] を開き、[ソリューションのインポート] を選択します。</li>
 <li>[参照] からダウンロードした <code>.zip</code> ファイルを選択し、[次へ] > [インポート] を選択して完了を待ちます。</li>
 </ol>
-<p><img src="/blog/dataverse/user-deletion/powerapps-import-org-settings-editor.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/user-deletion/powerapps-import-org-settings-editor.png" alt="" loading="lazy" width="1096" height="618"></p>
 <h4 id="authorizationskipaaduserstatevalidation-を-true-に変更する">AuthorizationSkipAadUserStateValidation を true に変更する</h4>
 <ol>
 <li>環境 URL から対象環境を開いてサインインします (環境内のモデル駆動型アプリなど、いずれかの画面が表示されれば問題ありません)。</li>
@@ -200,7 +200,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <li>一覧から <strong>AuthorizationSkipAadUserStateValidation</strong> を見つけ、Action 列の [Add] を選択します ([Add] が [Edit] に変わります)。</li>
 <li>[Edit] を選択し、値を <strong>true</strong> に変更して [Update] を選択します (確認ダイアログが表示された場合はそのまま続行します)。</li>
 </ol>
-<p><img src="/blog/dataverse/user-deletion/org-settings-editor-skip-aad-validation.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/user-deletion/org-settings-editor-skip-aad-validation.png" alt="" loading="lazy" width="1048" height="583"></p>
 <p><a id="step-soft-delete"></a></p>
 <h2 id="手順-2対象ユーザーを一括で論理削除する">手順 2：対象ユーザーを一括で論理削除する</h2>
 <p>事前準備が完了したら、Power Platform 管理センターの一括削除機能を使って対象ユーザーを論理削除します。</p>
@@ -226,7 +226,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 </ul>
 </li>
 </ul>
-<p><img src="/blog/dataverse/user-deletion/ppac-bulk-delete-disabled-users.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/user-deletion/ppac-bulk-delete-disabled-users.png" alt="" loading="lazy" width="1143" height="909"></p>
 </li>
 <li>
 <p>[次へ] を選択し、<strong>「レコード」画面に表示される論理削除の対象ユーザー一覧を必ず確認</strong> します。</p>
@@ -313,7 +313,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 </li>
 <li>
 <p>[保存されたビューを使用する] ドロップダウンで [論理的に削除されたユーザー] を選択します。</p>
-<p><img src="/blog/dataverse/user-deletion/ppac-bulk-delete-soft-deleted-users.png" alt="" loading="lazy"></p>
+<p><img src="/blog/dataverse/user-deletion/ppac-bulk-delete-soft-deleted-users.png" alt="" loading="lazy" width="976" height="606"></p>
 </li>
 <li>
 <p>[次へ] を選択し、「レコード」画面で完全削除の対象となる一覧を確認します。</p>

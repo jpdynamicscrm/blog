@@ -82,7 +82,7 @@ Power Automate の Office 365 Outlook コネクタ「メールを送信する (V
 <p>公開情報には、必ず API を呼び出すために必要なアクセス許可が記されているので、「アクセス許可」のセクションにて必要なアクセス許可が何かを確認してください。</p>
 <p>アクセス許可の選択方法などの詳細については、<a href="https://learn.microsoft.com/ja-jp/graph/permissions-reference">Microsoft Graph のアクセス許可のリファレンス | Microsoft Learn</a>をご参照ください。<br>
 今回使用する API では、以下のアクセス許可が必要です。</p>
-<p><img src="/blog/powerautomate/Graph-API/img01.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img01.png" alt="" loading="lazy" width="882" height="307"></p>
 <p>ここで、アクセス許可には「委任」と「アプリケーション」の 2 種類があります。</p>
 <ul>
 <li>
@@ -121,18 +121,18 @@ API を実行するアプリケーション自体にアクセス許可を付与�
 <ul>
 <li>URI: <a href="https://graph.microsoft.com">https://graph.microsoft.com</a></li>
 </ul>
-<p><img src="/blog/powerautomate/Graph-API/img08.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img08.png" alt="" loading="lazy" width="921" height="643"></p>
 <p>※ここでサインインしたユーザーのアクセス許可が委任され、API が実行されます。</p>
 </li>
 <li>
 <p><a href="https://learn.microsoft.com/ja-jp/graph/api/user-sendmail?view=graph-rest-1.0&#x26;tabs=http#http-request">API のリファレンス</a> を参考に、リクエストを作成します。</p>
-<p><img src="/blog/powerautomate/Graph-API/img10.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img10.png" alt="" loading="lazy" width="1249" height="1020"></p>
 <p>&#x3C;補足><br>
 本文の指定方法は、各リソースのリファレンスを参考に変更してください。<br>
 今回は、Message リソースを使用するので、下記の公開情報を参照しました。<br>
 <a href="https://learn.microsoft.com/ja-jp/graph/api/resources/message?view=graph-rest-1.0">メッセージ リソースの種類 - Microsoft Graph | Microsoft Learn</a></p>
 <p>また、テキスト形式でメールを送信することが目的なので、 <code>message.body.contentType</code> を <code>Text</code> に設定します。</p>
-<p><img src="/blog/powerautomate/Graph-API/img09.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img09.png" alt="" loading="lazy" width="598" height="1029"></p>
 </li>
 <li>
 <p>フローを実行し、正常に実行されるか確認します。</p>
@@ -152,13 +152,13 @@ HTTP with Microsoft Entra ID (preauthorized) コネクタで実行できる権�
 <p>Microsoft Entra ID にアプリを登録します。<br>
 <a href="https://learn.microsoft.com/ja-jp/graph/auth-register-app-v2?context=graph%2Fapi%2F1.0&#x26;view=graph-rest-1.0">アプリを Azure AD v2.0 エンドポイントに登録する - Microsoft Graph | Microsoft Learn</a> にしたがって、 Microsoft Entra ID にアプリを登録します。<br>
 また、登録したアプリの [API のアクセス許可] のページにて、「必要なアクセス許可を確認する」の手順で確認したアプリケーションのアクセス許可を追加し、管理者の同意を与えます。</p>
-<p><img src="/blog/powerautomate/Graph-API/img07.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img07.png" alt="" loading="lazy" width="1622" height="669"></p>
 </li>
 <li>
 <p>HTTP コネクタの「HTTP」アクションを挿入します。<br>
 2-1. <a href="https://learn.microsoft.com/ja-jp/graph/api/user-sendmail?view=graph-rest-1.0&#x26;tabs=http#http-request">API のリファレンス</a> を参考に、リクエストを作成します。<br>
 HTTP コネクタを使用する場合、サインイン中のユーザーがいないため、<code>/me/sendMail</code>ではなく、<code>/users/{id | userPrincipalName}/sendMail</code> の要求方法を使用することに注意してください。</p>
-<p><img src="/blog/powerautomate/Graph-API/img06.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img06.png" alt="" loading="lazy" width="1181" height="586"></p>
 <p>2-2. 認証を「Active Directory OAuth」に設定し、Microsoft Entra ID に登録したアプリから取得した情報を設定します。</p>
 <ul>
 <li>テナント: ディレクトリ (テナント) ID</li>
@@ -167,7 +167,7 @@ HTTP コネクタを使用する場合、サインイン中のユーザーがい
 <li>資格情報の種類: シークレット</li>
 <li>シークレット: [証明書とシークレット] より、新しいクライアントシークレットを発行し、発行された「値」</li>
 </ul>
-<p><img src="/blog/powerautomate/Graph-API/img05.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Graph-API/img05.png" alt="" loading="lazy" width="1903" height="981"></p>
 </li>
 <li>
 <p>フローを実行し、正常に実行されるか確認します。</p>

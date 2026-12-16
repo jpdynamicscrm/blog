@@ -69,9 +69,9 @@
 </li>
 </ul>
 <h2 id="今回取り込む-csv-ファイル">今回取り込む CSV ファイル</h2>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image001.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image001.png" alt="" loading="lazy" width="276" height="118"></p>
 <p>上図が今回使用した Excel シートです。これを、ファイルの種類を「CSV UTF-8 (コンマ区切り)」へ変更して保存しました。その CSV ファイルをメモ帳で開いた様子が下図です。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image002.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image002.png" alt="" loading="lazy" width="451" height="173"></p>
 <p>特徴は下記の通りです：</p>
 <ul>
 <li>ヘッダー行 ： 無し</li>
@@ -86,38 +86,38 @@
 <li>やりたいこと：SharePoint リストに CSV ファイルの内容を登録する</li>
 </ul>
 <p>↓やりたいことイメージ図<br>
-<img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image017.png" alt="" loading="lazy"></p>
+<img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image017.png" alt="" loading="lazy" width="817" height="261"></p>
 <p>フローの全体図は下記の通りです。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image003.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image003.png" alt="" loading="lazy" width="1321" height="1728"></p>
 <p>ここから、フローの詳細を順を追って解説いたします。</p>
 <h3 id="csvファイルの内容を行ごとに分割する">CSVファイルの内容を行ごとに分割する</h3>
 <p>CSV ファイルを処理する前に、まずは改行を格納する変数を用意します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image018.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image018.png" alt="" loading="lazy" width="613" height="189"></p>
 <p>式：<code>decodeUriComponent('%0D%0A')</code></p>
 <p>今回の例では、<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference#decodeUriComponent">decodeUriComponent 関数</a> を使用します。パラメータの <code>%0D%0A</code> は改行コード (CRLF) を表しています。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image005.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image005.png" alt="" loading="lazy" width="676" height="450"></p>
 <p>次に、トリガーアクションの「ファイルコンテンツ」を変数「CSVコンテンツ」に格納します。その後、「CSVコンテンツ」を「改行コード」で分割してアレイ変数に格納します。
 指定の文字で分割するには、<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference#split">split 関数</a> を使います。</p>
 <p>式：<code>split(variables('CSVコンテンツ'), variables('改行コード'))</code></p>
 <h3 id="列ごとの値を入れる変数の準備">列ごとの値を入れる変数の準備</h3>
 <p>次に、列を分割した後の値を入れるアレイ変数 (列配列) と、CSV ファイルに定義されている列と同じ変数を初期化します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image006.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image006.png" alt="" loading="lazy" width="613" height="823"></p>
 <p>今回は 商品、単価、個数の3つの列があるので、それぞれ同じ名前で変数を作りました。</p>
 <h3 id="空の行を取り込まないようにする分岐">空の行を取り込まないようにする分岐</h3>
 <p>ここから、行ごとの繰り返し処理 (Apply To Each) に入ります。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image007.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image007.png" alt="" loading="lazy" width="649" height="123"></p>
 <p>繰り返し処理の初めに条件を指定し、行が空ではないときだけ「はいの場合」が実行されるようにします。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image008.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image008.png" alt="" loading="lazy" width="1262" height="362"></p>
 <p>条件式の左辺：<code>length(item())</code></p>
 <p>「<code>length(item())</code> が 0 より大きい」ときに「はい」になるようにしています。<code>item()</code> は行配列の各要素を表しているので、行が空でなければ「はい」になります。
 この条件を入れておくと、CSV ファイルの最後の行が空の場合に、空のまま取り込んでしまうのを防止できます。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image009.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image009.png" alt="" loading="lazy" width="451" height="176"></p>
 <p>この条件分岐なしでフローを作成すると、取込先の SharePoint リストに空のデータが入ってしまいます。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image010.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image010.png" alt="" loading="lazy" width="797" height="297"></p>
 <h3 id="カンマごとに列を分割する">カンマごとに列を分割する</h3>
 <p>ここからは、条件分岐の「はいの場合」のときの処理です。</p>
 <p>まず、行データをカンマで分割し、「列配列」変数へ格納します。その後、列配列の各要素を、商品、単価、個数の変数へ格納します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image011.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image011.png" alt="" loading="lazy" width="618" height="682"></p>
 <p>それぞれの変数名と値は下記の通りです。</p>
 <ul>
 <li>列配列 ： <code>@{split(item(), ',')}</code></li>
@@ -127,24 +127,24 @@
 </ul>
 <h3 id="分割した値を取り込む">分割した値を取り込む</h3>
 <p>最後に 商品、単価、個数を SharePoint リストへ登録します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image012.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image012.png" alt="" loading="lazy" width="616" height="307"></p>
 <p>あらかじめ作成しておいた SharePoint リストを選択すれば自動的に列が表示されますので、それぞれ対応した変数を指定します。</p>
 <p>詳細の解説は以上です。</p>
 <h2 id="ヘッダー行がある場合">ヘッダー行がある場合</h2>
 <p>先ほどの例は CSV ファイルにヘッダー行がありませんでしたが、ヘッダー行がある場合は、ヘッダー行を取り込んでしまわないような処理が必要です。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image013.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image013.png" alt="" loading="lazy" width="485" height="177"></p>
 <p>例えば、CSV ファイルの行を読み取るたびに何行目かをカウントし、1行目だけ読み飛ばすようにします。そのために、まずは先ほどのフローの Apply to each の前に、新しい変数の初期化を挿入します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image014.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image014.png" alt="" loading="lazy" width="632" height="370"></p>
 <ul>
 <li>名前 ： 行カウンタ</li>
 <li>種類 ： 整数</li>
 <li>値 ： 1</li>
 </ul>
 <p>次に、Apply to each の中の条件分岐の条件式を追加します。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image015.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image015.png" alt="" loading="lazy" width="619" height="297"></p>
 <p>「行カウンタが1より大きい」となるように条件を設定します。
 これで、行カウンタが1のときは「いいえの場合」になるので SharePoint リストへの登録が行われなくなります。</p>
-<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image016.png" alt="" loading="lazy"></p>
+<p><img src="/blog/powerautomate/Import-Csv-With-Standard-Connectors/image016.png" alt="" loading="lazy" width="623" height="281"></p>
 <p>最後に、条件分岐が終わった後に「変数の値を増やす」アクションを追加します。行配列を読み込むごとに、1ずつカウントアップします。これで、2行目以降は 「はいの場合」になります。</p>
 <h2 id="最後に">最後に</h2>
 <p>以上、Power Automate で CSV ファイルを取り込む方法をご紹介いたしました。
