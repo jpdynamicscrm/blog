@@ -4,8 +4,16 @@
   <subtitle>日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。</subtitle>
   <link href="https://jpdynamicscrm.github.io/blog/atom.xml" rel="self"/>
   <link href="https://jpdynamicscrm.github.io/blog/"/>
-  <updated>2026-12-08T10:00:00.000Z</updated>
+  <updated>2026-12-16T14:00:00.000Z</updated>
   <id>https://jpdynamicscrm.github.io/blog/</id>
+  <entry>
+    <title>従来の高度な検索の非推奨と最新の高度な検索 (フィルター編集・個人用ビュー) の使い方</title>
+    <link href="https://jpdynamicscrm.github.io/blog/dataverse/model-driven-app-modern-advanced-find/"/>
+    <id>https://jpdynamicscrm.github.io/blog/dataverse/model-driven-app-modern-advanced-find/</id>
+    <published>2026-12-16T14:00:00.000Z</published>
+    <updated>2026-12-16T14:00:00.000Z</updated>
+    <summary>Web ブラウザーでの XSLT サポート削除に伴い従来の高度な検索が動作しなくなる背景と、後継として推奨される「最新の高度な検索」でのフィルター編集・列の編集・個人用ビューの保存と管理手順を解説します。</summary>
+  </entry>
   <entry>
     <title>Dataverse 環境からユーザーを削除する方法</title>
     <link href="https://jpdynamicscrm.github.io/blog/dataverse/user-deletion/"/>
@@ -157,13 +165,5 @@
     <published>2026-05-01T12:00:00.000Z</published>
     <updated>2026-05-01T12:00:00.000Z</updated>
     <summary>Dynamics 365 Team Members ライセンスでアプリに追加できるテーブル数上限（15 個）のカウント基準、超過時の代替手段、許可される操作範囲と活用方法を解説します。</summary>
-  </entry>
-  <entry>
-    <title>Dataverse 環境の容量割り当てはソフトリミット ― 0 MB に設定しても消費は止まらない点にご注意ください</title>
-    <link href="https://jpdynamicscrm.github.io/blog/dataverse/capacity-environment-allocation-soft-limit/"/>
-    <id>https://jpdynamicscrm.github.io/blog/dataverse/capacity-environment-allocation-soft-limit/</id>
-    <published>2026-04-27T00:00:00.000Z</published>
-    <updated>2026-04-27T00:00:00.000Z</updated>
-    <summary>Dataverse 環境の容量割り当ては通知用のソフトリミットであり、0 MB に設定しても消費は止まらない動作や、従量課金プラン時の挙動・超過時の影響を Q&amp;A 形式で解説します。</summary>
   </entry>
 </feed>
