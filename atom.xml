@@ -20,7 +20,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/capacity-basics-and-faq/</id>
     <published>2026-12-04T10:00:00.000Z</published>
     <updated>2026-12-04T10:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポート チームの鎌田です。 今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。</summary>
+    <summary>Dataverse ストレージ容量（データベース・ファイル・ログ）の仕組み、ライセンスによる既定・追加容量の付与、超過時の影響、容量削減やよくある質問を体系的に解説します。</summary>
   </entry>
   <entry>
     <title>非アクティブな Power Platform 環境の自動削除について</title>
@@ -28,7 +28,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/environment-inactive-auto-deletion/</id>
     <published>2026-12-04T10:00:00.000Z</published>
     <updated>2026-12-04T10:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポート チームの鎌田です。 Power Platform には、一定期間利用されていない環境を自動的に無効化・削除するクリーンアップ機能があります。 本記事では、対象となる環境の種類、無効化・削除までのスケジュール、削除を防ぐための対応方法について、以下の Q1～Q5 の質問に回答する形でご説明します。 ・Q1: どの種類の環境が自動削除の対象になりますか？ ・Q2: どのくらい使わないと無効…</summary>
+    <summary>一定期間利用されていない開発者・既定・Dataverse for Teams 環境が自動無効化・削除される条件とスケジュール、削除を防ぐための対策を Q&amp;A 形式でまとめています。</summary>
   </entry>
   <entry>
     <title>Dataverse for Teams 環境の廃止予定と必要な対応ガイド</title>
@@ -36,7 +36,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/environment-teams-deprecation-guide/</id>
     <published>2026-12-04T10:00:00.000Z</published>
     <updated>2026-12-04T10:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポート チームの鎌田です。 本記事では Dataverse for Teams 環境の廃止予定について、以下の Q1～Q6 の質問に回答する形でご説明します。 ・Q1: Dataverse for Teams 環境は、いつ使えなくなりますか？ ・Q2: 2026 年 11 月 15 日以降、Teams では何ができなくなりましたか？ ・Q3: 対象の環境は、どのように確認できますか？ ・Q4:…</summary>
+    <summary>Dataverse for Teams 環境の廃止スケジュール、新規作成終了後にできなくなった操作、対象環境の確認方法、アプリやデータを残すための Dataverse アップグレード手順を解説します。</summary>
   </entry>
   <entry>
     <title>Power Apps 開発者環境の廃止予定と必要な対応ガイド</title>
@@ -44,7 +44,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/</id>
     <published>2026-11-01T00:00:00.000Z</published>
     <updated>2026-11-01T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの粟野です。 本記事では Power Apps 開発者環境の廃止予定について、以下の Q1〜Q6 の質問に回答する形でご説明します。 ・Q1: Power Apps の開発者環境は、すべて廃止されるのですか？ ・Q2: いつから作成や利用ができなくなりますか？ ・Q3: 利用中の環境が対象か、どのように確認できますか？ ・Q4: アプリやデータを残すには、何をすればよいですか？ ・…</summary>
+    <summary>アンマネージド開発者環境および Power Apps 開発者プランの廃止スケジュール、対象環境の確認手順、マネージド環境への移行やアプリ・データを残すための対応策を Q&amp;A 形式で解説します。</summary>
   </entry>
   <entry>
     <title>モデル駆動型アプリで Dataverse のデータをインポート・エクスポートする方法</title>
@@ -52,7 +52,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/model-driven-app-data-import-export/</id>
     <published>2026-10-30T14:00:00.000Z</published>
     <updated>2026-10-30T14:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポート チームの鎌田です。 本記事では、モデル駆動型アプリを使って、Dataverse テーブルのデータを Excel や CSV でエクスポート・インポートする方法を説明します。 ・Excel にデータをエクスポートする方法と、エクスポート形式の使い分け ・Excel (.xlsx)、CSV、XML ファイルからデータをインポートする手順 ・Excel Online でデータを編集し、変更内…</summary>
+    <summary>モデル駆動型アプリで Dataverse テーブルのデータを Excel・CSV・XML 形式でエクスポート・インポートする手順、Excel Online での編集、制限事項や注意点を解説します。</summary>
   </entry>
   <entry>
     <title>【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</title>
@@ -60,7 +60,7 @@
     <id>https://jpdynamicscrm.github.io/blog/copilotstudio/copilotstudio-publish-to-teams-channel/</id>
     <published>2026-09-18T00:00:00.000Z</published>
     <updated>2026-09-18T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートの清水です。 この記事では、Copilot Studio のエージェントを Teams に展開した際に発生することのあるトラブルと、その対処法についてご紹介します。 &gt; 本記事は Copilot Studio の Standard Harness を使用した場合を前提としています。GitHub Copilot Harness には当てはまらない場合があります。 この記事でわかること ・C…</summary>
+    <summary>Copilot Studio (Standard Harness) のエージェントを Teams チャネルに展開した際に発生しがちなトラブルの特徴、エラー時の切り分け手順、実装時の対策をまとめています。</summary>
   </entry>
   <entry>
     <title>管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～</title>
@@ -68,7 +68,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerautomate/flowrun-dataverse-run-history/</id>
     <published>2026-08-26T12:00:00.000Z</published>
     <updated>2026-08-26T12:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの早坂です。 本記事では、管理者が Power Automate クラウド フローの実行履歴を確認・取得する方法についてご案内します。 「特定のクラウド フローが失敗した原因を調べたい」「複数のクラウド フローの実行状況をまとめて監視したい」「実行結果を一覧で取得し、集計してレポートを作りたい」といった場面では、目的によって適したログが異なります。こうした困りごとを解消するために、…</summary>
+    <summary>管理者が Power Automate クラウド フローの実行履歴を取得・監視・集計する 3 つの手段（標準履歴・Application Insights・Dataverse FlowRun テーブル）を目的別に解説します。</summary>
   </entry>
   <entry>
     <title>Power Automate for desktop お問い合わせ前のトラブルシューティング</title>
@@ -76,7 +76,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-desktop-troubleshoot/</id>
     <published>2026-08-18T12:00:00.000Z</published>
     <updated>2026-08-18T12:00:00.000Z</updated>
-    <summary>はじめに こんにちは。Power Platform サポートの林です。 本記事では Power Automate for desktop で問題が発生した際にユーザー側で問題を解消するためのトラブルシューティングについてご案内いたします。</summary>
+    <summary>Power Automate for desktop で問題が発生した際に、サポートへお問い合わせいただく前にご自身で試せるトラブルシューティング（バージョンアップ・キャッシュ削除・通信確認・診断）を案内します。</summary>
   </entry>
   <entry>
     <title>Copilot Studio 試用版ライセンスについて</title>
@@ -84,7 +84,7 @@
     <id>https://jpdynamicscrm.github.io/blog/copilotstudio/copilot-studio-trial-license/</id>
     <published>2026-08-12T10:00:00.000Z</published>
     <updated>2026-08-12T10:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームのヤサルです。 本記事では Copilot Studio (旧称 Power Virtual Agents) の試用版について下記項目の順にご説明いたします。</summary>
+    <summary>Copilot Studio の個人用・組織用試用版ライセンスの違いと概要、組織で試用版をブロックする方法、セルフサービス サインアップで取得したユーザーを確認する手順を解説します。</summary>
   </entry>
   <entry>
     <title>Power Automate のクラウド フローでコネクタの nextLink を使用して続きのデータを取得する方法</title>
@@ -92,7 +92,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerautomate/cloud-flow-connector-paging/</id>
     <published>2026-08-03T22:00:00.000Z</published>
     <updated>2026-08-03T22:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの早坂です。 本記事では、Power Automate のクラウド フローからコネクタの一覧取得アクションを実行したときに、データが存在するのに一部のレコードしか取得できない という事象について、その理由と対処方法をご紹介します。アクションの 改ページ 設定を使用する方法と、フローで応答の nextLink をたどる方法の 2 つを、実機での確認結果とあわせて整理しています。</summary>
+    <summary>クラウド フローの一覧取得アクションで一部レコードしか取得できない理由と、「改ページ」設定を使う方法および応答の nextLink をフローでたどる 2 つの対処法を解説します。</summary>
   </entry>
   <entry>
     <title>Power Apps キャンバスアプリでコネクタの nextLink を使用して続きのデータを取得する方法</title>
@@ -100,7 +100,7 @@
     <id>https://jpdynamicscrm.github.io/blog/canvasapp/canvas-app-connector-paging/</id>
     <published>2026-07-24T12:00:00.000Z</published>
     <updated>2026-07-24T12:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの早坂です。 本記事では、Power Apps キャンバスアプリからコネクタの一覧取得アクションを実行したときに、データが存在するのに一部のレコードしか取得できない という事象について、その理由と、応答の nextLink から $skiptoken を取り出して続きのページを取得する方法をご紹介します。あわせて、繰り返し回数の決め方による実装の違いと、設計時に確認いただきたい注意…</summary>
+    <summary>Power Apps キャンバス アプリでコネクタの一覧取得が一部レコードしか返さない理由と、応答の nextLink から $skiptoken を抽出して続きのページを取得する実装例を解説します。</summary>
   </entry>
   <entry>
     <title>Power Apps のフロー呼び出しにおける 120 秒制限を回避する方法</title>
@@ -108,7 +108,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerapps/power-apps-flow-response-timeout-120s/</id>
     <published>2026-07-16T00:00:00.000Z</published>
     <updated>2026-07-16T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの竹嶋です。 本記事では、Power Apps キャンバスアプリから Power Automate のクラウドフローを呼び出す構成でよくお問い合わせをいただく、フローの呼び出しから応答までの「120 秒制限」によってタイムアウトが発生するケースについて、その仕組みと具体的な回避方法をご紹介します。</summary>
+    <summary>Power Apps キャンバス アプリからクラウド フローを呼び出す際の 120 秒タイムアウト制限の仕組みと、「非同期応答」を有効化してタイムアウトを回避する手順を解説します。</summary>
   </entry>
   <entry>
     <title>Power Pages で外部 ID プロバイダー連携時にクレームが取引先担当者に反映されない場合の考慮事項</title>
@@ -116,7 +116,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerpages/power-pages-external-idp-claims/</id>
     <published>2026-07-16T00:00:00.000Z</published>
     <updated>2026-07-16T00:00:00.000Z</updated>
-    <summary>はじめに こんにちは、Power Platform サポートチームの 早川 です。 本記事では、Power Pages と外部 ID プロバイダー (Microsoft Entra External ID) を OpenID Connect (OIDC) で連携する際に、サインアップ時に入力した氏名が取引先担当者 (Contact) に反映されないという事象を題材に、外部 ID プロバイダーが既定で発行するクレームの考え方と、必要なクレ…</summary>
+    <summary>Power Pages と Microsoft Entra External ID を OIDC 連携した際に氏名が取引先担当者に反映されない事象の原因（クレーム マッピング）と、オプション クレーム追加手順・注意点を解説します。</summary>
   </entry>
   <entry>
     <title>【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</title>
@@ -124,7 +124,7 @@
     <id>https://jpdynamicscrm.github.io/blog/copilotstudio/copilot-studio-credit-management/</id>
     <published>2026-07-15T00:00:00.000Z</published>
     <updated>2026-07-15T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの中村です。 本記事では、Microsoft Copilot Studio においてエージェント単位で Copilot クレジットの消費量を予測し、実績管理するために利用できる機能をまとめてご紹介します。 &gt; 本記事は Copilot Studio の Standard Harness を使用した場合を前提としています。GitHub Copilot Harness では、テスト実行…</summary>
+    <summary>Copilot Studio (Standard Harness) でエージェント単位の Copilot クレジット消費量を予測・管理する方法を、見積もりツールや監視タブ、テスト実行時の注意点とあわせて解説します。</summary>
   </entry>
   <entry>
     <title>Power Apps キャンバスアプリで利用者に Excel や SharePoint の権限を付与せずにデータを表示する方法</title>
@@ -132,7 +132,7 @@
     <id>https://jpdynamicscrm.github.io/blog/canvasapp/canvas-app-data-without-source-permission/</id>
     <published>2026-05-28T00:00:00.000Z</published>
     <updated>2026-05-28T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの村田です。 本記事では、Power Apps キャンバスアプリで Excel や SharePoint をデータソースとしてご利用の際にお問い合わせとしてよくいただく、アプリ利用者にデータソースの権限を付与せずにデータだけを表示したい というご要望について、その背景と Power Automate クラウドフローを活用した実現方法をご紹介します。</summary>
+    <summary>Power Apps キャンバス アプリで、利用者に Excel や SharePoint の権限を付与せずデータを表示するため、クラウド フローの「実行のみのユーザー」設定を活用する手順を解説します。</summary>
   </entry>
   <entry>
     <title>Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法</title>
@@ -140,7 +140,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/</id>
     <published>2026-05-19T17:00:00.000Z</published>
     <updated>2026-05-19T17:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポート チームの河津です。 本記事では、Dataverse の Azure Synapse Link（以下、Synapse Link）を利用してデータを Azure Data Lake Storage (ADLS) Gen2 や Fabric にエクスポートしている環境において、データの同期に遅延（数十分～数時間程度）が発生するケースについて、その仕組みと原因、対処方法を Q&amp;A 形式でご案内…</summary>
+    <summary>Dataverse の Azure Synapse Link で同期遅延が発生する仕組みと主な原因（長時間トランザクションの影響など）、遅延発生時の復旧方法を Q&amp;A 形式で解説します。</summary>
   </entry>
   <entry>
     <title>カスタム セキュリティ ロールの作成に関するサポート範囲について</title>
@@ -148,7 +148,7 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/security-custom-role-support-scope/</id>
     <published>2026-05-13T14:00:00.000Z</published>
     <updated>2026-05-13T14:00:00.000Z</updated>
-    <summary>はじめに こんにちは、Power Platform サポート チームの早川です。 本記事では、Dataverse のカスタム セキュリティ ロールの作成に関して、弊社サポートでご案内可能な範囲と、ご案内が難しい範囲について整理してお伝えします。 セキュリティ ロールに関するお問い合わせとして、「特定の操作を行うために必要な最小限の権限を持つカスタム セキュリティ ロールの構成を教えてほしい」というご要望をいただくことがあります。 このよ…</summary>
+    <summary>Dataverse の既定セキュリティ ロールとカスタム セキュリティ ロールの違い、およびカスタム ロール設計に関してサポートでご案内できる範囲・難しい範囲の方針を解説します。</summary>
   </entry>
   <entry>
     <title>Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法</title>
@@ -156,7 +156,7 @@
     <id>https://jpdynamicscrm.github.io/blog/powerplatform/team-members-license/</id>
     <published>2026-05-01T12:00:00.000Z</published>
     <updated>2026-05-01T12:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの鈴木です。 本記事では Dynamics 365 Team Members ライセンスのカスタマイズ制限と活用方法について、主な論点ごとにご説明します。</summary>
+    <summary>Dynamics 365 Team Members ライセンスでアプリに追加できるテーブル数上限（15 個）のカウント基準、超過時の代替手段、許可される操作範囲と活用方法を解説します。</summary>
   </entry>
   <entry>
     <title>Dataverse 環境の容量割り当てはソフトリミット ― 0 MB に設定しても消費は止まらない点にご注意ください</title>
@@ -164,6 +164,6 @@
     <id>https://jpdynamicscrm.github.io/blog/dataverse/capacity-environment-allocation-soft-limit/</id>
     <published>2026-04-27T00:00:00.000Z</published>
     <updated>2026-04-27T00:00:00.000Z</updated>
-    <summary>こんにちは、Power Platform サポートチームの粟野です。 本記事では Dataverse の環境容量割り当て（Database / File / Log）について、お問い合わせでよくいただくご質問を Q&amp;A 形式でご説明いたします。 &gt; 2026 年 11 月 10 日時点で、Microsoft Learn に次の記載があります。 &gt; - 現在は、電子メールの通知による「ソフトな強制」のみが有効です。 &gt; - 今後の Dat…</summary>
+    <summary>Dataverse 環境の容量割り当ては通知用のソフトリミットであり、0 MB に設定しても消費は止まらない動作や、従量課金プラン時の挙動・超過時の影響を Q&amp;A 形式で解説します。</summary>
   </entry>
 </feed>
