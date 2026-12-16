@@ -40,19 +40,10 @@ const { Content, headings } = await render(post);
 const categories = normalizeCategories(post.data.categories);
 const tags = normalizeTags(post.data.tags);
 const excerpt = getArticleSummary(post, 160);
-const tocConfig = post.data.toc;
-const tocEnabled =
-  typeof tocConfig === 'boolean' ? tocConfig : tocConfig?.enabled !== false;
-const tocMinDepth = typeof tocConfig === 'object' ? Math.max(2, tocConfig.min_depth ?? 2) : 2;
-const h2Count = headings.filter((h) => h.depth === 2 && h.text.trim() !== '目次').length;
-const defaultMaxDepth = h2Count >= 3 ? 2 : 3;
-const tocMaxDepth =
-  typeof tocConfig === 'object' && typeof tocConfig.max_depth === 'number'
-    ? tocConfig.max_depth
-    : defaultMaxDepth;
-const tocHeadings = headings.filter(
-  (h) => h.depth >= tocMinDepth && h.depth <= tocMaxDepth && h.text.trim() !== '目次'
-);
+const tocEnabled = post.data.toc !== false;
+const h2Count = headings.filter((h) => h.depth === 2).length;
+const tocMaxDepth = h2Count >= 3 ? 2 : 3;
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= tocMaxDepth);
 const showToc = tocEnabled && tocHeadings.length > 0;
 
 const categoriesMeta = categories.map((c) => c.join(' / ')).join(', ');

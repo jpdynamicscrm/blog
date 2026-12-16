@@ -4,7 +4,6 @@ import { unified } from '@astrojs/markdown-remark';
 import { remarkAlert } from 'remark-github-blockquote-alert';
 import { siteConfig } from './blog.config.mjs';
 import {
-  remarkStripFirstH1,
   remarkFixRelativeAssets,
   rehypeEnhanceArticleHtml,
 } from './src/lib/markdown-plugins.mjs';
@@ -26,7 +25,6 @@ export default defineConfig({
         wrap: false,
       },
       remarkPlugins: [
-        remarkStripFirstH1,
         [remarkFixRelativeAssets, { basePath: siteConfig.basePath }],
         remarkAlert,
       ],
