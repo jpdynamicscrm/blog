@@ -48,7 +48,6 @@ Power Platform 管理センター (PPAC) では、サポート リクエスト�
 > - Power Apps 環境管理者
 > - LCS ユーザー
 
-
 また、技術的サポートを受けるためには、ご契約のサポート プラン (Subscription / ProDirect / Unified など) が要件を満たしている必要がありますので、ご留意ください。
 
 ＜参考資料＞

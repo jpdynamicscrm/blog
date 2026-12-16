@@ -10,8 +10,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Power Automate で Teams のチーム作成とメンバー追加を自動化
-
 こんにちは。Power Platform サポートの瀬戸です。
 
 今回は、Teams の新しいチームの作成と、そのチームへのメンバー追加を、Power Automate で自動化する例をご紹介いたします。組織の方針でチーム作成を申請制にしている場合や、たくさんのチームを一度に作成しなければいけないときにご活用いただけます。

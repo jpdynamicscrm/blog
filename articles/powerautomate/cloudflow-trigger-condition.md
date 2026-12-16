@@ -49,7 +49,6 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 
       ![](./cloudflow-trigger-condition/image05.png)
 
-
 ## FAQ & Tips
 ### トリガー条件を複数設定できますか？
 
@@ -73,9 +72,7 @@ Power Automate では、例えば、SharePoint リストのアイテムの作成
 
 4. 追加した「データ操作 > アレイのフィルター処理」アクションを削除します
 
-
 この記事が皆さまの自動化の一助になりましたら幸いです。
-
 
 ## 参考情報
 - [not、empty、triggerBodyなど式関数のリファレンス](https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference)

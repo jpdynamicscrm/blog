@@ -12,15 +12,7 @@ categories:
   - [Power Automate, Cloud flow]
   - [Power Automate, Desktop flow]
   - [Power Apps, Canvas app]
-toc:
-  enabled: true
-  min_depth: 1
-  max_depth: 3
-  list_number: false
-
 ---
-
-# キャンバスアプリ / Power Automate  利用時の通信要件
 
 こんにちは、Power Platform サポートチームの網野、大友です。
 今回は キャンバスアプリ / Power Automate  利用時の通信要件についてご案内します。
@@ -30,8 +22,6 @@ Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で�
 > 通信に利用するドメインや IP アドレスは定期的に変更されるため
 > 必ず [最新の公開情報](https://learn.microsoft.com/en-us/power-platform/admin/online-requirements) を参照し設定を行ってください。
 > 公開情報は翻訳までに一定の時間がかかりますので、本ブログでは英語の公開情報へリンクを貼っています。
-
-
 
 <!-- more -->
 
@@ -126,7 +116,6 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 | Power Platform コネクタ | [IP アドレス/サービス タグ](https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-connector-calls-to-your-services) | AzureConnectors | 接続先サービス ⇔ マイクロソフト | 送信/受信 |
 | 組込アクション | [IP アドレス/サービス タグ](https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services) | LogicApps<br/>PowerPlatformPlex<br/>PowerPlatformInfra | マイクロソフト ⇒ 接続先サービス | 送信 |
 | 組込トリガー | [ドメイン](https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-users-on-your-network-to-use-when-an-http-request-is-received-trigger)  | - | 接続先サービス ⇒ マイクロソフト | 受信 |
-
 
 ## よくある質問
 

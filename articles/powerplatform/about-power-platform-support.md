@@ -9,8 +9,6 @@ categories:
   - [Power Platform Admin Center]
 ---
 
-# Power Apps/Power Automate/Copilot Studio お問い合わせ時の留意事項
-
 こんにちは、Power Platform サポートチームです。  
 今回は、Power Apps/Power Automate/Copilot Studio のお問い合わせをいただく際の留意事項、ご協力いただきたい事項についてご紹介します。  
 

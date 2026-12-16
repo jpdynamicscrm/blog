@@ -9,7 +9,6 @@ categories:
   - [Microsoft Copilot Studio]
 ---
 
-# Copilot Studio の生成 AI 機能を利用する際のデータのお取り扱いについて
 こんにちは。Power Platform サポートチームの トテ です。
 今回はよく寄せられるお問い合わせのひとつ、 Copilot Studio の生成 AI 機能におけるデータのお取り扱いについてご案内いたします。
 
@@ -45,7 +44,6 @@ Dataverse データベースの環境は、SQL Server Transparent Data Encryptio
 - [コンプライアンスとデータプライバシー](https://learn.microsoft.com/ja-jp/power-platform/admin/wp-compliance-data-privacy)
 
 <br>
-
 
 ## Copilot Studio の生成 AI 機能
 Copilot Studio の生成 AI 機能 を使用すると、複雑な会話フローを作成したり、手作業で設定を行うことなく、Copilot を構築できます。これらの機能は、Azure OpenAI API Service と Bing Search を使用しており、米国およびその他のサポートされている地理的場所向けに作成された環境で利用できます。<br>
@@ -88,7 +86,6 @@ Copilot と生成 AI 機能を使用すると、入力 (プロンプト) と出�
 | アジア、ブラジル、カナダ、**日本**、韓国、シンガポール、南アフリカ、アラブ首長国連邦 | アメリカ合衆国 | アメリカ合衆国 |
 | 政府機関クラウド (GCC、GCC High) | 米国 (商用クラウド) | アメリカ合衆国 |
 
-
 *Power Platform と Dynamics 365 の環境が EU データ境界でホストされている場合、同じ境界で Azure OpenAI エンドポイントを使用します。
 
 <br>
@@ -125,8 +122,6 @@ Copilot は  [Microsoft Azure OpenAI Service](https://learn.microsoft.com/ja-jp/
 <br><br>
 以降では、頻繁に寄せられる質問のうち、公式サイトで公開している FAQ を抜粋してご紹介させていただきます。
 [Dynamics 365 と Power Platform の Copilot データ セキュリティとプライバシーに関する FAQ 全文](https://learn.microsoft.com/ja-jp/power-platform/faqs-copilot-data-security-privacy)
-
-
 
 <br>
 
@@ -178,7 +173,6 @@ Copilot は Azure OpenAI Service を基盤としており、顧客に対する�
 
 <br>
 
-
 >[!NOTE]
 **顧客データへのアクセスが可能な範囲はどうなっていますか？**<br><br>
 Azure OpenAI Service 上に保存された不正使用を監視するためのデータは不正利用の監視を目的として、必要な場合に限り Microsoft 従業員しか確認できません。
@@ -187,7 +181,6 @@ Azure OpenAI Service 上に保存された不正使用を監視するための�
 上記、Note 参考URL
 
 [Dynamics 365 および Power Platform における Copilot AI 機能のオプションのデータ共有に関する FAQ](https://learn.microsoft.com/ja-jp/power-platform/faqs-copilot-data-sharing)
-
 
 <br><br>
 
@@ -203,8 +196,6 @@ Azure OpenAI Service 上に保存された不正使用を監視するための�
 
 Azure OpenAI Service には、中核モデルと並列に動作するコンテンツフィルターシステムが含まれます。 このシステムは、有害なコンテンツの出力を特定し、ブロックするように設計された分類モデルにより、入力プロンプトと応答の両方を実行することで機能します。[Azure OpenAI コンテンツ フィルターの詳細情報](https://learn.microsoft.com/ja-jp/azure/ai-services/openai/concepts/content-filter?tabs=warning%2Cpython#harm-categories)
 
-
-
 <br><br>
 
 参考 URL
@@ -213,7 +204,6 @@ Azure OpenAI Service には、中核モデルと並列に動作するコンテ�
 - [Copilot のセキュリティとプライバシーに関するよくあるご質問](https://learn.microsoft.com/ja-jp/dynamics365/faqs-copilot-data-security-privacy)
 
 <br><br><br>
-
 
 <br>
 FAQ では実際にご質問をいただくことが多い内容を中心に取り上げさせていただきました。<br>ここからは少し毛色を変えて、同様に最近問い合わせの増えている AI Builder のデータの取り扱いについてご紹介させていただきます。
@@ -254,8 +244,3 @@ are NOT used for automatically improving Azure OpenAI models for your use in you
 参考 URL
 - [AI Builder プロンプトについて](https://learn.microsoft.com/ja-jp/ai-builder/create-a-custom-prompt)
 - [AI Builder GPT Prompts are generally available](https://powerautomate.microsoft.com/en-us/blog/ai-builder-gpt-prompts-are-generally-available/)
-<br><br><br>
-
-
-免責事項<br>
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。<br>

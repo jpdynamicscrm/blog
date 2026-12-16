@@ -14,20 +14,10 @@ categories:
 この記事では、Power Automate を使用して、Microsoft Graph API を実行する方法についてご紹介いたします。
 
 <!-- more -->
-# 目次
-
-- [目次](#目次)
-- [はじめに](#はじめに)
-- [必要なライセンス](#必要なライセンス)
-- [使用する API を決定する](#使用する-api-を決定する)
-- [必要なアクセス許可を確認する](#必要なアクセス許可を確認する)
-- [HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する](#http-with-microsoft-entra-id-preauthorized-コネクタまたは-http-with-microsoft-entra-id-コネクタを使用する)
-- [HTTP コネクタを使用する](#http-コネクタを使用する)
-  - [おわりに](#おわりに)
 
 <a id='anchor-Intro'></a>
 
-# はじめに
+## はじめに
 ---
 Power Automate では、コネクタを使用して様々な操作を自動化することができますが、目的の操作がコネクタでは用意されていない場合、API を使用することでフローでの自動化が実現可能な場合があります。  
 
@@ -35,7 +25,7 @@ Power Automate では、コネクタを使用して様々な操作を自動化�
 
 <a id='anchor-license-requirement'></a>
 
-# 必要なライセンス
+## 必要なライセンス
 ---
 今回作成するフローではプレミアム コネクタを使用するため、以下のいずれかのライセンスが必要です。  
 
@@ -44,7 +34,7 @@ Power Automate では、コネクタを使用して様々な操作を自動化�
 
 <a id='anchor-decide-the-API'></a>
 
-# 使用する API を決定する
+## 使用する API を決定する
 ---
 まずは使用する API を決定します。  
 [Microsoft Graph API のリファレンス](https://learn.microsoft.com/ja-jp/graph/api/overview?view=graph-rest-1.0) から、目的に合った API を探してください。  
@@ -54,10 +44,9 @@ Power Automate の Office 365 Outlook コネクタ「メールを送信する (V
 今回使用する API はこちらです。  
 [メールを送信する - Microsoft Graph v1.0 | Microsoft Learn](https://learn.microsoft.com/ja-jp/graph/api/user-sendmail?view=graph-rest-1.0&tabs=http)  
 
-
 <a id='anchor-check-the-permission'></a>
 
-# 必要なアクセス許可を確認する
+## 必要なアクセス許可を確認する
 ---
 公開情報には、必ず API を呼び出すために必要なアクセス許可が記されているので、「アクセス許可」のセクションにて必要なアクセス許可が何かを確認してください。   
 
@@ -83,7 +72,7 @@ Power Automate の Office 365 Outlook コネクタ「メールを送信する (V
 
 <a id='anchor-use-HTTP-with-Entra-ID-Connector'></a>
 
-# HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する  
+## HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する  
 ---
 HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタでは、接続でサインインしたユーザーに代わって API を実行できます。  
 
@@ -93,7 +82,6 @@ HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Mic
 > この変更に伴い、HTTP with Azure AD コネクタは HTTP with Microsoft Entra ID (preauthorized) コネクタに変更されました。  
 > また、利用者のアクセス可能な範囲の制御を容易にするため、HTTP with Microsoft Entra ID コネクタが作成されました。  
 > これらのコネクタについての更なる詳細については、こちらのドキュメント（[Microsoft Entra ID 付きの HTTP (事前承認済み) - Connectors | Microsoft Learn](https://learn.microsoft.com/ja-jp/connectors/webcontents/)）（[Microsoft Entra ID を使用した HTTP - Connectors | Microsoft Learn](https://learn.microsoft.com/ja-jp/connectors/webcontentsv2/)）をご参照ください。  
-
 
 以降では HTTP with Microsoft Entra ID (preauthorized) コネクタを使用した例をご紹介いたします。   
 1. HTTP with Microsoft Entra ID (preauthorized) コネクタの「HTTP 要求を呼び出します」アクションを挿入します。
@@ -123,10 +111,9 @@ HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Mic
 > 必要なアクセス許可の種類によっては、HTTP with Microsoft Entra ID (preauthorized) コネクタでは API が実行できない場合があります。  
 > HTTP with Microsoft Entra ID (preauthorized) コネクタで実行できる権限スコープの一覧は現時点では公開されておりませんが、フローを実行した際に権限エラーが発生する場合、HTTP with Microsoft Entra ID (preauthorized) コネクタでは実行できない可能性がございますので、HTTP with Microsoft Entra ID コネクタや HTTP コネクタでの実行をお試しください。  
 
-
 <a id='anchor-use-HTTP-connector'></a>
 
-# HTTP コネクタを使用する  
+## HTTP コネクタを使用する  
 ---
 HTTP コネクタでは、ユーザーのサインインなしに、Microsoft Entra ID に登録したアプリから API を実行できます。  
 
@@ -154,7 +141,7 @@ HTTP コネクタでは、ユーザーのサインインなしに、Microsoft En
 3. フローを実行し、正常に実行されるか確認します。  
 
 ---
-## おわりに
+### おわりに
 
 Power Automate から Graph API を実行することで、様々な操作を自動化することができます。  
 ぜひ、色々なシーンで活用してみてください。

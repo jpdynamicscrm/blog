@@ -9,8 +9,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# クラウド フローで Microsoft Purview の監査ログを取得する方法
-
 こんにちは、Power Platform サポートの清水です。
 今回は、よくお問い合わせをいただく題材の一つとして、クラウド フローを使用して、Microsoft Purview の監査ログを取得する方法について紹介します。
 
@@ -78,7 +76,7 @@ Office 365 Management API のエンドポイントを以下から確認します
 [アクティビティ API の操作](https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#activity-api-operations)
 
 今回使用する検証用のテナントでは、パブリック クラウドを使用しているため、"Enterprise プラン" の URL を使用します。
-```HTTP
+```http
 https://manage.office.com/api/v1.0/{tenant_id}/activity/feed/{operation}
 ```
 - `{tenant_id}` 部分には、ご使用のテナント ID を指定します。
@@ -181,7 +179,7 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 ![HTTPアクション-サブスクリプションリストの確認結果](./work-with-audit-log/http-list-subscriptions-result.png)
 
 詳しく見てみると、以下のような JSON が出力されています。
-```JSON
+```json
 [
   {
     "contentType": "Audit.General",
@@ -245,7 +243,6 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 |クライアント ID|動的なコンテンツ > `clientID`|
 |資格情報の種類|シークレット|
 |シークレット|動的なコンテンツ > `secret`|
-
 
 ## 4. Office 365 Management API でコンテンツリストの取得
 無事サブスクリプションが開始できたので、続いて、目的のコンテンツ タイプで現在取得できるコンテンツ一覧を取得します。
@@ -345,7 +342,7 @@ Do until 内で HTTP コネクタ「HTTP」アクションをフローに追加�
 ![コンテンツリストの作成結果](./work-with-audit-log/http-content-result.png)
 
 さらに「HTTP | コンテンツリストの作成」アクションの本文を詳しく見てみると、以下のようなデータが取得されています。
-```JSON
+```json
 [
   {
     "contentUri": "https://manage.office.com/api/v1.0/{tenantID}/activity/feed/audit/20231016001037495037203$20231016005646231021586$audit_azureactivedirectory$Audit_AzureActiveDirectory$jpn0016",

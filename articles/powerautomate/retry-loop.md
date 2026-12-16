@@ -9,8 +9,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# Do Until で再試行を繰り返す (リトライループ)
-
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、Power Automate で出来る再試行のやり方の 1 つをご紹介します。
 

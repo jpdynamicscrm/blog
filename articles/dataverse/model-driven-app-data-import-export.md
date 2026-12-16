@@ -22,22 +22,6 @@ categories:
 
 <!-- more -->
 
-## 目次
-
-1. [全体像](#anchor-overview)
-1. [データをエクスポートする](#anchor-export)
-   1. [Excel にエクスポートする](#anchor-export-steps)
-   1. [エクスポートのオプション](#anchor-export-types)
-   1. [エクスポート時の制限事項と注意点](#anchor-export-notes)
-1. [データをインポートする](#anchor-import)
-   1. [インポートするファイルを準備する](#anchor-import-template)
-   1. [ファイルをインポートする](#anchor-import-steps)
-   1. [マッピングを確認する](#anchor-import-mapping)
-   1. [インポート時の制限事項と注意点](#anchor-import-notes)
-1. [Excel Online でデータを編集して保存する](#anchor-excel-online)
-1. [まとめ](#anchor-summary)
-1. [参考情報](#anchor-references)
-
 <a id='anchor-overview'></a>
 
 ## 全体像

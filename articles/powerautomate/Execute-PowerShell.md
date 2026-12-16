@@ -10,8 +10,6 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-#  Power Automate から PowerShell を実行する方法
-
 こんにちは、Power Platform サポートチームの網野です。
 
 <br>
@@ -20,18 +18,6 @@ Power Automate と PowerShell を連携させることで、業務自動化の�
 <br>
 
 <!-- more -->
-
-# 目次
-1. [はじめに](#anchor-intro)
-1. [必要なライセンス](#anchor-license)
-1. [手順](#anchor-setup-steps)
-      1. [事前準備](#anchor-preparation)
-      1. [Runbookの作成](#anchor-create-runbook)
-      1. [フローの作成](#anchor-create-flow)
-      1. [実行結果](#anchor-resutls)
-1. [FAQ](#anchor-faq)
-1. [PowerShellリンク集](#anchor-powershell-links)
-
 
 <a id='anchor-intro'></a>
 

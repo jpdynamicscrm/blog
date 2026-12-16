@@ -9,24 +9,11 @@ categories:
   - [Dynamics 365]
 ---
 
-# Dynamics 365 Customer Engagement サポートチームより問題の早期解決に向けたお客様へのお願い
-
 こんにちは、Power Platform サポートチームの鎌田です。
 
 本記事では、Dynamics 365 に関するお問い合わせの際に問題の早期解決に役立つ情報をご紹介します。
 
 <!-- more -->
-
-## 目次
-
-1. [調査のための情報ご提供のお願い](#information-request)
-2. [問題の正確な理解](#understanding)
-3. [切り分け情報](#isolation)
-4. [業務影響、達成事項、背景やスケジュール](#business-impact)
-5. [サポート インスタンスについて](#support-instance)
-6. [仕様の確認に関する調査について](#specification)
-7. [カスタマイズにより問題が発生している場合](#customization)
-8. [参考](#reference)
 
 <a id='information-request'></a>
 

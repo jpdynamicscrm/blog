@@ -8,10 +8,7 @@ categories:
   - [サポートサービスのご利用について]
 ---
 
-# Japan Dynamics CRM & Power Platform Support Blog 開設のお知らせ
-
 こんにちは、日本マイクロソフト Dynamics CRM & Power Platform サポート チームです。
-
 
 この度、GitHub Blog にてサポートブログを開設いたしました！
 本ブログでは、日本マイクロソフト Dynamics CRM & Power Platform サポート チームに所属する社員より、皆様のお役に立てる情報の発信に努めてまいりますので、ぜひご参照いただけますと幸いです。

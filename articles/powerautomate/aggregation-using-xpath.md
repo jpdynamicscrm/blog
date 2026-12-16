@@ -9,8 +9,6 @@ categories:
   - [Power Automate, Cloud flow]
   - [Power Automate, Desktop flow]
 ---
-# XPath を活用した集計
-
 こんにちは、Power Platform サポートの瀬戸です。
 今回は、クラウド フローで、なるべく少ない手順で集計をしたいときに活用いただける Tips をご紹介いたします。
 

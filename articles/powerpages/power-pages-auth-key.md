@@ -9,8 +9,6 @@ categories:
     - [Power Pages]
 ---
 
-# Power Pages 認証キーの更新ガイド ～有効期限切れを防ぐ方法～
-
 こんにちは、Power Platformサポートチームの吉永です。
 
 本記事では Power Pages 認証キーに関するご説明を行わせて頂きます。
@@ -33,12 +31,6 @@ Power Pages 認証キーは作成頂いた Web サイトをユーザー様で定
 - 1 年に 1 回の更新を忘れた場合のリスク
 - Power Platform 管理センターを使った簡単な更新手順
 - 更新作業に伴うサイトの一時的な再起動について
-
-## 目次
-- [Power Pages の認証キーとは何ですか？なぜ更新が必要なのですか？](#auth-key-overview)
-- [認証キーの有効期限が切れるとどうなりますか？](#expiration-impact)
-- [どうやってキーを更新すればいいですか？](#renewal-steps)
-- [認証キーはどのように管理すればいいですか？](#auth-key-management)
 
 <h2 id="auth-key-overview">Power Pages の認証キーとは何ですか？なぜ更新が必要なのですか？ (Q1)</h2>
 

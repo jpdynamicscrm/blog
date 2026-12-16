@@ -9,7 +9,6 @@ categories:
   - [Power Platform Admin Center]
 ---
 
-# Power Platform Ideas サイトのご紹介
 <!-- ここに 導入部分 -->
 こんにちは、Power Platform サポートチームの藤田です。
 今回は、製品に対して改善や実装要望を届けることのできる Ideas をご紹介します。

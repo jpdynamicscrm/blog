@@ -12,23 +12,13 @@ categories:
   - [Power Apps]
 ---
 
-# Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法
-
 こんにちは、Power Platform サポートチームの大友です。  
   
 セキュリティ等の観点から、Azure SQL Database や Azure OpenAI 等のサービスをパブリックネットワークに公開した状態での運用は避けたい、というお問合せを頂く事があります。  
 この記事では、Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法について紹介します。  
   
 <!-- more -->
-## 目次
-  
-1. [はじめに](#anchor-begin)
-2. [オンプレミス データ ゲートウェイとは？](#anchor-about-opdg)
-3. [仮想ネットワーク データ ゲートウェイとは？](#anchor-about-vndg)
-4. [VNET for Power Platform とは？](#anchor-about-vnet)
-5. [機能の比較](#anchor-diff)
-6. [おわりに](#anchor-finish)
-  
+
 > [!IMPORTANT]  
 > 本記事は弊社公式ドキュメントの公開情報を元に構成しておりますが、 本記事編集時点と実際の機能に相違がある場合がございます。  
 > 最新情報につきましては、参考情報として記載しておりますドキュメントをご確認ください。  

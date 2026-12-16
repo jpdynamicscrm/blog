@@ -18,18 +18,6 @@ Dynamics 365 で使用される Dataverse と Outlook のメール サーバー�
 
 <a id='content'></a>
 
-## 目次
-
-- [Power Platform 環境へのメールボックスの同期](#sync-mailbox-to-power-platform-environment)
-- [Dynamics 365 App for Outlook](#dynamics-365-app-for-outlook)
-- [メールの追跡](#sync-email)
-- [予定の追跡](#sync-shedule)
-- [個人設定](#personal-settings)
-- [Dynamics 365 から電子メールを送信](#send-email)
-- [補足](#additional-information)
-- [トラブルシューティング](#troubleshooting)
-- [参考情報](#references)
-
 <a id='sync-mailbox-to-power-platform-environment'></a>
 
 ## Power Platform 環境へのメールボックスの同期
@@ -53,9 +41,6 @@ Power Platform 管理センターからメールボックスを同期するこ�
 <br>![](./email-server-side-sync/success-check-3.png)
 
 10. Outlook にもサーバー側同期の完了を通知するメールが届いていることを確認<br>![](./email-server-side-sync/outlook-notification.png)
-
-
-
 
 <a id='dynamics-365-app-for-outlook'></a>
 

@@ -12,14 +12,7 @@ categories:
 本記事では Power Automate for desktop のインストール後に LAN が繋がらない場合の対応方法についてご案内いたします。
 
 <!-- more -->
-# 目次
 
-1. [はじめに](#anchor-intro)
-1. [原因](#anchor-reason) 
-1. [対応方法](#anchor-measure)
-   1. [端末ごとの証明書フィルタリング設定 (無線 LAN の場合)](#anchor-measure-wireless-lan)
-   1. [端末ごとの証明書フィルタリング設定 (有線 LAN の場合)](#anchor-measure-wired-lan)
-   1. [グループ ポリシーによる証明書フィルタリング設定](#anchor-measure-gpo)
 <br/><br/>
 
 <a id='anchor-intro'></a>
@@ -121,7 +114,5 @@ LAN 接続時の証明書が選択される動作となります。
 ## 補足
 
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。
-
-
 
 ---

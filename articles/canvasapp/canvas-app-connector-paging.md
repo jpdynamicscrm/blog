@@ -22,23 +22,6 @@ categories:
 >
 > 数式で使用するデータ ソース名は、アプリへ追加した際の表示名や環境の言語によって異なります。本記事の本文では `PowerPlatformforAdmins` と表記していますが、日本語環境では `管理者向けPowerPlatform` と表示される場合があります (本記事のスクリーンショットは日本語表示の環境で取得しています)。Power Apps の数式バーに表示される候補に従い、実際のデータ ソース名へ読み替えてください。
 
-## 目次
-
-- [1. 概要](#1-概要)
-- [2. 一度の呼び出しですべてのデータを取得できない理由](#2-一度の呼び出しですべてのデータを取得できない理由)
-- [3. キャンバスアプリで nextLink を使用して続きのページを取得する](#3-キャンバスアプリで%20nextLink%20を使用して続きのページを取得する)
-  - [3-1. 処理の流れ](#3-1-処理の流れ)
-  - [3-2. nextLink から $skiptoken を取り出す](#3-2-nextLink%20から%20$skiptoken%20を取り出す)
-  - [3-3. 2 ページ分を取得する実装例](#3-3-2%20ページ分を取得する実装例)
-  - [3-4. 動作確認](#3-4-動作確認)
-  - [3-5. 回数を指定して繰り返す (ForAll + Sequence)](#3-5-回数を指定して繰り返す%20(ForAll%20+%20Sequence))
-  - [3-6. 回数を決めずに繰り返す (タイマー コントロール)](#3-6-回数を決めずに繰り返す%20(タイマー%20コントロール))
-  - [3-7. 3 つの方法の使い分け](#3-7-3%20つの方法の使い分け)
-- [4. 補足: Power Automate クラウドフローを使用する方法](#4-補足%20Power%20Automate%20クラウドフローを使用する方法)
-- [5. 設計時に確認しておきたい注意点](#5-設計時に確認しておきたい注意点)
-- [6. まとめ](#6-まとめ)
-- [参考情報](#参考情報)
-
 <a id='1-概要'></a>
 
 ## 1. 概要
@@ -47,7 +30,7 @@ Power Apps キャンバスアプリから一覧を取得するコネクタ ア�
 
 たとえば次の数式は、`GetAdminEnvironment` を 1 回だけ実行し、応答の `value` をコレクションへ格納しています。
 
-```powerfx
+```text
 ClearCollect(
     ClcEnvironment,
     AddColumns(
@@ -119,7 +102,7 @@ Power Platform for Admins コネクタの `GetAdminEnvironment` アクション�
 
 次の数式は、`nextLink` を `skiptoken=` で分割して後半を取得し、さらに `&` で分割して先頭を取得することで、トークンの値だけを取り出しています。
 
-```powerfx
+```text
 First(
     Split(
         Last(
@@ -143,7 +126,7 @@ First(
 
 取得対象が 2 ページ以内であることが分かっている場合は、ループを使用せず、`With()` で 2 回目の要求を明示すると簡潔に記述できます。
 
-```powerfx
+```text
 With(
     {
         firstPageResponse:
@@ -185,7 +168,7 @@ With(
 
 `Set()` と `If()` を使用し、同じ処理を段階的に記述することもできます。途中の応答を変数に保持できるため、動作確認やトラブルシューティングの際に値を追いやすくなります。
 
-```powerfx
+```text
 Set(
     firstPageResponse,
     PowerPlatformforAdmins.GetAdminEnvironment(
@@ -246,7 +229,7 @@ If(
 
 ![OnSelect に 1 ページ目の取得、skiptoken の抽出、2 ページ目の取得を設定した数式バー](./canvas-app-connector-paging/01-onselect-paging-formula.png)
 
-```powerfx
+```text
 Set(
     firstPageResponse,
     PowerPlatformforAdmins.GetAdminEnvironment(
@@ -315,7 +298,7 @@ Set(
 
 `Collect()` は `ForAll()` の中でも使用できます。そこで、応答をコレクションへ蓄積し、次の周回では `Last()` で直前の行の `nextLink` を読み取ることで、変数を使わずにトークンを引き継ぎます。
 
-```powerfx
+```text
 Clear(colPages);
 
 // 1 ページ目
@@ -413,7 +396,7 @@ ForAll(
 
 `OnTimerEnd` には、次の数式を設定します。`OnTimerEnd` は `ForAll()` の中ではないため、`Set()` を使用できます。
 
-```powerfx
+```text
 If(
     IsBlank(Last(colPages).nextLink),
     Set(varLooping, false),
@@ -455,7 +438,7 @@ If(
 
 開始用のボタンでは、1 ページ目を取得してから `varLooping` を `true` にし、タイマーを開始します。
 
-```powerfx
+```text
 Set(varLooping, false);
 Clear(colPages);
 
@@ -572,7 +555,3 @@ Set(varLooping, true);
 > 本記事に記載した数式は実装例です。エラー処理や各環境固有の条件をすべて含むものではありません。ご利用の際は、検証環境で十分に動作をご確認ください。
 
 ※本記事の執筆には生成 AI を使用しています。[参考](https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content)
-
----
-免責事項
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。

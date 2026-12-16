@@ -8,7 +8,7 @@ categories:
   - [Power Automate, Cloud flow]
 ---
 
-# はじめに
+## はじめに
 
 こんにちは、Power Platform サポートチームの山田です。  
 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。
@@ -19,30 +19,12 @@ categories:
 実際の制限値などは上記公開情報をご確認ください。
 
 <!-- more -->
-# 目次
 
-1. [スループットの制限](#anchor-throughput-limits)
-   1. [Power Platform 要求の制限](#anchor-power-platform-request-limits)
-      * [5分ごと、および24時間ごとのPower Platform要求](#anchor-power-platform-request-limits-per)
-      * [同時発信呼](#anchor-concurrent-outbound-calls)
-   1. [ランタイムエンドポイント要求](#anchor-runtime-endpoint-request-limits)
-      * [同時着信](#anchor-concurrent-inbound-calls)
-      * [5分ごとに通話を読み取る](#anchor-read-calls-per-5-minutes)
-      * [5分ごとの Invoke 呼び出し](#anchor-invoke-calls-per-5-minutes)
-   1. [コンテンツスループットの制限](#anchor-content-throughput-limits)
-1. [要求の制限](#anchor-request-limits)
-   1. [タイムアウトの制限](#anchor-timeout)
-      * [送信同期要求](#anchor-outbound-synchronous-request)
-      * [送信非同期要求](#anchor-outbound-asynchronous-request)
-      * [受信要求](#anchor-inbound-request)
-   1. [メッセージサイズの制限](#anchor-message-size)
-   1. [再試行ポリシー](#anchor-retry-policy)
-1. [制限対象単位と制限抵触時の動作まとめ](#anchor-summary-list)
 ---  
 
 <a id='anchor-throughput-limits'></a>
 
-# スループットの制限
+## スループットの制限
 スループットの制限とは、単位時間あたりに処理できる数をチェックする、現時点で適用中のPower Automate 単独の制限でございます。  
 全てフロー単位での制限となり、フロー実行中にチェックされる制限となります。
 
@@ -64,7 +46,7 @@ categories:
 
 <a id='anchor-power-platform-request-limits'></a>
 
-## Power Platform 要求の制限
+### Power Platform 要求の制限
 Power Platform 要求の制限とは、フロー実行時のアクションに関する制限となります。
 
 フロー単位での制限となります。  
@@ -77,14 +59,14 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-power-platform-request-limits-per'></a>
 
-### 5分ごと、および24時間ごとのPower Platform要求
+#### 5分ごと、および24時間ごとのPower Platform要求
 
 詳細については下記記事をご参照ください。  
 [Power Automate / Power Platform 要求数制限](https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-ppr/)
 
 <a id='anchor-concurrent-outbound-calls'></a>
 
-### 同時発信呼
+#### 同時発信呼
 同時発信呼とは、ひとつのフローで同時に実行できるアクション数を指しております。  
 具体例として、フロー内でアクションが並列に実行されるよう構成されている場合や、複数のユーザーが同時にフローを実行する場合にこの制限に抵触する可能性が考えられます。
 
@@ -98,7 +80,7 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-runtime-endpoint-request-limits'></a>
 
-## ランタイムエンドポイント要求
+### ランタイムエンドポイント要求
 ランタイムエンドポイントとは、フロー自体のエンドポイントを指します。 (例: https://prod-00.westus.logic.azure.com:443/)  
 例えば、下図の「HTTP要求の受信時」トリガー(manual)を使用するフローがある場合、「HTTP URL」に直接POSTリクエストを送信することで、フローを起動することが可能でございます。
 
@@ -114,7 +96,7 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-concurrent-inbound-calls'></a>
 
-### 同時着信
+#### 同時着信
 同時着信とは、ひとつのフローのランタイムエンドポイントにて、同時に受付可能な要求数を指します。  
 そのため、例えば、複数ユーザーでボタントリガーのフローを共有しており、1,000 名以上のユーザーが同時刻にフローを起動した場合、この制限に抵触いたします。
 
@@ -133,7 +115,7 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-read-calls-per-5-minutes'></a>
 
-### 5分ごとに通話を読み取る
+#### 5分ごとに通話を読み取る
 5分間に実行可能なランタイムエンドポイントへの読み取り要求を指します。  
 例えば、フローの実行履歴から生の入力や出力を取得する際がこれにあたります。
 
@@ -156,7 +138,7 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-invoke-calls-per-5-minutes'></a>
 
-### 5分ごとの Invoke 呼び出し
+#### 5分ごとの Invoke 呼び出し
 5 分間に実行可能なランタイムエンドポイントへの呼び出し要求を指します。  
 例えば、上記にご案内した 「HTTP 要求の受信時」トリガーを呼び出す場合など、フローを起動する操作がこれにあたります。
 
@@ -170,7 +152,7 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-content-throughput-limits'></a>
 
-## コンテンツスループットの制限
+### コンテンツスループットの制限
 コンテンツスループットとは、フロー内の各アクションを実行後の入力および出力のデータサイズを指しております。  
 よって本制限は、フローの各実行において、単位時間に処理できるアクションで取り扱う情報量の制限となります。
 
@@ -193,14 +175,14 @@ Power Platform 要求の制限とは、フロー実行時のアクションに�
 
 <a id='anchor-request-limits'></a>
 
-# 要求の制限
+## 要求の制限
 HTTP要求の制限になります。  
 フロー実行では各アクションの中でHTTP要求を実行し、処理を行っております。  
 要求の制限は、各HTTP要求を実行するときにチェックされる制限でございます。
 
 <a id='anchor-timeout'></a>
 
-## タイムアウトの制限
+### タイムアウトの制限
 この項目ではタイムアウトとなる制限をご紹介します。  
 制限に抵触した場合、フローの実行が失敗します。  
 
@@ -215,7 +197,7 @@ HTTP要求の制限になります。
 
 <a id='anchor-outbound-synchronous-request'></a>
 
-###  送信同期要求
+####  送信同期要求
 フロー内の同期処理の待ち時間となります。  
 リクエストを投げてから待ち時間以内に応答がない場合、制限に抵触します。  
 INSERTやGET要求などAPIごとに制限対象となります。
@@ -227,7 +209,7 @@ INSERTやGET要求などAPIごとに制限対象となります。
 
 <a id='anchor-outbound-asynchronous-request'></a>
 
-### 送信非同期要求
+#### 送信非同期要求
 アクションで実行されるHTTP要求（またはAPI）の非同期処理の待ち時間となります。  
 実行しているアクションごとでの時間となります。
 
@@ -241,7 +223,7 @@ INSERTやGET要求などAPIごとに制限対象となります。
 
 <a id='anchor-inbound-request'></a>
 
-### 受信要求
+#### 受信要求
 応答アクションがフロー内で使用されている場合、受信要求120秒の制限が適用される場合がございます。  
 当制限は制限された時間のみ受信要求を待機する動作となります。
 
@@ -267,7 +249,7 @@ INSERTやGET要求などAPIごとに制限対象となります。
 
 <a id='anchor-message-size'></a>
 
-## メッセージサイズの制限
+### メッセージサイズの制限
 1つのアクションでの、 HTTP要求可能なメッセージサイズの制限になります。
 
 この制限に抵触した場合、フロー実行が失敗します。  
@@ -285,10 +267,9 @@ HTTP 要求に失敗しました: 'Cannot write more bytes to the buffer than th
 
 ![](./cloudflow-limits/message-size-with-chunking.png)
 
-
 <a id='anchor-retry-policy'></a>
 
-## 再試行ポリシー
+### 再試行ポリシー
 フローが失敗した場合の再試行数の制限になります。  
 上限以上の設定は不可となり、フローが保存できません。
 
@@ -334,7 +315,7 @@ HTTP 要求に失敗しました: 'Cannot write more bytes to the buffer than th
 
 <a id='anchor-summary-list'></a>
 
-# 制限対象単位と制限抵触時の動作まとめ
+## 制限対象単位と制限抵触時の動作まとめ
 
 | 制限種類 | 制限対象単位 | 制限抵触時の動作 |
 | :- | :- | :- |
@@ -352,7 +333,7 @@ HTTP 要求に失敗しました: 'Cannot write more bytes to the buffer than th
 
 ---
 
-## 補足
+### 補足
 
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。
 

@@ -14,14 +14,6 @@ categories:
 今回は、Dataverse のストレージ容量の仕組み、ライセンスによる付与の考え方、超過時の影響や削減方法についてご説明いたします。
 
 <!-- more -->
-## 目次
-
-1. [Dataverse ストレージの概要](#anchor-about-storage)
-2. [ライセンスによる容量付与の考え方](#anchor-license-entitlement)
-3. [よくあるご質問](#anchor-QA)
-4. [関連する容量管理ガイド](#anchor-related-guides)
-5. [おわりに](#anchor-finish)
-6. [参考情報](#anchor-reference)
 
 <a id='anchor-about-storage'></a>
 ## 1. Dataverse ストレージの概要

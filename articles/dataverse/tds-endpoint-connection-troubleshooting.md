@@ -10,11 +10,6 @@ tags:
   - Troubleshooting
 categories:
   - [Dataverse]
-toc:
-  enabled: true
-  min_depth: 1
-  max_depth: 3
-  list_number: false
 ---
 
 こんにちは、Power Platform サポート チームの王です。
@@ -52,7 +47,6 @@ Dataverse の TDS endpoint は、Power BI Desktop、SSMS、Excel などの外部
 - 多くのプロキシ サーバーは TDS プロトコルを適切に処理できません。
 - TDS 通信では 1433/5558 から 443 へのポート リダイレクトが発生し、SSL inspection が干渉することがあります。
 - TDS endpoint のユーザー レベル制御が有効な場合、権限不足で authentication error や missing privilege error になることがあります。
-
 
 <a id='anchor-checks'></a>
 

@@ -14,12 +14,6 @@ categories:
 今回は、Power Automate から Power Apps キャンバス アプリへデータを送信する方法についてご説明いたします。
 
 <!-- more -->
-## 目次
-
-1. [はじめに](#anchor-intro)
-2. [プレミアム コネクタを使用する場合](#anchor-premium-connecter)
-3. [標準 コネクタを使用する場合](#anchor-standard-connecter)
-4. [おわりに](#anchor-finish)
 
 <a id='anchor-Intro'></a>
 

@@ -7,22 +7,13 @@ tags:
   - Governance
 categories:
   - [Power Automate, Desktop flow]
-toc:
-  enabled: true
-  min_depth: 1
-  max_depth: 6
-  list_number: false
-
 ---
-
-# Power Automate / Power Platform 要求数制限
 
 こんにちは、Power Platform サポートチームの網野です。 <br>
 今回は Power Automate における Power Platform 要求数の制限についてご案内いたします。
 
 > [!IMPORTANT]
 > [公開情報](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations) が正となりますので、ライセンスをご用意する際は必ず最新の公開情報を確認してください。
-
 
 <!-- more -->
 
@@ -35,8 +26,6 @@ Power Automate ではコネクタのアクションを組み合わせること�
 このフローを実行すると、「新しいメールが届いたとき(V3)」トリガーと「表に行を追加」アクションでそれぞれ 1 回ずつ、合計 2 回分 Power Platform 要求数を消費します。
 ![](power-automate-ppr/api-request.png)
 
-
-
 ## Power Platform 要求数の制限とは
 フローは上記のように、内部的に Power Platform 要求数を消費して実行されます。
 Power Platform 要求数はライセンスごとに上限値が決まっており、上限値を超えて利用するとフローが低速化する動作となります。  
@@ -47,7 +36,6 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 * [フローが制限を超過している場合はどうすればよいですか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-can-i-do-if-my-flow-is-above-limits)
 * [低速フローのトラブル シューティング](https://jpdynamicscrm.github.io/blog/powerautomate/troubleshoot-throttling-flow/)
 
-
 フローは 24 時間あたりの Power Platform 要求数を随時監視しており、要求数がライセンスの制限値を上回りますと内部的にアクションが待機状態になります。待機状態になったアクションは、24 時間あたりの Power Platform 要求数がライセンスの制限値を下回りますと再び動き出します。  
 判定はスライディングウィンドウ方式で行われており、先に実行しているアクションが完了していくことで過去 24 時間の要求数が制限値を下回るようになり、待機状態のアクションが順次実行されていきます。
 
@@ -57,7 +45,7 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 2024 年 12 月現在は、「24時間あたりのリクエスト数（移行期間）」列に記載された制限が適用されています。  
 移行期間の終了日は決まっていませんが、移行期間後の制限に合わせてライセンスをご用意いただきますようお願いをしています。
 
-| ライセンス | 24時間あたりのリクエスト数</br>（移行期間<b><font color=red>後</font></b>） | 24時間あたりのリクエスト数</br>（移行期間）|
+| ライセンス | 24時間あたりのリクエスト数</br>（移行期間**後**） | 24時間あたりのリクエスト数</br>（移行期間）|
 | :- | -: | -: |
 | Power Automate Premium| ユーザーあたり</br>40,000 | クラウドフローあたり</br>200,000|
 | Power Automate Process| ライセンスあたり</br>250,000 | ライセンスあたり</br>500,000|
@@ -89,7 +77,6 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 * [Power Automate の要求の制限](https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations#request-limits-in-power-automate)
 * [パフォーマンス プロファイルとは何ですか?](https://learn.microsoft.com/ja-jp/power-platform/admin/power-automate-licensing/faqs#what-are-performance-profiles-and-how-do-i-know-which-performance-profile-my-cloud-flow-uses)
 
-
 ### ユーザーライセンスを複数持っているときの考え方
 ユーザーライセンスを複数持っている場合、利用可能な Power Platform 要求数の計算は移行期間前後で異なります。
 
@@ -112,7 +99,6 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 
 > [!NOTE]
 > Power Platform 要求数のレポート機能は 2024 年 12 月現在、プレビュー機能として提供しています。
-
 
 ◆ 関連公開情報
 
@@ -145,7 +131,6 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
    アクションで取得する行数によっては内部的に複数回 API を実行してデータを取得する場合があります。見た目上のアクションは 1 つでも内部で実際に実行された数がカウントされます。  
    なお、1 度の API 実行で取得可能な行数は接続先の API の制限に依存するため、アクションによって異なります。
 
-
 ### Power Platform 要求数を消費しないケース
 
 * スキップされたアクション  
@@ -166,7 +151,6 @@ Power Platform 要求数の消費先は以下の条件によって決まりま�
 詳細は下図を参照してください。
 ![](power-automate-ppr/whose-power-platform-request-limits.png)
 
-
 なお、親子フローの場合は単体のフローよりも複雑になります。  
 関連するフローのいずれかにフローライセンスが付与されていれば、フローライセンスが使用されます。  
 ユーザーライセンスで動作する場合は、単体のフローと同じルールで消費先が決まります。  
@@ -174,7 +158,6 @@ Power Platform 要求数の消費先は以下の条件によって決まりま�
 
 詳細は下図を参照してください。
 ![](power-automate-ppr/whose-power-platform-request-limits-process.png)
-
 
 ◆ 関連公開情報
 
@@ -184,7 +167,6 @@ Power Platform 要求数の消費先は以下の条件によって決まりま�
 ### 自動フローとインスタントフローの見分け方
 「＋新しいフロー」から確認することができます。
 ![](power-automate-ppr/automated-or-instant.png)
-
 
 ## Power Platform 要求数の制限に抵触した時
 Power Automate において Power Platform 要求数の制限に抵触したときは以下の対応をご検討ください。
@@ -211,16 +193,13 @@ Power Platform 要求数の消費先は、アクションの接続先に依存�
 ### 制限値を超えたら追加請求が発生しますか。
 いいえ、追加請求は発生しません。  
 
-
 ### 制限値を超えたら即時フローが低速化しますか
 いいえ、多少の超過は許可していますので、即時低速化する動作にはなりません。
 しかしながら、制限値を大きく超えた場合や、継続的に超えている場合はフローの動作が低速化します。
 
-
 ### フローの低速化が解消されるのは何時間後かわかりますか
 恐れ入りますが、明示的に解消される時間帯をご案内することができません。  
 フローのアクション数が制限値を下回ったときに解消されます。
-
 
 ### 移行期間はいつまでですか
 移行期間終了日につきましては現時点で未定です。  
@@ -261,7 +240,6 @@ Dataverse for Teams ライセンスをお持ちの場合、 2,000 Power Platform
 ### フローの実行回数に制限はありますか
 
 フローの実行回数には制限はありません。
-
 
 ----
 

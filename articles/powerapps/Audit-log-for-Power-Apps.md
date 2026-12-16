@@ -66,8 +66,4 @@ Office 365 E5 または Microsoft 365 E5 ライセンスが割り当てられた
 その他監査ログの詳細につきましては、下記公開情報をご参照ください。  
 [監査ログの検索](https://learn.microsoft.com/ja-jp/purview/audit-search?view=o365-worldwide#search-the-audit-log)  
 [Microsoft Purview で Power Apps アクティビティ ログを表示する](https://learn.microsoft.com/ja-jp/power-platform/admin/activity-logging-auditing/activity-logs-power-apps)
-<br>
-
-免責事項  
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。<br>
 
