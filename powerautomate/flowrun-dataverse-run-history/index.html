@@ -52,67 +52,15 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-08-26T12:00:00.000Z">2026-08-26</time></span></div><meta data-pagefind-meta="date:2026-08-26"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#2-1-ログの概要">2-1. ログの概要</a></li><li class="depth-2"><a href="#2-2-ログの取得方法">2-2. ログの取得方法</a></li><li class="depth-2"><a href="#3-1-ログの概要">3-1. ログの概要</a></li><li class="depth-2"><a href="#3-2-ログの取得方法">3-2. ログの取得方法</a></li><li class="depth-2"><a href="#4-1-ログの概要">4-1. ログの概要</a></li><li class="depth-2"><a href="#4-2-ログの取得方法">4-2. ログの取得方法</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの早坂です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">管理者が Power Automate クラウド フローの実行履歴を取得する方法 ～失敗調査・複数フローの監視・集計を目的別に使い分ける～</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-08-26T12:00:00.000Z">2026-08-26</time></span></div><meta data-pagefind-meta="date:2026-08-26"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-power-automate-の標準の実行履歴">2. Power Automate の標準の実行履歴</a></li><li class="depth-2"><a href="#3-application-insights-のテレメトリ">3. Application Insights のテレメトリ</a></li><li class="depth-2"><a href="#4-dataverse-の-flowrun-テーブル">4. Dataverse の FlowRun テーブル</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li><li class="depth-2"><a href="#サンプルコード免責事項">サンプルコード免責事項</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの早坂です。<br>
 本記事では、管理者が Power Automate クラウド フローの実行履歴を確認・取得する方法についてご案内します。</p>
 <p>「特定のクラウド フローが失敗した原因を調べたい」「複数のクラウド フローの実行状況をまとめて監視したい」「実行結果を一覧で取得し、集計してレポートを作りたい」といった場面では、目的によって適したログが異なります。こうした困りごとを解消するために、Power Automate の標準の実行履歴、Application Insights のテレメトリ、Dataverse の <code>FlowRun</code> テーブルという 3 種類のログについて、それぞれの特徴、使い分け、取得方法をご紹介します。目的に合ったログの選び方が分かるよう、次章でまず全体像を整理します。</p>
 <p>なお、管理者がクラウド フローの一覧を取得する方法は、弊社ブログ記事「<a href="https://jpdynamicscrm.github.io/blog/powerautomate/list-cloud-flow/">Power Automate のクラウドフロー一覧を管理者が取得する方法</a>」でご紹介しています。</p>
 <!-- more -->
-<ol>
-<li><a href="#anchor-overview">概要</a></li>
-<li><a href="#anchor-standard-history">Power Automate の標準の実行履歴</a>
-<ol>
-<li><a href="#anchor-standard-overview">ログの概要</a></li>
-<li><a href="#anchor-standard-retrieval">ログの取得方法</a>
-<ol>
-<li><a href="#anchor-action-details">ポータルで確認する</a></li>
-<li><a href="#anchor-csv-export">CSV でエクスポートする</a></li>
-<li><a href="#anchor-get-flowrun">PowerShell の Get-FlowRun で取得する</a></li>
-</ol>
-</li>
-</ol>
-</li>
-<li><a href="#anchor-app-insights">Application Insights のテレメトリ</a>
-<ol>
-<li><a href="#anchor-app-insights-overview">ログの概要</a></li>
-<li><a href="#anchor-app-insights-retrieval">ログの取得方法</a></li>
-</ol>
-</li>
-<li><a href="#anchor-flowrun">Dataverse の FlowRun テーブル</a>
-<ol>
-<li><a href="#anchor-flowrun-overview">ログの概要</a>
-<ol>
-<li><a href="#anchor-prerequisites">対象となるクラウド フロー</a></li>
-<li><a href="#anchor-flowrun-data">保存される列</a></li>
-<li><a href="#anchor-flowrun-limitations">保存されない情報とポータルとの比較</a></li>
-<li><a href="#anchor-retention">保持期間</a></li>
-<li><a href="#anchor-ingestion-failures">実行履歴が記録されない主な条件</a></li>
-</ol>
-</li>
-<li><a href="#anchor-flowrun-retrieval">ログの取得方法</a>
-<ol>
-<li><a href="#anchor-automation-center">オートメーション センターで確認する</a></li>
-<li><a href="#anchor-excel">Excel の OData フィードから取得する</a>
-<ol>
-<li><a href="#anchor-excel-endpoint">Web API エンドポイントを確認する</a></li>
-<li><a href="#anchor-excel-connect">Excel から接続する</a></li>
-<li><a href="#anchor-excel-load">flowruns テーブルを読み込む</a></li>
-</ol>
-</li>
-<li><a href="#anchor-web-api">Dataverse Web API から取得する</a></li>
-</ol>
-</li>
-</ol>
-</li>
-</ol>
-<ul>
-<li><a href="#anchor-summary">まとめ</a></li>
-<li><a href="#anchor-references">参考情報</a></li>
-<li><a href="#anchor-sample-disclaimer">サンプルコード免責事項</a></li>
-</ul>
 <hr>
 <p><a id="anchor-overview"></a>
 <a id="anchor-methods"></a></p>
-<h1 id="1-概要">1. 概要</h1>
+<h2 id="1-概要">1. 概要</h2>
 <p>管理者が利用できる主なログは、以下の 3 種類です。用途や確認できる内容、保持期間、取得方法が異なるため、まずは全体像を把握し、目的に合ったログを選んでください。</p>
 <p>クラウド フローには、ソリューションに含まれるもの（ソリューション対応クラウド フロー）と含まれないものがあります。それぞれ内部的に管理される場所が異なるため、実行履歴の閲覧可否も異なります。</p>
 <div class="table-wrapper"><table>
@@ -154,16 +102,16 @@
 </tbody>
 </table></div>
 <p><a id="anchor-standard-history"></a></p>
-<h1 id="2-power-automate-の標準の実行履歴">2. Power Automate の標準の実行履歴</h1>
+<h2 id="2-power-automate-の標準の実行履歴">2. Power Automate の標準の実行履歴</h2>
 <p><a id="anchor-standard-overview"></a></p>
-<h2 id="2-1-ログの概要">2-1. ログの概要</h2>
+<h3 id="2-1-ログの概要">2-1. ログの概要</h3>
 <p>Power Automate ポータルでは、アクセス権のあるクラウド フローの実行履歴を確認できます。ソリューション対応クラウド フローと、ソリューションに含まれないクラウド フローの両方が対象です。</p>
 <p>標準の実行履歴は、実行の記録が欠けない仕組み（トランザクション）で保存されます。既定の保持期間は 28 日です。長期保存が必要な場合は、保持期限が切れる前に必要な情報を取得してください。詳細は <a href="https://learn.microsoft.com/ja-jp/troubleshoot/power-platform/power-automate/flow-run-issues/missing-runs-or-triggers-history-for-a-flow">フローの実行履歴またはトリガー履歴が見つからない場合の説明</a> を参照してください。</p>
 <p><a id="anchor-standard-retrieval"></a></p>
-<h2 id="2-2-ログの取得方法">2-2. ログの取得方法</h2>
+<h3 id="2-2-ログの取得方法">2-2. ログの取得方法</h3>
 <p>標準の実行履歴は、Power Automate ポータルで確認できるほか、CSV でエクスポートしたり、PowerShell の <code>Get-FlowRun</code> で取得したりできます。個別の問題調査にはポータル、一覧での取得には CSV や PowerShell が適しています。</p>
 <p><a id="anchor-action-details"></a></p>
-<h3 id="2-2-1-ポータルで確認する">2-2-1. ポータルで確認する</h3>
+<h4 id="2-2-1-ポータルで確認する">2-2-1. ポータルで確認する</h4>
 <p>個別の問題を調査する場合は、はじめに Power Automate ポータルの実行履歴から対象の実行を特定します。</p>
 <ol>
 <li><a href="https://make.powerautomate.com/">Power Automate</a> で対象の環境へ切り替えます。</li>
@@ -178,7 +126,7 @@
 <p>失敗した実行を Power Automate ポータルで開くと、実行の詳細画面の上部にアクション名とエラーの詳細が表示されます。</p>
 <p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image04.png" alt="Power Automate の実行詳細画面。上部に「フロー実行に失敗しました。アクション &#x27;Divide_by_zero&#x27; に失敗しました」と失敗したアクション名とエラーの詳細が表示され、キャンバス上で該当アクションが失敗、後続アクションがスキップされている" loading="lazy"></p>
 <p><a id="anchor-csv-export"></a></p>
-<h3 id="2-2-2-csv-でエクスポートする">2-2-2. CSV でエクスポートする</h3>
+<h4 id="2-2-2-csv-でエクスポートする">2-2-2. CSV でエクスポートする</h4>
 <p>実行履歴を CSV として取得する場合は、次の手順で操作します。</p>
 <ol>
 <li><a href="https://make.powerautomate.com/">Power Automate</a> で <strong>マイ フロー</strong> から対象のクラウド フローを開きます。</li>
@@ -187,7 +135,7 @@
 </ol>
 <p>詳細は <a href="https://learn.microsoft.com/ja-jp/power-automate/privacy-dsr-export#export-run-history">実行履歴をエクスポートする</a> を参照してください。CSV には、実行の状態や開始・終了時刻に加えて、トリガーとアクションの入力・出力も含まれます。</p>
 <p><a id="anchor-get-flowrun"></a></p>
-<h3 id="2-2-3-powershell-の-get-flowrun-で取得する">2-2-3. PowerShell の Get-FlowRun で取得する</h3>
+<h4 id="2-2-3-powershell-の-get-flowrun-で取得する">2-2-3. PowerShell の Get-FlowRun で取得する</h4>
 <p>標準の実行履歴は、<code>Microsoft.PowerApps.PowerShell</code> モジュールの <code>Get-FlowRun</code> でも取得できます。管理者向けモジュールではなく、作成者向けモジュールに含まれるコマンドです。</p>
 <p>以下は、モジュールをインストールし、サインインして対象のクラウド フローの実行履歴を取得する使用例です。環境 ID とクラウド フロー ID を対象の値に置き換えてください。使用にあたっては <a href="#anchor-sample-disclaimer">サンプルコード免責事項</a> をご確認ください。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF">Install-Module</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">Name Microsoft.PowerApps.PowerShell </span><span style="color:#F97583">-</span><span style="color:#E1E4E8">Scope CurrentUser</span></span>
@@ -196,9 +144,9 @@
 <p>サインインするユーザーには、所有者や共同所有者など、対象のクラウド フローへのアクセス権が必要です。管理者ロールがあるだけで、すべてのクラウド フローの実行履歴を取得できるわけではありません。</p>
 <p>モジュールの利用方法は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell">Power Apps 用の PowerShell サポート</a> を参照してください。</p>
 <p><a id="anchor-app-insights"></a></p>
-<h1 id="3-application-insights-のテレメトリ">3. Application Insights のテレメトリ</h1>
+<h2 id="3-application-insights-のテレメトリ">3. Application Insights のテレメトリ</h2>
 <p><a id="anchor-app-insights-overview"></a></p>
-<h2 id="3-1-ログの概要">3-1. ログの概要</h2>
+<h3 id="3-1-ログの概要">3-1. ログの概要</h3>
 <p>個別の調査ではなく、<strong>アクション単位のテレメトリを長期的に保持して監視・分析したい</strong>場合は、Application Insights へのエクスポートをご検討ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -212,7 +160,7 @@
 <p>Application Insights のテレメトリはトランザクション データではないため、すべてのログが欠落なく保存されることは保証されません。</p>
 </div>
 <p><a id="anchor-app-insights-retrieval"></a></p>
-<h2 id="3-2-ログの取得方法">3-2. ログの取得方法</h2>
+<h3 id="3-2-ログの取得方法">3-2. ログの取得方法</h3>
 <p>設定から確認までの流れは以下のとおりです。画面付きの詳しい手順は、各リンク先の公開情報を参照してください。</p>
 <ol>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/set-up-export-application-insights">Application Insights へのデータのエクスポートを設定する</a> に沿って、Power Platform 管理センターで対象環境と出力先を指定し、Power Automate の実行、トリガー、アクションからエクスポートするカテゴリを選択します。</li>
@@ -220,21 +168,21 @@
 <li>ログの絞り込みや集計には、同ページに掲載されている KQL の例を、対象環境やクラウド フローに合わせて書き換えて使います。</li>
 </ol>
 <p><a id="anchor-flowrun"></a></p>
-<h1 id="4-dataverse-の-flowrun-テーブル">4. Dataverse の FlowRun テーブル</h1>
+<h2 id="4-dataverse-の-flowrun-テーブル">4. Dataverse の FlowRun テーブル</h2>
 <p><a id="anchor-flowrun-overview"></a></p>
-<h2 id="4-1-ログの概要">4-1. ログの概要</h2>
+<h3 id="4-1-ログの概要">4-1. ログの概要</h3>
 <p><code>FlowRun</code> は Dataverse のエラスティック テーブルで、クラウド フローの実行単位の情報が保存されます。実行結果を一覧で取得・集計する用途に適しています。</p>
 <p><a id="anchor-prerequisites"></a></p>
-<h3 id="4-1-1-対象となるクラウド-フロー">4-1-1. 対象となるクラウド フロー</h3>
+<h4 id="4-1-1-対象となるクラウド-フロー">4-1-1. 対象となるクラウド フロー</h4>
 <p><code>FlowRun</code> テーブルに実行履歴が保存される対象は、ソリューション対応クラウド フロー（定義が Dataverse に保存されているクラウド フロー）です。</p>
 <p>対象のクラウド フローの定義が Dataverse に存在するかどうかは、Web API で <code>workflow</code> テーブルを参照して確認できます。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#F97583">GET</span><span style="color:#E1E4E8"> https://&#x3C;組織 URL>/api/data/v9.2/workflows(&#x3C;クラウド フロー ID>)?$select=name,category</span></span></code></pre>
 <p>クラウド フローの情報が返れば <code>FlowRun</code> に実行履歴が記録され、<code>404</code>（定義が見つからない）の場合は記録されません。</p>
 <p><a id="anchor-flowrun-data"></a></p>
-<h3 id="4-1-2-保存される列">4-1-2. 保存される列</h3>
+<h4 id="4-1-2-保存される列">4-1-2. 保存される列</h4>
 <p>保存される列の詳細は、<a href="https://learn.microsoft.com/ja-jp/power-automate/dataverse/cloud-flow-run-metadata">Dataverse でクラウド フロー実行履歴を管理する</a> を参照してください。</p>
 <p><a id="anchor-flowrun-limitations"></a></p>
-<h3 id="4-1-3-保存されない情報とポータルとの比較">4-1-3. 保存されない情報とポータルとの比較</h3>
+<h4 id="4-1-3-保存されない情報とポータルとの比較">4-1-3. 保存されない情報とポータルとの比較</h4>
 <p>以下のようなアクション単位の情報は <code>FlowRun</code> テーブルに保存されません。</p>
 <ul>
 <li>アクションの表示名</li>
@@ -291,7 +239,7 @@
 </table></div>
 <p>このように、<code>errormessage</code> から取得できるのは実行単位の概要までです。どのアクションが失敗したかを特定する場合は、<a href="#anchor-action-details">2-2-1. ポータルで確認する</a> の手順でポータルから確認してください。</p>
 <p><a id="anchor-retention"></a></p>
-<h3 id="4-1-4-保持期間">4-1-4. 保持期間</h3>
+<h4 id="4-1-4-保持期間">4-1-4. 保持期間</h4>
 <p><code>FlowRun</code> レコードの既定の保持期間は 28 日です。</p>
 <p>Power Platform 管理センターから保持期間を変更する手順は以下のとおりです。</p>
 <ol>
@@ -309,7 +257,7 @@
 <p>保持期間の変更は、変更後に作成される <code>FlowRun</code> レコードにのみ適用されます。既存のレコードの保持期間は変わりません。</p>
 </div>
 <p><a id="anchor-ingestion-failures"></a></p>
-<h3 id="4-1-5-実行履歴が記録されない主な条件">4-1-5. 実行履歴が記録されない主な条件</h3>
+<h4 id="4-1-5-実行履歴が記録されない主な条件">4-1-5. 実行履歴が記録されない主な条件</h4>
 <p><code>FlowRun</code> に実行が記録されない代表的な条件は以下のとおりです。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -351,18 +299,18 @@
 <p>ただし、<code>FlowEvent</code> に何も記録されていなくても、すべての実行が <code>FlowRun</code> に記録されているとは限りません。一時的な問題で記録されなかった実行は、<code>FlowEvent</code> にも記録されないためです。</p>
 </div>
 <p><a id="anchor-flowrun-retrieval"></a></p>
-<h2 id="4-2-ログの取得方法">4-2. ログの取得方法</h2>
+<h3 id="4-2-ログの取得方法">4-2. ログの取得方法</h3>
 <p>環境内の複数のクラウド フローの実行状況をまとめて監視する場合はオートメーション センター、コードを書かずに一覧を取得・集計する場合は Excel の OData フィード、自動処理に組み込む場合は Dataverse Web API が適しています。いずれも、クラウド フローの実行データとして <code>FlowRun</code> を参照します。</p>
 <p><a id="anchor-automation-center"></a></p>
-<h3 id="4-2-1-オートメーション-センターで確認する">4-2-1. オートメーション センターで確認する</h3>
+<h4 id="4-2-1-オートメーション-センターで確認する">4-2-1. オートメーション センターで確認する</h4>
 <p>オートメーション センターでは、ダッシュボードから実行ログ、エラー、パフォーマンスなどを確認できます。クラウド フローについては、ソリューション対応クラウド フローが対象です。オートメーション センターは <code>FlowRun</code> のデータを表示するため、本記事では <code>FlowRun</code> の確認方法の一つとして紹介します。</p>
 <p>表示には、クラウド フローの所有者であること、または環境全体の関連データへの読み取りアクセス権が必要です。<strong>共同所有者であることだけでは十分ではありません。</strong> <code>workflow</code>、<code>flowrun</code>、<code>flowsession</code> などの関連テーブルに対する読み取り権限と、その範囲（自分のレコードだけか、組織全体かなど）を確認してください。</p>
 <p><a href="https://make.powerautomate.com/">Power Automate</a> で対象環境の <strong>オートメーション センター</strong> を開き、実行ログやパフォーマンスを確認します。画面付きの操作方法とアクセス条件は <a href="https://learn.microsoft.com/ja-jp/power-automate/automation-center-overview">オートメーション センターの概要</a> を参照してください。</p>
 <p><a id="anchor-excel"></a></p>
-<h3 id="4-2-2-excel-の-odata-フィードから取得する">4-2-2. Excel の OData フィードから取得する</h3>
+<h4 id="4-2-2-excel-の-odata-フィードから取得する">4-2-2. Excel の OData フィードから取得する</h4>
 <p><code>FlowRun</code> の内容は、Excel の OData フィードから取得することもできます。コードを書かずに一覧を取得できるため、定期的な集計やレポートの作成に適しています。</p>
 <p><a id="anchor-excel-endpoint"></a></p>
-<h4 id="4-2-2-1-web-api-エンドポイントを確認する">4-2-2-1. Web API エンドポイントを確認する</h4>
+<h5 id="4-2-2-1-web-api-エンドポイントを確認する">4-2-2-1. Web API エンドポイントを確認する</h5>
 <ol>
 <li><a href="https://make.powerapps.com/">Power Apps</a> で対象の環境へ切り替えます。</li>
 <li>右上の歯車アイコンから <strong>開発者リソース</strong> を選択します。</li>
@@ -370,7 +318,7 @@
 </ol>
 <p><img src="/blog/powerautomate/flowrun-dataverse-run-history/image05.png" alt="Power Apps の開発者リソース画面。Web API エンドポイントの URL が表示されている" loading="lazy"></p>
 <p><a id="anchor-excel-connect"></a></p>
-<h4 id="4-2-2-2-excel-から接続する">4-2-2-2. Excel から接続する</h4>
+<h5 id="4-2-2-2-excel-から接続する">4-2-2-2. Excel から接続する</h5>
 <ol>
 <li>Excel で空白のブックを開きます。</li>
 <li><strong>データ</strong> タブ > <strong>データの取得</strong> > <strong>その他のデータ ソースから</strong> > <strong>OData フィードから</strong> を選択します。</li>
@@ -389,7 +337,7 @@
 <p>認証方法の既定は <strong>匿名</strong> です。<strong>組織アカウント</strong> を選択しないと接続できません。</p>
 </div>
 <p><a id="anchor-excel-load"></a></p>
-<h4 id="4-2-2-3-flowruns-テーブルを読み込む">4-2-2-3. flowruns テーブルを読み込む</h4>
+<h5 id="4-2-2-3-flowruns-テーブルを読み込む">4-2-2-3. flowruns テーブルを読み込む</h5>
 <ol>
 <li>ナビゲーターの検索ボックスに <code>flowruns</code> と入力し、表示されたテーブルを選択します。</li>
 <li>プレビューの内容を確認し、<strong>読み込み</strong> を選択します。</li>
@@ -406,7 +354,7 @@
 <p>Excel の OData フィードや Dataverse コネクタは、比較的小規模なデータを扱う分析シナリオを想定しています。大量データを継続的に抽出する場合は、Azure Synapse Link の使用が推奨されています。詳細は <a href="https://learn.microsoft.com/ja-jp/power-query/connectors/dataverse">Dataverse コネクタの制限事項と考慮事項</a> を参照してください。</p>
 </div>
 <p><a id="anchor-web-api"></a></p>
-<h3 id="4-2-3-dataverse-web-api-から取得する">4-2-3. Dataverse Web API から取得する</h3>
+<h4 id="4-2-3-dataverse-web-api-から取得する">4-2-3. Dataverse Web API から取得する</h4>
 <p>ここでは、Dataverse Web API を使ってデータを読み取る例を紹介します。API の実行には、対象環境の <code>FlowRun</code> テーブルを読み取る権限と、Dataverse Web API 用のアクセストークンが必要です。システム管理者ロールなど、環境内のすべての <code>FlowRun</code> レコードを読み取れる権限があれば、自分が所有していないクラウド フローの実行履歴も取得できます。</p>
 <p>Dataverse Web API の <code>$select</code> で指定する論理名と説明は、<a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/reference/entities/flowrun">Flow Run (flowrun) テーブル/エンティティ参照</a> を参照してください。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -456,7 +404,7 @@
 <p>Web API エンドポイントは、開発者リソース画面では <code>https://&#x3C;組織名>.api.crm.dynamics.com/api/data/v9.2</code> の形式で表示されます。弊社の検証環境では、<code>api</code> を含まない組織 URL (<code>https://&#x3C;組織名>.crm.dynamics.com/api/data/v9.2</code>) でも同じ結果を取得できました。</p>
 </div>
 <p><a id="anchor-summary"></a></p>
-<h1 id="まとめ">まとめ</h1>
+<h2 id="まとめ">まとめ</h2>
 <p>管理者がクラウド フローの実行履歴を確認するときは、目的に応じて次のように使い分けてください。</p>
 <ul>
 <li>個別の実行を確実に調査する場合は、Power Automate ポータルの実行履歴を使います。アクション名、入力、出力まで確認できます。</li>
@@ -465,7 +413,7 @@
 </ul>
 <p><code>FlowRun</code> には、アクション名やアクションごとの入力と出力は保存されません。また、<code>FlowRun</code> には記録されない実行がある可能性があるため、監査など欠落が許されない用途では Power Automate ポータルの実行履歴と併用してください。</p>
 <p><a id="anchor-references"></a></p>
-<h1 id="参考情報">参考情報</h1>
+<h2 id="参考情報">参考情報</h2>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-automate/dataverse/cloud-flow-run-metadata">Dataverse でクラウド フロー実行履歴を管理する</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/reference/entities/flowrun">FlowRun テーブル/エンティティ参照</a></li>
@@ -482,7 +430,7 @@
 <li><a href="https://learn.microsoft.com/ja-jp/azure/azure-monitor/logs/data-retention-configure">Log Analytics ワークスペースでデータ保持を管理する</a></li>
 </ul>
 <p><a id="anchor-sample-disclaimer"></a></p>
-<h1 id="サンプルコード免責事項">サンプルコード免責事項</h1>
+<h2 id="サンプルコード免責事項">サンプルコード免責事項</h2>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>===サンプルコード免責事項===
@@ -504,10 +452,7 @@
 関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、
 損害を与えないこと</p>
 </div>
-<p>※本記事の執筆には生成 AI を使用しています。<a href="https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content">参考</a></p>
-<hr>
-<p>免責事項
-※本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/flowrun-dataverse-run-history.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fflowrun-dataverse-run-history%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/fetch-xml/"><span class="related-meta"><time datetime="2023-05-31T09:00:00.000Z">2023-05-31</time><span>· Power Automate</span></span><span class="related-title">Dataverse テーブルに登録されている 5,000 件を超えるデータを FetchXML クエリを使用して取得する</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#2-1-ログの概要">2-1. ログの概要</a></li><li class="depth-2"><a href="#2-2-ログの取得方法">2-2. ログの取得方法</a></li><li class="depth-2"><a href="#3-1-ログの概要">3-1. ログの概要</a></li><li class="depth-2"><a href="#3-2-ログの取得方法">3-2. ログの取得方法</a></li><li class="depth-2"><a href="#4-1-ログの概要">4-1. ログの概要</a></li><li class="depth-2"><a href="#4-2-ログの取得方法">4-2. ログの取得方法</a></li></ul></aside></div></main><script>
+<p>※本記事の執筆には生成 AI を使用しています。<a href="https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content">参考</a></p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/flowrun-dataverse-run-history.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fflowrun-dataverse-run-history%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/fetch-xml/"><span class="related-meta"><time datetime="2023-05-31T09:00:00.000Z">2023-05-31</time><span>· Power Automate</span></span><span class="related-title">Dataverse テーブルに登録されている 5,000 件を超えるデータを FetchXML クエリを使用して取得する</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-power-automate-の標準の実行履歴">2. Power Automate の標準の実行履歴</a></li><li class="depth-2"><a href="#3-application-insights-のテレメトリ">3. Application Insights のテレメトリ</a></li><li class="depth-2"><a href="#4-dataverse-の-flowrun-テーブル">4. Dataverse の FlowRun テーブル</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li><li class="depth-2"><a href="#サンプルコード免責事項">サンプルコード免責事項</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

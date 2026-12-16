@@ -64,12 +64,6 @@
 <p>Power Automate を使って、一緒にビジネスを加速させましょう！</p>
 <!-- more -->
 <hr>
-<h1 id="目次">目次</h1>
-<ol>
-<li><a href="#anchor-intro">はじめに</a></li>
-<li><a href="#anchor-what-is-internal-column">内部列名って何？</a></li>
-<li><a href="#anchor-how-to-look-up-internal-column">内部列名の確認方法</a></li>
-</ol>
 <p><a id="anchor-Intro"></a></p>
 <h2 id="はじめに">はじめに</h2>
 <h3 id="こんなことしたいなって思ったことありませんか">こんなことしたいなって思ったことありませんか？</h3>
@@ -124,11 +118,11 @@
 <td align="left">A 社様見積もり</td>
 </tr>
 <tr>
-<td align="left"><font color="red">一次</font>承認者</td>
+<td align="left"><strong>一次</strong>承認者</td>
 <td align="left">？</td>
 </tr>
 <tr>
-<td align="left"><font color="red">一次承認</font>期限</td>
+<td align="left"><strong>一次承認</strong>期限</td>
 <td align="left">？</td>
 </tr>
 <tr>
@@ -156,17 +150,17 @@
 <tbody>
 <tr>
 <td align="left">Title</td>
-<td align="left"><font color="red">Title</font></td>
+<td align="left"><strong>Title</strong></td>
 <td align="left">A 社様見積もり</td>
 </tr>
 <tr>
 <td align="left">承認者</td>
-<td align="left"><font color="red">Approver</font></td>
+<td align="left"><strong>Approver</strong></td>
 <td align="left">〇〇部長</td>
 </tr>
 <tr>
 <td align="left">期限</td>
-<td align="left"><font color="red">deadline</font></td>
+<td align="left"><strong>deadline</strong></td>
 <td align="left">2021/06/01</td>
 </tr>
 </tbody>
@@ -189,13 +183,13 @@
 <td align="left">A 社様見積もり</td>
 </tr>
 <tr>
-<td align="left"><font color="red">一次</font>承認者</td>
-<td align="left"><font color="red">Approver</font></td>
+<td align="left"><strong>一次</strong>承認者</td>
+<td align="left"><strong>Approver</strong></td>
 <td align="left">〇〇部長</td>
 </tr>
 <tr>
-<td align="left"><font color="red">一次承認</font>期限</td>
-<td align="left"><font color="red">deadline</font></td>
+<td align="left"><strong>一次承認</strong>期限</td>
+<td align="left"><strong>deadline</strong></td>
 <td align="left">2021/06/01</td>
 </tr>
 <tr>
@@ -233,8 +227,8 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 <br>
 各列の内部列名を確認していくと、以下のようになります。<br>
 <ul>
-<li>文字の種類がアルファベットからはじまる場合は、<strong><font color="red">OData_</font></strong> という接頭辞が<font color="blue">不要</font></li>
-<li>文字の種類がアルファベット以外からはじまる場合<font color="red">以外</font>は、<strong><font color="red">OData_</font></strong> という接頭辞が<font color="blue">必要</font></li>
+<li>文字の種類がアルファベットからはじまる場合は、<strong>OData_</strong> という接頭辞が<strong>不要</strong></li>
+<li>文字の種類がアルファベット以外からはじまる場合<strong>以外</strong>は、<strong>OData_</strong> という接頭辞が<strong>必要</strong></li>
 </ul>
 <br>
 <div class="table-wrapper"><table>
@@ -263,25 +257,25 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 <td align="center">日本語</td>
 <td align="center">承認期限</td>
 <td align="center">_x627f__x8a8d__x671f__x9650_</td>
-<td align="center"><font color="red">OData_</font>_x627f__x8a8d__x671f__x9650_</td>
+<td align="center"><strong>OData_</strong>_x627f__x8a8d__x671f__x9650_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 2byte )</td>
 <td align="center">・</td>
 <td align="center">_x30fb_</td>
-<td align="center"><font color="red">OData_</font>_x30fb_</td>
+<td align="center"><strong>OData_</strong>_x30fb_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 1byte )</td>
 <td align="center">///</td>
 <td align="center">_x002f__x002f__x002f_</td>
-<td align="center"><font color="red">OData_</font>_x002f__x002f__x002f_</td>
+<td align="center"><strong>OData_</strong>_x002f__x002f__x002f_</td>
 </tr>
 <tr>
 <td align="center">数値</td>
 <td align="center">123456</td>
 <td align="center">_x0031_23456</td>
-<td align="center"><font color="red">OData_</font>_x0031_23456</td>
+<td align="center"><strong>OData_</strong>_x0031_23456</td>
 </tr>
 </tbody>
 </table></div>
@@ -338,28 +332,28 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 <td align="center">承認期限</td>
 <td align="center">_x627f__x8a8d__x671f__x9650_</td>
 <td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-deadline.png" alt="" loading="lazy"></td>
-<td align="center"><font color="red">OData_</font>_x627f__x8a8d__x671f__x9650_</td>
+<td align="center"><strong>OData_</strong>_x627f__x8a8d__x671f__x9650_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 2byte )</td>
 <td align="center">・</td>
 <td align="center">_x30fb_</td>
 <td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-mark-2byte.png" alt="" loading="lazy"></td>
-<td align="center"><font color="red">OData_</font>_x30fb_</td>
+<td align="center"><strong>OData_</strong>_x30fb_</td>
 </tr>
 <tr>
 <td align="center">記号 ( 1byte )</td>
 <td align="center">///</td>
 <td align="center">_x002f__x002f__x002f_</td>
 <td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-slash.png" alt="" loading="lazy"></td>
-<td align="center"><font color="red">OData_</font>_x002f__x002f__x002f_</td>
+<td align="center"><strong>OData_</strong>_x002f__x002f__x002f_</td>
 </tr>
 <tr>
 <td align="center">数値</td>
 <td align="center">123456</td>
 <td align="center">_x0031_23456</td>
 <td align="center"><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-num.png" alt="" loading="lazy"></td>
-<td align="center"><font color="red">OData_</font>_x0031_23456</td>
+<td align="center"><strong>OData_</strong>_x0031_23456</td>
 </tr>
 </tbody>
 </table></div>

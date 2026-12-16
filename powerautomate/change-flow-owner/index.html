@@ -55,36 +55,6 @@
 </script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate フロー所有者の退職・異動への備え</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-10-01T09:00:00.000Z">2022-10-01</time></span></div><meta data-pagefind-meta="date:2022-10-01"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#フローの所有者実行専用ユーザーとは">フローの所有者・実行専用ユーザーとは？</a></li><li class="depth-2"><a href="#フロー作成者-所有者-が退職あるいは離任する場合はどうしたらいいか">フロー作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？</a></li><li class="depth-2"><a href="#ソリューション-フローと非ソリューション-フロー">ソリューション フローと非ソリューション フロー</a></li><li class="depth-2"><a href="#フローの所有者を追加するにはどうしたらいいか">フローの所有者を追加するにはどうしたらいいか？</a></li><li class="depth-2"><a href="#フロー作成者-所有者-を変更したい場合はどうしたらいいか">フロー作成者 (所有者) を変更したい場合はどうしたらいいか？</a></li><li class="depth-2"><a href="#補足">補足</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの谷です。<br>
 クラウド フロー所有者の退職・異動に際し、 クラウド フローの所有者を管理する方法についてご説明します。</p>
 <!-- more -->
-<h2 id="目次">目次</h2>
-<hr>
-<ol>
-<li><a href="#anchor-about-flowowner">フローの所有者・実行専用ユーザーとは？</a></li>
-<li><a href="#anchor-about-flowowner-retire">フロー作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？</a></li>
-<li><a href="#anchor-solution-flow-or-not">ソリューション フローと非ソリューション フロー</a></li>
-<li><a href="#anchor-add-flow-co-owner">フローの所有者を追加するにはどうしたらいいか？</a>
-<ul>
-<li><a href="#anchor-add-flow-co-owner-ps">PowerShell で所有者を追加する方法</a></li>
-<li><a href="#anchor-add-flow-co-owner-ppac">Power Platform 管理センターで所有者を追加する方法</a></li>
-<li><a href="#anchor-add-flow-co-owner-portal">フロー編集画面で所有者を追加する方法</a></li>
-</ul>
-</li>
-<li><a href="#anchor-change-flow-owner">フロー作成者 (所有者) を変更したい場合はどうしたらいいか？</a>
-<ul>
-<li>非ソリューションフロー
-<ul>
-<li><a href="#anchor-change-flow-owner-rename">所有者が「名前をつけて保存」する方法</a></li>
-<li><a href="#anchor-change-flow-owner-cp">フローの「コピーを送信」する方法</a></li>
-<li><a href="#anchor-change-flow-export">フローのエクスポートを行い、新たなユーザーでインポートする方法</a></li>
-</ul>
-</li>
-<li>ソリューションフロー
-<ul>
-<li><a href="#anchor-change-flow-solution">フロー詳細画面からフローの所有者を変更する方法</a></li>
-</ul>
-</li>
-</ul>
-</li>
-</ol>
 <p><a id="anchor-about-flowowner"></a></p>
 <h2 id="フローの所有者実行専用ユーザーとは">フローの所有者・実行専用ユーザーとは？</h2>
 <p>フローを作成・実行するためには以下の 2 種類の権限があります。<br></p>

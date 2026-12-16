@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataflow お問い合わせの際の情報取得手順 | Japan Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerapps/helpful-information-for-dataflow-sr/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataflow お問い合わせの際の情報取得手順"><meta property="og:description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerapps/helpful-information-for-dataflow-sr/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-08-20T09:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataflow お問い合わせの際の情報取得手順"><meta name="twitter:description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataflow お問い合わせの際の情報取得手順 | Japan Power Platform Support Blog</title><meta name="description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerapps/helpful-information-for-dataflow-sr/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataflow お問い合わせの際の情報取得手順"><meta property="og:description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerapps/helpful-information-for-dataflow-sr/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-08-20T09:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataflow お問い合わせの際の情報取得手順"><meta name="twitter:description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
@@ -52,36 +52,19 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/">サポートサービスのご利用について</a><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a><a class="cat-label" href="/blog/categories/Dataflow/">Dataflow</a></div><h1 class="article-title" data-pagefind-meta="title">Dataflow お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time></span></div><meta data-pagefind-meta="date:2025-08-20"><meta data-pagefind-meta="categories:サポートサービスのご利用について, Power Apps, Dataflow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Dataflow/">#Dataflow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#事象の発生状況">事象の発生状況</a></li><li class="depth-2"><a href="#データフローのデータソースの状況">データフローのデータソースの状況</a></li><li class="depth-2"><a href="#オンプレミスデータゲートウェイの使用状況">オンプレミスデータゲートウェイの使用状況</a></li><li class="depth-2"><a href="#データフローの型">データフローの型</a></li><li class="depth-2"><a href="#エラー発生時のネットワークトレース">エラー発生時のネットワークトレース</a></li><li class="depth-2"><a href="#dataflowテーブル">Dataflowテーブル</a></li><li class="depth-2"><a href="#データフローの更新履歴ファイル-csv-">データフローの更新履歴ファイル（ csv ）</a></li><li class="depth-2"><a href="#ソリューションのエクスポート">ソリューションのエクスポート</a></li><li class="depth-2"><a href="#ユーザーアカウント">ユーザーアカウント</a></li><li class="depth-2"><a href="#"></a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの宮﨑です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/">サポートサービスのご利用について</a><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a><a class="cat-label" href="/blog/categories/Dataflow/">Dataflow</a></div><h1 class="article-title" data-pagefind-meta="title">Dataflow お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time></span></div><meta data-pagefind-meta="date:2025-08-20"><meta data-pagefind-meta="categories:サポートサービスのご利用について, Power Apps, Dataflow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Dataflow/">#Dataflow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li><li class="depth-2"><a href="#"></a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><h2 id="はじめに">はじめに</h2>
+<p>こんにちは、Power Platform サポートチームの宮﨑です。<br>
 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。</p>
 <!-- more -->
-<h1 id="目次">目次</h1>
-<ol>
-<li><a href="#anchor-intro">概要</a></li>
-<li><a href="#anchor-how-to-collect">情報取得手順詳細</a>
-<ol>
-<li><a href="#anchor-about-situation">事象の発生状況</a></li>
-<li><a href="#anchor-about-dataflow-datasource">データフローのデータソースの状況</a></li>
-<li><a href="#anchor-about-onpremise-data-gateway">オンプレミスデータゲートウェイの使用状況</a></li>
-<li><a href="#anchor-about-dataflow-type">データフローの型</a></li>
-<li><a href="#anchor-network-trace">エラー発生時のネットワークトレース</a></li>
-<li><a href="#anchor-dataflow-table">Dataflow テーブル</a></li>
-<li><a href="#anchor-dataflow-history">Dataflow の更新履歴ファイル（ csv ）</a></li>
-<li><a href="#anchor-solution-export">ソリューションのエクスポート</a></li>
-<li><a href="#anchor-user-account">ユーザーアカウント</a></li>
-</ol>
-</li>
-<li><a href="#%E8%A3%9C%E8%B6%B3">補足</a></li>
-</ol>
 <p><a id="anchor-intro"></a></p>
-<h1 id="概要">概要</h1>
+<h2 id="概要">概要</h2>
 <p>弊社サポートでは、お問い合わせを頂いた際のトラブルシューティングにおいて、お問い合わせの内容をもとに調査方針を立てております。
 発生している事象の把握のため、発生している事象の切り分けや情報提供をお願いすることがあります。
 本記事では、Dataflow に関するサポートサービスのお問い合わせの際の情報取得手順につきまして、以下の通りご案内いたします。</p>
 <p><a id="anchor-how-to-collect"></a></p>
-<h1 id="情報取得手順詳細">情報取得手順詳細</h1>
+<h2 id="情報取得手順詳細">情報取得手順詳細</h2>
 <p><a id="anchor-about-situation"></a></p>
-<h2 id="事象の発生状況">事象の発生状況</h2>
+<h3 id="事象の発生状況">事象の発生状況</h3>
 <p>エラーがどのような状況下で発生するかお知らせください。<br>
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。</p>
@@ -120,7 +103,7 @@
 </li>
 </ol>
 <p><a id="anchor-about-dataflow-datasource"></a></p>
-<h2 id="データフローのデータソースの状況">データフローのデータソースの状況</h2>
+<h3 id="データフローのデータソースの状況">データフローのデータソースの状況</h3>
 <p>以下の手順で、事象が発生しているデータフローのデータソースについてご確認ください。
 データフローの編集画面を開きます。</p>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-edit.png" alt="" loading="lazy"></p>
@@ -130,14 +113,14 @@
 （下画像では例として CSV ファイルを使用しております。）</p>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-datasource.png" alt="" loading="lazy"></p>
 <p><a id="anchor-about-onpremise-data-gateway"></a></p>
-<h2 id="オンプレミスデータゲートウェイの使用状況">オンプレミスデータゲートウェイの使用状況</h2>
+<h3 id="オンプレミスデータゲートウェイの使用状況">オンプレミスデータゲートウェイの使用状況</h3>
 <p>事象が発生しているデータフローにおきまして、オンプレミスデータゲートウェイのご利用についてご確認ください。（データフロー作成時にご選択されていない場合は「していない」とお答えください。）</p>
 <p><a id="anchor-about-dataflow-type"></a></p>
-<h2 id="データフローの型">データフローの型</h2>
+<h3 id="データフローの型">データフローの型</h3>
 <p>対象となるデータフローの「型」列の値についてご教示ください。</p>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-type.png" alt="" loading="lazy"></p>
 <p><a id="anchor-network-trace"></a></p>
-<h2 id="エラー発生時のネットワークトレース">エラー発生時のネットワークトレース</h2>
+<h3 id="エラー発生時のネットワークトレース">エラー発生時のネットワークトレース</h3>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>以下の手順は、データフロー編集時にエラーが起きた場合にご実行ください。</p>
@@ -148,7 +131,7 @@
 ※手順内の 1. 及び 2. 「ステップ記録ツール」については実施いただかなくて大丈夫です。
 <a href="https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#google-chrome-and-microsoft-edge-chromium">https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#google-chrome-and-microsoft-edge-chromium</a></p>
 <p><a id="anchor-dataflow-table"></a></p>
-<h2 id="dataflowテーブル">Dataflowテーブル</h2>
+<h3 id="dataflowテーブル">Dataflowテーブル</h3>
 <p>対象のデータフローの ID やクエリの詳細を確認させていただくために、Dataverse 内の Dataflow テーブルのご提供をお願いいたします。
 以下の手順にて Dataflow テーブルを表示して、ご提供頂けますようお願いいたします。</p>
 <ol>
@@ -167,13 +150,13 @@
 </ol>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/access-link.png" alt="" loading="lazy"></p>
 <p><a id="anchor-dataflow-history"></a></p>
-<h2 id="データフローの更新履歴ファイル-csv-">データフローの更新履歴ファイル（ csv ）</h2>
+<h3 id="データフローの更新履歴ファイル-csv-">データフローの更新履歴ファイル（ csv ）</h3>
 <p>対象のデータフローの更新履歴ファイル（ csv ）を開き、該当する問題の実行履歴をダウンロードしていただけますようお願いいたします。<br>
 また、過去に成功した実行履歴がある場合は、そちらも併せてダウンロードの上、ご提供いただけますと幸いです。</p>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-history.png" alt="" loading="lazy">
 <img src="/blog/powerapps/helpful-information-for-dataflow-sr/dataflow-download.png" alt="" loading="lazy"></p>
 <p><a id="anchor-solution-export"></a></p>
-<h2 id="ソリューションのエクスポート">ソリューションのエクスポート</h2>
+<h3 id="ソリューションのエクスポート">ソリューションのエクスポート</h3>
 <p>以下の手順にて対象のデータフローをソリューションに含めていただき、アンマネージドにてエクスポートをいただけますようお願いいたします。（実装の内容やご利用のコネクタについて確認をさせていただきます。）</p>
 <ol>
 <li>
@@ -210,15 +193,15 @@
 </ol>
 <p><img src="/blog/powerapps/helpful-information-for-dataflow-sr/download.png" alt="" loading="lazy"></p>
 <p><a id="anchor-user-account"></a></p>
-<h2 id="ユーザーアカウント">ユーザーアカウント</h2>
+<h3 id="ユーザーアカウント">ユーザーアカウント</h3>
 <p>対象のデータフロー所有者のユーザーアカウントをご教示ください。
 もしご不明の場合は、対象のデータフローが含まれているソリューションをご選択いただき、
 下記画像の通りに表示名がございますので、そちらをご教示いただければ幸いです。
 ※所有者の UPN もしくはオブジェクト ID がわかる場合は、そちらも併せてご提供ください。</p>
 <h2 id=""><img src="/blog/powerapps/helpful-information-for-dataflow-sr/user-account.png" alt="" loading="lazy"></h2>
 <p><a id="補足"></a></p>
-<h1 id="補足">補足</h1>
-<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって UI の遷移などが若干異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/helpful-information-for-dataflow-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerapps%2Fhelpful-information-for-dataflow-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/troubleshooting-general-canvasapp/"><span class="related-meta"><time datetime="2023-03-31T00:00:00.000Z">2023-03-31</time><span>· Power Apps / Canvas app</span></span><span class="related-title">Power Apps キャンバス アプリ お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/canvasapp/Canvas-app-monitor/"><span class="related-meta"><time datetime="2021-06-17T00:00:00.000Z">2021-06-17</time><span>· Power Apps / Canvas app</span></span><span class="related-title">キャンバス アプリのモニターログ取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/"><span class="related-meta"><time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time><span>· Power Apps</span></span><span class="related-title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#事象の発生状況">事象の発生状況</a></li><li class="depth-2"><a href="#データフローのデータソースの状況">データフローのデータソースの状況</a></li><li class="depth-2"><a href="#オンプレミスデータゲートウェイの使用状況">オンプレミスデータゲートウェイの使用状況</a></li><li class="depth-2"><a href="#データフローの型">データフローの型</a></li><li class="depth-2"><a href="#エラー発生時のネットワークトレース">エラー発生時のネットワークトレース</a></li><li class="depth-2"><a href="#dataflowテーブル">Dataflowテーブル</a></li><li class="depth-2"><a href="#データフローの更新履歴ファイル-csv-">データフローの更新履歴ファイル（ csv ）</a></li><li class="depth-2"><a href="#ソリューションのエクスポート">ソリューションのエクスポート</a></li><li class="depth-2"><a href="#ユーザーアカウント">ユーザーアカウント</a></li><li class="depth-2"><a href="#"></a></li></ul></aside></div></main><script>
+<h2 id="補足">補足</h2>
+<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって UI の遷移などが若干異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/helpful-information-for-dataflow-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataflow%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerapps%2Fhelpful-information-for-dataflow-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerapps%2Fhelpful-information-for-dataflow-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/troubleshooting-general-canvasapp/"><span class="related-meta"><time datetime="2023-03-31T00:00:00.000Z">2023-03-31</time><span>· Power Apps / Canvas app</span></span><span class="related-title">Power Apps キャンバス アプリ お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/canvasapp/Canvas-app-monitor/"><span class="related-meta"><time datetime="2021-06-17T00:00:00.000Z">2021-06-17</time><span>· Power Apps / Canvas app</span></span><span class="related-title">キャンバス アプリのモニターログ取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/"><span class="related-meta"><time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time><span>· Power Apps</span></span><span class="related-title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li><li class="depth-2"><a href="#"></a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

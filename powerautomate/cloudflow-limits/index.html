@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Automate クラウドフローの制限事項 | Japan Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限内容を補足…"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-limits/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Power Automate クラウドフローの制限事項"><meta property="og:description" content="こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限内容を補足…"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-limits/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-01-31T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Power Automate クラウドフローの制限事項"><meta name="twitter:description" content="こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限内容を補足…"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Automate クラウドフローの制限事項 | Japan Power Platform Support Blog</title><meta name="description" content="はじめに こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限…"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-limits/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Power Automate クラウドフローの制限事項"><meta property="og:description" content="はじめに こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限…"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-limits/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-01-31T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Power Automate クラウドフローの制限事項"><meta name="twitter:description" content="はじめに こんにちは、Power Platform サポートチームの山田です。 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。 自動化フロー、スケジュールされたフロー、インスタント フローの制限事項 本記事は上記公開情報の制限…"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
@@ -52,50 +52,16 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate クラウドフローの制限事項</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-01-31T00:00:00.000Z">2025-01-31</time></span></div><meta data-pagefind-meta="date:2025-01-31"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-platform-要求の制限">Power Platform 要求の制限</a></li><li class="depth-2"><a href="#ランタイムエンドポイント要求">ランタイムエンドポイント要求</a></li><li class="depth-2"><a href="#コンテンツスループットの制限">コンテンツスループットの制限</a></li><li class="depth-2"><a href="#タイムアウトの制限">タイムアウトの制限</a></li><li class="depth-2"><a href="#メッセージサイズの制限">メッセージサイズの制限</a></li><li class="depth-2"><a href="#再試行ポリシー">再試行ポリシー</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの山田です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate クラウドフローの制限事項</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-01-31T00:00:00.000Z">2025-01-31</time></span></div><meta data-pagefind-meta="date:2025-01-31"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#スループットの制限">スループットの制限</a></li><li class="depth-2"><a href="#要求の制限">要求の制限</a></li><li class="depth-2"><a href="#制限対象単位と制限抵触時の動作まとめ">制限対象単位と制限抵触時の動作まとめ</a></li></ul></details><div class="prose"><h2 id="はじめに">はじめに</h2>
+<p>こんにちは、Power Platform サポートチームの山田です。<br>
 本記事では 下記公開情報でご案内のPower Automate クラウドフローの制限について、具体例などを用いてわかりやすく説明いたします。</p>
 <p><a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config">自動化フロー、スケジュールされたフロー、インスタント フローの制限事項</a></p>
 <p>本記事は上記公開情報の制限内容を補足・説明したものとなります。<br>
 実際の制限値などは上記公開情報をご確認ください。</p>
 <!-- more -->
-<h1 id="目次">目次</h1>
-<ol>
-<li><a href="#anchor-throughput-limits">スループットの制限</a>
-<ol>
-<li><a href="#anchor-power-platform-request-limits">Power Platform 要求の制限</a>
-<ul>
-<li><a href="#anchor-power-platform-request-limits-per">5分ごと、および24時間ごとのPower Platform要求</a></li>
-<li><a href="#anchor-concurrent-outbound-calls">同時発信呼</a></li>
-</ul>
-</li>
-<li><a href="#anchor-runtime-endpoint-request-limits">ランタイムエンドポイント要求</a>
-<ul>
-<li><a href="#anchor-concurrent-inbound-calls">同時着信</a></li>
-<li><a href="#anchor-read-calls-per-5-minutes">5分ごとに通話を読み取る</a></li>
-<li><a href="#anchor-invoke-calls-per-5-minutes">5分ごとの Invoke 呼び出し</a></li>
-</ul>
-</li>
-<li><a href="#anchor-content-throughput-limits">コンテンツスループットの制限</a></li>
-</ol>
-</li>
-<li><a href="#anchor-request-limits">要求の制限</a>
-<ol>
-<li><a href="#anchor-timeout">タイムアウトの制限</a>
-<ul>
-<li><a href="#anchor-outbound-synchronous-request">送信同期要求</a></li>
-<li><a href="#anchor-outbound-asynchronous-request">送信非同期要求</a></li>
-<li><a href="#anchor-inbound-request">受信要求</a></li>
-</ul>
-</li>
-<li><a href="#anchor-message-size">メッセージサイズの制限</a></li>
-<li><a href="#anchor-retry-policy">再試行ポリシー</a></li>
-</ol>
-</li>
-<li><a href="#anchor-summary-list">制限対象単位と制限抵触時の動作まとめ</a></li>
-</ol>
 <hr>
 <p><a id="anchor-throughput-limits"></a></p>
-<h1 id="スループットの制限">スループットの制限</h1>
+<h2 id="スループットの制限">スループットの制限</h2>
 <p>スループットの制限とは、単位時間あたりに処理できる数をチェックする、現時点で適用中のPower Automate 単独の制限でございます。<br>
 全てフロー単位での制限となり、フロー実行中にチェックされる制限となります。</p>
 <p>この項目でご案内する制限は「スループットの制限」に該当いたします。<br>
@@ -113,7 +79,7 @@
 <p>制限の解除について、Power Automate のクラウドフローの場合はライセンス割り当て後にフローを再保存することで、新しいライセンスに紐づく制限を適用いたします。<br>
 再保存を行わなかった場合は、週に1度のバックグラウンド処理により適用いたします。</p>
 <p><a id="anchor-power-platform-request-limits"></a></p>
-<h2 id="power-platform-要求の制限">Power Platform 要求の制限</h2>
+<h3 id="power-platform-要求の制限">Power Platform 要求の制限</h3>
 <p>Power Platform 要求の制限とは、フロー実行時のアクションに関する制限となります。</p>
 <p>フロー単位での制限となります。<br>
 制限に抵触すると、フローが低速実行（スロットリング状態）となります。<br>
@@ -124,11 +90,11 @@
 <li>同時発信呼</li>
 </ul>
 <p><a id="anchor-power-platform-request-limits-per"></a></p>
-<h3 id="5分ごとおよび24時間ごとのpower-platform要求">5分ごと、および24時間ごとのPower Platform要求</h3>
+<h4 id="5分ごとおよび24時間ごとのpower-platform要求">5分ごと、および24時間ごとのPower Platform要求</h4>
 <p>詳細については下記記事をご参照ください。<br>
 <a href="https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-ppr/">Power Automate / Power Platform 要求数制限</a></p>
 <p><a id="anchor-concurrent-outbound-calls"></a></p>
-<h3 id="同時発信呼">同時発信呼</h3>
+<h4 id="同時発信呼">同時発信呼</h4>
 <p>同時発信呼とは、ひとつのフローで同時に実行できるアクション数を指しております。<br>
 具体例として、フロー内でアクションが並列に実行されるよう構成されている場合や、複数のユーザーが同時にフローを実行する場合にこの制限に抵触する可能性が考えられます。</p>
 <p>制限に抵触した場合、フローの実行が失敗します。</p>
@@ -137,7 +103,7 @@
 または、ユーザー側で実行時間をずらす=ユーザー側でフローをトリガーするタイミングをずらすことも有効です。</p>
 <p>制限の緩和策としては、パフォーマンス プロファイルをより高いものにしていただくこととなります。</p>
 <p><a id="anchor-runtime-endpoint-request-limits"></a></p>
-<h2 id="ランタイムエンドポイント要求">ランタイムエンドポイント要求</h2>
+<h3 id="ランタイムエンドポイント要求">ランタイムエンドポイント要求</h3>
 <p>ランタイムエンドポイントとは、フロー自体のエンドポイントを指します。 (例: <a href="https://prod-00.westus.logic.azure.com:443/">https://prod-00.westus.logic.azure.com:443/</a>)<br>
 例えば、下図の「HTTP要求の受信時」トリガー(manual)を使用するフローがある場合、「HTTP URL」に直接POSTリクエストを送信することで、フローを起動することが可能でございます。</p>
 <p><img src="/blog/powerautomate/cloudflow-limits/http-requests-receive.png" alt="" loading="lazy"></p>
@@ -150,7 +116,7 @@
 <li>5分ごとの Invoke 呼び出し</li>
 </ul>
 <p><a id="anchor-concurrent-inbound-calls"></a></p>
-<h3 id="同時着信">同時着信</h3>
+<h4 id="同時着信">同時着信</h4>
 <p>同時着信とは、ひとつのフローのランタイムエンドポイントにて、同時に受付可能な要求数を指します。<br>
 そのため、例えば、複数ユーザーでボタントリガーのフローを共有しており、1,000 名以上のユーザーが同時刻にフローを起動した場合、この制限に抵触いたします。</p>
 <p>制限に抵触した場合、フローの実行が失敗します。</p>
@@ -165,7 +131,7 @@
 回避策をご対応ください。</p>
 </div>
 <p><a id="anchor-read-calls-per-5-minutes"></a></p>
-<h3 id="5分ごとに通話を読み取る">5分ごとに通話を読み取る</h3>
+<h4 id="5分ごとに通話を読み取る">5分ごとに通話を読み取る</h4>
 <p>5分間に実行可能なランタイムエンドポイントへの読み取り要求を指します。<br>
 例えば、フローの実行履歴から生の入力や出力を取得する際がこれにあたります。</p>
 <p>例として、SharePoint コネクタの複数の項目の取得アクションを実行し、大量のデータを取得した場合、
@@ -180,7 +146,7 @@
 または、ユーザー側で実行時間をずらす=ユーザー側でフローをトリガーするタイミングをずらすことも有効です。</p>
 <p>制限の緩和策としては、パフォーマンスプロファイルをより高いものにしていただくこととなります。</p>
 <p><a id="anchor-invoke-calls-per-5-minutes"></a></p>
-<h3 id="5分ごとの-invoke-呼び出し">5分ごとの Invoke 呼び出し</h3>
+<h4 id="5分ごとの-invoke-呼び出し">5分ごとの Invoke 呼び出し</h4>
 <p>5 分間に実行可能なランタイムエンドポイントへの呼び出し要求を指します。<br>
 例えば、上記にご案内した 「HTTP 要求の受信時」トリガーを呼び出す場合など、フローを起動する操作がこれにあたります。</p>
 <p>制限に抵触した場合、フロー実行が失敗します。</p>
@@ -189,7 +155,7 @@
 または、ユーザー側で実行時間をずらす=ユーザー側でフローをトリガーするタイミングをずらすことも有効です。</p>
 <p>制限の緩和策としては、パフォーマンスプロファイルをより高いものにしていただくこととなります。</p>
 <p><a id="anchor-content-throughput-limits"></a></p>
-<h2 id="コンテンツスループットの制限">コンテンツスループットの制限</h2>
+<h3 id="コンテンツスループットの制限">コンテンツスループットの制限</h3>
 <p>コンテンツスループットとは、フロー内の各アクションを実行後の入力および出力のデータサイズを指しております。<br>
 よって本制限は、フローの各実行において、単位時間に処理できるアクションで取り扱う情報量の制限となります。</p>
 <p>例えば、フロー内で SharePoint コネクタの「項目の取得」アクションが使用された場合、<br>
@@ -206,12 +172,12 @@
 <p>低速実行が14日間連続で発生した場合は、クラウドフローは自動でオフとなります。</p>
 </div>
 <p><a id="anchor-request-limits"></a></p>
-<h1 id="要求の制限">要求の制限</h1>
+<h2 id="要求の制限">要求の制限</h2>
 <p>HTTP要求の制限になります。<br>
 フロー実行では各アクションの中でHTTP要求を実行し、処理を行っております。<br>
 要求の制限は、各HTTP要求を実行するときにチェックされる制限でございます。</p>
 <p><a id="anchor-timeout"></a></p>
-<h2 id="タイムアウトの制限">タイムアウトの制限</h2>
+<h3 id="タイムアウトの制限">タイムアウトの制限</h3>
 <p>この項目ではタイムアウトとなる制限をご紹介します。<br>
 制限に抵触した場合、フローの実行が失敗します。</p>
 <p>下記3種類の制限がございます。</p>
@@ -226,7 +192,7 @@
 タイムアウトの制限は緩和できない＝タイムアウトまでの時間を延ばすことはできないものとなっております。</p>
 </div>
 <p><a id="anchor-outbound-synchronous-request"></a></p>
-<h3 id="送信同期要求">送信同期要求</h3>
+<h4 id="送信同期要求">送信同期要求</h4>
 <p>フロー内の同期処理の待ち時間となります。<br>
 リクエストを投げてから待ち時間以内に応答がない場合、制限に抵触します。<br>
 INSERTやGET要求などAPIごとに制限対象となります。</p>
@@ -234,7 +200,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 <p>例えば、DataverseやSQLテーブルの読み取りや書き込み時などが挙げられます。<br>
 テーブルに対する各操作をリクエストし、待ち時間以内に操作が完了せず、応答がない場合、フローの実行が失敗します。</p>
 <p><a id="anchor-outbound-asynchronous-request"></a></p>
-<h3 id="送信非同期要求">送信非同期要求</h3>
+<h4 id="送信非同期要求">送信非同期要求</h4>
 <p>アクションで実行されるHTTP要求（またはAPI）の非同期処理の待ち時間となります。<br>
 実行しているアクションごとでの時間となります。</p>
 <p>例えば、承認アクションなどが挙げられます。<br>
@@ -245,7 +211,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 <p>制限の回避策はございません。</p>
 </div>
 <p><a id="anchor-inbound-request"></a></p>
-<h3 id="受信要求">受信要求</h3>
+<h4 id="受信要求">受信要求</h4>
 <p>応答アクションがフロー内で使用されている場合、受信要求120秒の制限が適用される場合がございます。<br>
 当制限は制限された時間のみ受信要求を待機する動作となります。</p>
 <p>フロー実行単位での制限となります。</p>
@@ -265,7 +231,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 <p>回避策としては、「Power App またはフローに応答する」アクション前までのアクションを子フローとして実行します。<br>
 子フローでの実行時間は待機時間にカウントされないため、制限対象の時間の短縮が可能でございます。</p>
 <p><a id="anchor-message-size"></a></p>
-<h2 id="メッセージサイズの制限">メッセージサイズの制限</h2>
+<h3 id="メッセージサイズの制限">メッセージサイズの制限</h3>
 <p>1つのアクションでの、 HTTP要求可能なメッセージサイズの制限になります。</p>
 <p>この制限に抵触した場合、フロー実行が失敗します。<br>
 下記のようなメッセージと共にエラーが発生します。</p>
@@ -277,7 +243,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 ・アクションの設定でチャンクを許可している</p>
 <p><img src="/blog/powerautomate/cloudflow-limits/message-size-with-chunking.png" alt="" loading="lazy"></p>
 <p><a id="anchor-retry-policy"></a></p>
-<h2 id="再試行ポリシー">再試行ポリシー</h2>
+<h3 id="再試行ポリシー">再試行ポリシー</h3>
 <p>フローが失敗した場合の再試行数の制限になります。<br>
 上限以上の設定は不可となり、フローが保存できません。</p>
 <p>再試行ポリシーに「指数の間隔」を設定しますと、設定された最小間隔、最大間隔の間でランダムに再試行が行われます。<br>
@@ -316,7 +282,7 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 1日　→P1D</p>
 </div>
 <p><a id="anchor-summary-list"></a></p>
-<h1 id="制限対象単位と制限抵触時の動作まとめ">制限対象単位と制限抵触時の動作まとめ</h1>
+<h2 id="制限対象単位と制限抵触時の動作まとめ">制限対象単位と制限抵触時の動作まとめ</h2>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -384,8 +350,8 @@ INSERTやGET要求などAPIごとに制限対象となります。</p>
 </tbody>
 </table></div>
 <hr>
-<h2 id="補足">補足</h2>
-<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/cloudflow-limits.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fcloudflow-limits%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fcloudflow-limits.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fcloudflow-limits.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#power-platform-要求の制限">Power Platform 要求の制限</a></li><li class="depth-2"><a href="#ランタイムエンドポイント要求">ランタイムエンドポイント要求</a></li><li class="depth-2"><a href="#コンテンツスループットの制限">コンテンツスループットの制限</a></li><li class="depth-2"><a href="#タイムアウトの制限">タイムアウトの制限</a></li><li class="depth-2"><a href="#メッセージサイズの制限">メッセージサイズの制限</a></li><li class="depth-2"><a href="#再試行ポリシー">再試行ポリシー</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
+<h3 id="補足">補足</h3>
+<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/cloudflow-limits.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%88%B6%E9%99%90%E4%BA%8B%E9%A0%85%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fcloudflow-limits%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fcloudflow-limits.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fcloudflow-limits.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#スループットの制限">スループットの制限</a></li><li class="depth-2"><a href="#要求の制限">要求の制限</a></li><li class="depth-2"><a href="#制限対象単位と制限抵触時の動作まとめ">制限対象単位と制限抵触時の動作まとめ</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

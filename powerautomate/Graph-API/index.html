@@ -52,29 +52,16 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-24T14:00:00.000Z">2024-06-24</time></span></div><meta data-pagefind-meta="date:2024-06-24"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Graph%20API/">#Graph API</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの清水、竹内です。
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-24T14:00:00.000Z">2024-06-24</time></span></div><meta data-pagefind-meta="date:2024-06-24"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Graph%20API/">#Graph API</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#必要なライセンス">必要なライセンス</a></li><li class="depth-2"><a href="#使用する-api-を決定する">使用する API を決定する</a></li><li class="depth-2"><a href="#必要なアクセス許可を確認する">必要なアクセス許可を確認する</a></li><li class="depth-2"><a href="#http-with-microsoft-entra-id-preauthorized-コネクタまたは-http-with-microsoft-entra-id-コネクタを使用する">HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する</a></li><li class="depth-2"><a href="#http-コネクタを使用する">HTTP コネクタを使用する</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの清水、竹内です。
 この記事では、Power Automate を使用して、Microsoft Graph API を実行する方法についてご紹介いたします。</p>
 <!-- more -->
-<ul>
-<li><a href="#%E7%9B%AE%E6%AC%A1">目次</a></li>
-<li><a href="#%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB">はじめに</a></li>
-<li><a href="#%E5%BF%85%E8%A6%81%E3%81%AA%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9">必要なライセンス</a></li>
-<li><a href="#%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B-api-%E3%82%92%E6%B1%BA%E5%AE%9A%E3%81%99%E3%82%8B">使用する API を決定する</a></li>
-<li><a href="#%E5%BF%85%E8%A6%81%E3%81%AA%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E8%A8%B1%E5%8F%AF%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">必要なアクセス許可を確認する</a></li>
-<li><a href="#http-with-microsoft-entra-id-preauthorized-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%81%BE%E3%81%9F%E3%81%AF-http-with-microsoft-entra-id-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B">HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する</a></li>
-<li><a href="#http-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B">HTTP コネクタを使用する</a>
-<ul>
-<li><a href="#%E3%81%8A%E3%82%8F%E3%82%8A%E3%81%AB">おわりに</a></li>
-</ul>
-</li>
-</ul>
 <p><a id="anchor-Intro"></a></p>
-<h1 id="はじめに">はじめに</h1>
+<h2 id="はじめに">はじめに</h2>
 <hr>
 <p>Power Automate では、コネクタを使用して様々な操作を自動化することができますが、目的の操作がコネクタでは用意されていない場合、API を使用することでフローでの自動化が実現可能な場合があります。</p>
 <p>ここでは、Microsoft Graph API を使用して API リクエストを送信する 2 つの方法について、ご説明いたします。</p>
 <p><a id="anchor-license-requirement"></a></p>
-<h1 id="必要なライセンス">必要なライセンス</h1>
+<h2 id="必要なライセンス">必要なライセンス</h2>
 <hr>
 <p>今回作成するフローではプレミアム コネクタを使用するため、以下のいずれかのライセンスが必要です。</p>
 <ul>
@@ -82,7 +69,7 @@
 <li>Power Automate Process</li>
 </ul>
 <p><a id="anchor-decide-the-API"></a></p>
-<h1 id="使用する-api-を決定する">使用する API を決定する</h1>
+<h2 id="使用する-api-を決定する">使用する API を決定する</h2>
 <hr>
 <p>まずは使用する API を決定します。<br>
 <a href="https://learn.microsoft.com/ja-jp/graph/api/overview?view=graph-rest-1.0">Microsoft Graph API のリファレンス</a> から、目的に合った API を探してください。</p>
@@ -91,7 +78,7 @@ Power Automate の Office 365 Outlook コネクタ「メールを送信する (V
 今回使用する API はこちらです。<br>
 <a href="https://learn.microsoft.com/ja-jp/graph/api/user-sendmail?view=graph-rest-1.0&#x26;tabs=http">メールを送信する - Microsoft Graph v1.0 | Microsoft Learn</a></p>
 <p><a id="anchor-check-the-permission"></a></p>
-<h1 id="必要なアクセス許可を確認する">必要なアクセス許可を確認する</h1>
+<h2 id="必要なアクセス許可を確認する">必要なアクセス許可を確認する</h2>
 <hr>
 <p>公開情報には、必ず API を呼び出すために必要なアクセス許可が記されているので、「アクセス許可」のセクションにて必要なアクセス許可が何かを確認してください。</p>
 <p>アクセス許可の選択方法などの詳細については、<a href="https://learn.microsoft.com/ja-jp/graph/permissions-reference">Microsoft Graph のアクセス許可のリファレンス | Microsoft Learn</a>をご参照ください。<br>
@@ -114,7 +101,7 @@ API を実行するアプリケーション自体にアクセス許可を付与�
 アプリケーションのアクセス許可が使用できる場合は、ユーザーなしで API を実行する HTTP コネクタが使用できます。</p>
 <p>それぞれのコネクタの使い方について説明します。</p>
 <p><a id="anchor-use-HTTP-with-Entra-ID-Connector"></a></p>
-<h1 id="http-with-microsoft-entra-id-preauthorized-コネクタまたは-http-with-microsoft-entra-id-コネクタを使用する">HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する</h1>
+<h2 id="http-with-microsoft-entra-id-preauthorized-コネクタまたは-http-with-microsoft-entra-id-コネクタを使用する">HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する</h2>
 <hr>
 <p>HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタでは、接続でサインインしたユーザーに代わって API を実行できます。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -158,7 +145,7 @@ API を実行するアプリケーション自体にアクセス許可を付与�
 HTTP with Microsoft Entra ID (preauthorized) コネクタで実行できる権限スコープの一覧は現時点では公開されておりませんが、フローを実行した際に権限エラーが発生する場合、HTTP with Microsoft Entra ID (preauthorized) コネクタでは実行できない可能性がございますので、HTTP with Microsoft Entra ID コネクタや HTTP コネクタでの実行をお試しください。</p>
 </div>
 <p><a id="anchor-use-HTTP-connector"></a></p>
-<h1 id="http-コネクタを使用する">HTTP コネクタを使用する</h1>
+<h2 id="http-コネクタを使用する">HTTP コネクタを使用する</h2>
 <hr>
 <p>HTTP コネクタでは、ユーザーのサインインなしに、Microsoft Entra ID に登録したアプリから API を実行できます。</p>
 <ol>
@@ -188,9 +175,9 @@ HTTP コネクタを使用する場合、サインイン中のユーザーがい
 </li>
 </ol>
 <hr>
-<h2 id="おわりに">おわりに</h2>
+<h3 id="おわりに">おわりに</h3>
 <p>Power Automate から Graph API を実行することで、様々な操作を自動化することができます。<br>
-ぜひ、色々なシーンで活用してみてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/Graph-API.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E3%80%81Microsoft%20Graph%20API%20%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E3%80%81Microsoft%20Graph%20API%20%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2FGraph-API%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2FGraph-API.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2FGraph-API.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/service-health-notifier/"><span class="related-meta"><time datetime="2022-06-18T13:40:00.000Z">2022-06-18</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate クラウド フローを使用して、Microsoft のサービス正常性に関する更新情報を取得する方法</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></aside></div></main><script>
+ぜひ、色々なシーンで活用してみてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/Graph-API.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E3%80%81Microsoft%20Graph%20API%20%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%97%E3%81%A6%E3%80%81Microsoft%20Graph%20API%20%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2FGraph-API%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2FGraph-API.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2FGraph-API.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/service-health-notifier/"><span class="related-meta"><time datetime="2022-06-18T13:40:00.000Z">2022-06-18</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate クラウド フローを使用して、Microsoft のサービス正常性に関する更新情報を取得する方法</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#必要なライセンス">必要なライセンス</a></li><li class="depth-2"><a href="#使用する-api-を決定する">使用する API を決定する</a></li><li class="depth-2"><a href="#必要なアクセス許可を確認する">必要なアクセス許可を確認する</a></li><li class="depth-2"><a href="#http-with-microsoft-entra-id-preauthorized-コネクタまたは-http-with-microsoft-entra-id-コネクタを使用する">HTTP with Microsoft Entra ID (preauthorized) コネクタまたは HTTP with Microsoft Entra ID コネクタを使用する</a></li><li class="depth-2"><a href="#http-コネクタを使用する">HTTP コネクタを使用する</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

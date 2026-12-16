@@ -52,32 +52,19 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (無人実行)</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time></span></div><meta data-pagefind-meta="date:2023-04-20"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Desktop%20flow/">#Desktop flow</a><a class="tag-chip" href="/blog/tags/Power%20Automate%20for%20desktop/">#Power Automate for desktop</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#無人-rpa-アドオンの割り当て方">無人 RPA アドオンの割り当て方</a></li><li class="depth-2"><a href="#端末の事前準備">端末の事前準備</a></li><li class="depth-2"><a href="#クラウド-フローからデスクトップ-フローを呼び出す方法">クラウド フローからデスクトップ フローを呼び出す方法</a></li><li class="depth-2"><a href="#無人実行の際の注意事項について">無人実行の際の注意事項について</a></li><li class="depth-2"><a href="#実行結果">実行結果</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートの原野です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (無人実行)</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time></span></div><meta data-pagefind-meta="date:2023-04-20"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Desktop%20flow/">#Desktop flow</a><a class="tag-chip" href="/blog/tags/Power%20Automate%20for%20desktop/">#Power Automate for desktop</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#無人実行に必要なライセンスについて">無人実行に必要なライセンスについて</a></li><li class="depth-2"><a href="#デスクトップ-フローを無人実行する方法">デスクトップ フローを無人実行する方法</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートの原野です。<br>
 本記事では Power Automate for desktop で作成したデスクトップ フローをクラウドフローから呼び出して、非アテンド型 (無人) でフローを実行する方法についてご案内いたします。</p>
 <p>有人実行と無人実行の違いや、アテンド型 (有人) でフローを実行する方法については以下のブログに記載がございますので、ご確認ください。<br>
 <a href="https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-desktop-attend-automation/">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行) | Japan Dynamics CRM &#x26; Power Platform Support Blog (jpdynamicscrm.github.io)</a></p>
 <!-- more -->
-<ol>
-<li><a href="#anchor-intro">概要</a></li>
-<li><a href="#anchor-licence-for-unattended-automation">無人実行に必要なライセンスについて</a></li>
-<li><a href="#anchor-unattended-automation">デスクトップ フローを無人実行する方法</a>
-<ol>
-<li><a href="#anchor-unattended-add-on">無人 RPA アドオンの割り当て方</a></li>
-<li><a href="#anchor-register-computers">端末の登録準備</a></li>
-<li><a href="#anchor-call-desktopflow-from-cloudflow">クラウド フローからデスクトップ フローを呼び出す方法</a></li>
-<li><a href="#anchor-notes-on-unattended-automation">無人実行の際の注意事項について</a></li>
-<li><a href="#anchor-result-of-unattended-automation-flow">実行結果</a></li>
-</ol>
-</li>
-</ol>
 <p><a id="anchor-intro"></a></p>
-<h1 id="概要">概要</h1>
+<h2 id="概要">概要</h2>
 <p>クラウド フローから Power Automate for desktop を呼び出して、デスクトップ フローを無人実行する方法についてご案内いたします。<br>
 無人実行では、ユーザーが端末からサインアウトしている状態でデスクトップ フローが実行できます。</p>
 <p>ユーザーが端末にサインインしている状態でデスクトップ フローを実行する有人実行の方法については以下のブログでご案内していますのでご確認いただけますと幸いです。<br>
 <a href="https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-desktop-attend-automation/">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行) | Japan Dynamics CRM &#x26; Power Platform Support Blog (jpdynamicscrm.github.io)</a></p>
 <p><a id="anchor-licence-for-unattended-automation"></a></p>
-<h1 id="無人実行に必要なライセンスについて">無人実行に必要なライセンスについて</h1>
+<h2 id="無人実行に必要なライセンスについて">無人実行に必要なライセンスについて</h2>
 <ol>
 <li>
 <p>必要なライセンス<br>
@@ -96,7 +83,7 @@
 </li>
 </ol>
 <p><a id="anchor-unattended-automation"></a></p>
-<h1 id="デスクトップ-フローを無人実行する方法">デスクトップ フローを無人実行する方法</h1>
+<h2 id="デスクトップ-フローを無人実行する方法">デスクトップ フローを無人実行する方法</h2>
 <p>以下の方法について、順にご案内いたします。</p>
 <ul>
 <li>無人 RPA アドオンの割り当て方</li>
@@ -104,7 +91,7 @@
 <li>クラウド フローからデスクトップ フローを呼び出す方法</li>
 </ul>
 <p><a id="anchor-unattended-add-on"></a></p>
-<h2 id="無人-rpa-アドオンの割り当て方">無人 RPA アドオンの割り当て方</h2>
+<h3 id="無人-rpa-アドオンの割り当て方">無人 RPA アドオンの割り当て方</h3>
 <p>無人 RPA アドオンを購入して、環境に割り当てることで、割り当てられた環境でデスクトップ フローを無人実行できるようになります。</p>
 <ul>
 <li>
@@ -119,7 +106,7 @@
 </li>
 </ul>
 <p><a id="anchor-register-computers"></a></p>
-<h2 id="端末の事前準備">端末の事前準備</h2>
+<h3 id="端末の事前準備">端末の事前準備</h3>
 <ol>
 <li>
 <p>端末の登録方法
@@ -138,7 +125,7 @@ Power Automate コンピュータ ランタイムアプリを使用して、該�
 </li>
 </ol>
 <p><a id="anchor-call-desktopflow-from-cloudflow"></a></p>
-<h2 id="クラウド-フローからデスクトップ-フローを呼び出す方法">クラウド フローからデスクトップ フローを呼び出す方法</h2>
+<h3 id="クラウド-フローからデスクトップ-フローを呼び出す方法">クラウド フローからデスクトップ フローを呼び出す方法</h3>
 <p>以下の記事の手順 6 で実行モードを非アテンド型に変更することで、デスクトップ フローを無人実行で呼び出すことができます。<br>
 <a href="https://jpdynamicscrm.github.io/blog/powerautomate/power-automate-desktop-attend-automation/#anchor-call-desktopflow-from-cloudflow">クラウド フローからデスクトップ フローを呼び出す方法 | Japan Dynamics CRM &#x26; Power Platform Support Blog (jpdynamicscrm.github.io)</a></p>
 <p><img src="/blog/powerautomate/power-automate-desktop-unattend-automation/call-desktopflow-from-cloudflow.png" alt="" loading="lazy"></p>
@@ -147,7 +134,7 @@ Power Automate コンピュータ ランタイムアプリを使用して、該�
 <li>実行モード：非アテンド型をご指定ください。</li>
 </ul>
 <p><a id="anchor-notes-on-unattended-automation"></a></p>
-<h2 id="無人実行の際の注意事項について">無人実行の際の注意事項について</h2>
+<h3 id="無人実行の際の注意事項について">無人実行の際の注意事項について</h3>
 <p>無人実行でデスクトップ フローを呼び出す際は、フローを問題なく実行するために以下の点をご確認いただけますと幸いです。</p>
 <ol>
 <li>
@@ -176,13 +163,13 @@ Power Automate コンピュータ ランタイムアプリを使用して、該�
 </li>
 </ol>
 <p><a id="anchor-result-of-unattended-automation-flow"></a></p>
-<h2 id="実行結果">実行結果</h2>
+<h3 id="実行結果">実行結果</h3>
 <p>クラウド フローからデスクトップ フローを呼び出して無人実行することができました。<br>
 <img src="/blog/powerautomate/power-automate-desktop-unattend-automation/result-of-unattended-automation-flow.png" alt="" loading="lazy"></p>
 <hr>
-<h2 id="補足">補足</h2>
+<h3 id="補足">補足</h3>
 <p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p>
-<hr></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/power-automate-desktop-unattend-automation.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20for%20desktop%20%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%8B%E3%82%89%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20(%E7%84%A1%E4%BA%BA%E5%AE%9F%E8%A1%8C)&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20for%20desktop%20%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%8B%E3%82%89%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20(%E7%84%A1%E4%BA%BA%E5%AE%9F%E8%A1%8C)%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#無人-rpa-アドオンの割り当て方">無人 RPA アドオンの割り当て方</a></li><li class="depth-2"><a href="#端末の事前準備">端末の事前準備</a></li><li class="depth-2"><a href="#クラウド-フローからデスクトップ-フローを呼び出す方法">クラウド フローからデスクトップ フローを呼び出す方法</a></li><li class="depth-2"><a href="#無人実行の際の注意事項について">無人実行の際の注意事項について</a></li><li class="depth-2"><a href="#実行結果">実行結果</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
+<hr></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/power-automate-desktop-unattend-automation.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20for%20desktop%20%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%8B%E3%82%89%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20(%E7%84%A1%E4%BA%BA%E5%AE%9F%E8%A1%8C)&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20for%20desktop%20%E3%81%A7%E4%BD%9C%E6%88%90%E3%81%97%E3%81%9F%E3%83%87%E3%82%B9%E3%82%AF%E3%83%88%E3%83%83%E3%83%97%20%E3%83%95%E3%83%AD%E3%83%BC%E3%82%92%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%8B%E3%82%89%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20(%E7%84%A1%E4%BA%BA%E5%AE%9F%E8%A1%8C)%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fpower-automate-desktop-unattend-automation.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#無人実行に必要なライセンスについて">無人実行に必要なライセンスについて</a></li><li class="depth-2"><a href="#デスクトップ-フローを無人実行する方法">デスクトップ フローを無人実行する方法</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

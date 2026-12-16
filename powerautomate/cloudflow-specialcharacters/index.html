@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Automate で Teams コネクタを使う際に改行を反映する方法 | Japan Power Platform Support Blog</title><meta name="description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-specialcharacters/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Power Automate で Teams コネクタを使う際に改行を反映する方法"><meta property="og:description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-specialcharacters/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-08-28T12:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Power Automate で Teams コネクタを使う際に改行を反映する方法"><meta name="twitter:description" content="こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Power Automate で Teams コネクタを使う際に改行を反映する方法 | Japan Power Platform Support Blog</title><meta name="description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-specialcharacters/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Power Automate で Teams コネクタを使う際に改行を反映する方法"><meta property="og:description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-specialcharacters/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2025-08-28T12:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Power Automate で Teams コネクタを使う際に改行を反映する方法"><meta name="twitter:description" content="はじめに こんにちは、Power Platform サポートチームの宮﨑です。 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
@@ -52,36 +52,15 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate で Teams コネクタを使う際に改行を反映する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-08-28T12:00:00.000Z">2025-08-28</time></span></div><meta data-pagefind-meta="date:2025-08-28"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#解決したい事象">解決したい事象</a></li><li class="depth-2"><a href="#改行を反映する方法">改行を反映する方法</a></li><li class="depth-3"><a href="#replace-関数を使用する方法">replace 関数を使用する方法</a></li><li class="depth-3"><a href="#pre-タグを使用する方法">pre タグを使用する方法</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの宮﨑です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate で Teams コネクタを使う際に改行を反映する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-08-28T12:00:00.000Z">2025-08-28</time></span></div><meta data-pagefind-meta="date:2025-08-28"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><h2 id="はじめに">はじめに</h2>
+<p>こんにちは、Power Platform サポートチームの宮﨑です。<br>
 本記事では Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。</p>
 <!-- more -->
-<h1 id="目次">目次</h1>
-<ol>
-<li><a href="#anchor-intro">概要</a></li>
-<li><a href="#anchor-line-break-issue">解決したい事象</a></li>
-<li><a href="#anchor-line-break">改行を反映する方法</a>
-<ol>
-<li><a href="#anchor-line-break-replace">replace関数を使用する</a>
-<ol>
-<li><a href="#anchor-line-break-replace-flow">フローの例</a></li>
-<li><a href="#anchor-line-break-replace-reason">なぜこれで解消できるのか</a></li>
-</ol>
-</li>
-<li><a href="#anchor-line-break-pre">preタグを使用する</a>
-<ol>
-<li><a href="#anchor-line-break-pre-flow">フローの例</a></li>
-<li><a href="#anchor-line-break-pre-reason">なぜこれで解消できるのか</a></li>
-</ol>
-</li>
-</ol>
-</li>
-<li><a href="#%E8%A3%9C%E8%B6%B3">補足</a></li>
-</ol>
 <p><a id="anchor-intro"></a></p>
-<h1 id="概要">概要</h1>
+<h2 id="概要">概要</h2>
 <p>今回はよくあるお問い合わせとして、 Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法についてご案内いたします。</p>
 <p><a id="anchor-line-break-issue"></a></p>
-<h2 id="解決したい事象">解決したい事象</h2>
+<h3 id="解決したい事象">解決したい事象</h3>
 <p>下のような SharePoint リストから、Power Automate のクラウドフローで複数行テキストを取得する際、</p>
 <p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/list.png" alt="" loading="lazy"></p>
 <p>Teams に投稿すると改行が反映されないことがあります。</p>
@@ -89,12 +68,12 @@
 <p>以降では、このような事象の解決方法をご案内いたします。<br>
 ※今回は Teams コネクタを使用している想定での事象となります。コネクタにより動作が異なる可能性がございますのでご留意ください。</p>
 <p><a id="anchor-line-break"></a></p>
-<h2 id="改行を反映する方法">改行を反映する方法</h2>
+<h3 id="改行を反映する方法">改行を反映する方法</h3>
 <p>今回は事象の解決方法として、replace 関数を使用する方法と、&#x3C;pre>タグを使用する方法の 2 つをご案内いたします。</p>
 <p><a id="anchor-line-break-replace"></a></p>
-<h3 id="replace-関数を使用する方法">replace 関数を使用する方法</h3>
+<h4 id="replace-関数を使用する方法">replace 関数を使用する方法</h4>
 <p><a id="anchor-line-break-replace-flow"></a></p>
-<h4 id="フローの例">フローの例</h4>
+<h5 id="フローの例">フローの例</h5>
 <p>今回の例では、以下の状況を想定しています。</p>
 <p>トリガー：SharePoint リストにアイテムが追加されたとき<br>
 アクション：アイテムの内容を Teams に投稿する</p>
@@ -103,24 +82,24 @@
 <p>フローの全体図は以下の通りです。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-flow-outline.png" alt="" loading="lazy"></p>
 <p>ここから、フローの詳細を順を追って解説いたします。</p>
-<h4 id="トリガーsharepoint-リストにアイテムが追加されたとき">トリガー：SharePoint リストにアイテムが追加されたとき</h4>
+<h5 id="トリガーsharepoint-リストにアイテムが追加されたとき">トリガー：SharePoint リストにアイテムが追加されたとき</h5>
 <p>※こちらのトリガーはあくまでも一例となります。</p>
 <p>下画像のように、ご自身の SharePoint リストをご指定ください。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy"></p>
-<h4 id="アクションアイテムの内容を-teams-に投稿する">アクション：アイテムの内容を Teams に投稿する</h4>
+<h5 id="アクションアイテムの内容を-teams-に投稿する">アクション：アイテムの内容を Teams に投稿する</h5>
 <p>下画像のように、投稿先の情報についてご指定ください。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/teams.png" alt="" loading="lazy"></p>
-<h4 id="メッセージ部分">メッセージ部分</h4>
+<h5 id="メッセージ部分">メッセージ部分</h5>
 <p>以下の式をアクション内で設定することで、投稿されたメッセージに改行を反映できるようになります。</p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>replace(改行を反映したい文字列, decodeUriComponent('%0A'), '&#x3C;br>')</span></span></code></pre>
 <p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/message.png" alt="" loading="lazy"></p>
 <hr>
 <p><a id="anchor-line-break-replace-reason"></a></p>
-<h4 id="なぜこれで解消できるのか">なぜこれで解消できるのか</h4>
+<h5 id="なぜこれで解消できるのか">なぜこれで解消できるのか</h5>
 <p>SharePoint リストや Microsoft Excel から取得した複数行テキストを Teams に HTML形式で投稿する際には、
 改行部分を「&#x3C;br>」タグへ置換する必要がございます。</p>
 <p>特定の文字列を別の文字列に置換する replace 関数を用いることで、「&#x3C;br>」タグを挿入することが可能となります。</p>
-<h4 id="replace文字列-n-br-ではなぜ解消しないのか">replace(文字列, ‘\n’, ‘&#x3C;br>’) ではなぜ解消しないのか</h4>
+<h5 id="replace文字列-n-br-ではなぜ解消しないのか">replace(文字列, ‘\n’, ‘&#x3C;br>’) ではなぜ解消しないのか</h5>
 <p><img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/replace/replace-json.png" alt="" loading="lazy"></p>
 <p>フロー内で文字列を扱う際、改行コードは「\n」と表示されますが、Power Automate で変換するときに特殊文字はそのまま扱えません。<br>
 そのため、replace( 文字列, ‘\n’, ‘&#x3C;br>’ ) では、Power Automate が認識する改行部分を取得・置換することができません。</p>
@@ -162,9 +141,9 @@
 </ul>
 <hr>
 <p><a id="anchor-line-break-pre"></a></p>
-<h3 id="pre-タグを使用する方法">pre タグを使用する方法</h3>
+<h4 id="pre-タグを使用する方法">pre タグを使用する方法</h4>
 <p><a id="anchor-line-break-pre-flow"></a></p>
-<h4 id="フローの例-1">フローの例</h4>
+<h5 id="フローの例-1">フローの例</h5>
 <p>今回の例では、以下の状況を想定しています。</p>
 <p>トリガー：SharePoint リストにアイテムが追加されたとき<br>
 アクション 1：作成  pre タグの追加<br>
@@ -174,25 +153,25 @@
 <p>フローの全体図は以下の通りです。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/pre-flow-outline.png" alt="" loading="lazy"></p>
 <p>ここから、フローの詳細を順を追って解説いたします。</p>
-<h4 id="トリガーsharepoint-リストにアイテムが追加されたとき-1">トリガー：SharePoint リストにアイテムが追加されたとき</h4>
+<h5 id="トリガーsharepoint-リストにアイテムが追加されたとき-1">トリガー：SharePoint リストにアイテムが追加されたとき</h5>
 <p>※こちらのトリガーはあくまでも一例となります。</p>
 <p>下画像のように、ご自身の SharePoint リストをご指定ください。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/sharepoint.png" alt="" loading="lazy"></p>
-<h4 id="アクション-1作成-pre-タグの追加">アクション 1：作成 pre タグの追加</h4>
+<h5 id="アクション-1作成-pre-タグの追加">アクション 1：作成 pre タグの追加</h5>
 <p>下画像のように、取得したい文字列に &#x3C;pre> タグを追加してください。<br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/create.png" alt="" loading="lazy"></p>
-<h4 id="アクション-2作成した変数を-teams-に投稿する">アクション 2：作成した変数を Teams に投稿する</h4>
+<h5 id="アクション-2作成した変数を-teams-に投稿する">アクション 2：作成した変数を Teams に投稿する</h5>
 <p>上で作成した変数をメッセージに設定することで、改行が反映されるようになります。<br><br>
 <img src="/blog/powerautomate/cloudflow-specialcharacters/line-break/pre/teams.png" alt="" loading="lazy"></p>
 <p><a id="anchor-line-break-pre-reason"></a></p>
-<h4 id="なぜこれで解消できるのか-1">なぜこれで解消できるのか</h4>
+<h5 id="なぜこれで解消できるのか-1">なぜこれで解消できるのか</h5>
 <p>HTML における &#x3C;pre> タグは、整形済みのテキストとして表示するためのものになります。<br>
 これを使用することで、要素内に記述されたテキストの空白文字（スペース、タブ、改行）をまとめて反映できるようになります。</p>
 <p>以上が、Power Automate で Teams コネクタを使用してメッセージを投稿する際、文字列の改行を反映する方法でございます。
 お役に立てましたら幸いです。</p>
 <p><a id="補足"></a></p>
-<h1 id="補足">補足</h1>
-<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって UI の遷移などが若干異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/cloudflow-specialcharacters.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%A7%20Teams%20%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E9%9A%9B%E3%81%AB%E6%94%B9%E8%A1%8C%E3%82%92%E5%8F%8D%E6%98%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%A7%20Teams%20%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E9%9A%9B%E3%81%AB%E6%94%B9%E8%A1%8C%E3%82%92%E5%8F%8D%E6%98%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fcloudflow-specialcharacters%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fcloudflow-specialcharacters.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fcloudflow-specialcharacters.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#解決したい事象">解決したい事象</a></li><li class="depth-2"><a href="#改行を反映する方法">改行を反映する方法</a></li><li class="depth-3"><a href="#replace-関数を使用する方法">replace 関数を使用する方法</a></li><li class="depth-3"><a href="#pre-タグを使用する方法">pre タグを使用する方法</a></li></ul></aside></div></main><script>
+<h2 id="補足">補足</h2>
+<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって UI の遷移などが若干異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/cloudflow-specialcharacters.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%A7%20Teams%20%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E9%9A%9B%E3%81%AB%E6%94%B9%E8%A1%8C%E3%82%92%E5%8F%8D%E6%98%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%A7%20Teams%20%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E3%81%86%E9%9A%9B%E3%81%AB%E6%94%B9%E8%A1%8C%E3%82%92%E5%8F%8D%E6%98%A0%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fcloudflow-specialcharacters%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fcloudflow-specialcharacters.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fcloudflow-specialcharacters.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

@@ -64,15 +64,6 @@
 </div>
 <!-- more -->
 <hr>
-<h1 id="目次">目次</h1>
-<ol>
-<li><a href="#anchor-license">対象ライセンス</a></li>
-<li><a href="#anchor-license-type">ライセンスの種類</a></li>
-<li><a href="#anchor-preparation">事前準備</a></li>
-<li><a href="#anchor-command">コマンドの実行</a></li>
-<li><a href="#anchor-result">実行結果</a></li>
-<li><a href="#anchor-faq">FAQ</a></li>
-</ol>
 <br>
 <p><a id="anchor-license"></a></p>
 <h2 id="対象ライセンス">対象ライセンス</h2>
@@ -139,19 +130,19 @@
 無効化作業をした後のライセンス状況の確認は、以下の「テナント内のユーザーとライセンスの一覧を確認するコマンド」にてご確認ください。<br></p>
 <pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#79B8FF"> Get-AdminPowerAppLicenses</span><span style="color:#F97583"> -</span><span style="color:#E1E4E8">OutputFilePath </span><span style="color:#F97583">&#x3C;</span><span style="color:#E1E4E8">ファイルパス＋ファイル名</span><span style="color:#F97583">></span></span></code></pre>
 <h2 id="faq">FAQ</h2>
-<h3 id="q-コマンド実行前に取得された無償版試用版のライセンスはどうなるのか"><font color="blue">Q. コマンド実行前に取得された無償版、試用版のライセンスはどうなるのか</font></h3>
+<h3 id="q-コマンド実行前に取得された無償版試用版のライセンスはどうなるのか">Q. コマンド実行前に取得された無償版、試用版のライセンスはどうなるのか</h3>
 <p>コマンド実行時に付与済みのライセンスがはく奪され、利用できなくなります。<br>
 <br></p>
-<h3 id="q-コマンド実行前に有償ライセンスや-office-365--microsoft-365-付帯ライセンスが付与されている場合はどうなるのか"><font color="blue">Q. コマンド実行前に有償ライセンスや Office 365 / Microsoft 365 付帯ライセンスが付与されている場合はどうなるのか</font></h3>
+<h3 id="q-コマンド実行前に有償ライセンスや-office-365--microsoft-365-付帯ライセンスが付与されている場合はどうなるのか">Q. コマンド実行前に有償ライセンスや Office 365 / Microsoft 365 付帯ライセンスが付与されている場合はどうなるのか</h3>
 <p>有償ライセンスや Office 365 / Microsoft 365 付帯ライセンスには影響を与えませんので、引き続きご利用いただけます。<br>
 <br></p>
-<h3 id="q-コマンド実行後に有償ライセンスの購入に影響は与えるか"><font color="blue">Q. コマンド実行後に有償ライセンスの購入に影響は与えるか</font></h3>
+<h3 id="q-コマンド実行後に有償ライセンスの購入に影響は与えるか">Q. コマンド実行後に有償ライセンスの購入に影響は与えるか</h3>
 <p>有償ライセンスには影響を与えませんので、引き続き購入いただけます。<br>
 <br></p>
-<h3 id="q-コマンド実行後にもpower-apps-への接続が可能ですまたアプリの作成と編集もできましたが制御することはできないのでしょうか"><font color="blue">Q. コマンド実行後にもPower Apps への接続が可能です。またアプリの作成と編集もできましたが、制御することはできないのでしょうか。</font></h3>
+<h3 id="q-コマンド実行後にもpower-apps-への接続が可能ですまたアプリの作成と編集もできましたが制御することはできないのでしょうか">Q. コマンド実行後にもPower Apps への接続が可能です。またアプリの作成と編集もできましたが、制御することはできないのでしょうか。</h3>
 <p>Power Apps は “アプリの実行時” にライセンスの有無が確認される製品となっております。<br>そのため、Power Apps へのアクセス、アプリの作成・編集はライセンスを所持していないユーザーでも可能となっており、ライセンスの付与の有無で制御することはできません。
 <br></p>
-<h3 id="q-コマンド実行前に無償版ライセンスで作成したフローやアプリはどうなるのか"><font color="blue">Q. コマンド実行前に「無償版」ライセンスで作成したフローやアプリはどうなるのか</font></h3>
+<h3 id="q-コマンド実行前に無償版ライセンスで作成したフローやアプリはどうなるのか">Q. コマンド実行前に「無償版」ライセンスで作成したフローやアプリはどうなるのか</h3>
 <p>フローやアプリは削除されず残り続けます。<br>
 <b>＜Power Apps＞</b>
 アプリを実行するユーザーに Office 365 / Microsoft 365 付帯ライセンスなど他の Power Apps のライセンスが付与されている場合は、コマンド実行前と変わらずアプリの実行を行うことができます。他の Power Apps のライセンスが付与されていない場合はアプリを実行できなくなります。<br>なお、Power Apps はアプリの実行時にライセンスを必要とする製品となっておりますため、コマンド実行後にもアプリの作成・編集は可能となります。
@@ -159,7 +150,7 @@
 <b>＜Power Automate＞</b>
 作成者に Office 365 / Microsoft 365 付帯ライセンス など他の Power Automate のライセンスが付与されている場合は、コマンド実行前と変わらずフローの編集・実行を行うことができます。<br>作成者に Power Automate のライセンスが一つも付与されていない場合は、バックグラウンド処理にてフローがオフになります。
 <br></p>
-<h3 id="q-コマンド実行前に試用版ライセンスで作成したフローやアプリはどうなるのか"><font color="blue">Q. コマンド実行前に「試用版」ライセンスで作成したフローやアプリはどうなるのか</font></h3>
+<h3 id="q-コマンド実行前に試用版ライセンスで作成したフローやアプリはどうなるのか">Q. コマンド実行前に「試用版」ライセンスで作成したフローやアプリはどうなるのか</h3>
 <p>フローやアプリは削除されず残り続けます。<br>
 <b>＜Power Apps＞</b>
 アプリを実行するユーザーに <a href="https://powerapps.microsoft.com/ja-jp/pricing/">Power Apps の有償ライセンス</a>が付与されている場合は、コマンド実行前と変わらずアプリの実行を行うことができます。<br>なお、Power Apps はアプリの実行時にライセンスを必要とする製品となっておりますため、コマンド実行後にも<u><b>アプリの作成・編集は可能</b></u>となります。<br>ただし、作成・編集ユーザーに Power Apps の有償ライセンスが付与されていない場合、ゲートウェイなど一部のプレミアム機能がご利用いただけない可能性がございます。<br><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/about-powerapps-perapp#for-users-expected-to-use-a-power-apps-per-app-plan-why-are-users-that-use-an-app-shared-with-them-prompted-to-start-a-power-apps-trial">こちらの公開情報</a>にもございます通り、この制限は最終的には削除される予定です。<br>最新の動作については公開情報及び、製品動作をご確認ください。
@@ -179,7 +170,7 @@
 <u><b>Power Apps 実行者</b></u>に <u><b>Power Apps</b></u> の有償ライセンスが必要です。
 Power Automate の使用権は Power Apps の有償ライセンスに含まれているため、Power Automate のライセンスは必要ありません。<br></li>
 </ul>
-<h3 id="q-コマンド実行すると他の製品には影響を与えないか"><font color="blue">Q. コマンド実行すると他の製品には影響を与えないか</font></h3>
+<h3 id="q-コマンド実行すると他の製品には影響を与えないか">Q. コマンド実行すると他の製品には影響を与えないか</h3>
 <p>Power Automate、Power Apps の無償版、試用版のみに影響があります。<br>
 <br></p>
 <br>

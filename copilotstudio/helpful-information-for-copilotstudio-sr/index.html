@@ -52,58 +52,29 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">Copilot Studio お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-10-10T15:00:00.000Z">2024-10-10</time></span></div><meta data-pagefind-meta="date:2024-10-10"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-事象の発生状況">1. 事象の発生状況</a></li><li class="depth-2"><a href="#2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</a></li><li class="depth-2"><a href="#3-環境id">3. 環境ID</a></li><li class="depth-2"><a href="#4-bot-id">4. Bot ID</a></li><li class="depth-2"><a href="#5-conversation-id">5. Conversation ID</a></li><li class="depth-2"><a href="#6-セッション詳細">6. セッション詳細</a></li><li class="depth-2"><a href="#7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</a></li><li class="depth-2"><a href="#8-会話入出力">8. 会話入出力</a></li><li class="depth-2"><a href="#9-エージェントの定義">9. エージェントの定義</a></li><li class="depth-2"><a href="#10-トピック画面">10. トピック画面</a></li><li class="depth-2"><a href="#11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</a></li><li class="depth-2"><a href="#12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</a></li><li class="depth-2"><a href="#13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-2"><a href="#14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</a></li><li class="depth-2"><a href="#15-エージェントフローの情報取得">15. エージェントフローの情報取得</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの竹内、原です。<br>
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">Copilot Studio お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-10-10T15:00:00.000Z">2024-10-10</time></span></div><meta data-pagefind-meta="date:2024-10-10"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li><li class="depth-3"><a href="#1-事象の発生状況">1. 事象の発生状況</a></li><li class="depth-3"><a href="#2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</a></li><li class="depth-3"><a href="#3-環境id">3. 環境ID</a></li><li class="depth-3"><a href="#4-bot-id">4. Bot ID</a></li><li class="depth-3"><a href="#5-conversation-id">5. Conversation ID</a></li><li class="depth-3"><a href="#6-セッション詳細">6. セッション詳細</a></li><li class="depth-3"><a href="#7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</a></li><li class="depth-3"><a href="#8-会話入出力">8. 会話入出力</a></li><li class="depth-3"><a href="#9-エージェントの定義">9. エージェントの定義</a></li><li class="depth-3"><a href="#10-トピック画面">10. トピック画面</a></li><li class="depth-3"><a href="#11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</a></li><li class="depth-3"><a href="#12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</a></li><li class="depth-3"><a href="#13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-3"><a href="#14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</a></li><li class="depth-3"><a href="#15-エージェントフローの情報取得">15. エージェントフローの情報取得</a></li><li class="depth-3"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの竹内、原です。<br>
 本記事では Microsoft Copilot Studio (旧称 Power Virtual Agents) 関連のお問い合わせの際に、調査のために必要となる情報について、その取得手順をご案内致します。</p>
 <!-- more -->
-<ol>
-<li><a href="#anchor-intro">概要</a></li>
-<li><a href="#anchor-how-to-collect">情報取得手順詳細</a>
-<ol>
-<li><a href="#anchor-about-situation">事象の発生状況</a></li>
-<li><a href="#anchor-about-screencapture">事象発生時のエラーメッセージや画面キャプチャ・動画</a></li>
-<li><a href="#anchor-environmentid">環境 ID</a></li>
-<li><a href="#anchor-botid">Bot ID</a></li>
-<li><a href="#anchor-conversationid">Conversation ID</a></li>
-<li><a href="#anchor-session-details">セッション詳細</a></li>
-<li><a href="#anchor-snapshot-zip">事象再現時のスナップショット zip ファイル</a></li>
-<li><a href="#anchor-raw-input-output">会話入出力</a></li>
-<li><a href="#anchor-agent-yamal-download">エージェントの定義</a></li>
-<li><a href="#anchor-topics-screen">トピック画面</a></li>
-<li><a href="#anchor-conversation-transcript">会話トランスクリプションテーブルデータ</a></li>
-<li><a href="#anchor-solution-export-file">ソリューションエクスポートファイル</a></li>
-<li><a href="#anchor-about-networkhar">Web ブラウザのネットワーク トレース・コンソール ログ</a></li>
-<li><a href="#anchor-teamslog">Teamsクライアントのネットワーク トレース、診断ログ</a></li>
-<li><a href="#anchor-agent-flow">エージェントフローの情報取得</a>
-<ul>
-<li><a href="#anchor-agent-flow-url">フロー URL</a></li>
-<li><a href="#anchor-agent-flow-run-url">フロー実行履歴 URL</a></li>
-<li><a href="#anchor-agent-flow-csv">実行履歴 CSV</a></li>
-<li><a href="#anchor-agent-flow-input-output">未加工入力、未加工出力</a></li>
-</ul>
-</li>
-</ol>
-</li>
-</ol>
 <p><a id="anchor-intro"></a></p>
-<h1 id="概要">概要</h1>
+<h2 id="概要">概要</h2>
 <p>弊社サポートではお問合せを頂いた際のトラブルシューティングにおいてお問い合わせの内容をもとに調査方針を立てております。<br>
 発生している事象の把握のため、直面されている事象の切り分けや情報提供をお願いすることがあります。<br>
 Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービスへお問合せの際の情報取得手順について以下のとおりご案内いたします。</p>
 <p><a id="anchor-how-to-collect"></a></p>
-<h1 id="情報取得手順詳細">情報取得手順詳細</h1>
+<h2 id="情報取得手順詳細">情報取得手順詳細</h2>
 <p><a id="anchor-about-situation"></a></p>
-<h2 id="1-事象の発生状況">1. 事象の発生状況</h2>
+<h3 id="1-事象の発生状況">1. 事象の発生状況</h3>
 <p>エラーや意図しない状況がどのような状況下で発生するかお知らせください。<br>
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。<br>
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。</p>
 <p><a id="anchor-about-screencapture"></a></p>
-<h2 id="2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</h2>
+<h3 id="2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</h3>
 <p>エラーの内容を具体的に表すメッセージや画面キャプチャなどの情報をお寄せください。<br>
 事象再現時の動画がありますと事象の発生状況をより正確に把握することができます。</p>
-<h3 id="エラーメッセージや画面キャプチャ">エラーメッセージや画面キャプチャ</h3>
+<h4 id="エラーメッセージや画面キャプチャ">エラーメッセージや画面キャプチャ</h4>
 <p>エラーの内容が分かるよう画面キャプチャをご取得ください。<br>
 エラーメッセージ内にタイムスタンプやエラーコードが記載されている場合はそれらの情報を <strong>テキスト形式</strong> でご取得ください。</p>
-<h3 id="動画">動画</h3>
+<h4 id="動画">動画</h4>
 <p>以下のいずれかの方法で事象発生時の動画をご取得ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -119,7 +90,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 <a href="https://support.microsoft.com/ja-jp/office/microsoft-teams-%E3%81%A7%E4%BC%9A%E8%AD%B0%E3%82%92%E8%A8%98%E9%8C%B2%E3%81%99%E3%82%8B-34dfbe7f-b07d-4a27-b4c6-de62f1348c24#:~:text=Microsoft">Microsoft Teamsで会議を記録する</a></li>
 </ul>
 <p><a id="anchor-environmentid"></a></p>
-<h2 id="3-環境id">3. 環境ID</h2>
+<h3 id="3-環境id">3. 環境ID</h3>
 <p>以下の手順で環境 ID を取得し、ご提供ください。
 必要に応じて URL をそのままご提供ください。</p>
 <ul>
@@ -131,7 +102,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/environment-id.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-botid"></a></p>
-<h2 id="4-bot-id">4. Bot ID</h2>
+<h3 id="4-bot-id">4. Bot ID</h3>
 <p>以下の手順でエージェントの URL をそのままご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。</li>
@@ -142,7 +113,7 @@ Copilot Studio (旧称 Power Virtual Agents) に関するサポートサービ�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/bot-id.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-conversationid"></a></p>
-<h2 id="5-conversation-id">5. Conversation ID</h2>
+<h3 id="5-conversation-id">5. Conversation ID</h3>
 <p>以下の手順で Conversation ID を取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。</li>
@@ -157,7 +128,7 @@ Conversation ID は、公開先のチャネルでも同じコマンドで取得�
 Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/conversation-id.png" alt="" loading="lazy"></p>
 <p><a id="anchor-session-details"></a></p>
-<h2 id="6-セッション詳細">6. セッション詳細</h2>
+<h3 id="6-セッション詳細">6. セッション詳細</h3>
 <p>以下の手順でセッション詳細を取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞3点リーダー＞セッション詳細を開きます。</li>
@@ -172,7 +143,7 @@ Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/session-details.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-snapshot-zip"></a></p>
-<h2 id="7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</h2>
+<h3 id="7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</h3>
 <p>以下の手順でスナップショット zip ファイルを取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。</li>
@@ -181,7 +152,7 @@ Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/snapshot.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-raw-input-output"></a></p>
-<h2 id="8-会話入出力">8. 会話入出力</h2>
+<h3 id="8-会話入出力">8. 会話入出力</h3>
 <p>以下の手順でスクリーンショット画像ファイルを取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。</li>
@@ -192,7 +163,7 @@ Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/conversation-input-output.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-agent-yamal-download"></a></p>
-<h2 id="9-エージェントの定義">9. エージェントの定義</h2>
+<h3 id="9-エージェントの定義">9. エージェントの定義</h3>
 <p>以下の手順でエージェント定義のファイルを取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロットを開きます。</li>
@@ -201,7 +172,7 @@ Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/image_ymal_download.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-topics-screen"></a></p>
-<h2 id="10-トピック画面">10. トピック画面</h2>
+<h3 id="10-トピック画面">10. トピック画面</h3>
 <p>以下の手順でスクリーンショット画像ファイルを取得し、ご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞エージェント＞対象のコパイロット＞トピックタブを開きます。</li>
@@ -210,12 +181,12 @@ Standard Harness エージェントの場合
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/topic-screen.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-conversation-transcript"></a></p>
-<h2 id="11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</h2>
+<h3 id="11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</h3>
 <p>下記公開情報にてご案内している方法で、会話トランスクリプションテーブルのデータを取得してください。<br>
 取得した zip ファイルをご提供ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-sessions-transcripts#export-conversation-transcripts">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/analytics-sessions-transcripts#export-conversation-transcripts</a></p>
 <p><a id="anchor-solution-export-file"></a></p>
-<h2 id="12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</h2>
+<h3 id="12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</h3>
 <ol>
 <li>エージェントのエクスポートを選択し、ソリューション画面を開きます。<br>
 起動経路：エージェント＞（任意のエージェント）…　＞　エージェントのエクスポート
@@ -235,7 +206,7 @@ Standard Harness エージェントの場合
 　</li>
 </ol>
 <p><a id="anchor-about-networkhar"></a></p>
-<h2 id="13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</h2>
+<h3 id="13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</h3>
 <p>カスタム Copilot 編集中、あるいは実行中に Copilot Studio サービスへ送信する HTTP リクエストや Copilot Studio サービスから受信する HTTP レスポンスの内容を確認することで通信上の問題を特定します。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -247,7 +218,7 @@ Standard Harness エージェントの場合
 <p>
 事象の内容により、netsh trace コマンドやサードパーティ製のツール「Fiddler」によるネットワーク キャプチャの取得をお願いする場合があります。</p>
 </div>
-<h3 id="ブラウザネットワークトレース">ブラウザネットワークトレース</h3>
+<h4 id="ブラウザネットワークトレース">ブラウザネットワークトレース</h4>
 <p>ご取得方法は以下公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/azure/azure-web-pubsub/howto-troubleshoot-network-trace#collect-a-network-trace-in-the-browser-browser-based-apps-only">ブラウザーでネットワーク トレースを収集する (ブラウザーベースのアプリのみ)</a></p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
@@ -256,11 +227,11 @@ Standard Harness エージェントの場合
 ご取得の際は「ログの保持」「キャッシュを無効にする」にチェックを有効にしご取得ください。<br>
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/browser-trace.png" alt="" loading="lazy"> 　</p>
 </div>
-<h3 id="コンソールログ">コンソールログ</h3>
+<h4 id="コンソールログ">コンソールログ</h4>
 <p>Console タブをクリックし、ログ領域を右クリックし <strong>「名前を付けて保存」</strong> にて保存いたします。<br>
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/console-log.png" alt="" loading="lazy">　　</p>
 <p><a id="anchor-teamslog"></a></p>
-<h2 id="14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</h2>
+<h3 id="14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</h3>
 <p>Teamsクライアントにおいてのみエラーや問題が発生する場合、Teamsクライアントのネットワーク トレースやTeams 診断ログ　より、発生している事象を調査します。<br></p>
 <ol>
 <li>Teams を起動し、「…」 > 「設定」 > 「プライバシー」 > 「拡張診断データ」 でトグルをオンにします
@@ -298,9 +269,9 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 </li>
 </ol>
 <p><a id="anchor-agent-flow"></a></p>
-<h2 id="15-エージェントフローの情報取得">15. エージェントフローの情報取得</h2>
+<h3 id="15-エージェントフローの情報取得">15. エージェントフローの情報取得</h3>
 <p><a id="anchor-agent-flow-url"></a></p>
-<h3 id="フロー-url">フロー URL</h3>
+<h4 id="フロー-url">フロー URL</h4>
 <p>以下の手順でフローの URL をそのままご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。</li>
@@ -308,7 +279,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/image_agent_flow_url.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-agent-flow-run-url"></a></p>
-<h3 id="フロー実行履歴-url">フロー実行履歴 URL</h3>
+<h4 id="フロー実行履歴-url">フロー実行履歴 URL</h4>
 <p>以下の手順でフローの実行履歴 URL をそのままご提供ください。</p>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。</li>
@@ -318,7 +289,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/image_agent_flow_run_url_2.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-agent-flow-csv"></a></p>
-<h3 id="実行履歴-csv">実行履歴 CSV</h3>
+<h4 id="実行履歴-csv">実行履歴 CSV</h4>
 <ul>
 <li>Copilot Studio ポータル>（対象の環境選択）＞ワークフロー＞対象のフローを開きます。</li>
 <li>フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。<br>
@@ -327,7 +298,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/image_agent_flow_run_csv_2.png" alt="" loading="lazy"></li>
 </ul>
 <p><a id="anchor-agent-flow-input-output"></a></p>
-<h3 id="未加工入力未加工出力">未加工入力、未加工出力</h3>
+<h4 id="未加工入力未加工出力">未加工入力、未加工出力</h4>
 <p>実行履歴から該当アクションをクリックして開き、以下で表示されるテキストをコピーし、ご提供ください。</p>
 <ul>
 <li>「入力」セクション → 「未加工の入力を表示する」
@@ -336,8 +307,8 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 <img src="/blog/copilotstudio/helpful-information-for-copilotstudio-sr/image_agent_raw_output_1.png" alt="" loading="lazy"></li>
 </ul>
 <hr>
-<h2 id="補足">補足</h2>
-<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/copilotstudio/helpful-information-for-copilotstudio-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Copilot%20Studio%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BCopilot%20Studio%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/copilotstudio/copilotstudio-publish-to-teams-channel/"><span class="related-meta"><time datetime="2026-09-18T00:00:00.000Z">2026-09-18</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-trial-license/"><span class="related-meta"><time datetime="2026-08-12T10:00:00.000Z">2026-08-12</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">Copilot Studio 試用版ライセンスについて</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-credit-management/"><span class="related-meta"><time datetime="2026-07-15T00:00:00.000Z">2026-07-15</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-事象の発生状況">1. 事象の発生状況</a></li><li class="depth-2"><a href="#2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</a></li><li class="depth-2"><a href="#3-環境id">3. 環境ID</a></li><li class="depth-2"><a href="#4-bot-id">4. Bot ID</a></li><li class="depth-2"><a href="#5-conversation-id">5. Conversation ID</a></li><li class="depth-2"><a href="#6-セッション詳細">6. セッション詳細</a></li><li class="depth-2"><a href="#7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</a></li><li class="depth-2"><a href="#8-会話入出力">8. 会話入出力</a></li><li class="depth-2"><a href="#9-エージェントの定義">9. エージェントの定義</a></li><li class="depth-2"><a href="#10-トピック画面">10. トピック画面</a></li><li class="depth-2"><a href="#11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</a></li><li class="depth-2"><a href="#12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</a></li><li class="depth-2"><a href="#13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-2"><a href="#14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</a></li><li class="depth-2"><a href="#15-エージェントフローの情報取得">15. エージェントフローの情報取得</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
+<h3 id="補足">補足</h3>
+<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/copilotstudio/helpful-information-for-copilotstudio-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Copilot%20Studio%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BCopilot%20Studio%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fcopilotstudio%2Fhelpful-information-for-copilotstudio-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/copilotstudio/copilotstudio-publish-to-teams-channel/"><span class="related-meta"><time datetime="2026-09-18T00:00:00.000Z">2026-09-18</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-trial-license/"><span class="related-meta"><time datetime="2026-08-12T10:00:00.000Z">2026-08-12</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">Copilot Studio 試用版ライセンスについて</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-credit-management/"><span class="related-meta"><time datetime="2026-07-15T00:00:00.000Z">2026-07-15</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li><li class="depth-3"><a href="#1-事象の発生状況">1. 事象の発生状況</a></li><li class="depth-3"><a href="#2-事象発生時のエラーメッセージや画面キャプチャ動画">2. 事象発生時のエラーメッセージや画面キャプチャ・動画</a></li><li class="depth-3"><a href="#3-環境id">3. 環境ID</a></li><li class="depth-3"><a href="#4-bot-id">4. Bot ID</a></li><li class="depth-3"><a href="#5-conversation-id">5. Conversation ID</a></li><li class="depth-3"><a href="#6-セッション詳細">6. セッション詳細</a></li><li class="depth-3"><a href="#7-事象再現時のスナップショット-zip-ファイル">7. 事象再現時のスナップショット zip ファイル</a></li><li class="depth-3"><a href="#8-会話入出力">8. 会話入出力</a></li><li class="depth-3"><a href="#9-エージェントの定義">9. エージェントの定義</a></li><li class="depth-3"><a href="#10-トピック画面">10. トピック画面</a></li><li class="depth-3"><a href="#11-会話トランスクリプションテーブルデータ">11. 会話トランスクリプションテーブルデータ</a></li><li class="depth-3"><a href="#12-ソリューションエクスポートファイル">12. ソリューションエクスポートファイル</a></li><li class="depth-3"><a href="#13-web-ブラウザのネットワーク-トレースコンソール-ログ">13. Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-3"><a href="#14-teamsクライアントのネットワーク-トレース診断ログ">14. Teamsクライアントのネットワーク トレース、診断ログ</a></li><li class="depth-3"><a href="#15-エージェントフローの情報取得">15. エージェントフローの情報取得</a></li><li class="depth-3"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

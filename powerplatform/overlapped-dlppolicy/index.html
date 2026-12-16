@@ -52,34 +52,14 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">DLP ポリシーに関する様々な Q&amp;A について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-09-12T12:00:00.000Z">2025-09-12</time></span></div><meta data-pagefind-meta="date:2025-09-12"><meta data-pagefind-meta="categories:Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Connector%20and%20Connection/">#Connector and Connection</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#評価の基本ルール">評価の基本ルール</a></li><li class="depth-2"><a href="#実際の例">実際の例</a></li><li class="depth-2"><a href="#1-アプリやフローを設計する段階での影響">1. アプリやフローを設計する段階での影響</a></li><li class="depth-2"><a href="#2-アプリやフローを実行する段階での影響">2. アプリやフローを実行する段階での影響</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの宮﨑です。
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">DLP ポリシーに関する様々な Q&amp;A について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-09-12T12:00:00.000Z">2025-09-12</time></span></div><meta data-pagefind-meta="date:2025-09-12"><meta data-pagefind-meta="categories:Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Connector%20and%20Connection/">#Connector and Connection</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#q1-dlp-ポリシーとは">Q1. DLP ポリシーとは</a></li><li class="depth-2"><a href="#q2-個別環境に複数の-dlp-ポリシーが適用された場合">Q2. 個別環境に複数の DLP ポリシーが適用された場合</a></li><li class="depth-2"><a href="#q3-設定した-dlp-ポリシーの変更履歴を確認する方法">Q3. 設定した DLP ポリシーの変更履歴を確認する方法</a></li><li class="depth-2"><a href="#q4-新しいコネクタが追加されたときの分類">Q4. 新しいコネクタが追加されたときの分類</a></li><li class="depth-2"><a href="#q5-dlp-ポリシーに設定されているコネクタの一覧を出力する">Q5. DLP ポリシーに設定されているコネクタの一覧を出力する</a></li><li class="depth-2"><a href="#q6-dlp-ポリシーを作成してから適用されるまでの時間">Q6. DLP ポリシーを作成してから適用されるまでの時間</a></li><li class="depth-2"><a href="#q7-アプリとフローへの-dlp-ポリシーの影響">Q7. アプリとフローへの DLP ポリシーの影響</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの宮﨑です。
 本記事では、DLP ポリシーに関する様々な Q&#x26;A についてご案内いたします。</p>
 <!-- more -->
-<ul>
-<li><a href="#%E7%9B%AE%E6%AC%A1">目次</a></li>
-<li><a href="#%E6%A6%82%E8%A6%81">概要</a>
-<ul>
-<li><a href="#anchor-about-dlp">Q1. DLP ポリシーとは</a></li>
-<li><a href="#anchor-multi-dlp-applied">Q2. 個別環境に複数の DLP ポリシーが適用された場合</a></li>
-<li><a href="#anchor-dlp-edit-history">Q3. DLP ポリシーの変更履歴を確認する方法</a></li>
-<li><a href="#anchor-default-new-connector-classification">Q4. 新しいコネクタが追加されたときの分類</a></li>
-<li><a href="#anchor-export-all-connectors">Q5. DLP ポリシーに設定されているコネクタの一覧を出力する</a></li>
-<li><a href="#anchor-time-to-be-applied">Q6. DLP ポリシーを作成してから適用されるまでの時間</a></li>
-<li><a href="#anchor-affect-to-app-flow">Q7. アプリとフローへの DLP ポリシーの影響</a>
-<ul>
-<li><a href="#anchor-affect-to-app-flow-create">1. アプリやフローを設計する段階での影響</a></li>
-<li><a href="#anchor-affect-to-app-flow-run">2. アプリやフローを実行する段階での影響</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li><a href="#%E8%A3%9C%E8%B6%B3">補足</a></li>
-</ul>
 <p><a id="概要"></a></p>
-<h1 id="概要">概要</h1>
+<h2 id="概要">概要</h2>
 <p>今回はよくあるお問い合わせとして、DLP ポリシーに関する様々な Q&#x26;A についてご案内いたします。</p>
 <p><a id="anchor-about-dlp"></a></p>
-<h1 id="q1-dlp-ポリシーとは">Q1. DLP ポリシーとは</h1>
+<h2 id="q1-dlp-ポリシーとは">Q1. DLP ポリシーとは</h2>
 <p>DLP ポリシーとは、「Data Loss Prevention (データ損失防止) ポリシー」の略で、企業や組織の重要なデータを守るための仕組みです。</p>
 <p>Power Platform では、様々な「コネクタ」を使用して Microsoft 365 や 外部サービスとデータをやり取りすることが可能です。
 便利な反面、誤って社内機密を外部に送ってしまうというリスクも存在しています。</p>
@@ -87,9 +67,9 @@
 具体的には、「社内データは SharePoint や Outlook などのビジネスコネクタだけと連携可能」や、「SNS系コネクタは使用禁止」というルールを設定できます。</p>
 <p>(参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/wp-data-loss-prevention">データの損失防止 (DLP) ポリシー</a>)</p>
 <p><a id="anchor-multi-dlp-applied"></a></p>
-<h1 id="q2-個別環境に複数の-dlp-ポリシーが適用された場合">Q2. 個別環境に複数の DLP ポリシーが適用された場合</h1>
+<h2 id="q2-個別環境に複数の-dlp-ポリシーが適用された場合">Q2. 個別環境に複数の DLP ポリシーが適用された場合</h2>
 <p>ある環境に対して、テナント全体に適用される DLP ポリシーとその環境のみに適用される DLP ポリシーが存在した場合の挙動について、詳細をご説明します。</p>
-<h2 id="評価の基本ルール">評価の基本ルール</h2>
+<h3 id="評価の基本ルール">評価の基本ルール</h3>
 <ol>
 <li>
 <p>すべての DLP ポリシーが同時に評価され、<strong>最も制限の厳しい設定が優先</strong>されます。
@@ -111,11 +91,11 @@
 </li>
 </ol>
 <p>(参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/dlp-combined-effect-multiple-policies">Microsoft Learn - DLP ポリシーの組み合わせ効果</a>)</p>
-<h2 id="実際の例">実際の例</h2>
+<h3 id="実際の例">実際の例</h3>
 <p>以降では、簡単な例を用いてより具体的な挙動について解説します。</p>
-<h3 id="前提">前提</h3>
+<h4 id="前提">前提</h4>
 <p>テナント全体に適用されている DLP ポリシーをグループ A 、個別環境に適用されている DLP ポリシーをグループ B という前提のもと、進めていきます。</p>
-<h3 id="実際の挙動">実際の挙動</h3>
+<h4 id="実際の挙動">実際の挙動</h4>
 <p>こちらが、グループ A とグループ B でのコネクタ分類と、それに基づく実際の挙動をまとめた表になります。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -163,7 +143,7 @@
 そのため、環境に適用する DLP ポリシーの数は最小限に抑えることが推奨されております。
 また、同じコネクタに対して異なる分類 (業務／非ビジネス／ブロック済み) を設定しないようご留意ください。</p>
 <p><a id="anchor-dlp-edit-history"></a></p>
-<h1 id="q3-設定した-dlp-ポリシーの変更履歴を確認する方法">Q3. 設定した DLP ポリシーの変更履歴を確認する方法</h1>
+<h2 id="q3-設定した-dlp-ポリシーの変更履歴を確認する方法">Q3. 設定した DLP ポリシーの変更履歴を確認する方法</h2>
 <p>DLP ポリシーの変更内容については、<strong>Microsoft Purview</strong> の「<strong>監査ログ</strong>」から確認いただけます。</p>
 <p>以下の手順で変更履歴を取得することが可能です。</p>
 <ol>
@@ -175,7 +155,7 @@
 <p>表示されますデータの例等の詳細につきましては、下記の公開情報をご参照ください。<br>
 (参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/admin-activity-logging#activity-category-data-policy-events">Microsoft Learn - Microsoft Purview のソリューションの概要を使用して Power Platform 管理ログを表示する</a>)</p>
 <p><a id="anchor-default-new-connector-classification"></a></p>
-<h1 id="q4-新しいコネクタが追加されたときの分類">Q4. 新しいコネクタが追加されたときの分類</h1>
+<h2 id="q4-新しいコネクタが追加されたときの分類">Q4. 新しいコネクタが追加されたときの分類</h2>
 <p>新しいコネクタがリリースされたとき、そのコネクタは<strong>既定グループ</strong>に分類されます。<br>
 既定グループは、デフォルトで「<strong>非ビジネス</strong>」グループとなっております。</p>
 <p><img src="/blog/powerplatform/overlapped-dlppolicy/image.png" alt="" loading="lazy"></p>
@@ -184,25 +164,25 @@
 <p>既定グループを変更されたい場合は、以下の公開情報に手順がございますので、ご参照ください。<br>
 (参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/prevent-data-loss?tabs=new#change-the-default-data-group">Microsoft Learn - データポリシーを管理する</a>)</p>
 <p><a id="anchor-export-all-connectors"></a></p>
-<h1 id="q5-dlp-ポリシーに設定されているコネクタの一覧を出力する">Q5. DLP ポリシーに設定されているコネクタの一覧を出力する</h1>
+<h2 id="q5-dlp-ポリシーに設定されているコネクタの一覧を出力する">Q5. DLP ポリシーに設定されているコネクタの一覧を出力する</h2>
 <p>以下のブログにて、DLP ポリシーに設定されたコネクタの一覧を CSV ファイルに出力する方法をご案内しておりますので、ご参照ください。</p>
 <p><a href="https://jpdynamicscrm.github.io/blog/powerplatform/Output-dlp-policy-connector-list/">DLP ポリシーに設定されているコネクタの一覧を出力する | Japan Dynamics CRM &#x26; Power Platform Support Blog</a></p>
 <p><a id="anchor-time-to-be-applied"></a></p>
-<h1 id="q6-dlp-ポリシーを作成してから適用されるまでの時間">Q6. DLP ポリシーを作成してから適用されるまでの時間</h1>
+<h2 id="q6-dlp-ポリシーを作成してから適用されるまでの時間">Q6. DLP ポリシーを作成してから適用されるまでの時間</h2>
 <p>DLP ポリシーを作成してから、実際に適用されるようになるまでに<strong>最大 24 時間</strong>かかります。</p>
 <p>ほとんどの場合、1 時間ほどで反映されますが、ポリシーの適用範囲によっても変動いたします。
 ご使用のアプリ、フローの数が多いほど、変更が完全に有効になるまでの時間が長くなります。</p>
 <p>公開情報については、以下をご参照ください。<br>
 (参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/wp-data-loss-prevention#latency-considerations">Microsoft Learn - 待機時間に関する考慮事項</a>)</p>
 <p><a id="anchor-affect-to-app-flow"></a></p>
-<h1 id="q7-アプリとフローへの-dlp-ポリシーの影響">Q7. アプリとフローへの DLP ポリシーの影響</h1>
+<h2 id="q7-アプリとフローへの-dlp-ポリシーの影響">Q7. アプリとフローへの DLP ポリシーの影響</h2>
 <p>DLP ポリシーの追加・更新により、既存のアプリやフローにどのような影響がありうるかをご案内いたします。</p>
 <p><a id="anchor-affect-to-app-flow-create"></a></p>
-<h2 id="1-アプリやフローを設計する段階での影響">1. アプリやフローを設計する段階での影響</h2>
+<h3 id="1-アプリやフローを設計する段階での影響">1. アプリやフローを設計する段階での影響</h3>
 <p>アプリやフローを構築する際、同じグループに属さないコネクタや、ポリシーでブロックされたコネクタを追加しようとすると、以下のようなエラーメッセージが表示されます。</p>
 <p><img src="/blog/powerplatform/overlapped-dlppolicy/image2.png" alt="" loading="lazy"></p>
 <p><a id="anchor-affect-to-app-flow-run"></a></p>
-<h2 id="2-アプリやフローを実行する段階での影響">2. アプリやフローを実行する段階での影響</h2>
+<h3 id="2-アプリやフローを実行する段階での影響">2. アプリやフローを実行する段階での影響</h3>
 <p>アプリやフローは、作成当時の DLP ポリシーに従って設計されています。
 DLP ポリシーが更新されると、<strong>更新後の DLP ポリシーで再評価されます</strong>。
 その結果、それまでには問題がなかったアプリやフローの構成が違反として扱われる場合があります。</p>
@@ -221,10 +201,10 @@ DLP ポリシーが更新されると、<strong>更新後の DLP ポリシーで
 <p>(参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/dlp-impact-policies-apps-flows">Microsoft Learn - アプリとフローへのデータ ポリシーの影響</a>)</p>
 <hr>
 <p><a id="補足"></a></p>
-<h1 id="補足">補足</h1>
+<h2 id="補足">補足</h2>
 <p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。
 バージョンアップによって UI の遷移などが若干異なる場合があります。
-その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/overlapped-dlppolicy.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20DLP%20%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%A7%98%E3%80%85%E3%81%AA%20Q%26A%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDLP%20%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%A7%98%E3%80%85%E3%81%AA%20Q%26A%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Foverlapped-dlppolicy%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Foverlapped-dlppolicy.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Foverlapped-dlppolicy.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/Output-dlp-policy-connector-list/"><span class="related-meta"><time datetime="2022-10-12T19:23:09.000Z">2022-10-12</time><span>· Power Platform Admin Center</span></span><span class="related-title">DLP ポリシーに設定されているコネクタの一覧を出力する</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#評価の基本ルール">評価の基本ルール</a></li><li class="depth-2"><a href="#実際の例">実際の例</a></li><li class="depth-2"><a href="#1-アプリやフローを設計する段階での影響">1. アプリやフローを設計する段階での影響</a></li><li class="depth-2"><a href="#2-アプリやフローを実行する段階での影響">2. アプリやフローを実行する段階での影響</a></li></ul></aside></div></main><script>
+その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/overlapped-dlppolicy.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20DLP%20%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%A7%98%E3%80%85%E3%81%AA%20Q%26A%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDLP%20%E3%83%9D%E3%83%AA%E3%82%B7%E3%83%BC%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E6%A7%98%E3%80%85%E3%81%AA%20Q%26A%20%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Foverlapped-dlppolicy%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Foverlapped-dlppolicy.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Foverlapped-dlppolicy.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/Output-dlp-policy-connector-list/"><span class="related-meta"><time datetime="2022-10-12T19:23:09.000Z">2022-10-12</time><span>· Power Platform Admin Center</span></span><span class="related-title">DLP ポリシーに設定されているコネクタの一覧を出力する</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#q1-dlp-ポリシーとは">Q1. DLP ポリシーとは</a></li><li class="depth-2"><a href="#q2-個別環境に複数の-dlp-ポリシーが適用された場合">Q2. 個別環境に複数の DLP ポリシーが適用された場合</a></li><li class="depth-2"><a href="#q3-設定した-dlp-ポリシーの変更履歴を確認する方法">Q3. 設定した DLP ポリシーの変更履歴を確認する方法</a></li><li class="depth-2"><a href="#q4-新しいコネクタが追加されたときの分類">Q4. 新しいコネクタが追加されたときの分類</a></li><li class="depth-2"><a href="#q5-dlp-ポリシーに設定されているコネクタの一覧を出力する">Q5. DLP ポリシーに設定されているコネクタの一覧を出力する</a></li><li class="depth-2"><a href="#q6-dlp-ポリシーを作成してから適用されるまでの時間">Q6. DLP ポリシーを作成してから適用されるまでの時間</a></li><li class="depth-2"><a href="#q7-アプリとフローへの-dlp-ポリシーの影響">Q7. アプリとフローへの DLP ポリシーの影響</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =

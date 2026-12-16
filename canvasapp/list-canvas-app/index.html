@@ -52,27 +52,11 @@
       }
     });
   })();
-</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps のキャンバスアプリ一覧を管理者が取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-03-11T12:00:00.000Z">2025-03-11</time></span></div><meta data-pagefind-meta="date:2025-03-11"><meta data-pagefind-meta="categories:Power Apps / Canvas app, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#2-1-テナントレベルの分析を利用する">2-1. テナントレベルの分析を利用する</a></li><li class="depth-2"><a href="#2-2-powershell-を利用する">2-2. PowerShell を利用する</a></li><li class="depth-2"><a href="#2-3-power-apps-for-admins-コネクタを利用する">2-3. Power Apps for Admins コネクタを利用する</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの大友です。
+</script><main class="container page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps のキャンバスアプリ一覧を管理者が取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-03-11T12:00:00.000Z">2025-03-11</time></span></div><meta data-pagefind-meta="date:2025-03-11"><meta data-pagefind-meta="categories:Power Apps / Canvas app, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの大友です。
 本記事では、Power Apps のキャンバスアプリの一覧を取得する方法を詳しくご案内します。</p>
 <!-- more -->
-<ul>
-<li><a href="#overview">1. 概要</a></li>
-<li><a href="#how_to_list_canvas_app">2. キャンバスアプリの一覧を取得する方法</a>
-<ul>
-<li><a href="#with_analytics_feature">2-1. テナントレベルの分析を利用する</a>
-<ul>
-<li><a href="#with_analytics_ui">2-1‐1. 分析レポート画面を利用する</a></li>
-<li><a href="#with_analytics_export">2-1-2. 分析データのエクスポート機能を利用する</a></li>
-</ul>
-</li>
-<li><a href="#with_powershell">2-2. PowerShell を利用する</a></li>
-<li><a href="#with_connector">2-3. Power Apps for Admins コネクタを利用する</a></li>
-</ul>
-</li>
-<li><a href="#%E3%81%BE%E3%81%A8%E3%82%81">まとめ</a></li>
-</ul>
 <p><a id="overview"></a></p>
-<h1 id="1-概要">1. 概要</h1>
+<h2 id="1-概要">1. 概要</h2>
 <p>Power Apps をご利用頂いているお客様より、テナント内で作成されたすべてのキャンバスアプリを管理者にて確認したいというお問い合わせを多く頂いております。
 本記事では、テナント全体のキャンバスアプリを一覧化するための具体的な方法を解説します。(※ <a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/starter-kit">Microsoft Power Platform CoE キット</a> は除いております。)</p>
 <p>なお、本記事のアクションやコマンドは管理者 (グローバル管理者、Power Platform 管理者) アカウントを用いて実行する必要がございますので、ご注意ください。</p>
@@ -81,7 +65,7 @@
 <p>本記事で紹介しているサンプルコードをご利用いただく際には、本記事末尾に記載のある免責事項を先にご確認ください。</p>
 </div>
 <p><a id="how_to_list_canvas_app"></a></p>
-<h1 id="2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</h1>
+<h2 id="2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</h2>
 <p>本記事では、キャンバスアプリの一覧を取得する具体的な方法として以下の3つを説明します。</p>
 <ul>
 <li><a href="#with_analytics_feature">テナントレベル分析</a></li>
@@ -89,7 +73,7 @@
 <li><a href="#with_connector">Power Apps for Admins コネクタ</a></li>
 </ul>
 <p><a id="with_analytics_feature"></a></p>
-<h2 id="2-1-テナントレベルの分析を利用する">2-1. テナントレベルの分析を利用する</h2>
+<h3 id="2-1-テナントレベルの分析を利用する">2-1. テナントレベルの分析を利用する</h3>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>この方法は事前にテナントレベルの分析を有効にする必要がございます。
@@ -97,7 +81,7 @@
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/tenant-level-analytics#how-do-i-enable-tenant-level-analytics">テナント レベルでの分析 - Power Platform | Microsoft Learn</a></p>
 </div>
 <p><a id="with_analytics_ui"></a></p>
-<h3 id="2-11-分析レポート画面を利用する">2-1‐1. 分析レポート画面を利用する</h3>
+<h4 id="2-11-分析レポート画面を利用する">2-1‐1. 分析レポート画面を利用する</h4>
 <p>Power Platform 管理センターに用意されたレポートを参照する方法です。
 <a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> の [管理] > [Power Apps] の画面よりご確認いただくことができます。</p>
 <p>この方法の詳細については、下記の公開情報をご参照ください。
@@ -105,7 +89,7 @@
 <p>テナントレベルの分析で表示される各項目の詳細等については下記の公開情報をご参照ください。
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-analytics-reports">Power Apps のテナント レベルの分析</a></p>
 <p><a id="with_analytics_export"></a></p>
-<h3 id="2-1-2-分析データのエクスポート機能を利用する">2-1-2. 分析データのエクスポート機能を利用する</h3>
+<h4 id="2-1-2-分析データのエクスポート機能を利用する">2-1-2. 分析データのエクスポート機能を利用する</h4>
 <p>Power Platform 管理センターの分析レポートの基となるデータをエクスポートし、そのデータを利用することでご利用者様の用途に合わせて利用状況を分析頂く事ができます。</p>
 <ol>
 <li><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> にサインインします。</li>
@@ -118,7 +102,7 @@
 <p>データ エクスポートの詳細については下記の公開情報をご参照ください。
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/self-service-analytics">Microsoft Power Platform セルフサービス分析</a></p>
 <p><a id="with_powershell"></a></p>
-<h2 id="2-2-powershell-を利用する">2-2. PowerShell を利用する</h2>
+<h3 id="2-2-powershell-を利用する">2-2. PowerShell を利用する</h3>
 <p>PowerShellを使用すると、詳細なキャンバスアプリ情報をCSV形式でエクスポートし、分析に役立てることができます。</p>
 <ol>
 <li>PowerShell を管理者権限で開きます。</li>
@@ -198,7 +182,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 </div>
 <p><img src="/blog/canvasapp/list-canvas-app/powershell-apps-detail.png" alt="" loading="lazy"></p>
 <p><a id="with_connector"></a></p>
-<h2 id="2-3-power-apps-for-admins-コネクタを利用する">2-3. Power Apps for Admins コネクタを利用する</h2>
+<h3 id="2-3-power-apps-for-admins-コネクタを利用する">2-3. Power Apps for Admins コネクタを利用する</h3>
 <p>この方法では Power Automate クラウドフローを用いて、テナント内のキャンバスアプリを一覧化いたします。</p>
 <ol>
 <li>Power Automate で新規クラウドフローを作成します。</li>
@@ -217,7 +201,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 <p>「Power Apps for Admins」コネクタの詳細は下記の公開情報をご覧ください。
 <a href="https://learn.microsoft.com/ja-jp/connectors/powerappsforadmins/">Power Apps for Admins - Connectors | Microsoft Learn</a></p>
 <p><a id="まとめ"></a></p>
-<h1 id="まとめ">まとめ</h1>
+<h2 id="まとめ">まとめ</h2>
 <p>上記三つの方法から、ご要件に応じて適切な方法をご選択いただき、ご利用ください。
 本記事が適切な管理の一助となりましたら幸いでございます。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
@@ -242,7 +226,7 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 損害を与えないこと</p>
 </div>
 <hr>
-<p>※ 本記事の内容は執筆時点の情報に基づいています。最新の情報については公式ドキュメントも合わせてご確認ください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/canvasapp/list-canvas-app.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Apps%20%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%E4%B8%80%E8%A6%A7%E3%82%92%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Apps%20%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%E4%B8%80%E8%A6%A7%E3%82%92%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fcanvasapp%2Flist-canvas-app%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fcanvasapp%2Flist-canvas-app.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fcanvasapp%2Flist-canvas-app.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/How-to-block-free-and-trial-licenses/"><span class="related-meta"><time datetime="2021-08-31T11:30:00.000Z">2021-08-31</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Automate/Power Appsの試用版・無償版を利用不可にする方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/vnetgateway-support-status/"><span class="related-meta"><time datetime="2024-01-20T00:00:00.000Z">2024-01-20</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Platform での仮想ネットワーク データ ゲートウェイについて</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#2-1-テナントレベルの分析を利用する">2-1. テナントレベルの分析を利用する</a></li><li class="depth-2"><a href="#2-2-powershell-を利用する">2-2. PowerShell を利用する</a></li><li class="depth-2"><a href="#2-3-power-apps-for-admins-コネクタを利用する">2-3. Power Apps for Admins コネクタを利用する</a></li></ul></aside></div></main><script>
+<p>※ 本記事の内容は執筆時点の情報に基づいています。最新の情報については公式ドキュメントも合わせてご確認ください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/canvasapp/list-canvas-app.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Apps%20%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%E4%B8%80%E8%A6%A7%E3%82%92%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Apps%20%E3%81%AE%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%90%E3%82%B9%E3%82%A2%E3%83%97%E3%83%AA%E4%B8%80%E8%A6%A7%E3%82%92%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fcanvasapp%2Flist-canvas-app%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fcanvasapp%2Flist-canvas-app.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fcanvasapp%2Flist-canvas-app.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/How-to-block-free-and-trial-licenses/"><span class="related-meta"><time datetime="2021-08-31T11:30:00.000Z">2021-08-31</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Automate/Power Appsの試用版・無償版を利用不可にする方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/vnetgateway-support-status/"><span class="related-meta"><time datetime="2024-01-20T00:00:00.000Z">2024-01-20</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Platform での仮想ネットワーク データ ゲートウェイについて</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =
