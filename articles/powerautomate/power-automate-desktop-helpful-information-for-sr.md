@@ -11,23 +11,12 @@ categories:
   - [Power Automate, Desktop flow]
 ---
 
-## はじめに
-
 こんにちは。Power Platform サポートの大友、林、竹内です。  
-本記事では Power Automate for desktop 関連のお問い合わせの際の、情報取得手順についてご案内いたします。
-
-<a id='anchor-intro'></a>
-
-## 概要
-Power Automate for desktop に関するサポートサービスのお問い合わせの際の、情報取得手順についてご案内致します。
-
-<a id='anchor-how-to-collect'></a>
-
-## 情報取得手順詳細
+本記事では Power Automate for desktop に関するお問い合わせをいただく際の、情報取得手順についてご案内いたします。
 
 <a id='anchor-pad-version'></a>
 
-### 1. Power Automate for desktop のバージョン
+## 1. Power Automate for desktop のバージョン
 Power Automate for desktop のバージョンが確認できる画面キャプチャをご提供ください。
 1. Power Automate for desktop > ヘルプ > バージョン情報 を選択します。  
 ![](./power-automate-desktop-helpful-information-for-sr/pad-version.png)
@@ -37,14 +26,14 @@ Power Automate for desktop のバージョンが確認できる画面キャプ�
 
 <a id='anchor-os-version'></a>
 
-### 2. OS のバージョン
+## 2. OS のバージョン
 OS のバージョンが確認できる以下の画面キャプチャを取得しご提供ください。
 * システム > バージョン情報  
 ![](./power-automate-desktop-helpful-information-for-sr/os-version1.png)  
 
 <a id='anchor-computer-log'></a>
 
-### 3. コンピューター ログ
+## 3. コンピューター ログ
 フロー実行後のログの出力に関して、過去 3 日間のログが コンピューターログとして出力されます。  
 
 1. Power Automate コンピュータ ランタイム がインストールされている端末  
@@ -62,7 +51,7 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-verbose-log'></a>
 
-### 4. コンピューター ログ (詳細)
+## 4. コンピューター ログ (詳細)
 1. Power Automate for desktop > ヘルプ > トラブルシューティング を選択します。  
 ![](./power-automate-desktop-helpful-information-for-sr/analysis-result1.png)
 1. "詳細なログ" をオンにします。  
@@ -73,7 +62,7 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-analysis-result'></a>
 
-### 5. トラブルシューティングの診断実行結果
+## 5. トラブルシューティングの診断実行結果
 1. Power Automate for desktop > ヘルプ > トラブルシューティング を選択します。  
 ![](./power-automate-desktop-helpful-information-for-sr/analysis-result1.png)
 1. 事象に関連する診断の"実行"を選択してください。   
@@ -83,7 +72,7 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-event-log'></a>
 
-### 6. Windows イベントログ
+## 6. Windows イベントログ
 1. Windows にインストールされている "イベントビューアー" を実行してください。  
 ![](./power-automate-desktop-helpful-information-for-sr/event-log1.png)
 
@@ -104,11 +93,11 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-networktrace'></a>
 
-### 7. ネットワークトレース  
+## 7. ネットワークトレース  
 
 <a id='anchor-httpviewer'></a>
 
-#### 7.1 HTTP ビューアー / 開発者ツール  
+### 7.1 HTTP ビューアー / 開発者ツール  
 > [!NOTE]
 > HTTP ビューアー / 開発者ツールは Power Automate for desktop のバージョン 2.70 以降で利用できます。
 
@@ -143,7 +132,7 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-fiddler-log'></a>
 
-#### 7.2 Fiddler ログ
+### 7.2 Fiddler ログ
 以下の採取手順をご確認の上でログファイルをご提供ください。  
 [Fiddler ログの採取手順 (microsoft.com)](https://learn.microsoft.com/ja-jp/power-query/web-connection-fiddler)
 
@@ -152,7 +141,7 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-action-log'></a>
 
-### 8. デスクトップフロー実行詳細ログおよびアクション詳細ログ
+## 8. デスクトップフロー実行詳細ログおよびアクション詳細ログ
 
 以下のレジストリを登録いただきマシンを再起動した上で、以下でご案内するフォルダに格納されているファイルを取得してご提供ください。
    1. 以下の公開情報を参考に、必要となるレジストリを登録いただきマシンを再起動します。  
@@ -179,14 +168,14 @@ Power Automate コンピューター ランタイムをご利用いただいて�
 
 <a id='anchor-machine-information'></a>
 
-### 9. マシン登録の情報
+## 9. マシン登録の情報
 Power Automate ポータルの画面 > 監視 > マシン  
 該当のコンピューターの詳細画面の画面キャプチャをご提供ください。  
 ![](./power-automate-desktop-helpful-information-for-sr/machine-information.png)
   
 <a id='anchor-remote-desktop-setting'></a>
 
-### 10. リモート デスクトップ設定
+## 10. リモート デスクトップ設定
 実行される端末の以下リモート デスクトップの設定の画面キャプチャをご提供ください。
 * 実行される端末 > システムのプロパティ > リモートデスクトップ  
 ![](./power-automate-desktop-helpful-information-for-sr/remote-desktop-setting2.png)
@@ -195,7 +184,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-registry-setting'></a>
 
-### 11. Power Automate for desktop のレジストリ設定
+## 11. Power Automate for desktop のレジストリ設定
 * レジストリ内容
 以下のコマンドを実行し、出力結果をご提供ください。
    ```
@@ -205,7 +194,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-desktopflow'></a>
 
-### 12. Power Automate for desktop のフロー  
+## 12. Power Automate for desktop のフロー  
 デスクトップフロー本体をソリューションに追加し、エクスポート頂いたファイルをご提供下さい。
 弊社環境にインポート出来るよう、依存関係のあるコンポーネント含めご提供をお願い致します。
 
@@ -225,7 +214,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-desktopflow-url'></a>
  
-### 13. デスクトップ フローの実行履歴 URL  
+## 13. デスクトップ フローの実行履歴 URL  
 1. マイ フロー>デスクトップ フローから該当のフローを選択します。実行履歴から該当の日時を選択します。    
 ![](./power-automate-desktop-helpful-information-for-sr/desktopflow-url.png)  
 1. URLをコピーしてご提供ください。
@@ -233,7 +222,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-desktopflow-runhistory-screenshot'></a>
 
-### 14. デスクトップ フローの実行履歴の画面キャプチャ
+## 14. デスクトップ フローの実行履歴の画面キャプチャ
 1. 「13. デスクトップ フローの実行履歴 URL」と同じ手順で実行履歴の画面を表示します。
     1. マイ フロー > デスクトップ フローから該当のフローを選択します。
     1. 実行履歴から該当の日時を選択します。
@@ -242,7 +231,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-desktopflow-runhistory-error-input-output'></a>
 
-### 15. デスクトップ フローの実行履歴のエラー・入力・出力の詳細
+## 15. デスクトップ フローの実行履歴のエラー・入力・出力の詳細
 1. 「13. デスクトップ フローの実行履歴 URL」と同じ手順で実行履歴の画面を表示します。
     1. マイ フロー > デスクトップ フローから該当のフローを選択します。
     1. 実行履歴から該当の日時を選択します。
@@ -266,7 +255,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-cloudflow-run-history-csv'></a>
 
-### 16. クラウド フローの実行履歴 CSV (クラウドフローから呼び出している場合)
+## 16. クラウド フローの実行履歴 CSV (クラウドフローから呼び出している場合)
 デスクトップフローをクラウドフローから呼び出している場合は、クラウドフローの実行履歴もご提供ください。
 1. デスクトップ フローを呼び出したクラウドフローの詳細画面を開き、「28 日間の実行履歴」から「すべての実行」を選択します。  
 ![](./power-automate-desktop-helpful-information-for-sr/cloudflow-run-history-csv.png)
@@ -279,7 +268,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-cloudflow-raw-input-output'></a>
 
-### 17. クラウド フローのアクションの未加工入力・出力 (クラウドフローから呼び出している場合)
+## 17. クラウド フローのアクションの未加工入力・出力 (クラウドフローから呼び出している場合)
 デスクトップフローをクラウドフローから呼び出している場合は、クラウドフローのアクションの未加工入力・未加工出力もご提供ください。
 実行履歴から「デスクトップ用 Power Automate で構築したフローを実行する」アクション等のデスクトップ フローを呼び出すアクションを展開します。  
 未加工入力および未加工出力として表示されるテキストをコピーし、ご提供ください。  
@@ -291,13 +280,13 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 <a id='anchor-installer-log'></a>
 
-### 18. インストーラー ログ
+## 18. インストーラー ログ
 以下の採取手順をご確認の上でログファイルをご提供ください。  
 [インストーラー ログ](https://learn.microsoft.com/ja-jp/troubleshoot/power-platform/power-automate/desktop-flows/how-to-get-power-automate-desktop-installer-logs#installer-logs)
 
 <a id='anchor-proxy-settings'></a>
 
-### 19. プロキシ設定
+## 19. プロキシ設定
 プロキシ設定の確認のため、以下の情報をご提供ください。
 1. Windows のプロキシ設定
    以下のコマンドを実行し、出力結果をご提供ください。
@@ -316,7 +305,7 @@ Power Automate ポータルの画面 > 監視 > マシン
 
 ---
 
-### 補足
+## 補足
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。
 
 ---

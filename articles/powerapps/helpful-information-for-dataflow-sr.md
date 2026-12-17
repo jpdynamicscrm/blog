@@ -14,25 +14,16 @@ categories:
   - [Dataflow]
 ---
 
-## はじめに
-
 こんにちは、Power Platform サポートチームの宮﨑です。  
 本記事では、Dataflow のトラブルシューティングにあたって、必要となる情報の取得手順についてご案内いたします。
 
-<a id='anchor-intro'></a>
-
-## 概要
 弊社サポートでは、お問い合わせを頂いた際のトラブルシューティングにおいて、お問い合わせの内容をもとに調査方針を立てております。
 発生している事象の把握のため、発生している事象の切り分けや情報提供をお願いすることがあります。
 本記事では、Dataflow に関するサポートサービスのお問い合わせの際の情報取得手順につきまして、以下の通りご案内いたします。
 
-<a id='anchor-how-to-collect'></a>
-
-## 情報取得手順詳細
-
 <a id='anchor-about-situation'></a>
 
-### 事象の発生状況
+## 事象の発生状況
 エラーがどのような状況下で発生するかお知らせください。  
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。
@@ -60,7 +51,7 @@ categories:
 
 <a id='anchor-about-dataflow-datasource'></a>
 
-### データフローのデータソースの状況
+## データフローのデータソースの状況
 以下の手順で、事象が発生しているデータフローのデータソースについてご確認ください。
 データフローの編集画面を開きます。
 
@@ -77,19 +68,19 @@ categories:
 
 <a id='anchor-about-onpremise-data-gateway'></a>
 
-### オンプレミスデータゲートウェイの使用状況
+## オンプレミスデータゲートウェイの使用状況
 事象が発生しているデータフローにおきまして、オンプレミスデータゲートウェイのご利用についてご確認ください。（データフロー作成時にご選択されていない場合は「していない」とお答えください。）
 
 <a id='anchor-about-dataflow-type'></a>
 
-### データフローの型
+## データフローの型
 対象となるデータフローの「型」列の値についてご教示ください。
 
 ![](./helpful-information-for-dataflow-sr/dataflow-type.png) 
 
 <a id='anchor-network-trace'></a>
 
-### エラー発生時のネットワークトレース
+## エラー発生時のネットワークトレース
 >[!NOTE]
 >以下の手順は、データフロー編集時にエラーが起きた場合にご実行ください。
 
@@ -102,7 +93,7 @@ https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#googl
 
 <a id='anchor-dataflow-table'></a>
 
-### Dataflowテーブル
+## Dataflowテーブル
 対象のデータフローの ID やクエリの詳細を確認させていただくために、Dataverse 内の Dataflow テーブルのご提供をお願いいたします。
 以下の手順にて Dataflow テーブルを表示して、ご提供頂けますようお願いいたします。
 
@@ -123,7 +114,7 @@ https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#googl
 
 <a id='anchor-dataflow-history'></a>
 
-### データフローの更新履歴ファイル（ csv ）
+## データフローの更新履歴ファイル（ csv ）
 対象のデータフローの更新履歴ファイル（ csv ）を開き、該当する問題の実行履歴をダウンロードしていただけますようお願いいたします。<br>
 また、過去に成功した実行履歴がある場合は、そちらも併せてダウンロードの上、ご提供いただけますと幸いです。
 
@@ -132,7 +123,7 @@ https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#googl
 
 <a id='anchor-solution-export'></a>
 
-### ソリューションのエクスポート
+## ソリューションのエクスポート
 以下の手順にて対象のデータフローをソリューションに含めていただき、アンマネージドにてエクスポートをいただけますようお願いいたします。（実装の内容やご利用のコネクタについて確認をさせていただきます。）
 1. Power Automate ( https://make.powerautomate.com/ )を開き、「ソリューション」をご選択ください（環境名がデータフローのものと一致しているかご確認ください）。<br>
 ![](./helpful-information-for-dataflow-sr/pa-solution.png)
@@ -167,7 +158,7 @@ https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace#googl
 
 <a id='anchor-user-account'></a>
 
-### ユーザーアカウント
+## ユーザーアカウント
 対象のデータフロー所有者のユーザーアカウントをご教示ください。
 もしご不明の場合は、対象のデータフローが含まれているソリューションをご選択いただき、
 下記画像の通りに表示名がございますので、そちらをご教示いただければ幸いです。
