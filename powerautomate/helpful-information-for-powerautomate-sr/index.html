@@ -52,18 +52,10 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-03-16T00:00:00.000Z">2022-03-16</time></span></div><meta data-pagefind-meta="date:2022-03-16"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li></ul></details><div class="prose"><h2 id="はじめに">はじめに</h2>
-<p>こんにちは、Power Platform サポートチームの網野です。<br>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate お問い合わせの際の情報取得手順</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-03-16T00:00:00.000Z">2022-03-16</time></span></div><meta data-pagefind-meta="date:2022-03-16"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#事象の発生状況">事象の発生状況</a></li><li class="depth-2"><a href="#事象発生時の動画">事象発生時の動画</a></li><li class="depth-2"><a href="#フローのパッケージ">フローのパッケージ</a></li><li class="depth-2"><a href="#フロー識別子">フロー識別子</a></li><li class="depth-2"><a href="#実行履歴">実行履歴</a></li><li class="depth-2"><a href="#フロー実行履歴-url">フロー実行履歴 URL</a></li><li class="depth-2"><a href="#エラーメッセージ">エラーメッセージ</a></li><li class="depth-2"><a href="#未加工入力未加工出力">未加工入力、未加工出力</a></li><li class="depth-2"><a href="#テナント情報ユーザー情報">テナント情報、ユーザー情報</a></li><li class="depth-2"><a href="#環境id">環境ID</a></li><li class="depth-2"><a href="#web-ブラウザのネットワーク-トレースコンソール-ログ">Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野です。<br>
 本記事では Power Automate クラウドフロー関連のお問い合わせの際の、情報取得手順についてご案内致します。</p>
-<p>(デザイナーや実行履歴詳細画面の表示で問題が発生する場合)</p>
-<hr>
-<p><a id="anchor-intro"></a></p>
-<h2 id="概要">概要</h2>
-<p>Power Automate に関するサポートサービスのお問い合わせの際の、情報取得手順についてご案内致します。</p>
-<p><a id="anchor-how-to-collect"></a></p>
-<h2 id="情報取得手順詳細">情報取得手順詳細</h2>
 <p><a id="anchor-about-situation"></a></p>
-<h3 id="事象の発生状況">事象の発生状況</h3>
+<h2 id="事象の発生状況">事象の発生状況</h2>
 <p>エラーがどのような状況下で発生するかお知らせください。<br>
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。</p>
@@ -85,7 +77,7 @@
 </li>
 </ol>
 <p><a id="anchor-video"></a></p>
-<h3 id="事象発生時の動画">事象発生時の動画</h3>
+<h2 id="事象発生時の動画">事象発生時の動画</h2>
 <p>以下のいずれかの方法で事象発生時の動画をご取得ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -100,7 +92,7 @@
 <a href="https://support.microsoft.com/ja-jp/office/microsoft-teams-%E3%81%A7%E4%BC%9A%E8%AD%B0%E3%82%92%E8%A8%98%E9%8C%B2%E3%81%99%E3%82%8B-34dfbe7f-b07d-4a27-b4c6-de62f1348c24#:~:text=Microsoft">Microsoft Teamsで会議を記録する</a></li>
 </ul>
 <p><a id="anchor-flowpackage"></a></p>
-<h3 id="フローのパッケージ">フローのパッケージ</h3>
+<h2 id="フローのパッケージ">フローのパッケージ</h2>
 <p>フローの作成方法により取得手順が異なります。<br>
 フローを作成した方法から手順を選択し、パッケージファイルを取得してください。</p>
 <ul>
@@ -109,14 +101,14 @@
 <li>Teams の Power Apps アプリから作成した場合 - <a href="#anchor-flowpackage-in-dv4t">フローのパッケージ (Dataverse for Teams)</a></li>
 </ul>
 <p><a id="anchor-flowpackage-myflow"></a></p>
-<h4 id="フローのパッケージ-マイ-フロー">フローのパッケージ (マイ フロー)</h4>
+<h3 id="フローのパッケージ-マイ-フロー">フローのパッケージ (マイ フロー)</h3>
 <p>エクスポートしたフローのパッケージ (zip) ファイルをご提供ください。</p>
 <ul>
 <li>マイ フロー > (フローを選択) > … > エクスポート > パッケージ (zip)<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flow.png" alt="" loading="lazy" width="1141" height="561"></li>
 </ul>
 <p><a id="anchor-flowpackage-in-solution"></a></p>
-<h4 id="フローのパッケージ-ソリューションフロー">フローのパッケージ (ソリューションフロー)</h4>
+<h3 id="フローのパッケージ-ソリューションフロー">フローのパッケージ (ソリューションフロー)</h3>
 <p>ソリューション内に作成したフローの場合は、エクスポートしたソリューション ファイル (zip) をご提供ください。<br>
 ソリューション全体の提供が難しい場合は、必要なコンポーネントのみが含まれる新しいソリューションを作成し、ご提供ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
@@ -150,7 +142,7 @@
 </li>
 </ul>
 <p><a id="anchor-flowpackage-in-dv4t"></a></p>
-<h4 id="フローのパッケージ-dataverse-for-teams">フローのパッケージ (Dataverse for Teams)</h4>
+<h3 id="フローのパッケージ-dataverse-for-teams">フローのパッケージ (Dataverse for Teams)</h3>
 <p>Teams の Power Apps アプリで作成したフローの場合は、エクスポートしたソリューションファイル (zip) をご提供ください。</p>
 <ol>
 <li>Power Apps アプリ > ビルド > (チーム選択) > すべて表示<br>
@@ -161,7 +153,7 @@
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flow-dv4t3.png" alt="" loading="lazy" width="666" height="882"></li>
 </ol>
 <p><a id="anchor-flowid"></a></p>
-<h3 id="フロー識別子">フロー識別子</h3>
+<h2 id="フロー識別子">フロー識別子</h2>
 <ol>
 <li>フロー詳細画面 > エクスポート > フロー識別子を取得する<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flowid.png" alt="" loading="lazy" width="1111" height="197"></li>
@@ -169,14 +161,14 @@
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flowid2.png" alt="" loading="lazy" width="440" height="232"></li>
 </ol>
 <p><a id="anchor-flowrunhistory"></a></p>
-<h3 id="実行履歴">実行履歴</h3>
+<h2 id="実行履歴">実行履歴</h2>
 <p>直面されている問題の内容によりご提供頂く情報が異なります。</p>
 <ul>
 <li>実行時にエラーが発生する場合 ‐ <a href="#anchor-flowrunhistory-csv">実行履歴 CSV(実行時にエラーが発生する場合)</a></li>
 <li>期待通りにトリガーされない場合 ‐ <a href="#anchor-flowrunhistory-check">実行のチェック(期待通りにトリガーされない場合)</a></li>
 </ul>
 <p><a id="anchor-flowrunhistory-csv"></a></p>
-<h4 id="実行履歴-csv実行時にエラーが発生する場合">実行履歴 CSV(実行時にエラーが発生する場合)</h4>
+<h3 id="実行履歴-csv実行時にエラーが発生する場合">実行履歴 CSV(実行時にエラーが発生する場合)</h3>
 <ol>
 <li>フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flowrunhistory.png" alt="" loading="lazy" width="1011" height="231"></li>
@@ -184,7 +176,7 @@
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flowrunhistory2.png" alt="" loading="lazy" width="1270" height="319"></li>
 </ol>
 <p><a id="anchor-flowrunhistory-check"></a></p>
-<h4 id="実行のチェック情報期待通りにトリガーされない場合">実行のチェック情報(期待通りにトリガーされない場合)</h4>
+<h3 id="実行のチェック情報期待通りにトリガーされない場合">実行のチェック情報(期待通りにトリガーされない場合)</h3>
 <ol>
 <li>フローの詳細画面を開き「28 日間の実行履歴」から「すべての実行」を選択します。<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/export-flowrunhistory.png" alt="" loading="lazy" width="1011" height="231"></li>
@@ -213,7 +205,7 @@
 </li>
 </ol>
 <p><a id="anchor-flowrunhistory-url"></a></p>
-<h3 id="フロー実行履歴-url">フロー実行履歴 URL</h3>
+<h2 id="フロー実行履歴-url">フロー実行履歴 URL</h2>
 <ol>
 <li><a href="https://make.powerautomate.com/">Power Automate ポータル</a>にアクセスし、以下の手順でフロー詳細画面を開きます</li>
 </ol>
@@ -239,7 +231,7 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/flowrunurl2.png" alt="" loading="lazy" width="1737" height="224"></li>
 </ol>
 <p><a id="anchor-error-message-in-run-history"></a></p>
-<h3 id="エラーメッセージ">エラーメッセージ</h3>
+<h2 id="エラーメッセージ">エラーメッセージ</h2>
 <p>実行履歴を開き、エラーメッセージがわかるスクリーンショットと、⑥エラーの詳細のテキストコピーの 2 点をご提供ください。<br>
 フロー編集時に問題が発生している場合には、発生したエラーメッセージや状態のスクリーンショットをご提供下さい。
 スクリーンショットには 6 点の情報が表示されていることをご確認ください。</p>
@@ -253,9 +245,9 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/error-message.png" alt="" loading="lazy" width="1431" height="1005"></li>
 </ol>
 <p><a id="anchor-raw-input-output"></a></p>
-<h3 id="未加工入力未加工出力">未加工入力、未加工出力</h3>
+<h2 id="未加工入力未加工出力">未加工入力、未加工出力</h2>
 <p><a id="anchor-action-raw-input-output"></a></p>
-<h4 id="アクションの未加工入力未加工出力">アクションの未加工入力、未加工出力</h4>
+<h3 id="アクションの未加工入力未加工出力">アクションの未加工入力、未加工出力</h3>
 <p>実行履歴から該当アクションをクリックして開き、「実行結果」タブ内で以下で表示されるテキストをコピーし、ご提供ください。</p>
 <ul>
 <li>「入力」セクション → 「未加工の入力を表示する」
@@ -264,7 +256,7 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/action-raw-output.png" alt="" loading="lazy" width="1906" height="947"></li>
 </ul>
 <p><a id="anchor-trigger-raw-input-output"></a></p>
-<h4 id="トリガーの未加工入力未加工出力">トリガーの未加工入力、未加工出力</h4>
+<h3 id="トリガーの未加工入力未加工出力">トリガーの未加工入力、未加工出力</h3>
 <p>実行履歴から該当トリガーをクリックして開き、「実行結果」タブ内で以下で表示されるテキストをコピーし、ご提供ください。</p>
 <ul>
 <li>「入力」セクション → 「未加工の入力を表示する」
@@ -279,7 +271,7 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/action-raw-input-output-note.png" alt="" loading="lazy" width="1908" height="935"></p>
 </div>
 <p><a id="anchor-tenantInfo"></a></p>
-<h3 id="テナント情報ユーザー情報">テナント情報、ユーザー情報</h3>
+<h2 id="テナント情報ユーザー情報">テナント情報、ユーザー情報</h2>
 <ul>
 <li>フロー詳細画面を開き<code>Ctrl＋Alt＋A</code>を押し、別ウィンドウに表示されるテキスト全文をテキストファイルに貼り付けご提供ください。<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/tenantinfo.png" alt="" loading="lazy" width="927" height="638"></li>
@@ -289,7 +281,7 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <p>特定ユーザーでの事象発生の場合、該当ユーザーにてご取得下さい。</p>
 </div>
 <p><a id="anchor-environmentid"></a></p>
-<h3 id="環境id">環境ID</h3>
+<h2 id="環境id">環境ID</h2>
 <p>以下の手順で環境 ID を取得し、ご提供ください。</p>
 <ol>
 <li><a href="https://make.powerautomate.com/">Power Automate ポータル</a> > (エラーが発生したフローのある環境を選択) > マイフロー を開きます。</li>
@@ -297,13 +289,13 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/environmentid.png" alt="" loading="lazy" width="1388" height="299"></li>
 </ol>
 <p><a id="anchor-about-networkhar"></a></p>
-<h3 id="web-ブラウザのネットワーク-トレースコンソール-ログ">Web ブラウザのネットワーク トレース・コンソール ログ</h3>
+<h2 id="web-ブラウザのネットワーク-トレースコンソール-ログ">Web ブラウザのネットワーク トレース・コンソール ログ</h2>
 <p>デザイナーや実行履歴詳細画面の表示で問題が発生する場合には、事象発生時に Power Automate のサービスへ送信する HTTP リクエストや受信する HTTP レスポンスの内容を確認するため、ブラウザ開発者ツールのネットワーク トレースおよびコンソール ログをご提供ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>事象発生の事前に取得開始し、事象発生後に採取を行う必要がございます。</p>
 </div>
-<h4 id="ブラウザネットワークトレース">ブラウザネットワークトレース</h4>
+<h3 id="ブラウザネットワークトレース">ブラウザネットワークトレース</h3>
 <p>ご取得方法は以下公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/azure/azure-web-pubsub/howto-troubleshoot-network-trace#collect-a-network-trace-in-the-browser-browser-based-apps-only">ブラウザーでネットワーク トレースを収集する (ブラウザーベースのアプリのみ)</a></p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
@@ -311,12 +303,12 @@ default 環境を選択(③) > マイ フロー(①) > (フロー選択)</li>
 <p>ご取得の際は「ログの保持」「キャッシュを無効にする」にチェックを有効にしご取得ください。<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/image07.png" alt="" loading="lazy" width="718" height="241"></p>
 </div>
-<h4 id="コンソールログ">コンソールログ</h4>
+<h3 id="コンソールログ">コンソールログ</h3>
 <p>Console タブをクリックし、ログ領域を右クリックし**「名前を付けて保存」**にて保存いたします。<br>
 <img src="/blog/powerautomate/helpful-information-for-powerautomate-sr/image07-2.png" alt="" loading="lazy" width="770" height="238"></p>
 <hr>
-<h3 id="補足">補足</h3>
-<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/helpful-information-for-powerautomate-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#情報取得手順詳細">情報取得手順詳細</a></li></ul></aside></div></main><script>
+<h2 id="補足">補足</h2>
+<p>本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/helpful-information-for-powerautomate-sr.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AE%E9%9A%9B%E3%81%AE%E6%83%85%E5%A0%B1%E5%8F%96%E5%BE%97%E6%89%8B%E9%A0%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fhelpful-information-for-powerautomate-sr.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#事象の発生状況">事象の発生状況</a></li><li class="depth-2"><a href="#事象発生時の動画">事象発生時の動画</a></li><li class="depth-2"><a href="#フローのパッケージ">フローのパッケージ</a></li><li class="depth-2"><a href="#フロー識別子">フロー識別子</a></li><li class="depth-2"><a href="#実行履歴">実行履歴</a></li><li class="depth-2"><a href="#フロー実行履歴-url">フロー実行履歴 URL</a></li><li class="depth-2"><a href="#エラーメッセージ">エラーメッセージ</a></li><li class="depth-2"><a href="#未加工入力未加工出力">未加工入力、未加工出力</a></li><li class="depth-2"><a href="#テナント情報ユーザー情報">テナント情報、ユーザー情報</a></li><li class="depth-2"><a href="#環境id">環境ID</a></li><li class="depth-2"><a href="#web-ブラウザのネットワーク-トレースコンソール-ログ">Web ブラウザのネットワーク トレース・コンソール ログ</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =
