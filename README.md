@@ -48,15 +48,19 @@ Pull Request が `master` にマージされると、GitHub Actions でビルド
 
 ## ローカルでプレビューする
 
-Node.js (v20 以上推奨、CI では v24 を使用) が必要です。Docker は不要です。
+Node.js (v24 推奨。CI でも v24 を使用) が必要です。Docker は不要です。
 
 ```bash
 # 初回 (または依存パッケージ更新時) のみ
-npm install
+npm ci
 
 # 開発サーバーを起動 (Markdown を保存すると自動でリロードされます)
 npm run dev
 ```
+
+> [!NOTE]
+> 依存パッケージのインストールには `npm install` ではなく `npm ci` を使ってください。`npm ci` は `package-lock.json` を書き換えません。
+> 誤って `package-lock.json` に差分が出た場合は、コミットせずに `git checkout -- package-lock.json` で元に戻してください。
 
 起動後、[http://localhost:4321/blog/](http://localhost:4321/blog/) で確認できます。
 
