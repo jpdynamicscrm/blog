@@ -11,14 +11,10 @@ categories:
   - [Power Apps, Canvas app]
 ---
 
-## はじめに
 こんにちは、Power Platform サポートの大友、竹内、原です。  
 
 本記事では、キャンバス アプリのトラブルシューティングを行うにあたって、必要となる情報の取得手順をご説明します。
 
-<a id='anchor-intro'></a>
-
-## 概要
 弊社サポートでは、お問合せを頂いた際のトラブルシューティングにおいて、お問い合わせの内容をもとに調査方針を立てております。  
 発生している事象の把握のため、発生している事象の切り分けや情報提供をお願いすることがあります。  
 Power Apps キャンバスアプリに関するサポートサービスのお問合せの際の情報取得手順について、以下のとおりご案内いたします。
@@ -29,13 +25,9 @@ Power Apps キャンバスアプリに関するサポートサービスのお問
 > ・Power Apps モニターログ
 > ・Webブラウザのネットワーク トレース・コンソール ログ
   
-<a id='anchor-how-to-collect'></a>
-
-## 情報取得手順
-
 <a id='anchor-about-situation'></a>
 
-### 1. 事象の発生状況
+## 1. 事象の発生状況
 エラーや意図しない状況がどのような状況下で発生するかお知らせください。  
 事象の発生条件を特定することで、問題の特定だけではなく弊社環境での再現調査においても有用な情報が得られます。
 以下の情報をお知らせいただくことでより明確に事象を把握することができます。  
@@ -63,19 +55,19 @@ Power Apps キャンバスアプリに関するサポートサービスのお問
 
 <a id='anchor-about-screencapture'></a>
 
-### 2. 事象発生時のエラーメッセージや画面キャプチャ・動画
+## 2. 事象発生時のエラーメッセージや画面キャプチャ・動画
 エラーの内容を具体的に表すメッセージや画面キャプチャなどの情報をお寄せください。  
 事象再現時の動画がありますと事象の発生状況をより正確に把握することができます。  
 
 <a id='anchor-errormessage-image'></a>
 
-#### 2-1. エラーメッセージや画面キャプチャ
+### 2-1. エラーメッセージや画面キャプチャ
 エラーの内容が分かるよう画面キャプチャをご取得ください。  
 エラーメッセージ内にタイムスタンプやエラーコードが記載されている場合はそれらの情報を **テキスト形式** でご取得ください。  
 
 <a id='anchor-video'></a>
 
-#### 2-2. 動画
+### 2-2. 動画
 以下のいずれかの方法で事象発生時の動画をご取得ください。  
 
 > [!IMPORTANT]
@@ -90,7 +82,7 @@ Power Apps キャンバスアプリに関するサポートサービスのお問
 
 <a id='anchor-about-appchecker'></a>
 
-### 3. アプリ チェッカーのエラーメッセージ ※編集中のみ
+## 3. アプリ チェッカーのエラーメッセージ ※編集中のみ
 キャンバス アプリ編集中の場合、Power Apps Studio のアプリ チェッカーにエラーメッセージが記録されます。  
 エラーが発生している処理 (関数やコントロール等) と併せてアプリ チェッカーに記録されているエラーメッセージをご提供ください。
 
@@ -102,12 +94,12 @@ Power Apps キャンバスアプリに関するサポートサービスのお問
 
 <a id='anchor-about-versions'></a>
 
-### 4. Power Apps バージョン
+## 4. Power Apps バージョン
 バージョン差異による問題かどうかお調べする際に使用します。
 
 <a id='anchor-about-versions-edit'></a>
 
-#### 4-1. キャンバス アプリ 編集時
+### 4-1. キャンバス アプリ 編集時
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
 2. 対象のアプリ編集画面を表示します
 3. メニュー「設定」>「サポート」を選択します
@@ -116,7 +108,7 @@ Power Apps キャンバスアプリに関するサポートサービスのお問
 
 <a id='anchor-about-versions-play'></a>
 
-#### 4-2. キャンバス アプリ 実行時
+### 4-2. キャンバス アプリ 実行時
 本手順にてキャンバス アプリのリリース バージョンをご取得いただき、さらに、事象が発生している端末においてライブ バージョンをご取得ください。  
 ライブ バージョンはセッション情報から取得します。  
 Web ブラウザで事象が発生している場合、[セッションID (Webブラウザ)](#anchor-about-sessionid-web-play) をご参照ください。  
@@ -130,7 +122,7 @@ Web ブラウザで事象が発生している場合、[セッションID (Web�
 
 <a id='anchor-about-monitorlog'></a>
 
-### 5. Power Apps モニターログ
+## 5. Power Apps モニターログ
 キャンバス アプリ編集中、あるいは実行中に発生するイベントを記録頂き、発生している事象を把握することができます。  
 ダウンロードしたファイル (PowerAppsTraceEvents.json) をご提供ください。  
 
@@ -144,7 +136,7 @@ Web ブラウザで事象が発生している場合、[セッションID (Web�
 
 <a id='anchor-about-monitorlog-edit'></a>
 
-#### 5-1. キャンバス アプリ 編集時
+### 5-1. キャンバス アプリ 編集時
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にアクセスします
 2. アプリ一覧画面から対象のアプリの編集画面を表示します  
 3. 画面左方にある　「...」メニューを表示し、「高度なツール」を選択します  
@@ -158,7 +150,7 @@ Web ブラウザで事象が発生している場合、[セッションID (Web�
 
 <a id='anchor-about-monitorlog-web-play'></a>
 
-#### 5-2. キャンバス アプリ 実行時 (Web ブラウザ)
+### 5-2. キャンバス アプリ 実行時 (Web ブラウザ)
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にアクセスします
 2. アプリ一覧画面から対象のアプリの「...」メニューを表示し、「詳細」右横の「>」マークを押下し、「ライブ監視」を選択します  
     ![](./troubleshooting-general-canvasapp/web-live-monitor-menu.png)
@@ -170,7 +162,7 @@ Web ブラウザで事象が発生している場合、[セッションID (Web�
 
 <a id='anchor-about-monitorlog-mobile-play'></a>
 
-#### 5-3. キャンバス アプリ 実行時 (Power Appsモバイル アプリ)
+### 5-3. キャンバス アプリ 実行時 (Power Appsモバイル アプリ)
 
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にアクセスします
 2. アプリ一覧画面から対象のアプリの「...」メニューを表示し、「詳細」右横の「>」マークを押下し、「ライブ監視」を選択します  
@@ -206,7 +198,7 @@ Web ブラウザで事象が発生している場合、[セッションID (Web�
 
 <a id='anchor-about-powerapps-for-teams'></a>
 
-#### 5-4. キャンバス アプリ 実行時 (TeamsのPower Appsアプリ)
+### 5-4. キャンバス アプリ 実行時 (TeamsのPower Appsアプリ)
 1. [Power Platform管理センター](https://admin.powerplatform.microsoft.com/)から、アプリが作成されているDataverse for Teams環境を選択します
 2. 遷移後の画面内の「詳細」ペインに記載の環境 IDをメモ帳等に控えます（後で使用します）
     ![](./troubleshooting-general-canvasapp/image31.png)　
@@ -234,7 +226,7 @@ URL内の環境 IDはhttps://apps.powerapps.com/play/e/ 以降の文字列（以
 
 <a id='anchor-about-networkhar'></a>
 
-### 6. ネットワーク トレース・コンソール ログ
+## 6. ネットワーク トレース・コンソール ログ
 キャンバス アプリ編集中、あるいは実行中に Power Apps サービスへ送信する HTTP リクエストや Power Apps サービスから受信する HTTP レスポンスの内容を確認することで通信上の問題を特定します。  
 
 > [!IMPORTANT]
@@ -245,7 +237,7 @@ URL内の環境 IDはhttps://apps.powerapps.com/play/e/ 以降の文字列（以
 
 <a id='anchor-networktrace'></a>
 
-#### 6-1. ブラウザネットワーク トレース
+### 6-1. ブラウザネットワーク トレース
 ご取得方法は以下公開情報をご参照ください。  
 [ブラウザーでネットワーク トレースを収集する (ブラウザーベースのアプリのみ)](https://learn.microsoft.com/ja-jp/azure/azure-web-pubsub/howto-troubleshoot-network-trace#collect-a-network-trace-in-the-browser-browser-based-apps-only)
 
@@ -255,13 +247,13 @@ URL内の環境 IDはhttps://apps.powerapps.com/play/e/ 以降の文字列（以
 
 <a id='anchor-consolelog'></a>
 
-#### 6-2. コンソール ログ
+### 6-2. コンソール ログ
 Console タブをクリックし、ログ領域を右クリックし**「名前を付けて保存」**にて保存いたします。  
 ![](./troubleshooting-general-canvasapp/image07-2.png)
 
 <a id='anchor-teamslog'></a>
 
-#### 6-3. Teamsクライアントのネットワーク トレース、診断ログ
+### 6-3. Teamsクライアントのネットワーク トレース、診断ログ
 Teamsクライアントにおいてのみエラーが発生する場合、Teamsクライアントのネットワーク トレースやTeams 診断ログ　より、発生している事象を調査します。<br/>
 
 1. Teams を起動し、「…」 > 「設定」 > 「プライバシー」 > 「拡張診断データ」 でトグルをオンにします
@@ -292,12 +284,12 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-sessionid'></a>
 
-### 7. セッション ID
+## 7. セッション ID
 セッション情報から Power Apps サービス側の記録を確認し、発生している事象を調査します。
 
 <a id='anchor-about-sessionid-web-edit'></a>
 
-#### 7-1. キャンバス アプリ編集時
+### 7-1. キャンバス アプリ編集時
   1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
   2. アプリ一覧画面から対象のアプリのアプリ編集画面を表示します
   3. メニュー「設定」を選択します
@@ -307,7 +299,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-sessionid-web-play'></a>
 
-#### 7-2-1. キャンバス アプリ実行時
+### 7-2-1. キャンバス アプリ実行時
   1. 対象のアプリを実行します
   2. 画面右上部の歯車アイコンを押下します
   3. 「セッション詳細」を選択し、Power Apps ライブ バージョンを含む、表示されている情報すべてを **テキスト形式** で取得します  
@@ -315,14 +307,14 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-sessionid-web-sharepointcustomform'></a>
 
-#### 7-2-2. SharePoint カスタム フォーム、Windows Teams アプリ、Web 版 Teams、埋め込みのキャンバス アプリ  
+### 7-2-2. SharePoint カスタム フォーム、Windows Teams アプリ、Web 版 Teams、埋め込みのキャンバス アプリ  
 1. `Alt` キーを押下しながらフォームを右クリックします
 2. 表示される「セッション詳細」を押下し、セッション ID を **テキスト形式** で取得します  
     ![](./troubleshooting-general-canvasapp/image14.png)
 
 <a id='anchor-about-sessionid-mobile-play'></a>
 
-#### 7-3-1. モバイル アプリ
+### 7-3-1. モバイル アプリ
 1. Power Apps モバイル アプリを起動します
 2. 画面左上部のユーザーアイコンを押下します  
     ![](./troubleshooting-general-canvasapp/image10.png)
@@ -335,14 +327,14 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-sessionid-teams-mobile'></a>
 
-#### 7-3-2. モバイル(iOS, Android)端末の Web ブラウザ、Teams アプリ、Web 版 Teams、埋め込みのキャンバス アプリ  
+### 7-3-2. モバイル(iOS, Android)端末の Web ブラウザ、Teams アプリ、Web 版 Teams、埋め込みのキャンバス アプリ  
 1. アプリ画面を二本指でロングタップ(長押し)します
 2. 表示される「セッション詳細」を押下し、セッション ID を **テキスト形式** で取得します  
     ![](./troubleshooting-general-canvasapp/image14-2.png)
     
 <a id='anchor-about-app-tenant-ids'></a>
 
-### 8. アプリ URL (アプリ ID、テナント ID)
+## 8. アプリ URL (アプリ ID、テナント ID)
 アプリ ID、テナント ID の情報から Power Apps サービス側の記録を確認し、発生している事象を調査します。
 
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にアクセスします
@@ -352,7 +344,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-enviromentid'></a>
 
-### 9. 環境 ID
+## 9. 環境 ID
 環境 ID の情報から Power Apps サービス側の記録を確認し、発生している事象を調査します。
 
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にアクセスします
@@ -365,7 +357,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp'></a>
 
-### 10. アプリ
+## 10. アプリ
 事象が発生しているアプリを調査し、問題の箇所を特定します。  
 アプリが接続するデータソースにより SharePoint リストのテンプレートや Dataverse テーブルのメタ情報をご提供いただく場合があります。
 
@@ -374,7 +366,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp-published'></a>
 
-#### 10-1. 公開済みアプリ
+### 10-1. 公開済みアプリ
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
 2. アプリ一覧画面から対象のアプリの「...」メニューを押下し、「エクスポート パッケージ」を選択します  
     ![](./troubleshooting-general-canvasapp/image17.png)
@@ -383,7 +375,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp-edit'></a>
 
-#### 10-2. 編集中のアプリ
+### 10-2. 編集中のアプリ
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
 2. アプリ一覧画面から対象のアプリを編集します
 3. メニュー「∨」アイコン > 「コピーのダウンロード」を選択します  
@@ -393,7 +385,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp-solutionapp'></a>
 
-#### 10-3. アプリを含むソリューションファイル
+### 10-3. アプリを含むソリューションファイル
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
 2. ソリューション一覧画面を表示します
 3. 「新しいソリューション」を押下します  
@@ -410,7 +402,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp-spocustomform'></a>
 
-#### 10-4. SharePoint カスタム フォーム
+### 10-4. SharePoint カスタム フォーム
 1. カスタム フォームを設定している SharePoint リストを表示します
 2. 画面右上部の歯車アイコンを選択し、「リストの設定」を選択します  
     ![](./troubleshooting-general-canvasapp/image24.png)
@@ -425,7 +417,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 <a id='anchor-about-canvasapp-componentlibrary'></a>
 
-#### 10-5. コンポーネント単体
+### 10-5. コンポーネント単体
 ※キャンバス アプリ内でコンポーネントを使用している場合、[公開済みアプリのエクスポート ファイル](#anchor-about-canvasapp-published) (あるいは、[編集中アプリのエクスポート ファイル](#anchor-about-canvasapp-edit)) でご紹介している方法でエクスポートすると、コンポーネントが含まれた状態でエクスポートできます。
 
 1. [Power Apps 作成者ポータル](https://make.powerapps.com) にサインインします
@@ -442,7 +434,7 @@ Windows のタスクバーにある 「隠れているインジケータを表�
 
 ---
 
-### 補足
+## 補足
 本手順は執筆時点でのユーザー インターフェイスを基に紹介しています。バージョンアップによって若干の UI の遷移など異なる場合があります。その場合は画面の指示に従って進めてください。  
 
 ---
