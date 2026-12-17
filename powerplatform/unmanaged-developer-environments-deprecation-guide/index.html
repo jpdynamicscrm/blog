@@ -52,7 +52,7 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time></span></div><meta data-pagefind-meta="date:2026-11-01"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/">#開発者環境</a><a class="tag-chip" href="/blog/tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/">#マネージド環境</a><a class="tag-chip" href="/blog/tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/">#非推奨</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</a></li><li class="depth-2"><a href="#新規作成終了利用停止削除の予定-q2">新規作成終了・利用停止・削除の予定 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの粟野です。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time></span></div><meta data-pagefind-meta="date:2026-11-01"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83/">#開発者環境</a><a class="tag-chip" href="/blog/tags/%E3%83%9E%E3%83%8D%E3%83%BC%E3%82%B8%E3%83%89%E7%92%B0%E5%A2%83/">#マネージド環境</a><a class="tag-chip" href="/blog/tags/%E9%9D%9E%E6%8E%A8%E5%A5%A8/">#非推奨</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</a></li><li class="depth-2"><a href="#新規作成終了一時停止削除の予定-q2">新規作成終了・一時停止・削除の予定 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの粟野です。</p>
 <p>本記事では Power Apps 開発者環境の廃止予定について、以下の Q1〜Q6 の質問に回答する形でご説明します。</p>
 <ul>
 <li><a href="#q1">Q1: Power Apps の開発者環境は、すべて廃止されるのですか？</a></li>
@@ -65,7 +65,7 @@
 <h2 id="この記事でわかること">この記事でわかること</h2>
 <ul>
 <li>廃止対象となる開発者環境の条件</li>
-<li>新規作成終了、利用停止、削除の開始日</li>
+<li>新規作成終了、一時停止、削除の開始日と各段階の影響</li>
 <li>管理センターで対象の環境を確認する方法</li>
 <li>アプリやデータを残すための対応の選択肢</li>
 <li>マネージド環境への変更に必要なライセンスの考え方</li>
@@ -87,9 +87,10 @@
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：アンマネージド開発者環境と Power Apps 開発者プランの廃止</a></li>
 </ul>
 <p><a id="q2"></a></p>
-<h2 id="新規作成終了利用停止削除の予定-q2">新規作成終了・利用停止・削除の予定 (Q2)</h2>
+<h2 id="新規作成終了一時停止削除の予定-q2">新規作成終了・一時停止・削除の予定 (Q2)</h2>
 <p>【結論】変更は 3 段階で行われます。
-既存の対象環境を引き続き利用する場合は、2026 年 12 月 15 日より前に対応してください。</p>
+2026 年 12 月 15 日から始まる一時停止は警告状態であり、環境は引き続き利用できます。
+既存の対象環境を引き続き利用する場合は、2027 年 1 月 15 日から始まる削除に備え、環境が削除される前に対応してください。</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -106,20 +107,21 @@
 </tr>
 <tr>
 <td>2026 年 12 月 15 日から</td>
-<td>利用停止開始</td>
-<td>既存の対象環境のアプリ、フロー、エージェント、Power Pages 開発者サイト、データを利用できなくなります。</td>
+<td>一時停止開始 (警告状態)</td>
+<td>既存の対象環境が Power Platform 管理センターで一時停止としてマークされます。アプリ、フロー、エージェント、Power Pages 開発者サイト、データは引き続き利用でき、実行、編集、削除を続けられます。</td>
 </tr>
 <tr>
 <td>2027 年 1 月 15 日から</td>
 <td>削除開始</td>
-<td>停止された対象環境が削除されます。</td>
+<td>一時停止としてマークされた対象環境が論理的に削除され、アプリ、フロー、エージェント、Power Pages 開発者サイト、データを利用できなくなります。テナント管理者は削除から 28 日間、環境を復旧できます。その期間内に復旧されない場合は完全に削除され、復旧できなくなります。</td>
 </tr>
 </tbody>
 </table></div>
 <p>新規作成終了は、Power Apps や管理センターだけでなく、PowerShell や Power Platform CLI からの作成にも適用されます。
 これらは、コマンドを入力して環境などを操作するためのツールです。</p>
-<p>【補足】削除開始日まで利用できるわけではありません。
-作業を続けるための対応期限は、利用停止が始まる 2026 年 12 月 15 日より前です。</p>
+<p>【補足】表の日付は各段階の開始日です。
+各段階はリージョンごとに数週間かけて展開されるため、すべての環境で同じ日に変更されるわけではありません。
+一時停止中も、環境が削除されるまでは引き続き利用でき、マネージド環境への変更やソリューションの移行もできます。一時停止だけであれば、復旧操作は不要です。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：開発者環境の廃止スケジュール</a></li>
@@ -170,7 +172,7 @@
 <h2 id="アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</h2>
 <p>【結論】必要なライセンスがある場合は、既存の環境でマネージド環境を有効にして、引き続き利用できます。
 もう 1 つの選択肢は、ソリューションを別の対応環境へ移す方法です。
-どちらも、2026 年 12 月 15 日より前に対応してください。</p>
+どちらも、環境が削除される前に対応してください。削除は 2027 年 1 月 15 日から始まります。</p>
 <p>ソリューションは、アプリやフロー、テーブルの設定などをまとめて別の環境へ移すための仕組みです。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -192,11 +194,15 @@
 </table></div>
 <p>既存の環境をマネージド環境に変更した場合、アプリ、フロー、エージェント、データは保持されます。
 環境の種類も、開発者環境のままです。
-Power Pages 開発者サイトを残す場合も、停止前に環境をマネージド環境に変更してください。</p>
+Power Pages 開発者サイトを残す場合も、削除前に環境をマネージド環境に変更してください。</p>
+<p>環境がすでに削除されている場合は、削除から 28 日以内にテナント管理者が環境を復旧し、マネージド環境を有効にして保持してください。
+復旧しただけでは廃止対象のままです。
+また、復旧によってソリューション対応のクラウド フローはオフになるため、復旧後にオンに戻し、接続をテストしてください。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/important-changes-coming#deprecation-of-unmanaged-developer-environments-and-the-power-apps-developer-plan">Power Platform で予定されている重要な変更：必要な対応と移行に関する FAQ</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/data-platform/solutions-overview">Power Apps のソリューションの概要</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/recover-environment">環境を復旧する</a></li>
 </ul>
 <p><a id="q5"></a></p>
 <h2 id="ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</h2>
@@ -224,7 +230,7 @@ Premium 機能を試す場合は、標準の試用環境も引き続き利用で
 <tbody>
 <tr>
 <td>既存の開発者環境を継続して利用する</td>
-<td>必要なライセンスを確認し、停止前にマネージド環境に変更します。</td>
+<td>必要なライセンスを確認し、削除前にマネージド環境に変更します。一時停止中も変更できます。</td>
 </tr>
 <tr>
 <td>個人用の開発者環境を用意する</td>
@@ -251,13 +257,14 @@ Premium 機能を試す場合は、標準の試用環境も引き続き利用で
 <h2 id="まとめ">まとめ</h2>
 <ul>
 <li>廃止対象は、マネージド環境になっていない開発者環境です。</li>
-<li>新規作成は 2026 年 11 月 15 日に終了し、利用停止は 12 月 15 日から始まります。</li>
-<li>必要な環境は、停止前にマネージド環境への変更か別の環境への移行を行ってください。</li>
+<li>新規作成は 2026 年 11 月 15 日に終了し、一時停止としてのマークは 12 月 15 日から始まります。一時停止は警告状態で、引き続き利用できます。</li>
+<li>削除は 2027 年 1 月 15 日から始まります。削除から 28 日以内は復旧できますが、その期間内に復旧されない場合は完全に削除されます。</li>
+<li>必要な環境は、削除前にマネージド環境への変更か別の環境への移行を行ってください。</li>
 <li>Power Apps 開発者プランだけでは、マネージド環境の使用権は含まれません。</li>
 <li>開発者環境という種類自体は、マネージド開発者環境として残ります。</li>
 </ul>
-<p>作業のコピーを残すため、停止前にソリューションをエクスポートしてください。
-引き続き開発やテストを行う場合は、管理者に環境のマネージド化や別の環境の提供を依頼してください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/unmanaged-developer-environments-deprecation-guide.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Apps%20%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Apps%20%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/sharepoint-image-mobile-issue/"><span class="related-meta"><time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time><span>· Power Apps</span></span><span class="related-title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</span></a></li><li><a class="related-item" href="/blog/powerapps/helpful-information-for-dataflow-sr/"><span class="related-meta"><time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time><span>· サポートサービスのご利用について</span></span><span class="related-title">Dataflow お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/connect-private-datasource/"><span class="related-meta"><time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time><span>· Power Automate</span></span><span class="related-title">Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</a></li><li class="depth-2"><a href="#新規作成終了利用停止削除の予定-q2">新規作成終了・利用停止・削除の予定 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
+<p>作業のコピーを残すため、削除前にソリューションをエクスポートしてください。
+引き続き開発やテストを行う場合は、管理者に環境のマネージド化や別の環境の提供を依頼してください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/unmanaged-developer-environments-deprecation-guide.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Apps%20%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Apps%20%E9%96%8B%E7%99%BA%E8%80%85%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Funmanaged-developer-environments-deprecation-guide.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/canvasapp/sharepoint-image-mobile-issue/"><span class="related-meta"><time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time><span>· Power Apps</span></span><span class="related-title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</span></a></li><li><a class="related-item" href="/blog/powerapps/helpful-information-for-dataflow-sr/"><span class="related-meta"><time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time><span>· サポートサービスのご利用について</span></span><span class="related-title">Dataflow お問い合わせの際の情報取得手順</span></a></li><li><a class="related-item" href="/blog/powerplatform/connect-private-datasource/"><span class="related-meta"><time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time><span>· Power Automate</span></span><span class="related-title">Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#すべての開発者環境が廃止されるわけではありません-q1">すべての開発者環境が廃止されるわけではありません (Q1)</a></li><li class="depth-2"><a href="#新規作成終了一時停止削除の予定-q2">新規作成終了・一時停止・削除の予定 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#ライセンスの確認が必要です-q5">ライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#今後の開発学習の選択肢-q6">今後の開発・学習の選択肢 (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =
