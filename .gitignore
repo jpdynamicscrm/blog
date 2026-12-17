@@ -5,3 +5,8 @@ node_modules/
 dist/
 .astro/
 .vscode/mcp.json
+
+# 旧 Hexo 時代の残骸 (現在は未使用)。旧環境のローカルに残っているだけなので、
+# リポジトリ上は不要に見えても、このエントリを削除しないこと。
+source/_posts/
+themes/
