@@ -1,7 +1,7 @@
 ---
 title: Dataverse の監査ログをエクスポートする方法
-description: 標準機能では直接エクスポートできない Dataverse の監査ログについて、Audit Explorer プラグインなどのツールを導入してエクスポート・確認する代替手順を案内します。
-date: 2023-04-01 12:00:00
+description: Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。
+date: 2026-12-21 10:00:00
 tags:
   - Model-driven app
   - Dynamics
@@ -12,86 +12,162 @@ categories:
   - [Power Apps, Model-driven app]
 ---
 
-こんにちは、Power Platform サポートチームの鈴木です。  
+こんにちは、Power Platform サポート チームの鎌田です。
 
-Dataverse の監査ログは、レコードに対する変更履歴を監査概要ビューで表示できます。  
-Dataverse の監査ログの取得や、確認方法については下記公開情報をご参照ください。  
-(ご参考 : [Dataverse 監査を管理する](https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing))  
+Dataverse の監査ログは、監査概要ビューでレコードに対する変更履歴を確認できます。
+サポート チームには、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがあります。
+監査概要ビューは、Excel に直接エクスポートできます。
 
-サポートチームでは、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがありますが、2023 年 4 月現在では、Dataverse 監査ログのエクスポート機能を提供していません。
-そこで、今回は XrmToolBox というサードパーティ製のツールを使用したエクスポート方法をご紹介します。  
-XrmToolBox は当社提供のツールではないため、詳細な使用方法やエラーへの対処は提供元へご確認ください。あらかじめご了承のうえ、ご利用ください。  
+この記事では、次の内容を紹介します。
 
-## 事前準備  
+- 監査概要ビューからの監査ログのエクスポート手順
+- エクスポートされる内容と、含まれない情報
+- 変更前後の値が必要な場合に、Web API で監査ログを取得する方法
 
-XrmToolBox とは、Dataverse に接続し、操作できる Windows アプリケーションとなります。  
-事前にインストールし、接続設定を行うことで、Web API でしか実行できないような Dataverse 環境に対する様々なアクションを GUI 操作によって可能にします。  
+## 事前準備：監査を有効にする
 
-1. XrmToolBox を以下のサイトよりダウンロードします。  
-    [XrmToolBox 公式サイト](https://www.xrmtoolbox.com/)
+監査ログは、監査を有効にしたあとに発生した操作から記録されます。
+過去の操作は、あとから監査ログとして取得できません。
+まず、環境とテーブルの両方で監査が有効になっていることを確認します。
 
-2. XrmToolBox アプリケーションを開きます。  
+### 環境の監査を有効にする
 
-3. Configuration タブより Manage connections を選択します。  
-    ![](./audit-log-export/image01.png)
+1. [Power Platform 管理センター](https://admin.powerplatform.microsoft.com/) で、対象の環境を選択します。
+2. 「設定」を選択します。
+3. 「監査とログ」を展開し、「監査設定」を選択します。
+4. 「監査の開始」をオンにして、「保存」を選択します。
 
-4. New Connection > Connection Wizard を選択します。  
+    ![](./audit-log-export/admin-center-audit-settings.png)
 
-5. Organization url に対象の Dataverse 環境の URL を入力し、Next を選択します。  
-    ![](./audit-log-export/image02.png)
+### テーブルと列の監査を有効にする
 
-6. 環境にサインイン可能な Username と Password を入力し、Next を選択します。  
-    ![](./audit-log-export/image03.png)
+環境の監査を有効にしても、テーブルごとの監査設定が有効になっていないと、そのテーブルのレコードに対する操作は記録されません。
+取引先企業などの標準テーブルでも、既定では監査が無効な場合があります。
+監査したいテーブルと列は、Power Platform 環境設定アプリの「エンティティおよびフィールドの監査設定」などから有効にし、カスタマイズを公開します。
 
-7. Connection に任意の名前を入力し、Finish を選択します。  
+詳細な手順は、次の公開情報をご参照ください。
 
-8. Connection が作成されたことを確認し、Connections Manager ウィンドウを閉じます。  
+- [Dataverse 監査を管理する](https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing)
 
-これで、XrmToolBox のインストールと Dataverse 環境への接続が完了です。  
+## 監査概要ビューから監査ログをエクスポートする
 
-## ツールのインストール
+### 監査概要ビューを開く
 
-XrmToolBox には、様々なツールが存在しますが、今回は監査ログをエクスポートするための、Attribute Audit Explorer というツールを使用します。  
-Attribute Audit Explorer の詳細については、下記をご参照ください。  
-(ご参考 : [Audit Explorer Plugin](https://www.xrmtoolbox.com/plugins/MESquare.XrmToolBox.AuditExplorer/))  
+1. 環境のアプリ メニューから、「Power Platform 環境設定」アプリを開きます。
+2. 左側のナビゲーションで、「システム」の「監査」を選択します。
+3. 「監査概要ビュー」を選択します。
 
-1. Configuration > Tool Library を開き、Audit Explorer Plugin にチェックし Install を選択します。  
-    ![](./audit-log-export/image04.png)
+    ![](./audit-log-export/environment-settings-audit-menu.png)
 
-2. Tool Library ウィンドウを閉じます。  
+> [!NOTE]
+> 監査概要ビューを表示するには、概要ビューの表示権限が必要です。
 
-## Audit Explorer Plugin を使用して、Dataverse の監査ログをエクスポートする  
+### Excel にエクスポートする
 
-1. Tools ウィンドウで Attribute Audit Explorer をダブルクリックで開きます。  
-    ![](./audit-log-export/image05.png)
+1. 監査概要ビューで、必要に応じて列のフィルターを使って、エクスポートする監査ログを絞り込みます。
+2. コマンド バーの「Excel にエクスポート」を選択します。
 
-2. 「Do you want to connect to an organization first?」というダイアログが表示された場合は「はい」を選択し、作成した Connection 先を選び Connect を選択してください。  
+    ![](./audit-log-export/audit-summary-export.png)
 
-3. Load Entities を選択します。  
-   ![](./audit-log-export/image06.png)
+3. 「監査概要ビュー 日付 時刻.xlsx」のようなファイル名で、Excel ファイルがダウンロードされます。
 
-4. 監査が有効化されているテーブルが表示されますので、ログを取得したいテーブルと取得する監査ログの日時を選択します。  
-    ※Before が取得終了日、After が取得開始日になりますので、ご注意ください。  
-   ![](./audit-log-export/image07.png)
+## エクスポートされる内容
 
-5. Export to Excel を選択すると、監査ログが CSV ファイル形式で出力されます。  
-   ![](./audit-log-export/image08.png)
+エクスポートした Excel ファイルには、監査概要ビューに表示されている次の列が出力されます。
 
-なお、出力する列は、オプションで選択できます。  
-   ![](./audit-log-export/image09.png)
+| 列 | 内容 |
+| --- | --- |
+| 更新日 | 操作が行われた日時 |
+| イベント | 操作の種類 (例：更新) |
+| 変更者 | 操作を行ったユーザー |
+| ユーザー情報 | 操作に関連するユーザー情報 |
+| レコード | 操作対象のレコード名 |
+| エンティティ | 操作対象のテーブル |
+| 操作 | 作成、更新、削除などの操作 |
 
-## エクスポートした監査ログの確認
+ファイルの先頭には、「(変更しないでください) レコード ID」と「(変更しないでください) 行チェックサム」という列も出力されます。
+これらはエクスポート時に付与される内部用の列ですので、編集しないようご注意ください。
 
-エクスポートした csv ファイルでは、各列の値を一覧で確認できます。  
-   ![](./audit-log-export/image10.png)
+> [!IMPORTANT]
+> エクスポートされるのは監査概要ビューに表示されている情報のみで、変更前後の詳細レベルの値 (どの列が、どの値からどの値に変更されたか) は含まれません。
+> 変更前後の値が必要な場合は、次の Web API を使用した方法をご利用ください。
 
-## おわりに
+## 変更前後の値が必要な場合：Web API で監査ログを取得する
 
-Microsoft Purview ポータル (旧 Microsoft Purview コンプライアンス ポータル) から Dataverse に関する監査ログを確認し、エクスポートする方法もあります。  
-しかし現時点では、Dataverse 環境に関しては監査概要ビューから確認することで、レコードに対する変更履歴が分かりやすく表示されるため、ご利用いただいているユーザー様も多数いらっしゃるかと思います。  
-監査概要ビューでは提供していないエクスポート機能が、XrmToolBox を利用することで可能となりますので、ぜひご活用いただけますと幸いです。
+Dataverse の監査ログは、`audits` テーブルに格納されており、Web API で取得できます。
+取得には、監査概要ビューの表示に必要な権限 (`prvReadAuditSummary`) と、レコードの監査履歴を表示する権限 (`prvReadRecordAuditHistory`) が必要です。
+
+以下の例では、組織の URL として `https://contoso.crm7.dynamics.com` を使用しています。
+お客様の環境の URL に読み替えてください。
+Web API を呼び出すための認証や、ツールの使い方については、公開情報をご参照ください。
+
+### 監査ログの一覧を取得する
+
+次の例は、取引先企業 (`account`) テーブルで、2026 年 12 月 1 日以降に行われた更新操作を、新しい順に 5 件取得します。
+`operation` の値は、`1` が作成、`2` が更新、`3` が削除です。
+
+```http
+GET https://contoso.crm7.dynamics.com/api/data/v9.2/audits?$select=auditid,createdon,operation,objecttypecode,_objectid_value,changedata&$filter=objecttypecode eq 'account' and operation eq 2 and createdon ge 2026-12-01T00:00:00Z&$orderby=createdon desc&$top=5
+```
+
+応答の `changedata` には、変更された列の論理名と、変更前 (`oldValue`) と変更後 (`newValue`) の値が JSON 形式の文字列で格納されます。
+
+```json
+{
+  "value": [
+    {
+      "auditid": "00000000-0000-0000-0000-000000000000",
+      "createdon": "2026-12-21T10:46:22.366Z",
+      "operation": 2,
+      "objecttypecode": "account",
+      "_objectid_value": "00000000-0000-0000-0000-000000000000",
+      "changedata": "{\"changedAttributes\":[{\"logicalName\":\"telephone1\",\"oldValue\":\"03-1111-1111\",\"newValue\":\"03-2222-2222\"}]}"
+    }
+  ]
+}
+```
+
+### 監査ログの詳細を取得する
+
+特定の監査ログについて、変更前後の値を `OldValue` と `NewValue` として取得したい場合は、`RetrieveAuditDetails` 関数を使用します。
+`Prefer: odata.include-annotations="*"` ヘッダーを付けると、操作やテーブルの表示名などの書式設定された値も取得できます。
+
+```http
+GET https://contoso.crm7.dynamics.com/api/data/v9.2/audits(00000000-0000-0000-0000-000000000000)/Microsoft.Dynamics.CRM.RetrieveAuditDetails
+Prefer: odata.include-annotations="*"
+```
+
+次の応答例では、`AuditDetail` の `OldValue` と `NewValue` に、変更前後の値が含まれています。
+
+```json
+{
+  "AuditDetail": {
+    "@odata.type": "#Microsoft.Dynamics.CRM.AttributeAuditDetail",
+    "AuditRecord": {
+      "operation": 2,
+      "objecttypecode": "account",
+      "createdon": "2026-12-21T10:46:22.366Z"
+    },
+    "OldValue": {
+      "@odata.type": "#Microsoft.Dynamics.CRM.account",
+      "telephone1": "03-1111-1111"
+    },
+    "NewValue": {
+      "@odata.type": "#Microsoft.Dynamics.CRM.account",
+      "telephone1": "03-2222-2222"
+    }
+  }
+}
+```
+
+> [!NOTE]
+> 上記の応答例は、見やすいように一部の項目を省略しています。
+> 実際の応答には、`AuditRecord` の追加の列や、書式設定された値なども含まれます。
+
+取得した結果は、スクリプトやツールで CSV などの形式に変換して、保存や分析に利用できます。
+なお、ここで紹介したリクエストは、あくまでサンプルです。
 
 ## 参考情報
-- [Microsoft Dataverse 用コミュニティ ツール](https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/community-tools)
-- [Microsoft Purview で Microsoft Dataverse とモデル駆動型アプリ アクティビティ ログを表示する](https://learn.microsoft.com/ja-jp/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps)
-- [Microsoft Purview ポータルの詳細](https://learn.microsoft.com/ja-jp/purview/purview-portal)  
+
+- [Dataverse 監査を管理する](https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing)
+- [監査済みデータの変更履歴を取得する](https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/retrieve-and-delete-the-history-of-audited-data-changes)
