@@ -15,6 +15,14 @@
     <summary>Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。</summary>
   </entry>
   <entry>
+    <title>環境内のデスクトップ フローの所有者、作成日、修正日を確認する方法</title>
+    <link href="https://jpdynamicscrm.github.io/blog/powerautomate/desktop-flow-list-owner/"/>
+    <id>https://jpdynamicscrm.github.io/blog/powerautomate/desktop-flow-list-owner/</id>
+    <published>2026-12-21T10:00:00.000Z</published>
+    <updated>2026-12-21T10:00:00.000Z</updated>
+    <summary>環境内のデスクトップ フローの所有者・作成日・修正日・所有者のメール アドレスを、Power Platform 環境設定アプリで確認して Excel に出力する方法と、クラウド フローで取得する方法を解説します。</summary>
+  </entry>
+  <entry>
     <title>Dataverse テーブルの 5,000 件を超えるデータを FetchXML とページング Cookie で取得する方法</title>
     <link href="https://jpdynamicscrm.github.io/blog/powerautomate/dataverse-fetchxml-paging/"/>
     <id>https://jpdynamicscrm.github.io/blog/powerautomate/dataverse-fetchxml-paging/</id>
@@ -157,13 +165,5 @@
     <published>2026-05-28T00:00:00.000Z</published>
     <updated>2026-05-28T00:00:00.000Z</updated>
     <summary>Power Apps キャンバス アプリで、利用者に Excel や SharePoint の権限を付与せずデータを表示するため、クラウド フローの「実行のみのユーザー」設定を活用する手順を解説します。</summary>
-  </entry>
-  <entry>
-    <title>Dataverse の Azure Synapse Link で同期遅延が発生する場合の原因と対処方法</title>
-    <link href="https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/"/>
-    <id>https://jpdynamicscrm.github.io/blog/dataverse/synapse-link-sync-delay/</id>
-    <published>2026-05-19T17:00:00.000Z</published>
-    <updated>2026-05-19T17:00:00.000Z</updated>
-    <summary>Dataverse の Azure Synapse Link で同期遅延が発生する仕組みと主な原因（長時間トランザクションの影響など）、遅延発生時の復旧方法を Q&amp;A 形式で解説します。</summary>
   </entry>
 </feed>
