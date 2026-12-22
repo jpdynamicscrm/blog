@@ -4,8 +4,16 @@
   <subtitle>日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。</subtitle>
   <link href="https://jpdynamicscrm.github.io/blog/atom.xml" rel="self"/>
   <link href="https://jpdynamicscrm.github.io/blog/"/>
-  <updated>2026-12-16T16:00:00.000Z</updated>
+  <updated>2026-12-21T10:00:00.000Z</updated>
   <id>https://jpdynamicscrm.github.io/blog/</id>
+  <entry>
+    <title>Dataverse の監査ログをエクスポートする方法</title>
+    <link href="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"/>
+    <id>https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/</id>
+    <published>2026-12-21T10:00:00.000Z</published>
+    <updated>2026-12-21T10:00:00.000Z</updated>
+    <summary>Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。</summary>
+  </entry>
   <entry>
     <title>Dataverse テーブルの 5,000 件を超えるデータを FetchXML とページング Cookie で取得する方法</title>
     <link href="https://jpdynamicscrm.github.io/blog/powerautomate/dataverse-fetchxml-paging/"/>
@@ -157,13 +165,5 @@
     <published>2026-05-19T17:00:00.000Z</published>
     <updated>2026-05-19T17:00:00.000Z</updated>
     <summary>Dataverse の Azure Synapse Link で同期遅延が発生する仕組みと主な原因（長時間トランザクションの影響など）、遅延発生時の復旧方法を Q&amp;A 形式で解説します。</summary>
-  </entry>
-  <entry>
-    <title>カスタム セキュリティ ロールの作成に関するサポート範囲について</title>
-    <link href="https://jpdynamicscrm.github.io/blog/dataverse/security-custom-role-support-scope/"/>
-    <id>https://jpdynamicscrm.github.io/blog/dataverse/security-custom-role-support-scope/</id>
-    <published>2026-05-13T14:00:00.000Z</published>
-    <updated>2026-05-13T14:00:00.000Z</updated>
-    <summary>Dataverse の既定セキュリティ ロールとカスタム セキュリティ ロールの違い、およびカスタム ロール設計に関してサポートでご案内できる範囲・難しい範囲の方針を解説します。</summary>
   </entry>
 </feed>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse の監査ログをエクスポートする方法 | Japan Power Platform Support Blog</title><meta name="description" content="標準機能では直接エクスポートできない Dataverse の監査ログについて、Audit Explorer プラグインなどのツールを導入してエクスポート・確認する代替手順を案内します。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataverse の監査ログをエクスポートする方法"><meta property="og:description" content="標準機能では直接エクスポートできない Dataverse の監査ログについて、Audit Explorer プラグインなどのツールを導入してエクスポート・確認する代替手順を案内します。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2023-04-01T12:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataverse の監査ログをエクスポートする方法"><meta name="twitter:description" content="標準機能では直接エクスポートできない Dataverse の監査ログについて、Audit Explorer プラグインなどのツールを導入してエクスポート・確認する代替手順を案内します。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse の監査ログをエクスポートする方法 | Japan Power Platform Support Blog</title><meta name="description" content="Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataverse の監査ログをエクスポートする方法"><meta property="og:description" content="Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2026-12-21T10:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataverse の監査ログをエクスポートする方法"><meta name="twitter:description" content="Dataverse の監査概要ビューから監査ログを Excel にエクスポートする手順と、エクスポートされる内容、変更前後の値が必要な場合に Web API で監査ログを取得する方法を紹介します。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
@@ -52,98 +52,181 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse の監査ログをエクスポートする方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-04-01T12:00:00.000Z">2023-04-01</time></span></div><meta data-pagefind-meta="date:2023-04-01"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#事前準備">事前準備</a></li><li class="depth-2"><a href="#ツールのインストール">ツールのインストール</a></li><li class="depth-2"><a href="#audit-explorer-plugin-を使用してdataverse-の監査ログをエクスポートする">Audit Explorer Plugin を使用して、Dataverse の監査ログをエクスポートする</a></li><li class="depth-2"><a href="#エクスポートした監査ログの確認">エクスポートした監査ログの確認</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの鈴木です。</p>
-<p>Dataverse の監査ログは、レコードに対する変更履歴を監査概要ビューで表示できます。<br>
-Dataverse の監査ログの取得や、確認方法については下記公開情報をご参照ください。<br>
-(ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing">Dataverse 監査を管理する</a>)</p>
-<p>サポートチームでは、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがありますが、2023 年 4 月現在では、Dataverse 監査ログのエクスポート機能を提供していません。
-そこで、今回は XrmToolBox というサードパーティ製のツールを使用したエクスポート方法をご紹介します。<br>
-XrmToolBox は当社提供のツールではないため、詳細な使用方法やエラーへの対処は提供元へご確認ください。あらかじめご了承のうえ、ご利用ください。</p>
-<h2 id="事前準備">事前準備</h2>
-<p>XrmToolBox とは、Dataverse に接続し、操作できる Windows アプリケーションとなります。<br>
-事前にインストールし、接続設定を行うことで、Web API でしか実行できないような Dataverse 環境に対する様々なアクションを GUI 操作によって可能にします。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse の監査ログをエクスポートする方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-21T10:00:00.000Z">2026-12-21</time></span></div><meta data-pagefind-meta="date:2026-12-21"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#事前準備監査を有効にする">事前準備：監査を有効にする</a></li><li class="depth-2"><a href="#監査概要ビューから監査ログをエクスポートする">監査概要ビューから監査ログをエクスポートする</a></li><li class="depth-2"><a href="#エクスポートされる内容">エクスポートされる内容</a></li><li class="depth-2"><a href="#変更前後の値が必要な場合web-api-で監査ログを取得する">変更前後の値が必要な場合：Web API で監査ログを取得する</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
+<p>Dataverse の監査ログは、監査概要ビューでレコードに対する変更履歴を確認できます。
+サポート チームには、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがあります。
+監査概要ビューは、Excel に直接エクスポートできます。</p>
+<p>この記事では、次の内容を紹介します。</p>
+<ul>
+<li>監査概要ビューからの監査ログのエクスポート手順</li>
+<li>エクスポートされる内容と、含まれない情報</li>
+<li>変更前後の値が必要な場合に、Web API で監査ログを取得する方法</li>
+</ul>
+<h2 id="事前準備監査を有効にする">事前準備：監査を有効にする</h2>
+<p>監査ログは、監査を有効にしたあとに発生した操作から記録されます。
+過去の操作は、あとから監査ログとして取得できません。
+まず、環境とテーブルの両方で監査が有効になっていることを確認します。</p>
+<h3 id="環境の監査を有効にする">環境の監査を有効にする</h3>
 <ol>
 <li>
-<p>XrmToolBox を以下のサイトよりダウンロードします。<br>
-<a href="https://www.xrmtoolbox.com/">XrmToolBox 公式サイト</a></p>
+<p><a href="https://admin.powerplatform.microsoft.com/">Power Platform 管理センター</a> で、対象の環境を選択します。</p>
 </li>
 <li>
-<p>XrmToolBox アプリケーションを開きます。</p>
+<p>「設定」を選択します。</p>
 </li>
 <li>
-<p>Configuration タブより Manage connections を選択します。<br>
-<img src="/blog/dataverse/audit-log-export/image01.png" alt="" loading="lazy" width="597" height="174"></p>
+<p>「監査とログ」を展開し、「監査設定」を選択します。</p>
 </li>
 <li>
-<p>New Connection > Connection Wizard を選択します。</p>
-</li>
-<li>
-<p>Organization url に対象の Dataverse 環境の URL を入力し、Next を選択します。<br>
-<img src="/blog/dataverse/audit-log-export/image02.png" alt="" loading="lazy" width="594" height="254"></p>
-</li>
-<li>
-<p>環境にサインイン可能な Username と Password を入力し、Next を選択します。<br>
-<img src="/blog/dataverse/audit-log-export/image03.png" alt="" loading="lazy" width="582" height="315"></p>
-</li>
-<li>
-<p>Connection に任意の名前を入力し、Finish を選択します。</p>
-</li>
-<li>
-<p>Connection が作成されたことを確認し、Connections Manager ウィンドウを閉じます。</p>
+<p>「監査の開始」をオンにして、「保存」を選択します。</p>
+<p><img src="/blog/dataverse/audit-log-export/admin-center-audit-settings.png" alt="" loading="lazy" width="500" height="355"></p>
 </li>
 </ol>
-<p>これで、XrmToolBox のインストールと Dataverse 環境への接続が完了です。</p>
-<h2 id="ツールのインストール">ツールのインストール</h2>
-<p>XrmToolBox には、様々なツールが存在しますが、今回は監査ログをエクスポートするための、Attribute Audit Explorer というツールを使用します。<br>
-Attribute Audit Explorer の詳細については、下記をご参照ください。<br>
-(ご参考 : <a href="https://www.xrmtoolbox.com/plugins/MESquare.XrmToolBox.AuditExplorer/">Audit Explorer Plugin</a>)</p>
+<h3 id="テーブルと列の監査を有効にする">テーブルと列の監査を有効にする</h3>
+<p>環境の監査を有効にしても、テーブルごとの監査設定が有効になっていないと、そのテーブルのレコードに対する操作は記録されません。
+取引先企業などの標準テーブルでも、既定では監査が無効な場合があります。
+監査したいテーブルと列は、Power Platform 環境設定アプリの「エンティティおよびフィールドの監査設定」などから有効にし、カスタマイズを公開します。</p>
+<p>詳細な手順は、次の公開情報をご参照ください。</p>
+<ul>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing">Dataverse 監査を管理する</a></li>
+</ul>
+<h2 id="監査概要ビューから監査ログをエクスポートする">監査概要ビューから監査ログをエクスポートする</h2>
+<h3 id="監査概要ビューを開く">監査概要ビューを開く</h3>
 <ol>
 <li>
-<p>Configuration > Tool Library を開き、Audit Explorer Plugin にチェックし Install を選択します。<br>
-<img src="/blog/dataverse/audit-log-export/image04.png" alt="" loading="lazy" width="628" height="354"></p>
+<p>環境のアプリ メニューから、「Power Platform 環境設定」アプリを開きます。</p>
 </li>
 <li>
-<p>Tool Library ウィンドウを閉じます。</p>
+<p>左側のナビゲーションで、「システム」の「監査」を選択します。</p>
+</li>
+<li>
+<p>「監査概要ビュー」を選択します。</p>
+<p><img src="/blog/dataverse/audit-log-export/environment-settings-audit-menu.png" alt="" loading="lazy" width="900" height="318"></p>
 </li>
 </ol>
-<h2 id="audit-explorer-plugin-を使用してdataverse-の監査ログをエクスポートする">Audit Explorer Plugin を使用して、Dataverse の監査ログをエクスポートする</h2>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>監査概要ビューを表示するには、概要ビューの表示権限が必要です。</p>
+</div>
+<h3 id="excel-にエクスポートする">Excel にエクスポートする</h3>
 <ol>
 <li>
-<p>Tools ウィンドウで Attribute Audit Explorer をダブルクリックで開きます。<br>
-<img src="/blog/dataverse/audit-log-export/image05.png" alt="" loading="lazy" width="630" height="174"></p>
+<p>監査概要ビューで、必要に応じて列のフィルターを使って、エクスポートする監査ログを絞り込みます。</p>
 </li>
 <li>
-<p>「Do you want to connect to an organization first?」というダイアログが表示された場合は「はい」を選択し、作成した Connection 先を選び Connect を選択してください。</p>
+<p>コマンド バーの「Excel にエクスポート」を選択します。</p>
+<p><img src="/blog/dataverse/audit-log-export/audit-summary-export.png" alt="" loading="lazy" width="1295" height="383"></p>
 </li>
 <li>
-<p>Load Entities を選択します。<br>
-<img src="/blog/dataverse/audit-log-export/image06.png" alt="" loading="lazy" width="592" height="211"></p>
-</li>
-<li>
-<p>監査が有効化されているテーブルが表示されますので、ログを取得したいテーブルと取得する監査ログの日時を選択します。<br>
-※Before が取得終了日、After が取得開始日になりますので、ご注意ください。<br>
-<img src="/blog/dataverse/audit-log-export/image07.png" alt="" loading="lazy" width="320" height="1141"></p>
-</li>
-<li>
-<p>Export to Excel を選択すると、監査ログが CSV ファイル形式で出力されます。<br>
-<img src="/blog/dataverse/audit-log-export/image08.png" alt="" loading="lazy" width="652" height="544"></p>
+<p>「監査概要ビュー 日付 時刻.xlsx」のようなファイル名で、Excel ファイルがダウンロードされます。</p>
 </li>
 </ol>
-<p>なお、出力する列は、オプションで選択できます。<br>
-<img src="/blog/dataverse/audit-log-export/image09.png" alt="" loading="lazy" width="739" height="226"></p>
-<h2 id="エクスポートした監査ログの確認">エクスポートした監査ログの確認</h2>
-<p>エクスポートした csv ファイルでは、各列の値を一覧で確認できます。<br>
-<img src="/blog/dataverse/audit-log-export/image10.png" alt="" loading="lazy" width="1240" height="119"></p>
-<h2 id="おわりに">おわりに</h2>
-<p>Microsoft Purview ポータル (旧 Microsoft Purview コンプライアンス ポータル) から Dataverse に関する監査ログを確認し、エクスポートする方法もあります。<br>
-しかし現時点では、Dataverse 環境に関しては監査概要ビューから確認することで、レコードに対する変更履歴が分かりやすく表示されるため、ご利用いただいているユーザー様も多数いらっしゃるかと思います。<br>
-監査概要ビューでは提供していないエクスポート機能が、XrmToolBox を利用することで可能となりますので、ぜひご活用いただけますと幸いです。</p>
+<h2 id="エクスポートされる内容">エクスポートされる内容</h2>
+<p>エクスポートした Excel ファイルには、監査概要ビューに表示されている次の列が出力されます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更新日</td>
+<td>操作が行われた日時</td>
+</tr>
+<tr>
+<td>イベント</td>
+<td>操作の種類 (例：更新)</td>
+</tr>
+<tr>
+<td>変更者</td>
+<td>操作を行ったユーザー</td>
+</tr>
+<tr>
+<td>ユーザー情報</td>
+<td>操作に関連するユーザー情報</td>
+</tr>
+<tr>
+<td>レコード</td>
+<td>操作対象のレコード名</td>
+</tr>
+<tr>
+<td>エンティティ</td>
+<td>操作対象のテーブル</td>
+</tr>
+<tr>
+<td>操作</td>
+<td>作成、更新、削除などの操作</td>
+</tr>
+</tbody>
+</table></div>
+<p>ファイルの先頭には、「(変更しないでください) レコード ID」と「(変更しないでください) 行チェックサム」という列も出力されます。
+これらはエクスポート時に付与される内部用の列ですので、編集しないようご注意ください。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>エクスポートされるのは監査概要ビューに表示されている情報のみで、変更前後の詳細レベルの値 (どの列が、どの値からどの値に変更されたか) は含まれません。
+変更前後の値が必要な場合は、次の Web API を使用した方法をご利用ください。</p>
+</div>
+<h2 id="変更前後の値が必要な場合web-api-で監査ログを取得する">変更前後の値が必要な場合：Web API で監査ログを取得する</h2>
+<p>Dataverse の監査ログは、<code>audits</code> テーブルに格納されており、Web API で取得できます。
+取得には、監査概要ビューの表示に必要な権限 (<code>prvReadAuditSummary</code>) と、レコードの監査履歴を表示する権限 (<code>prvReadRecordAuditHistory</code>) が必要です。</p>
+<p>以下の例では、組織の URL として <code>https://contoso.crm7.dynamics.com</code> を使用しています。
+お客様の環境の URL に読み替えてください。
+Web API を呼び出すための認証や、ツールの使い方については、公開情報をご参照ください。</p>
+<h3 id="監査ログの一覧を取得する">監査ログの一覧を取得する</h3>
+<p>次の例は、取引先企業 (<code>account</code>) テーブルで、2026 年 12 月 1 日以降に行われた更新操作を、新しい順に 5 件取得します。
+<code>operation</code> の値は、<code>1</code> が作成、<code>2</code> が更新、<code>3</code> が削除です。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#F97583">GET</span><span style="color:#E1E4E8"> https://contoso.crm7.dynamics.com/api/data/v9.2/audits?$select=auditid,createdon,operation,objecttypecode,_objectid_value,changedata&#x26;$filter=objecttypecode eq 'account' and operation eq 2 and createdon ge 2026-12-01T00:00:00Z&#x26;$orderby=createdon desc&#x26;$top=5</span></span></code></pre>
+<p>応答の <code>changedata</code> には、変更された列の論理名と、変更前 (<code>oldValue</code>) と変更後 (<code>newValue</code>) の値が JSON 形式の文字列で格納されます。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "value"</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      "auditid"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"00000000-0000-0000-0000-000000000000"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "createdon"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-12-21T10:46:22.366Z"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "operation"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "objecttypecode"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"account"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "_objectid_value"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"00000000-0000-0000-0000-000000000000"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "changedata"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"{</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">changedAttributes</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">:[{</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">logicalName</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">:</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">telephone1</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">,</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">oldValue</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">:</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">03-1111-1111</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">,</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">newValue</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">:</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">03-2222-2222</span><span style="color:#79B8FF">\"</span><span style="color:#9ECBFF">}]}"</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="監査ログの詳細を取得する">監査ログの詳細を取得する</h3>
+<p>特定の監査ログについて、変更前後の値を <code>OldValue</code> と <code>NewValue</code> として取得したい場合は、<code>RetrieveAuditDetails</code> 関数を使用します。
+<code>Prefer: odata.include-annotations="*"</code> ヘッダーを付けると、操作やテーブルの表示名などの書式設定された値も取得できます。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#F97583">GET</span><span style="color:#E1E4E8"> https://contoso.crm7.dynamics.com/api/data/v9.2/audits(00000000-0000-0000-0000-000000000000)/Microsoft.Dynamics.CRM.RetrieveAuditDetails</span></span>
+<span class="line"><span style="color:#85E89D">Prefer</span><span style="color:#F97583">:</span><span style="color:#9ECBFF"> odata.include-annotations="*"</span></span></code></pre>
+<p>次の応答例では、<code>AuditDetail</code> の <code>OldValue</code> と <code>NewValue</code> に、変更前後の値が含まれています。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  "AuditDetail"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    "@odata.type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"#Microsoft.Dynamics.CRM.AttributeAuditDetail"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    "AuditRecord"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "operation"</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "objecttypecode"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"account"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "createdon"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"2026-12-21T10:46:22.366Z"</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "OldValue"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "@odata.type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"#Microsoft.Dynamics.CRM.account"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "telephone1"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"03-1111-1111"</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#79B8FF">    "NewValue"</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">      "@odata.type"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"#Microsoft.Dynamics.CRM.account"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      "telephone1"</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">"03-2222-2222"</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>上記の応答例は、見やすいように一部の項目を省略しています。
+実際の応答には、<code>AuditRecord</code> の追加の列や、書式設定された値なども含まれます。</p>
+</div>
+<p>取得した結果は、スクリプトやツールで CSV などの形式に変換して、保存や分析に利用できます。
+なお、ここで紹介したリクエストは、あくまでサンプルです。</p>
 <h2 id="参考情報">参考情報</h2>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/community-tools">Microsoft Dataverse 用コミュニティ ツール</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/activity-logging-auditing/activity-logs-dataverse-model-driven-apps">Microsoft Purview で Microsoft Dataverse とモデル駆動型アプリ アクティビティ ログを表示する</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/purview/purview-portal">Microsoft Purview ポータルの詳細</a></li>
-</ul></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/audit-log-export.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Faudit-log-export%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Faudit-log-export.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Faudit-log-export.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/table-datetime-column-behavior/"><span class="related-meta"><time datetime="2025-12-15T00:00:00.000Z">2025-12-15</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について</span></a></li><li><a class="related-item" href="/blog/dataverse/solution-active-layer/"><span class="related-meta"><time datetime="2025-12-05T00:00:00.000Z">2025-12-05</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">アクティブレイヤーの確認・削除方法</span></a></li><li><a class="related-item" href="/blog/dataverse/model-driven-app-modern-advanced-find/"><span class="related-meta"><time datetime="2026-12-16T14:00:00.000Z">2026-12-16</time><span>· Dataverse</span></span><span class="related-title">従来の高度な検索の非推奨と最新の高度な検索 (フィルター編集・個人用ビュー) の使い方</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#事前準備">事前準備</a></li><li class="depth-2"><a href="#ツールのインストール">ツールのインストール</a></li><li class="depth-2"><a href="#audit-explorer-plugin-を使用してdataverse-の監査ログをエクスポートする">Audit Explorer Plugin を使用して、Dataverse の監査ログをエクスポートする</a></li><li class="depth-2"><a href="#エクスポートした監査ログの確認">エクスポートした監査ログの確認</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></aside></div></main><script>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-dataverse-auditing">Dataverse 監査を管理する</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/retrieve-and-delete-the-history-of-audited-data-changes">監査済みデータの変更履歴を取得する</a></li>
+</ul></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/audit-log-export.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E3%82%A8%E3%82%AF%E3%82%B9%E3%83%9D%E3%83%BC%E3%83%88%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Faudit-log-export%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Faudit-log-export.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Faudit-log-export.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/table-datetime-column-behavior/"><span class="related-meta"><time datetime="2025-12-15T00:00:00.000Z">2025-12-15</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について</span></a></li><li><a class="related-item" href="/blog/dataverse/solution-active-layer/"><span class="related-meta"><time datetime="2025-12-05T00:00:00.000Z">2025-12-05</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">アクティブレイヤーの確認・削除方法</span></a></li><li><a class="related-item" href="/blog/dataverse/model-driven-app-modern-advanced-find/"><span class="related-meta"><time datetime="2026-12-16T14:00:00.000Z">2026-12-16</time><span>· Dataverse</span></span><span class="related-title">従来の高度な検索の非推奨と最新の高度な検索 (フィルター編集・個人用ビュー) の使い方</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#事前準備監査を有効にする">事前準備：監査を有効にする</a></li><li class="depth-2"><a href="#監査概要ビューから監査ログをエクスポートする">監査概要ビューから監査ログをエクスポートする</a></li><li class="depth-2"><a href="#エクスポートされる内容">エクスポートされる内容</a></li><li class="depth-2"><a href="#変更前後の値が必要な場合web-api-で監査ログを取得する">変更前後の値が必要な場合：Web API で監査ログを取得する</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =
