@@ -3,6 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkAlert } from 'remark-github-blockquote-alert';
 import { siteConfig } from './blog.config.mjs';
+import rehypeRaw from 'rehype-raw';
 import {
   remarkFixRelativeAssets,
   rehypeEnhanceArticleHtml,
@@ -30,6 +31,8 @@ export default defineConfig({
         remarkAlert,
       ],
       rehypePlugins: [
+        // Astro は HTML 直書き部分を独自プラグインより後で解析するため、先に解析する
+        rehypeRaw,
         [rehypeEnhanceArticleHtml, { basePath: siteConfig.basePath }],
       ],
     }),
