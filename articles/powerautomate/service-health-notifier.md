@@ -31,7 +31,7 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 ### 今回の目的
 本記事では利便性向上のため、クラウドフローを用いて、サービス正常性の情報の中から特定のサービスに発生した問題の情報のみを取得する方法についてご紹介します。更新情報を定期的に監視するフローを構築することで、常に最新の正常性情報を取得することができます。また Microsoft Teams 等の他のコネクタを用いることにより、取得した情報を通知するなどの応用をすることも可能となります。  
-サービス正常性情報の取得には標準のコネクタが用意されておりませんので、 今回は Microsoft Graph APIを用います。Power Automate における Microsoft Graph API の利用方法等についての詳細はこちらの記事（[Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#HTTP-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) ）をご参照ください。  
+サービス正常性情報の取得には標準のコネクタが用意されておりませんので、 今回は Microsoft Graph APIを用います。Power Automate における Microsoft Graph API の利用方法等についての詳細はこちらの記事（[Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#http-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) ）をご参照ください。  
 
 <br>
 
@@ -73,7 +73,7 @@ Microsoft 365 管理センターのサービス正常性（[リンク](https://a
 
 今回は、アプリケーションのアクセス許可を使用して Microsoft 365 管理センターにアクセスします。フローに付与した認証情報を使用することで、ユーザーに割り当てられたサブスクリプションに依らず、任意のサブスクリプションでのサービス正常性情報を取得することができるようになります。そこで今回は HTTP コネクタを使用して API にアクセスします。  
 
-アクセス許可や、それによるコネクタの選択についての詳細については、[こちらの記事（Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法）](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#HTTP-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) をご参照ください。  
+アクセス許可や、それによるコネクタの選択についての詳細については、[こちらの記事（Power Automate クラウド フローを使用して、Microsoft Graph API を実行する方法）](https://jpdynamicscrm.github.io/blog/powerautomate/Graph-API/#http-%E3%82%B3%E3%83%8D%E3%82%AF%E3%82%BF%E3%82%92%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B) をご参照ください。  
 
 ### 取得した一覧情報にフィルタをかけて、所望の情報のみを取得する
 上述の方法で取得した一覧情報は全サービスの問題情報になります。この中から、所望のサービスに関する情報のみを抽出する方法についてご紹介いたします。

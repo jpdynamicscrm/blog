@@ -242,7 +242,7 @@ Edge ブラウザ向けの開発者ツール拡張機能で、サーバーサイ
 6. Network タブ内を右クリック > **Save all as HAR with content** を選択
 7. ファイルを保存
 
-**参照**: [Dynamics 365 トラブルシューティングのための情報収集ガイド](https://jpdynamicscrm.github.io/blog/powerplatform/dynamics365-troubleshooting-info-collection/#4-1-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF-%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B9%EF%BC%88HAR-%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%EF%BC%89)
+**参照**: [Dynamics 365 トラブルシューティングのための情報収集ガイド](https://jpdynamicscrm.github.io/blog/powerplatform/dynamics365-troubleshooting-info-collection/#6-1-ネットワーク-トレースhar-ファイル)
 
 > **注意**: HAR ファイルにはセッション情報や Cookie が含まれる場合があります。サポートチケットの添付ファイルとして安全にご送付ください。
 

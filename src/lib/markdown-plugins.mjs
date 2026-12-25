@@ -238,6 +238,47 @@ export function remarkFixRelativeAssets(options = {}) {
   };
 }
 
+const MAX_CELL_MIN_WIDTH_EM = 8;
+
+/** Estimate the longest line of a cell in em (full-width = 1, half-width = 0.55). */
+function estimateTextWidth(cell) {
+  const lines = [''];
+  const collect = (node) => {
+    if (node.type === 'text') lines[lines.length - 1] += node.value;
+    else if (node.tagName === 'br') lines.push('');
+    else node.children?.forEach(collect);
+  };
+  collect(cell);
+  return Math.max(
+    ...lines.map((line) =>
+      [...line.trim()].reduce((sum, char) => sum + (char.charCodeAt(0) < 128 ? 0.55 : 1), 0)
+    )
+  );
+}
+
+/**
+ * Japanese text can break between any characters, so narrow viewports squeeze
+ * columns to one or two characters per line. Reserve a width based on the text length.
+ * The first column already has a min-width in CSS.
+ */
+function reserveCellWidths(row) {
+  const cells = row.children.filter((child) => child.tagName === 'td' || child.tagName === 'th');
+  for (const cell of cells.slice(1)) {
+    if (cell.tagName !== 'td') continue;
+    const width = Math.min(estimateTextWidth(cell), MAX_CELL_MIN_WIDTH_EM);
+    if (width <= 2) continue;
+    // min-width on the cell itself is not reliable across browsers, so use a block child
+    cell.children = [
+      {
+        type: 'element',
+        tagName: 'div',
+        properties: { style: `min-width:${Number(width.toFixed(2))}em` },
+        children: cell.children,
+      },
+    ];
+  }
+}
+
 /**
  * Wrap tables in a horizontal scroll container so narrow viewports
  * or long tokens never crush the first column, add lazy loading to images,
@@ -271,6 +312,10 @@ export function rehypeEnhanceArticleHtml(options = {}) {
             node.properties.height = dims.height;
           }
         }
+      }
+
+      if (node.tagName === 'tr') {
+        reserveCellWidths(node);
       }
 
       if (

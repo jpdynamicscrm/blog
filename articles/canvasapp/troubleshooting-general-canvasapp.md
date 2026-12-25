@@ -248,7 +248,7 @@ URL内の環境 IDはhttps://apps.powerapps.com/play/e/ 以降の文字列（以
 <a id='anchor-consolelog'></a>
 
 ### 6-2. コンソール ログ
-Console タブをクリックし、ログ領域を右クリックし**「名前を付けて保存」**にて保存いたします。  
+Console タブをクリックし、ログ領域を右クリックし **「名前を付けて保存」** にて保存いたします。  
 ![](./troubleshooting-general-canvasapp/image07-2.png)
 
 <a id='anchor-teamslog'></a>
