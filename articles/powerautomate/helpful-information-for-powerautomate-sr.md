@@ -236,7 +236,7 @@ Teams の Power Apps アプリで作成したフローの場合は、エクス�
 > ![](./helpful-information-for-powerautomate-sr/image07.png)
 
 ### コンソールログ
-Console タブをクリックし、ログ領域を右クリックし**「名前を付けて保存」**にて保存いたします。  
+Console タブをクリックし、ログ領域を右クリックし **「名前を付けて保存」** にて保存いたします。  
 ![](./helpful-information-for-powerautomate-sr/image07-2.png)
 
 ---

@@ -15,15 +15,16 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [articleAssetsIntegration(siteConfig.basePath), sitemap()],
   markdown: {
-    processor: unified({
-      syntaxHighlight: 'shiki',
-      shikiConfig: {
-        themes: {
-          light: 'github-light',
-          dark: 'github-dark',
-        },
-        wrap: false,
+    // unified() はハイライト設定を無視するため、markdown 直下で指定する
+    syntaxHighlight: 'shiki',
+    shikiConfig: {
+      themes: {
+        light: 'github-light-default',
+        dark: 'github-dark-default',
       },
+      wrap: false,
+    },
+    processor: unified({
       remarkPlugins: [
         [remarkFixRelativeAssets, { basePath: siteConfig.basePath }],
         remarkAlert,

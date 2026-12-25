@@ -131,6 +131,7 @@ VNET for Power Platform は、Power Platform の環境をネットワーク委�
 ## 5. 機能の比較  
 用途や必要なリソースについてまとめました。  
   
+<div class="table-wrapper">
 <table>
   <caption>
     Power Platform ネットワーク機能の比較
@@ -167,7 +168,8 @@ VNET for Power Platform は、Power Platform の環境をネットワーク委�
     <td>不要</td>
     <td><b>可能(※)</b></td>
   </tr>
-</table>  
+</table>
+</div>
 ※ Power Apps の利用も閉域にしたい場合は、Microsoft Peering の Express Route が必要となります。  
 
 > [!NOTE]  
