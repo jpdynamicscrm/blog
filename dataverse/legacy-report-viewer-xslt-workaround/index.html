@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応 | Japan Power Platform Support Blog</title><meta name="description" content="Edge や Chrome の XSLT サポート終了によって従来のレポートが白画面になる背景、XSLTEnabled ポリシーによる一時回避策、セキュリティ上の注意点とモダン機能への移行予定をご案内します。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/legacy-report-viewer-xslt-workaround/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応"><meta property="og:description" content="Edge や Chrome の XSLT サポート終了によって従来のレポートが白画面になる背景、XSLTEnabled ポリシーによる一時回避策、セキュリティ上の注意点とモダン機能への移行予定をご案内します。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/legacy-report-viewer-xslt-workaround/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2026-12-28T12:30:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応"><meta name="twitter:description" content="Edge や Chrome の XSLT サポート終了によって従来のレポートが白画面になる背景、XSLTEnabled ポリシーによる一時回避策、セキュリティ上の注意点とモダン機能への移行予定をご案内します。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+      (function () {
+        try {
+          const saved = localStorage.getItem('theme');
+          const theme =
+            saved === 'dark' || saved === 'light'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script><link rel="stylesheet" href="/blog/_astro/BaseLayout.B5msE-ox.css"></head><body><header class="site-header" data-pagefind-ignore><div class="container header-inner"><div class="header-left"><a class="brand-link" href="/blog/" title="Japan Power Platform Support Blog"><span class="ms-logo" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-divider" aria-hidden="true"></span><span class="brand-name">Power Platform サポートブログ</span></a><div class="cat-dropdown" data-cat-dropdown><button type="button" class="cat-dropdown-btn" aria-expanded="false" aria-haspopup="true" data-cat-toggle><span>カテゴリ</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="cat-dropdown-menu" data-cat-menu hidden><div class="cat-dropdown-list"><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%AE%E3%81%94%E5%88%A9%E7%94%A8%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/"><span>サポートサービスのご利用について</span><span class="cat-dropdown-count">6</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Apps/"><span>Power Apps</span><span class="cat-dropdown-count">30</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Canvas%20app/"><span>Canvas app</span><span class="cat-dropdown-count">11</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Apps/Model-driven%20app/"><span>Model-driven app</span><span class="cat-dropdown-count">9</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Automate/"><span>Power Automate</span><span class="cat-dropdown-count">42</span></a><div class="cat-dropdown-children"><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Cloud%20flow/"><span>Cloud flow</span><span class="cat-dropdown-count">30</span></a><a class="cat-dropdown-child" href="/blog/categories/Power%20Automate/Desktop%20flow/"><span>Desktop flow</span><span class="cat-dropdown-count">12</span></a></div></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dynamics%20365/"><span>Dynamics 365</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Pages/"><span>Power Pages</span><span class="cat-dropdown-count">4</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Power%20Platform%20Admin%20Center/"><span>Power Platform Admin Center</span><span class="cat-dropdown-count">21</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataverse/"><span>Dataverse</span><span class="cat-dropdown-count">27</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Microsoft%20Copilot%20Studio/"><span>Microsoft Copilot Studio</span><span class="cat-dropdown-count">8</span></a></div><div class="cat-dropdown-group"><a class="cat-dropdown-root" href="/blog/categories/Dataflow/"><span>Dataflow</span><span class="cat-dropdown-count">1</span></a></div></div></div></div></div><div class="header-right"><button type="button" class="search-trigger" data-open-search aria-label="記事を検索"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-trigger-label">記事を検索</span></button><button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="ダークモードとライトモードを切り替え" title="テーマ切り替え"><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><a class="header-ext-link" href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">他製品のサポート情報<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></a></div></div></header><script>
+  (function () {
+    const wrap = document.querySelector('[data-cat-dropdown]');
+    const btn = document.querySelector('[data-cat-toggle]');
+    const menu = document.querySelector('[data-cat-menu]');
+    if (!wrap || !btn || !menu) return;
+
+    function close() {
+      menu.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = menu.hidden;
+      menu.hidden = !willOpen;
+      btn.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!wrap.contains(e.target)) close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+
+    const themeBtn = document.querySelector('[data-theme-toggle]');
+    themeBtn?.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // ignore storage errors in restricted contexts
+      }
+    });
+  })();
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-28T12:30:00.000Z">2026-12-28</time></span></div><meta data-pagefind-meta="date:2026-12-28"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a><a class="tag-chip" href="/blog/tags/Microsoft%20Edge/">#Microsoft Edge</a><a class="tag-chip" href="/blog/tags/XSLT/">#XSLT</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#目次">目次</a></li><li class="depth-2"><a href="#symptoms">どのような症状が発生するか</a></li><li class="depth-2"><a href="#cause">原因と影響を受ける機能</a></li><li class="depth-2"><a href="#workaround">Windows の Edge で XSLT を一時的に再有効化する</a></li><li class="depth-2"><a href="#restore">設定を元に戻す方法</a></li><li class="depth-2"><a href="#security">セキュリティ上の注意点</a></li><li class="depth-2"><a href="#migration">恒久対応と一時回避策の期限</a></li><li class="depth-2"><a href="#summary">まとめ</a></li><li class="depth-2"><a href="#notice">注意事項</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの 粟野 です。</p>
+<p>ブラウザーを更新した後、Power Apps や Dynamics 365 でレポートを実行すると、表示領域が白くなる場合がございます。
+本記事では、ブラウザーの XSLT サポート終了による影響と、一時的な回避策をご案内します。</p>
+<p>この変更については、2026 年 12 月 15 日公開の Microsoft 365 管理センターのメッセージ センターでもご案内しています。
+管理者の方は、<a href="https://admin.cloud.microsoft/?#/MessageCenter/:/messages/MC1592704">MC1592704</a> をご確認ください。
+メッセージの閲覧には権限が必要です。</p>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>本記事の対応は、ブラウザーの XSLT 機能に依存する従来の画面を対象としています。
+レポートが白画面になるすべての事象に該当するわけではありません。
+回避策は一時的なものであり、モダン機能への移行や、オンプレミス環境向けパッチの適用が必要です。</p>
+</div>
+<h2 id="目次">目次</h2>
+<ul>
+<li><a href="#symptoms">どのような症状が発生するか</a></li>
+<li><a href="#cause">原因と影響を受ける機能</a></li>
+<li><a href="#workaround">Windows の Edge で XSLT を一時的に再有効化する</a></li>
+<li><a href="#restore">設定を元に戻す方法</a></li>
+<li><a href="#security">セキュリティ上の注意点</a></li>
+<li><a href="#migration">恒久対応と一時回避策の期限</a></li>
+<li><a href="#summary">まとめ</a></li>
+</ul>
+<h2 id="symptoms">どのような症状が発生するか</h2>
+<p>レポート一覧で対象を選択して [レポートの実行] を選択すると、レポート ビューアーへ遷移しても、本文が表示されない場合がございます。
+[ファイル] や [ヘルプ] のみが表示され、表示領域が白くなることがございます。</p>
+<p>開発者ツールの [コンソール] に、次のエラーが記録される場合がございます。</p>
+<pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Uncaught ReferenceError: ActiveXObject is not defined</span></span></code></pre>
+<p><img src="/blog/dataverse/legacy-report-viewer-xslt-workaround/report-viewer-activex-error.png" alt="レポートの表示領域が白くなり、コンソールの CrashReport に ActiveXObject is not defined が記録された例" loading="lazy" width="1596" height="768"></p>
+<p>上の画像は、レポートの表示領域が白くなり、開発者ツールの [コンソール] にエラーが記録された例です。
+環境を特定する情報はマスクしています。</p>
+<p>呼び出し履歴に <code>Mscrm.XslTemplate.createProcessor</code> が含まれる場合は、XSLT の処理経路で発生していることを確認できます。
+エラー情報が <code>CrashReport</code> 内に出力されることもあるため、コンソールをエラーレベルだけに絞ると見落とす場合がございます。</p>
+<p>ただし、白画面やこのエラーだけで原因を確定することはできません。
+ブラウザーのバージョン、XSLT の利用可否、同じレポートでの再有効化前後の動作を併せて確認してください。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
+</ul>
+<h2 id="cause">原因と影響を受ける機能</h2>
+<p>XSLT は、XML 形式のデータを HTML などの別の形式に変換するための言語です。
+Dynamics 365 の従来の Web Client の一部機能は、ブラウザー内の XSLT 処理機能に依存しています。</p>
+<p>Web Client は、統一インターフェイス (Unified Interface) より前の画面方式を指します。
+統一インターフェイスのアプリから開いても、一部の遷移先では従来の画面・処理が使用されます。</p>
+<p>ブラウザーの更新で XSLT が既定で使えなくなると、これらの画面が空白になったり、一部しか表示されなくなったりする場合がございます。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>ブラウザー</th>
+<th>Stable チャネルで XSLT が既定で使えなくなるバージョン</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microsoft Edge</td>
+<td><div style="min-width:8em">159 (2026 年 12 月 10 日公開)</div></td>
+</tr>
+<tr>
+<td>Google Chrome</td>
+<td><div style="min-width:8em">158 (2026 年 11 月 17 日予定として廃止計画に記載)</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>影響を受ける従来の機能には、次のものがございます。
+対象はこの一覧に限りません。</p>
+<ul>
+<li>従来の高度な検索</li>
+<li>従来のフォーム エディター</li>
+<li>レポート ビューアーとレポート ウィザード</li>
+<li>ダッシュボード エディター</li>
+<li>リアルタイム ワークフロー エディター</li>
+<li>従来のセキュリティ ロール エディター</li>
+</ul>
+<p>なお、XSLT と ActiveX は別の技術です。
+エラーに <code>ActiveXObject</code> と表示されても、ActiveX や Internet Explorer モードの有効化を求めるものではありません。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel">Microsoft Edge Stable チャネルのリリースノート (英語)</a></li>
+<li><a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Chrome の XSLT 廃止計画 (英語)</a></li>
+<li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
+</ul>
+<h2 id="workaround">Windows の Edge で XSLT を一時的に再有効化する</h2>
+<p>モダン版への移行をすぐに行えない機能には、<code>XSLTEnabled</code> ポリシーによる再有効化を、一時的な回避策としてご案内しています。
+以下は Windows の Microsoft Edge 用の手順です。
+Chrome には適用されません。</p>
+<div class="markdown-alert markdown-alert-warning" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
+<p>以下は端末単位の管理ポリシーを変更します。
+組織で管理されている端末では、端末管理者およびセキュリティ管理部門に適用可否をご確認ください。
+変更前の設定を控え、対象端末と適用期間を限定してください。</p>
+</div>
+<h3 id="1-現在の設定を確認する">1. 現在の設定を確認する</h3>
+<p>Edge のアドレス バーに <code>edge://policy</code> と入力します。
+<code>XSLTEnabled</code> を検索し、既存の設定値と適用状態を確認します。</p>
+<p>項目が表示されない場合は、[値のないポリシーを表示] を選択します。
+[設定されていません。] と表示されている場合は、ポリシーによる有効・無効の指定がございません。
+この画面は適用状況の確認用で、値を直接編集することはできません。</p>
+<h3 id="2-管理者-powershell-で設定する">2. 管理者 PowerShell で設定する</h3>
+<p>PowerShell を管理者として起動し、次を実行します。
+既存の <code>XSLTEnabled</code> がある場合は上書きされます。</p>
+<pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">$path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:#0A3069;--shiki-dark:#A5D6FF"> 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span></span>
+<span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">New-Item</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path $path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Force </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop </span><span style="color:#CF222E;--shiki-dark:#FF7B72">|</span><span style="color:#0550AE;--shiki-dark:#79C0FF"> Out-Null</span></span>
+<span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">New-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path $path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
+<span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">PropertyType DWord </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Value </span><span style="color:#0550AE;--shiki-dark:#79C0FF">1</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Force </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
+<p>このコマンドは、設定先のレジストリ キーを作成し、<code>XSLTEnabled</code> を DWORD 型の <code>1</code> (有効) に設定します。</p>
+<p>レジストリ エディターで設定する場合は、次のキーに <code>XSLTEnabled</code> という [DWORD (32 ビット) 値] を作成し、値のデータを <code>1</code> にします。
+Windows が 64 ビットでも DWORD (32 ビット) を選択します。</p>
+<pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge</span></span></code></pre>
+<h3 id="3-edge-への適用とレポートの動作を確認する">3. Edge への適用とレポートの動作を確認する</h3>
+<ol>
+<li>同じ Edge プロファイルで <code>edge://policy</code> を開き、[ポリシーの再読み込み] を選択します。</li>
+<li><code>XSLTEnabled</code> の値が <code>true</code> で、状態にエラーがないことを確認します。</li>
+<li>作業を保存し、Edge を終了して起動し直します。</li>
+<li>レポート一覧から同じレポートを新しく実行します。</li>
+</ol>
+<p>レジストリへの設定成功と、Edge への適用、レポートの復旧は分けて確認してください。
+表示済みのレポート画面が残っているだけでは、変更後の動作を比較できません。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled">Microsoft Edge の XSLTEnabled ポリシー (英語)</a></li>
+<li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
+</ul>
+<h2 id="restore">設定を元に戻す方法</h2>
+<p>変更前にポリシーが未設定だった場合は、追加した値を削除します。
+管理者 PowerShell で次を実行してください。</p>
+<pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Remove-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
+<span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
+<p>変更前に値があった場合は、その値に戻します。
+組織の管理ポリシーで設定した場合は、同じ管理方法で変更してください。</p>
+<p>一方、XSLT を明示的に無効化する場合は、値を <code>0</code> に設定します。</p>
+<pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Set-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
+<span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Value </span><span style="color:#0550AE;--shiki-dark:#79C0FF">0</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
+<p><code>0</code> (<code>false</code>) と未設定は異なります。
+未設定の場合はブラウザーの既定の構成などに従いますが、<code>false</code> は XSLT を明示的に無効化します。</p>
+<p>変更後はポリシーを再読み込みし、Edge を起動し直してください。
+無効化すると、従来の機能がもう一度表示できなくなる場合がございます。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled">Microsoft Edge の XSLTEnabled ポリシー (英語)</a></li>
+</ul>
+<h2 id="security">セキュリティ上の注意点</h2>
+<p>再有効化すると、無効化されていた XSLT 処理機能が利用できるようになります。
+その分、無効の状態と比べて攻撃対象となる処理が増えます。</p>
+<p>Chrome の開発者向け資料では、廃止理由として、XSLT の処理ライブラリにおける過去のメモリ安全性の脆弱性と、信頼できない Web コンテンツを処理するリスクを説明しています。
+処理系に悪用できる脆弱性がある場合は、細工されたコンテンツによってクラッシュやコード実行につながるおそれがございます。
+ただし、過去の脆弱性が掲載されていることだけで、現在使用している Edge に同じ脆弱性が残っているとは判断できません。</p>
+<p>また、<code>XSLTEnabled</code> は Dynamics 365 のサイトだけを許可する設定ではありません。
+適用先のブラウザー プロファイルでは、ほかのサイトでも XSLT が利用できるようになります。</p>
+<p>適用前に、次の条件をセキュリティ管理部門と確認してください。</p>
+<ul>
+<li>対象端末と適用期間</li>
+<li>業務上必要なアクセス先と、不要なサイトへのアクセス制限</li>
+<li>ブラウザーの更新状況と保護機能</li>
+<li>回避策を使用しない場合の業務影響</li>
+</ul>
+<p>実環境でのリスク評価と適用可否は、これらの条件を踏まえてご判断ください。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Chrome が XSLT を廃止する理由 (英語)</a></li>
+<li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled">Microsoft Edge の XSLTEnabled ポリシー (英語)</a></li>
+</ul>
+<h2 id="migration">恒久対応と一時回避策の期限</h2>
+<p>オンラインとオンプレミスでは、ご案内している対応が異なります。</p>
+<h3 id="power-apps-と-dynamics-365-オンライン">Power Apps と Dynamics 365 (オンライン)</h3>
+<p>影響を受ける従来の機能は廃止に向けたものであり、従来版の更新ではなくモダン機能への移行をご案内しています。</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>従来の機能</th>
+<th>移行先</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高度な検索</td>
+<td><div style="min-width:8em">モダンの高度な検索</div></td>
+</tr>
+<tr>
+<td>フォーム エディター</td>
+<td><div style="min-width:8em">フォーム デザイナー</div></td>
+</tr>
+<tr>
+<td>ロール管理などの設定</td>
+<td><div style="min-width:8em">Power Platform 環境設定アプリ</div></td>
+</tr>
+<tr>
+<td>ダッシュボード エディター、レポート ビューアー、レポート ウィザード</td>
+<td><div style="min-width:8em">モダン版の提供を待つ間は一時回避策を使用</div></td>
+</tr>
+</tbody>
+</table></div>
+<p>MC1592704 では、モダンの代替機能を <strong>2027 年 5 月までに提供する予定</strong>とご案内しています。
+具体的な利用開始日や移行手順は、今後の案内をご確認ください。
+自動的に切り替わることや、既存のレポートを変更せずに利用できることを、この予定だけで保証するものではありません。</p>
+<p>従来の高度な検索からの移行については、<a href="/blog/dataverse/../model-driven-app-modern-advanced-find/">こちらの記事</a>でも説明しています。</p>
+<h3 id="dynamics-365-customer-engagement-オンプレミス">Dynamics 365 Customer Engagement (オンプレミス)</h3>
+<p>2026 年 12 月 15 日公開の MC1592704 では、<strong>2027 年 3 月までにパッチを提供する予定</strong>とご案内しています。
+提供までの間は、一時回避策の使用をご案内しています。
+パッチの対象バージョンや適用手順は、今後の案内をご確認ください。</p>
+<h3 id="一時回避策の期限">一時回避策の期限</h3>
+<p>ブラウザー側の計画では、Edge は <strong>176</strong>、Chrome は <strong>176 (2027 年 8 月 17 日予定)</strong> で、ポリシーなどによる XSLT の延長措置も終了する予定です。
+ポリシーを設定したままでも、ブラウザーから機能が削除された後は、この回避策を継続できません。
+延長措置が終了する前に、モダン機能への移行などの対応が必要です。</p>
+<p>＜参考資料＞</p>
+<ul>
+<li><a href="https://admin.cloud.microsoft/?#/MessageCenter/:/messages/MC1592704">メッセージ センター MC1592704 (管理者権限が必要)</a></li>
+<li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
+<li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel">Microsoft Edge Stable チャネルのリリースノート (英語)</a></li>
+<li><a href="https://developer.chrome.com/docs/web-platform/deprecating-xslt">Chrome の XSLT 廃止計画 (英語)</a></li>
+</ul>
+<h2 id="summary">まとめ</h2>
+<ul>
+<li>ブラウザーの XSLT サポート終了により、従来のレポートなどが白画面になる場合がございます。</li>
+<li><code>XSLTEnabled</code> による再有効化は一時的な回避策です。</li>
+<li>適用前に、セキュリティ上の背景と端末の運用条件を確認してください。</li>
+<li>オンラインではモダン機能への移行、オンプレミスでは提供予定のパッチの適用が必要です。</li>
+<li>回避策の期限を見据え、利用中の従来の機能を確認してください。</li>
+</ul>
+<h2 id="notice">注意事項</h2>
+<p>本記事は 2026 年 12 月 28 日時点で確認した情報に基づきます。
+提供時期は予定であり、変更される場合がございます。
+特に製品の提供予定については、メッセージ センターの最新の通知をご確認ください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/legacy-report-viewer-xslt-workaround.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC%E6%9B%B4%E6%96%B0%E5%BE%8C%E3%81%AB%20Dynamics%20365%20%E3%81%AE%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88%E3%81%8C%E7%99%BD%E7%94%BB%E9%9D%A2%E3%81%AB%E3%81%AA%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%83%BC%E6%9B%B4%E6%96%B0%E5%BE%8C%E3%81%AB%20Dynamics%20365%20%E3%81%AE%E3%83%AC%E3%83%9D%E3%83%BC%E3%83%88%E3%81%8C%E7%99%BD%E7%94%BB%E9%9D%A2%E3%81%AB%E3%81%AA%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%BF%9C%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Flegacy-report-viewer-xslt-workaround%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Flegacy-report-viewer-xslt-workaround.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Flegacy-report-viewer-xslt-workaround.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/model-driven-app-modern-advanced-find/"><span class="related-meta"><time datetime="2026-12-16T14:00:00.000Z">2026-12-16</time><span>· Dataverse</span></span><span class="related-title">従来の高度な検索の非推奨と最新の高度な検索 (フィルター編集・個人用ビュー) の使い方</span></a></li><li><a class="related-item" href="/blog/dataverse/table-datetime-column-behavior/"><span class="related-meta"><time datetime="2025-12-15T00:00:00.000Z">2025-12-15</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について</span></a></li><li><a class="related-item" href="/blog/dataverse/solution-active-layer/"><span class="related-meta"><time datetime="2025-12-05T00:00:00.000Z">2025-12-05</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">アクティブレイヤーの確認・削除方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#目次">目次</a></li><li class="depth-2"><a href="#symptoms">どのような症状が発生するか</a></li><li class="depth-2"><a href="#cause">原因と影響を受ける機能</a></li><li class="depth-2"><a href="#workaround">Windows の Edge で XSLT を一時的に再有効化する</a></li><li class="depth-2"><a href="#restore">設定を元に戻す方法</a></li><li class="depth-2"><a href="#security">セキュリティ上の注意点</a></li><li class="depth-2"><a href="#migration">恒久対応と一時回避策の期限</a></li><li class="depth-2"><a href="#summary">まとめ</a></li><li class="depth-2"><a href="#notice">注意事項</a></li></ul></aside></div></main><script>
+    (function () {
+      // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
+      const linkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>';
+      const checkSvg =
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>';
+
+      document.querySelectorAll('.prose h2[id], .prose h3[id]').forEach((heading) => {
+        const a = document.createElement('a');
+        a.className = 'heading-anchor';
+        a.href = `#${heading.id}`;
+        a.setAttribute('aria-label', 'このセクションへのリンクをコピー');
+        a.title = 'このセクションへのリンクをコピー';
+        a.innerHTML = linkSvg;
+        a.addEventListener('click', () => {
+          const shareUrl = `${window.location.origin}${window.location.pathname}#${heading.id}`;
+          navigator.clipboard?.writeText(shareUrl).then(() => {
+            a.innerHTML = checkSvg;
+            a.classList.add('copied');
+            setTimeout(() => {
+              a.innerHTML = linkSvg;
+              a.classList.remove('copied');
+            }, 1500);
+          }).catch(() => {});
+        });
+        heading.prepend(a);
+      });
+
+      // Add Copy buttons to code blocks
+      document.querySelectorAll('.prose pre').forEach((pre) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'code-copy-btn';
+        btn.textContent = 'コピー';
+        btn.addEventListener('click', async () => {
+          const code = pre.querySelector('code')?.innerText || pre.innerText;
+          try {
+            await navigator.clipboard.writeText(code);
+            btn.textContent = 'コピー済み ✓';
+            setTimeout(() => (btn.textContent = 'コピー'), 1800);
+          } catch {
+            btn.textContent = '失敗';
+          }
+        });
+        pre.appendChild(btn);
+      });
+
+      // Highlight active TOC heading while scrolling
+      const tocPanel = document.querySelector('.toc-panel');
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      if (tocLinks.length > 0 && 'IntersectionObserver' in window) {
+        const headingEls = tocLinks
+          .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+          .filter(Boolean);
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                let activeLink = null;
+                tocLinks.forEach((a) => {
+                  const isActive = a.getAttribute('href') === `#${entry.target.id}`;
+                  a.classList.toggle('active', isActive);
+                  if (isActive) activeLink = a;
+                });
+                if (tocPanel && activeLink && tocPanel.scrollHeight > tocPanel.clientHeight) {
+                  const panelRect = tocPanel.getBoundingClientRect();
+                  const linkRect = activeLink.getBoundingClientRect();
+                  if (linkRect.top < panelRect.top + 16 || linkRect.bottom > panelRect.bottom - 16) {
+                    tocPanel.scrollTo({
+                      top: activeLink.offsetTop - tocPanel.clientHeight / 2,
+                      behavior: 'smooth',
+                    });
+                  }
+                }
+                break;
+              }
+            }
+          },
+          { rootMargin: '-80px 0px -70% 0px' }
+        );
+        headingEls.forEach((el) => observer.observe(el));
+      }
+    })();
+  </script><footer class="site-footer" data-pagefind-ignore><div class="container footer-inner"><p class="footer-copy">&copy; 2026 Japan Power Platform Support Team</p><nav class="footer-links" aria-label="フッターリンク"><a href="/blog/archives/">アーカイブ</a><a href="/blog/tags/">タグ一覧</a><a href="/blog/atom.xml">RSS</a><a href="https://github.com/jpdynamicscrm/blog" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://cssjpn.github.io/" target="_blank" rel="noopener noreferrer">CSS Japan サポート情報</a></nav></div></footer><div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="ブログ記事検索" data-index-path="/blog/search-index.json"><div class="search-dialog"><div class="search-input-bar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="7.5"></circle><path d="m20 20-3.8-3.8"></path></svg><input id="search-input" class="search-input" type="text" placeholder="キーワードで検索（例: Dataverse 容量、クラウドフロー、開発者環境）" autocomplete="off"><button id="search-close-btn" type="button" class="search-close-btn" aria-label="閉じる">✕</button></div><div id="search-status" class="search-status" hidden><span id="search-status-text"></span></div><div id="search-results" class="search-results"><div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div></div></div></div><script>
+  (function () {
+    const backdrop = document.getElementById('search-backdrop');
+    const input = document.getElementById('search-input');
+    const closeBtn = document.getElementById('search-close-btn');
+    const resultsEl = document.getElementById('search-results');
+    const statusWrap = document.getElementById('search-status');
+    const statusText = document.getElementById('search-status-text');
+    if (!backdrop || !input || !resultsEl) return;
+
+    const indexPath = backdrop.dataset.indexPath;
+
+    let docs = null;
+    let loadingPromise = null;
+    let selectedIndex = -1;
+    let debounceTimer = null;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Normalize full-width/half-width & casing
+    function normalize(str) {
+      return String(str || '').normalize('NFKC').toLowerCase();
+    }
+
+    // Remove spaces adjacent to Japanese characters so "クラウド フロー" matches "クラウドフロー"
+    function compactJaSpaces(str) {
+      const ja = '[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]';
+      return str
+        .replace(new RegExp(`(${ja})\\s+(?=${ja})`, 'g'), '$1')
+        .replace(new RegExp(`(${ja})\\s+(?=[a-z0-9])`, 'g'), '$1')
+        .replace(new RegExp(`([a-z0-9])\\s+(?=${ja})`, 'g'), '$1');
+    }
+
+    function prepField(str) {
+      const norm = normalize(str);
+      return { norm, compact: compactJaSpaces(norm) };
+    }
+
+    // Build regex that matches a term even with optional spaces between Japanese characters
+    function buildTermPattern(term) {
+      const chars = Array.from(term);
+      const jaRe = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+      let pattern = '';
+      for (let i = 0; i < chars.length; i++) {
+        pattern += escapeRegex(chars[i]);
+        if (i < chars.length - 1) {
+          const a = chars[i];
+          const b = chars[i + 1];
+          if (jaRe.test(a) || jaRe.test(b)) {
+            pattern += '\\s*';
+          }
+        }
+      }
+      return pattern;
+    }
+
+    function highlightTerms(text, terms) {
+      if (!text || terms.length === 0) return escapeHtml(text || '');
+      const sorted = [...terms].sort((a, b) => b.length - a.length);
+      const regex = new RegExp(`(${sorted.map(buildTermPattern).join('|')})`, 'gi');
+      let out = '';
+      let lastIndex = 0;
+      let match;
+      while ((match = regex.exec(text)) !== null) {
+        if (match[0].length === 0) {
+          regex.lastIndex++;
+          continue;
+        }
+        out += escapeHtml(text.slice(lastIndex, match.index));
+        out += `<mark>${escapeHtml(match[0])}</mark>`;
+        lastIndex = regex.lastIndex;
+      }
+      out += escapeHtml(text.slice(lastIndex));
+      return out;
+    }
+
+    function countMatches(field, termNorm, termCompact) {
+      let count = 0;
+      let idx = 0;
+      const target = field.compact;
+      const needle = termCompact || termNorm;
+      if (!needle) return 0;
+      while ((idx = target.indexOf(needle, idx)) !== -1) {
+        count++;
+        idx += needle.length;
+        if (count >= 6) break;
+      }
+      return count;
+    }
+
+    function buildSnippet(text, terms) {
+      if (!text) return '';
+      const regex = new RegExp(terms.map(buildTermPattern).join('|'), 'i');
+      const match = regex.exec(text);
+      const pos = match ? match.index : 0;
+      const start = pos > 45 ? pos - 45 : 0;
+      const slice = text.slice(start, start + 170);
+      return (
+        (start > 0 ? '…' : '') +
+        highlightTerms(slice, terms) +
+        (start + 170 < text.length ? '…' : '')
+      );
+    }
+
+    async function loadIndex() {
+      if (docs) return docs;
+      if (!loadingPromise) {
+        loadingPromise = fetch(indexPath)
+          .then((res) => {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then((raw) => {
+            docs = raw.map((item) => ({
+              ...item,
+              _title: prepField(item.title),
+              _tags: prepField((item.tags || []).join(' ')),
+              _cats: prepField((item.categories || []).join(' ')),
+              _headings: prepField((item.headings || []).join(' ')),
+              _body: prepField(item.body),
+            }));
+            return docs;
+          })
+          .catch(() => {
+            loadingPromise = null;
+            if (statusWrap && statusText) {
+              statusWrap.hidden = false;
+              statusText.textContent = '検索インデックスの読み込みに失敗しました。';
+            }
+            return null;
+          });
+      }
+      return loadingPromise;
+    }
+
+    function openSearch() {
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      loadIndex();
+      setTimeout(() => {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeSearch() {
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function updateSelection() {
+      const items = resultsEl.querySelectorAll('.search-result-item');
+      items.forEach((el, i) => {
+        el.classList.toggle('selected', i === selectedIndex);
+        if (i === selectedIndex) {
+          el.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    }
+
+    async function performSearch(rawQuery) {
+      const query = rawQuery.trim();
+      selectedIndex = -1;
+      if (!query) {
+        if (statusWrap) statusWrap.hidden = true;
+        resultsEl.innerHTML =
+          '<div class="search-empty">記事のタイトル・見出し・タグ・本文から検索できます。スペース区切りで複数語 AND 検索に対応しています。</div>';
+        return;
+      }
+
+      const loaded = await loadIndex();
+      if (!loaded) return;
+
+      const rawTerms = query.split(/[\s\u3000]+/).filter(Boolean);
+      const terms = rawTerms.map((t) => {
+        const norm = normalize(t);
+        return { raw: t, norm, compact: compactJaSpaces(norm) };
+      });
+      const displayTerms = terms.map((t) => t.norm);
+
+      const scored = [];
+      for (const doc of loaded) {
+        let totalScore = 0;
+        let titleHits = 0;
+        let allMatched = true;
+
+        for (const t of terms) {
+          const inTitle = countMatches(doc._title, t.norm, t.compact);
+          const inHeadings = countMatches(doc._headings, t.norm, t.compact);
+          const inTags = countMatches(doc._tags, t.norm, t.compact);
+          const inCats = countMatches(doc._cats, t.norm, t.compact);
+          const inBody = countMatches(doc._body, t.norm, t.compact);
+
+          if (inTitle + inHeadings + inTags + inCats + inBody === 0) {
+            allMatched = false;
+            break;
+          }
+
+          if (inTitle > 0) {
+            titleHits++;
+            totalScore += 30 + inTitle * 4;
+          }
+          if (inTags > 0 || inCats > 0) totalScore += 15;
+          if (inHeadings > 0) totalScore += 10 + Math.min(inHeadings, 3) * 2;
+          if (inBody > 0) totalScore += 3 + Math.min(inBody, 5);
+        }
+
+        if (!allMatched) continue;
+        if (titleHits === terms.length) totalScore += 20;
+        scored.push({ doc, score: totalScore });
+      }
+
+      scored.sort((a, b) => b.score - a.score || b.doc.date.localeCompare(a.doc.date));
+
+      if (statusWrap && statusText) {
+        statusWrap.hidden = false;
+        statusText.textContent = `${scored.length} 件の記事が見つかりました`;
+      }
+
+      if (scored.length === 0) {
+        resultsEl.innerHTML = `<div class="search-empty">「${escapeHtml(query)}」に一致する記事はありませんでした。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = scored
+        .slice(0, 25)
+        .map(({ doc }) => {
+          const meta = [doc.date, ...(doc.categories || [])].filter(Boolean).join(' · ');
+          const snippet = buildSnippet(doc.body || '', displayTerms);
+          return `<a class="search-result-item" href="${doc.url}">
+            <div class="search-result-title">${highlightTerms(doc.title, displayTerms)}</div>
+            <div class="search-result-meta">${escapeHtml(meta)}</div>
+            <div class="search-result-excerpt">${snippet}</div>
+          </a>`;
+        })
+        .join('');
+    }
+
+    document.querySelectorAll('[data-open-search]').forEach((btn) => {
+      btn.addEventListener('click', openSearch);
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeSearch();
+    });
+
+    input.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => performSearch(input.value), 80);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        !backdrop.classList.contains('open') &&
+        !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        openSearch();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (backdrop.classList.contains('open')) closeSearch();
+        else openSearch();
+        return;
+      }
+
+      if (!backdrop.classList.contains('open')) return;
+
+      if (e.key === 'Escape') {
+        closeSearch();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex + 1) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items.length > 0) {
+          selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+          updateSelection();
+        }
+      } else if (e.key === 'Enter' && selectedIndex >= 0) {
+        const items = resultsEl.querySelectorAll('.search-result-item');
+        if (items[selectedIndex]) {
+          e.preventDefault();
+          window.location.href = items[selectedIndex].getAttribute('href');
+        }
+      }
+    });
+  })();
+</script></body></html>

@@ -4,8 +4,16 @@
   <subtitle>日本マイクロソフトのテクニカル サポート チームによる技術ブログです。Power Apps・Power Automate・Dataverse・Copilot Studio・Power Pages・Dynamics 365 の運用ノウハウやトラブルシューティングを発信しています。</subtitle>
   <link href="https://jpdynamicscrm.github.io/blog/atom.xml" rel="self"/>
   <link href="https://jpdynamicscrm.github.io/blog/"/>
-  <updated>2026-12-21T10:00:00.000Z</updated>
+  <updated>2026-12-28T12:30:00.000Z</updated>
   <id>https://jpdynamicscrm.github.io/blog/</id>
+  <entry>
+    <title>ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応</title>
+    <link href="https://jpdynamicscrm.github.io/blog/dataverse/legacy-report-viewer-xslt-workaround/"/>
+    <id>https://jpdynamicscrm.github.io/blog/dataverse/legacy-report-viewer-xslt-workaround/</id>
+    <published>2026-12-28T12:30:00.000Z</published>
+    <updated>2026-12-28T12:30:00.000Z</updated>
+    <summary>Edge や Chrome の XSLT サポート終了によって従来のレポートが白画面になる背景、XSLTEnabled ポリシーによる一時回避策、セキュリティ上の注意点とモダン機能への移行予定をご案内します。</summary>
+  </entry>
   <entry>
     <title>Dataverse の監査ログをエクスポートする方法</title>
     <link href="https://jpdynamicscrm.github.io/blog/dataverse/audit-log-export/"/>
@@ -157,13 +165,5 @@
     <published>2026-07-15T00:00:00.000Z</published>
     <updated>2026-07-15T00:00:00.000Z</updated>
     <summary>Copilot Studio (Standard Harness) でエージェント単位の Copilot クレジット消費量を予測・管理する方法を、見積もりツールや監視タブ、テスト実行時の注意点とあわせて解説します。</summary>
-  </entry>
-  <entry>
-    <title>Power Apps キャンバスアプリで利用者に Excel や SharePoint の権限を付与せずにデータを表示する方法</title>
-    <link href="https://jpdynamicscrm.github.io/blog/canvasapp/canvas-app-data-without-source-permission/"/>
-    <id>https://jpdynamicscrm.github.io/blog/canvasapp/canvas-app-data-without-source-permission/</id>
-    <published>2026-05-28T00:00:00.000Z</published>
-    <updated>2026-05-28T00:00:00.000Z</updated>
-    <summary>Power Apps キャンバス アプリで、利用者に Excel や SharePoint の権限を付与せずデータを表示するため、クラウド フローの「実行のみのユーザー」設定を活用する手順を解説します。</summary>
   </entry>
 </feed>
