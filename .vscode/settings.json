@@ -1,0 +1,4 @@
+{
+  // サイトの表示に合わせて、プレビューでも改行をそのまま表示する
+  "markdown.preview.breaks": true
+}
