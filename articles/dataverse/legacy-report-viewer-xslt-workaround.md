@@ -38,9 +38,9 @@ categories:
 Uncaught ReferenceError: ActiveXObject is not defined
 ```
 
-[![レポートの表示領域が白くなり、コンソールの CrashReport に ActiveXObject is not defined が記録された例](./legacy-report-viewer-xslt-workaround/report-viewer-activex-error.png)](https://jpdynamicscrm.github.io/blog/dataverse/legacy-report-viewer-xslt-workaround/report-viewer-activex-error.png)
+[![① レポート表示領域が空白、② コンソールに ActiveXObject is not defined が記録された例](./legacy-report-viewer-xslt-workaround/report-viewer-activex-error-highlighted.png)](/blog/dataverse/legacy-report-viewer-xslt-workaround/report-viewer-activex-error-highlighted.png)
 
-上の画像は、レポートの表示領域が白くなり、開発者ツールの [コンソール] にエラーが記録された例です。
+上の画像では、① レポート表示領域が空白であることと、② 開発者ツールの [コンソール] に `ActiveXObject is not defined` が記録されていることを赤枠で示しています。
 環境を特定する情報はマスクしています。
 画像をクリックすると、元のサイズの画像を開いて拡大できます。
 
