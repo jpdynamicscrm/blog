@@ -238,6 +238,26 @@ export function remarkFixRelativeAssets(options = {}) {
   };
 }
 
+/**
+ * Ignore newlines adjacent to an inline <br> so that remark-breaks does not
+ * turn "text<br>\n" into a double line break. Must run before remark-breaks.
+ */
+export function remarkIgnoreNewlineAroundBr() {
+  return (tree) => {
+    visit(tree, 'html', (node, index, parent) => {
+      if (!parent || !/^<br\s*\/?>$/i.test(node.value)) return;
+      const previous = parent.children[index - 1];
+      const next = parent.children[index + 1];
+      if (previous?.type === 'text') {
+        previous.value = previous.value.replace(/\r?\n[ \t]*$/, '');
+      }
+      if (next?.type === 'text') {
+        next.value = next.value.replace(/^[ \t]*\r?\n/, '');
+      }
+    });
+  };
+}
+
 const MAX_CELL_MIN_WIDTH_EM = 8;
 
 /** Estimate the longest line of a cell in em (full-width = 1, half-width = 0.55). */
