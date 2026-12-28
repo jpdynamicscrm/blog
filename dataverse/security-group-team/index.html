@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse グループ チームによるユーザー・ロールの一元管理 | Japan Power Platform Support Blog</title><meta name="description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成とロール割り当て手順、運用時によくあるお問い合わせをまとめています。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/security-group-team/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataverse グループ チームによるユーザー・ロールの一元管理"><meta property="og:description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成とロール割り当て手順、運用時によくあるお問い合わせをまとめています。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/security-group-team/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2022-01-07T13:45:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataverse グループ チームによるユーザー・ロールの一元管理"><meta name="twitter:description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成とロール割り当て手順、運用時によくあるお問い合わせをまとめています。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dataverse グループ チームによるユーザー・ロールの一元管理 | Japan Power Platform Support Blog</title><meta name="description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成手順、運用時によくあるお問い合わせをまとめています。"><link rel="canonical" href="https://jpdynamicscrm.github.io/blog/dataverse/security-group-team/"><meta property="og:type" content="article"><meta property="og:site_name" content="Japan Power Platform Support Blog"><meta property="og:title" content="Dataverse グループ チームによるユーザー・ロールの一元管理"><meta property="og:description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成手順、運用時によくあるお問い合わせをまとめています。"><meta property="og:url" content="https://jpdynamicscrm.github.io/blog/dataverse/security-group-team/"><meta property="og:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><meta property="og:locale" content="ja_JP"><meta property="article:published_time" content="2022-01-07T13:45:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Dataverse グループ チームによるユーザー・ロールの一元管理"><meta name="twitter:description" content="Entra ID や Microsoft 365 グループと連携する Dataverse グループ チームの概要・メリット、作成手順、運用時によくあるお問い合わせをまとめています。"><meta name="twitter:image" content="https://jpdynamicscrm.github.io/blog/android-chrome-512x512.png"><link rel="sitemap" href="/blog/sitemap-index.xml"><link rel="icon" href="/blog/favicon.ico"><link rel="icon" type="image/png" sizes="32x32" href="/blog/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/blog/favicon-16x16.png"><link rel="apple-touch-icon" sizes="180x180" href="/blog/apple-touch-icon.png"><link rel="manifest" href="/blog/site.webmanifest"><link rel="alternate" type="application/atom+xml" title="Japan Power Platform Support Blog" href="/blog/atom.xml"><style>:root{--brand:#0067b8;--brand-hover:#005091;}[data-theme='dark']{--brand:#58a6ff;--brand-hover:#79b8ff;}</style><script>
       (function () {
         try {
           const saved = localStorage.getItem('theme');
@@ -52,221 +52,189 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse グループ チームによるユーザー・ロールの一元管理</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-01-07T13:45:00.000Z">2022-01-07</time></span><span>更新：<time datetime="2026-03-19T00:00:00.000Z">2026-03-19</time></span></div><meta data-pagefind-meta="date:2022-01-07"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#dataverse-のチームの種類">Dataverse のチームの種類</a></li><li class="depth-2"><a href="#グループ-チームのメリット">グループ チームのメリット</a></li><li class="depth-2"><a href="#グループ-チームの作成手順">グループ チームの作成手順</a></li><li class="depth-2"><a href="#セキュリティ-ロールの割り当て">セキュリティ ロールの割り当て</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li><li class="depth-2"><a href="#関連する公開情報">関連する公開情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse グループ チームによるユーザー・ロールの一元管理</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-01-07T13:45:00.000Z">2022-01-07</time></span><span>更新：<time datetime="2026-12-28T00:00:00.000Z">2026-12-28</time></span></div><meta data-pagefind-meta="date:2022-01-07"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#グループ-チームとは">グループ チームとは</a></li><li class="depth-2"><a href="#グループ-チームの作成手順">グループ チームの作成手順</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
 <p>Dataverse では、Microsoft Entra ID のセキュリティ グループや Microsoft 365 グループと連携する <strong>グループ チーム</strong> を作成できます。
 グループ チームを活用すると、Microsoft Entra ID 側のグループ メンバーシップに基づいて、Dataverse 環境のユーザーとセキュリティ ロールを一元管理できます。</p>
-<p>本記事では、グループ チームの概要・作成手順と、サポートへよくお寄せいただくご質問についてまとめています。</p>
-<p><a id="team-types"></a></p>
-<h2 id="dataverse-のチームの種類">Dataverse のチームの種類</h2>
-<p>Dataverse には以下の 4 種類のチームがあります。Power Platform 管理センターの「チームの種類」ドロップダウンで選択できます。</p>
+<p>本記事では、グループ チームの作成手順と、サポートへよくお寄せいただくご質問をご紹介します。
+環境のアクセス権制御の全体像は、<a href="/blog/dataverse/security-groups-and-roles/">セキュリティ グループとセキュリティ ロールによる Dataverse 環境のアクセス権制御方法</a> をご覧ください。</p>
+<h2 id="グループ-チームとは">グループ チームとは</h2>
+<p>Microsoft Entra ID のグループと紐づく Dataverse のチームです。チームにセキュリティ ロールを割り当てると、グループのメンバーにそのロールの特権が有効になります。</p>
+<h3 id="チームの種類">チームの種類</h3>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
-<th></th>
-<th>所有者</th>
-<th>アクセス</th>
-<th>Microsoft Entra ID セキュリティ グループ</th>
-<th>Microsoft Entra ID オフィス グループ</th>
+<th>種類</th>
+<th>メンバーの管理</th>
+<th>ロールの割り当て・レコードの所有</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>セキュリティ ロールの割り当て</td>
-<td>可</td>
-<td>不可</td>
-<td>可</td>
-<td>可</td>
+<td>所有者</td>
+<td><div style="min-width:8em">Dataverse で管理</div></td>
+<td><div style="min-width:3em">できる</div></td>
 </tr>
 <tr>
-<td>レコードの所有</td>
-<td>可</td>
-<td>不可</td>
-<td>可</td>
-<td>可</td>
+<td>アクセス</td>
+<td><div style="min-width:8em">Dataverse で管理</div></td>
+<td><div style="min-width:4em">できない</div></td>
 </tr>
 <tr>
-<td>Microsoft Entra グループとの連動</td>
-<td>なし</td>
-<td>なし</td>
-<td>あり</td>
-<td>あり</td>
+<td>Microsoft Entra ID セキュリティ グループ</td>
+<td><div style="min-width:8em">Microsoft Entra ID で管理</div></td>
+<td><div style="min-width:3em">できる</div></td>
 </tr>
 <tr>
-<td>メンバー管理</td>
-<td>手動</td>
-<td>手動</td>
-<td><div style="min-width:4em">自動同期</div></td>
-<td><div style="min-width:4em">自動同期</div></td>
+<td>Microsoft Entra ID オフィス グループ</td>
+<td><div style="min-width:8em">Microsoft Entra ID で管理</div></td>
+<td><div style="min-width:3em">できる</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>このうち「Microsoft Entra ID セキュリティ グループ」と「Microsoft Entra ID オフィス グループ」の 2 つが、本記事で扱う <strong>グループ チーム</strong> に該当します。現時点ではこの 2 種類のグループ チームに機能差はなく、紐づける Microsoft Entra グループの種類に応じて選択します。</p>
-<p><strong>所有者チーム</strong> は部署に紐づいて自動作成されるチームで、ユーザーを手動で追加してセキュリティ ロールを割り当てます。環境には最低 1 つの所有者チームが存在します。</p>
-<p><strong>アクセス チーム</strong> はセキュリティ ロールの割り当てやレコードの所有ができないチームです。チーム自体にレコードへのアクセス権を付与できるため、セキュリティ ロールに依存しない一時的なアクセス制御に利用されます。</p>
-<p><a id="benefits"></a></p>
-<h2 id="グループ-チームのメリット">グループ チームのメリット</h2>
-<p>グループ チームを導入する主なメリットは以下の通りです。</p>
+<p>下の 2 つが <strong>グループ チーム</strong> です。紐づけるグループの種類 (セキュリティ グループまたは Microsoft 365 グループ) に合わせて選びます。</p>
+<p>部署を作成すると、その部署の既定の所有者チームが自動的に作成されます。既定のチームのメンバーは、手動で追加や削除ができません。</p>
+<p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-teams">Microsoft Dataverse チームの管理</a></p>
+<h3 id="利用するメリット">利用するメリット</h3>
 <ul>
-<li><strong>ユーザー管理の自動化</strong> : Dataverse のライセンスが付与されたユーザーであれば、Microsoft Entra ID のグループに追加・削除するだけで、Dataverse 環境へのアクセス権が自動的に反映されます。管理者が環境ごとにユーザーを個別に追加する必要はありません。</li>
-<li><strong>セキュリティ ロールの一括付与</strong> : グループ チームにセキュリティ ロールを割り当てておくことで、グループに所属するすべてのメンバーにロールが継承されます。「管理者グループにはシステム管理者ロール」「開発者グループには Environment Maker ロール」といった運用ができます。</li>
-<li><strong>異動・退職時の自動反映</strong> : Microsoft Entra ID のグループからユーザーが削除されると、そのユーザーは Dataverse のグループ チームからも自動的に除外され、次に環境にアクセスしたときに、継承されていたセキュリティ ロールによるアクセス権を失います。</li>
+<li><strong>ユーザーの追加が不要</strong><br>
+ライセンスを持つユーザーをグループに追加すれば、環境にアクセスできるようになります。</li>
+<li><strong>ロールをまとめて付与できる</strong><br>
+「サポート部門のグループには、サポート担当者用のロール」のように、グループ単位で管理できます。</li>
+<li><strong>異動や退職に対応しやすい</strong><br>
+グループから外すと、チーム経由の特権も使えなくなります。</li>
 </ul>
-<p><a id="create-group-team"></a></p>
 <h2 id="グループ-チームの作成手順">グループ チームの作成手順</h2>
-<p>グループ チームは Power Platform 管理センターから作成します。</p>
+<div class="markdown-alert markdown-alert-note" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
+<p>作成は、システム管理者ロールを持つユーザーで実施してください。</p>
+</div>
+<div class="markdown-alert markdown-alert-important" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
+<p>環境にセキュリティ グループを割り当てている場合は、グループ チームに紐づけるグループを、そのセキュリティ グループのメンバーにしてください。メンバーでないと、ユーザーは環境にアクセスできません。</p>
+</div>
 <ol>
 <li>
-<p><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> にサインインし、対象環境の <strong>設定</strong> > <strong>ユーザーとアクセス許可</strong> > <strong>チーム</strong> を選択します。
-<img src="/blog/dataverse/security-group-team/ppac-settings-team.png" alt="" loading="lazy" width="988" height="529"></p>
+<p><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> で「管理」>「環境」を選択し、対象の環境を選択します。</p>
 </li>
 <li>
-<p><strong>+ チームの作成</strong> を選択します。</p>
+<p>「設定」>「ユーザーとアクセス許可」>「チーム」を選択します。
+<img src="/blog/dataverse/security-group-team/ppac-settings-team.png" alt="" loading="lazy" width="1320" height="670"></p>
 </li>
 <li>
-<p>各フィールドを入力します。</p>
+<p>「チームの作成」を選択して、次の項目を入力します。</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
-<th>フィールド</th>
+<th>項目</th>
 <th>入力内容</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>チーム名</td>
-<td><div style="min-width:8em">任意の名称 (部署内で一意)</div></td>
+<td><div style="min-width:8em">部署内で一意の名前</div></td>
 </tr>
 <tr>
 <td>説明</td>
-<td><div style="min-width:8em">チームの用途などを記載</div></td>
+<td><div style="min-width:6em">チームの用途</div></td>
 </tr>
 <tr>
 <td>部署</td>
-<td><div style="min-width:8em">対象の部署を選択</div></td>
+<td><div style="min-width:8em">チームが所属する部署</div></td>
 </tr>
 <tr>
 <td>管理者</td>
-<td><div style="min-width:8em">チームの管理者となるユーザーを選択</div></td>
+<td><div style="min-width:8em">チームの管理者となるユーザー</div></td>
 </tr>
 <tr>
 <td>チームの種類</td>
-<td><div style="min-width:8em"><strong>Microsoft Entra ID セキュリティ グループ</strong> または <strong>Microsoft Entra ID オフィス グループ</strong> を選択</div></td>
+<td><div style="min-width:8em">「Microsoft Entra ID セキュリティ グループ」または「Microsoft Entra ID オフィス グループ」</div></td>
 </tr>
-</tbody>
-</table></div>
-</li>
-<li>
-<p>チームの種類で上記いずれかを選択すると、以下の追加フィールドが表示されます。</p>
-<div class="table-wrapper"><table>
-<thead>
-<tr>
-<th>フィールド</th>
-<th>入力内容</th>
-</tr>
-</thead>
-<tbody>
 <tr>
 <td>グループ名</td>
-<td><div style="min-width:8em">紐づける Microsoft Entra グループを検索・選択</div></td>
+<td><div style="min-width:8em">紐づける Microsoft Entra ID のグループ</div></td>
 </tr>
 <tr>
 <td>メンバーシップの種類</td>
-<td><div style="min-width:8em">後述の <a href="#membership-type">メンバーシップの種類について</a> を参照</div></td>
+<td><div style="min-width:8em"><a href="#%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B7%E3%83%83%E3%83%97%E3%81%AE%E7%A8%AE%E9%A1%9E">メンバーシップの種類</a> を参照</div></td>
 </tr>
 </tbody>
 </table></div>
-<p><img src="/blog/dataverse/security-group-team/create-team-form.png" alt="" loading="lazy" width="1027" height="530"></p>
+<p><img src="/blog/dataverse/security-group-team/create-team-form.png" alt="" loading="lazy" width="1320" height="740"></p>
+</li>
+<li>
+<p>「次へ」を選択します。</p>
+</li>
+<li>
+<p>「セキュリティ ロールの管理」でロールにチェックを付けて、「保存」を選択します。</p>
 </li>
 </ol>
-<p>チームを作成すると、紐づけた Microsoft Entra グループのメンバーが環境にアクセスしたタイミングで、自動的にグループ チームに追加されます。</p>
-<p><a id="assign-security-role"></a></p>
-<h2 id="セキュリティ-ロールの割り当て">セキュリティ ロールの割り当て</h2>
-<p>作成したグループ チームにセキュリティ ロールを割り当てることで、メンバー全員にそのロールを継承させられます。</p>
-<ol>
-<li>Power Platform 管理センターの <strong>チーム</strong> 一覧から対象のチームを選択します。</li>
-<li><strong>セキュリティ ロールの管理</strong> を選択します。</li>
-<li>割り当てるセキュリティ ロールを選択し、<strong>保存</strong> を選択します。
-<img src="/blog/dataverse/security-group-team/manage-security-roles.png" alt="" loading="lazy" width="1006" height="560"></li>
-</ol>
-<p><a id="faq"></a></p>
+<div class="markdown-alert markdown-alert-warning" dir="auto">
+<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
+<p>チームは「次へ」を選択した時点で作成されます。ロールの画面で「キャンセル」を選択しても、チームは残ります。</p>
+</div>
+<p>「管理者」には、チームの読み取り権限を持つユーザーを指定してください。権限がないユーザーを指定すると、「次へ」を選択したときにエラーになります。</p>
+<p>ロールを後から変更する手順は、<a href="/blog/dataverse/security-groups-and-roles/#%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E5%89%B2%E3%82%8A%E5%BD%93%E3%81%A6%E3%82%8B">チームに割り当てる</a> をご覧ください。
+「メンバーの特権継承」の設定によって、特権が適用される範囲が変わります。<a href="/blog/dataverse/security-groups-and-roles/#%E5%89%B2%E3%82%8A%E5%BD%93%E3%81%A6%E3%81%A7%E6%B0%97%E3%82%92%E3%81%A4%E3%81%91%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8">割り当てで気をつけたいこと</a> もあわせてご確認ください。</p>
 <h2 id="よくあるお問い合わせ">よくあるお問い合わせ</h2>
-<p><a id="membership-type"></a></p>
-<h3 id="メンバーシップの種類について">メンバーシップの種類について</h3>
-<p>グループ チーム作成時に指定する「メンバーシップの種類」は、Microsoft Entra グループのどのメンバーを Dataverse のグループ チームに含めるかを決定します。</p>
+<h3 id="メンバーシップの種類">メンバーシップの種類</h3>
+<p>グループのうち、誰をグループ チームに含めるかを指定します。既定値は「メンバーとゲスト」です。</p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
-<th>メンバーシップの種類</th>
+<th>種類</th>
 <th>対象</th>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>メンバーとゲスト</td>
+<td><div style="min-width:8em">グループのメンバー (ゲスト ユーザーを含む)</div></td>
+</tr>
 <tr>
 <td>メンバー</td>
 <td><div style="min-width:8em">グループのメンバー (ゲスト ユーザーを除く)</div></td>
 </tr>
 <tr>
 <td>ゲスト</td>
-<td><div style="min-width:8em">グループのゲスト ユーザーのみ</div></td>
-</tr>
-<tr>
-<td>メンバーとゲスト</td>
-<td><div style="min-width:8em">メンバーとゲスト ユーザーの両方</div></td>
+<td><div style="min-width:8em">グループのメンバーのうち、ゲスト ユーザー</div></td>
 </tr>
 <tr>
 <td>所有者</td>
-<td><div style="min-width:8em">グループの所有者</div></td>
+<td><div style="min-width:8em">グループの所有者 (ゲスト ユーザーを除く)</div></td>
 </tr>
 </tbody>
 </table></div>
-<p>一般的なユースケースでは、<strong>メンバー</strong> または <strong>メンバーとゲスト</strong> を選択するケースが多いです。
-なお、メンバーシップの種類はグループ チーム作成後に変更できません。変更が必要な場合は、グループ チームを削除して再作成する必要があります。</p>
-<p><a id="partial-members"></a></p>
-<h3 id="グループ-チームに一部のメンバーしか表示されない">グループ チームに一部のメンバーしか表示されない</h3>
-<p>これは想定される動作です。グループ チームのメンバー一覧には、<strong>実際に環境へアクセスしたユーザーのみ</strong> が表示されます。</p>
-<p>Microsoft Entra グループのメンバーであっても、まだ環境にアクセスしていないユーザーは一覧に表示されません。ユーザーが環境 (キャンバス アプリやモデル駆動型アプリなど) に初めてアクセスした時点で、グループ チームに追加されます。</p>
-<div class="markdown-alert markdown-alert-note" dir="auto">
-<p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>グループ チームのメンバー一覧は、Microsoft Entra グループ全体のメンバーを表示するものではありません。環境にアクセス済みのユーザーのみが表示される仕様です。
-(参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-group-teams#edit-a-group-team">グループ チームを編集する</a>)</p>
-</div>
-<p><a id="inherited-role-not-visible"></a></p>
-<h3 id="チームから継承されたセキュリティ-ロールが確認できない">チームから継承されたセキュリティ ロールが確認できない</h3>
-<p>Power Platform 管理センターのユーザー画面では、ユーザーに <strong>直接割り当てられた</strong> セキュリティ ロールのみが表示されます。グループ チーム経由で継承されたロールはこの画面には表示されませんが、グループ チームへのセキュリティ ロール割り当てとユーザーのグループ メンバーシップが正しく構成されていれば、ロールは正常に継承されています。</p>
-<p>グループ チームに割り当てられたセキュリティ ロールを確認するには、Power Platform 管理センターの <strong>チーム</strong> 一覧から対象のグループ チームを選択し、<strong>セキュリティ ロールの管理</strong> を参照してください。</p>
-<p><a id="nested-group"></a></p>
-<h3 id="入れ子の-microsoft-entra-グループのメンバーが環境に自動追加されない">入れ子の Microsoft Entra グループのメンバーが環境に自動追加されない</h3>
-<p>環境セキュリティ グループ内に入れ子 (ネスト) されたセキュリティ グループのメンバーは、環境に事前プロビジョニングされません。これは仕様による動作です。</p>
-<p>ただし、入れ子のセキュリティ グループに対してグループ チームを作成し、セキュリティ ロールを割り当てておくことで、そのグループのメンバーが環境にアクセスしたタイミングで自動的にチームに追加され、セキュリティ ロールが継承されます。(参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-user-access">セキュリティ グループとライセンスで環境へのユーザー アクセスを制御する</a>)</p>
-<p><a id="unsupported-features"></a></p>
-<h3 id="グループ-チーム経由のセキュリティ-ロールに対応していない機能">グループ チーム経由のセキュリティ ロールに対応していない機能</h3>
-<p>ほとんどの機能でグループ チーム経由のセキュリティ ロール継承がサポートされていますが、一部対応していない機能があります。</p>
-<div class="table-wrapper"><table>
-<thead>
-<tr>
-<th>機能</th>
-<th>制限事項</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-teams#types-of-teams">環境ピッカー</a></td>
-<td><div style="min-width:8em">Microsoft Entra グループ チームのメンバーであるユーザーと、セキュリティ ロールが直接割り当てられているユーザーのみが認識されます</div></td>
-</tr>
-<tr>
-<td><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/ai-conversations-create-app">Copilot in Power Apps</a></td>
-<td><div style="min-width:8em">セキュリティ ロールをユーザーに直接付与する必要があります</div></td>
-</tr>
-</tbody>
-</table></div>
-<p><a id="references"></a></p>
-<h2 id="関連する公開情報">関連する公開情報</h2>
+<p>作成後は変更できません。変更する場合は、グループ チームを削除して作り直してください。</p>
+<h3 id="メンバーが一部しか表示されない">メンバーが一部しか表示されない</h3>
+<p>想定される動作です。一覧に表示されるのは、<strong>環境にアクセスしたことがあるユーザー</strong> だけです。
+グループのメンバーは、初めて環境にアクセスしたときにグループ チームに追加されます。</p>
+<h3 id="ユーザーの画面にロールが表示されない">ユーザーの画面にロールが表示されない</h3>
+<p>想定される動作です。「ユーザー」の画面には、直接割り当てたロールだけが表示されます。
+グループ チーム経由のロールは、「チーム」の画面で対象のチームを選択し、「セキュリティ ロールの管理」で確認してください。</p>
+<h3 id="グループに追加したのに利用できない">グループに追加したのに利用できない</h3>
+<p>次の点を確認してください。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-teams">Microsoft Dataverse チーム管理</a></li>
+<li>ユーザーにライセンスが割り当てられているか</li>
+<li>環境のセキュリティ グループに、そのユーザーが含まれているか</li>
+<li>グループ チームにセキュリティ ロールが割り当てられているか</li>
+<li>メンバーシップの種類が、ユーザー (メンバー、ゲスト、所有者) に合っているか</li>
+</ul>
+<h3 id="環境の一覧に環境が表示されない">環境の一覧に環境が表示されない</h3>
+<p>Power Apps の画面右上で環境を切り替える一覧 (環境ピッカー) は、直接割り当てたロールと、グループ チーム経由のロールを認識します。
+<strong>所有者チーム経由のロールだけでは、環境は一覧に表示されません。</strong> ロールを直接割り当てるか、グループ チームを使ってください。</p>
+<p>なお、<a href="https://make.powerapps.com/">Power Apps ポータル</a> の一覧に表示されるのは、Environment Maker ロールがある環境か、アプリの作成者アクセス許可がある環境です。</p>
+<h3 id="グループの変更がすぐに反映されない">グループの変更がすぐに反映されない</h3>
+<p>グループのメンバーシップは、サインイン時にキャッシュされます。変更は、次回のサインイン時か、サインインし続けている場合は 8 時間後のキャッシュ更新時に反映されます。</p>
+<h3 id="入れ子のグループのメンバーが追加されない">入れ子のグループのメンバーが追加されない</h3>
+<p>環境のセキュリティ グループに入れ子になっているグループのメンバーは、環境に事前には追加されません。
+入れ子のグループに対してグループ チームを作成し、セキュリティ ロールを割り当ててください。メンバーは、環境にアクセスしたときにチームに追加されます。</p>
+<p>参考：</p>
+<ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-group-teams">グループ チームの管理</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/data-platform/aad-group-team">Microsoft Entra ID グループ チームとの連携</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-user-access">セキュリティ グループとライセンスで環境へのユーザー アクセスを制御する</a></li>
-</ul></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/security-group-team.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%20%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E4%B8%80%E5%85%83%E7%AE%A1%E7%90%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%20%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E4%B8%80%E5%85%83%E7%AE%A1%E7%90%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fsecurity-group-team%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fsecurity-group-team.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fsecurity-group-team.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/audit-log-export/"><span class="related-meta"><time datetime="2026-12-21T10:00:00.000Z">2026-12-21</time><span>· Dataverse</span></span><span class="related-title">Dataverse の監査ログをエクスポートする方法</span></a></li><li><a class="related-item" href="/blog/dataverse/table-datetime-column-behavior/"><span class="related-meta"><time datetime="2025-12-15T00:00:00.000Z">2025-12-15</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について</span></a></li><li><a class="related-item" href="/blog/dataverse/solution-active-layer/"><span class="related-meta"><time datetime="2025-12-05T00:00:00.000Z">2025-12-05</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">アクティブレイヤーの確認・削除方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#dataverse-のチームの種類">Dataverse のチームの種類</a></li><li class="depth-2"><a href="#グループ-チームのメリット">グループ チームのメリット</a></li><li class="depth-2"><a href="#グループ-チームの作成手順">グループ チームの作成手順</a></li><li class="depth-2"><a href="#セキュリティ-ロールの割り当て">セキュリティ ロールの割り当て</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li><li class="depth-2"><a href="#関連する公開情報">関連する公開情報</a></li></ul></aside></div></main><script>
+<li><a href="https://learn.microsoft.com/ja-jp/troubleshoot/power-platform/dataverse/environment-app-access/troubleshoot-missing-environments">不足している環境のトラブルシューティング</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-user-access">環境へのユーザー アクセスのコントロール: セキュリティ グループおよびライセンス</a></li>
+</ul></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/security-group-team.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%20%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E4%B8%80%E5%85%83%E7%AE%A1%E7%90%86&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%20%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E3%82%88%E3%82%8B%E3%83%A6%E3%83%BC%E3%82%B6%E3%83%BC%E3%83%BB%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AE%E4%B8%80%E5%85%83%E7%AE%A1%E7%90%86%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fsecurity-group-team%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fsecurity-group-team.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fsecurity-group-team.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/audit-log-export/"><span class="related-meta"><time datetime="2026-12-21T10:00:00.000Z">2026-12-21</time><span>· Dataverse</span></span><span class="related-title">Dataverse の監査ログをエクスポートする方法</span></a></li><li><a class="related-item" href="/blog/dataverse/table-datetime-column-behavior/"><span class="related-meta"><time datetime="2025-12-15T00:00:00.000Z">2025-12-15</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">Dataverse (Dynamics 365) における日付フィールドの動作とタイムゾーンの考慮点について</span></a></li><li><a class="related-item" href="/blog/dataverse/solution-active-layer/"><span class="related-meta"><time datetime="2025-12-05T00:00:00.000Z">2025-12-05</time><span>· Power Apps / Model-driven app</span></span><span class="related-title">アクティブレイヤーの確認・削除方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#グループ-チームとは">グループ チームとは</a></li><li class="depth-2"><a href="#グループ-チームの作成手順">グループ チームの作成手順</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings
       const linkSvg =
