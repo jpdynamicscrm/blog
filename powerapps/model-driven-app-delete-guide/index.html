@@ -112,7 +112,7 @@
 </ul>
 <p><a id="q2"></a></p>
 <h2 id="削除前に確認すべき依存関係の整理-q2">削除前に確認すべき依存関係の整理 (Q2)</h2>
-<p>【結論】依存関係は「アプリが利用している項目 (用途: Uses)」と「アプリを利用している項目 (使用者: Used by)」の 2 種類です。
+<p>【結論】依存関係は「アプリが利用している項目 (用途: Uses)」と「アプリを利用している項目 (使用者: Used by)」の 2 種類です。<br>
 削除を止めるのは依存関係ページの「削除ブロック (Delete blocked by)」タブに表示される項目だけです。</p>
 <p>代表例として SiteMap、テーブル (Table)、フォーム (SystemForm)、ビュー (SavedQuery)、ビューのチャート (SavedQueryVisualization)、ダッシュボード、Business Process Flow、ロール依存、Web リソース、URL Suffix などが該当します。</p>
 <p>【ポイント】</p>
@@ -123,11 +123,11 @@
 <p>【補足】「使用者 (Used by)」に表示されても「削除ブロック (Delete blocked by)」に現れない要素は削除ブロックではありません。無闇に削除すると他アプリや別ソリューションでリンク切れや機能欠落を生む恐れがあります。</p>
 <p><a href="https://make.powerapps.com/">Power Apps ポータル</a>で依存関係を確認する手順 (簡易):</p>
 <ol>
-<li>対象環境でソリューションを開き、アプリを含むソリューションを選択
+<li>対象環境でソリューションを開き、アプリを含むソリューションを選択<br>
 <img src="/blog/powerapps/model-driven-app-delete-guide/solution-app-list.png" alt="" loading="lazy" width="3547" height="2212"></li>
-<li>アプリ行を選択後、該当行のコマンドバー (… など) から「詳細 > 依存関係を表示」を選択
+<li>アプリ行を選択後、該当行のコマンドバー (… など) から「詳細 > 依存関係を表示」を選択<br>
 <img src="/blog/powerapps/model-driven-app-delete-guide/app-detail-show-dependencies.png" alt="" loading="lazy" width="3558" height="2197"></li>
-<li>削除ブロック (Delete blocked by) / 使用者 (Used by) / 用途 (Uses) の各タブで確認可能
+<li>削除ブロック (Delete blocked by) / 使用者 (Used by) / 用途 (Uses) の各タブで確認可能<br>
 <img src="/blog/powerapps/model-driven-app-delete-guide/dependency-view.png" alt="" loading="lazy" width="1866" height="956"></li>
 </ol>
 <p>【よくある誤解】</p>
@@ -175,7 +175,7 @@
 </ol>
 <p>エラー対処手順:</p>
 <ol>
-<li>システム管理者が対象モデル駆動型アプリを Power Apps (Maker ポータル) で開き、「保存して公開」(Save &#x26; Publish) を実行します。
+<li>システム管理者が対象モデル駆動型アプリを Power Apps (Maker ポータル) で開き、「保存して公開」(Save &#x26; Publish) を実行します。<br>
 (「保存して公開」が非活性の場合は、ページの追加など軽微な編集を行ってください。)</li>
 <li>直後に「再生」(Play) を選択して、一度アプリを起動します。</li>
 </ol>
@@ -189,7 +189,7 @@
 <p><a id="summary"></a></p>
 <h2 id="まとめ">まとめ</h2>
 <ul>
-<li>モデル駆動型アプリ削除にはシステム管理者 (System Administrator) / システムカスタマイザー (System Customizer)
+<li>モデル駆動型アプリ削除にはシステム管理者 (System Administrator) / システムカスタマイザー (System Customizer)<br>
 または同等の削除権限を付与したカスタム セキュリティ ロールが必要です。</li>
 <li>依存関係は <a href="https://make.powerapps.com/">Power Apps ポータル</a>の「依存関係を表示」から用途 (Use) / 使用者 (Used by) / 削除ブロック (Delete blocked by) を確認できます。</li>
 <li>SQL Number 547 (appmodule_appsetting_parentappmoduleid) は AppSettingBase 残留参照が原因で「保存して公開 → 再生 → 削除」手順が有効です。</li>

@@ -53,8 +53,8 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">SharePointの内部列名を確認する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2021-06-01T11:30:00.000Z">2021-06-01</time></span></div><meta data-pagefind-meta="date:2021-06-01"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/SharePoint/">#SharePoint</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#内部列名って何">内部列名って何?</a></li><li class="depth-2"><a href="#内部列名を-power-automate-で利用するために">内部列名を Power Automate で利用するために</a></li><li class="depth-2"><a href="#内部列名の確認方法">内部列名の確認方法</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野です。</p>
-<p>今回は SharePoint リストを利用したフローを作成するときに、必ず知っておくべき内部列名とその確認方法をご案内します。
-内部列名を使いこなせれば、トリガー条件やフィルタークエリを使って、SharePoint を更に便利に使いこなせます！
+<p>今回は SharePoint リストを利用したフローを作成するときに、必ず知っておくべき内部列名とその確認方法をご案内します。<br>
+内部列名を使いこなせれば、トリガー条件やフィルタークエリを使って、SharePoint を更に便利に使いこなせます！<br>
 便利な使い方は別の機会にたくさん紹介しますので、今回は内部列名の確認方法についてしっかり覚えていきましょう。</p>
 <p>この記事の対象者</p>
 <ul>
@@ -101,9 +101,7 @@
 </tr>
 </tbody>
 </table></div>
-<p>ここに、二次承認者を加えることになりました。<br>
-そこで「承認者」と「期限」の列名を変更することにしました。<br>
-<br></p>
+<p>ここに、二次承認者を加えることになりました。<br>そこで「承認者」と「期限」の列名を変更することにしました。<br><br></p>
 <div class="table-wrapper"><table>
 <thead>
 <tr>
@@ -214,12 +212,9 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 例えば、「承認期限」という名前で列を作ると、「_x627f__x8a8d__x671f__x9650_」という内部列名が自動で作成されます。
 <br>
 <br>
-<p>一見取っつきにくい表記に思えますが、どの列かを識別するためのものなので、列を表す記号と捉えて次に進みましょう。
-<br>
-<a id="anchor-to-use-internal-column"></a></p>
+<p>一見取っつきにくい表記に思えますが、どの列かを識別するためのものなので、列を表す記号と捉えて次に進みましょう。<br><a id="anchor-to-use-internal-column"></a></p>
 <h2 id="内部列名を-power-automate-で利用するために">内部列名を Power Automate で利用するために</h2>
-<p>Power Automate 利用時に注意が必要になるのが、内部列名はそのままで利用できる場合と、加工が必要な場合があります。<br>
-決まりなので覚えていきましょう。<br></p>
+<p>Power Automate 利用時に注意が必要になるのが、内部列名はそのままで利用できる場合と、加工が必要な場合があります。<br>決まりなので覚えていきましょう。<br></p>
 <br>
 以下の列を持つリストを例にして、確認していきます。
 <p><img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/spo-list.png" alt="" loading="lazy" width="903" height="110"></p>
@@ -288,15 +283,15 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 <p>SharePoint にて、内部列名を確認したいリストを表示します。</p>
 </li>
 <li>
-<p>歯車アイコンからリストの設定を開きます。
+<p>歯車アイコンからリストの設定を開きます。<br>
 <img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-list-setting.png" alt="" loading="lazy" width="1820" height="457"></p>
 </li>
 <li>
-<p>列の一覧から、確認したい列を選択します。
+<p>列の一覧から、確認したい列を選択します。<br>
 <img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/open-column-setting.png" alt="" loading="lazy" width="700" height="408"></p>
 </li>
 <li>
-<p>URL の <strong>Field= </strong>以降の値が内部列名となります。
+<p>URL の <strong>Field= </strong>以降の値が内部列名となります。<br>
 <img src="/blog/powerautomate/Look-up-internal-column-names-in-SPO/column-internal-name.png" alt="" loading="lazy" width="1373" height="551"></p>
 </li>
 <li>
@@ -358,9 +353,7 @@ Power Automate から SharePoint の列を扱うときも、同様の理由で�
 </table></div>
 </li>
 </ol>
-<p>これで内部列を取得することができました。
-<br>
-内部列名についてのご案内は以上となります。<br></p>
+<p>これで内部列を取得することができました。<br>内部列名についてのご案内は以上となります。<br></p>
 <br>
 いかがでしたでしょうか。
 <br>

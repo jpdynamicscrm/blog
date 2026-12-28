@@ -52,7 +52,7 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">低速フローのトラブル シューティング</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-05-17T00:00:00.000Z">2023-05-17</time></span></div><meta data-pagefind-meta="date:2023-05-17"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-automate-の制限">Power Automate の制限</a></li><li class="depth-2"><a href="#改善策">改善策</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">低速フローのトラブル シューティング</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-05-17T00:00:00.000Z">2023-05-17</time></span></div><meta data-pagefind-meta="date:2023-05-17"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-automate-の制限">Power Automate の制限</a></li><li class="depth-2"><a href="#改善策">改善策</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。<br>
 今回は、「クラウド フローの処理がいつまで経っても終わらない」ときに試していただける改善策をご案内いたします。</p>
 <p>時間がかかるようなアクションは使っていないはずなのに、今まではすぐに処理が完了していたのに、クラウド フローが何日経っても完了しない。</p>
 <p>そんなときは、フローが Power Automate の制限に抵触した可能性が考えられます。フローが制限に抵触すると、そのフローは実行中でも低速の状態になります。制限を超えないような速度で実行されるようになるので、数日たってもフローが実行中…ということがよくあります。</p>
@@ -85,7 +85,7 @@
 <li><a href="#%E6%9C%80%E5%BE%8C%E3%81%AB">最後に</a></li>
 </ul>
 <h2 id="power-automate-の制限">Power Automate の制限</h2>
-<p>改善策の前に、Power Automate の制限についてご案内いたします。
+<p>改善策の前に、Power Automate の制限についてご案内いたします。<br>
 Power Automate には、サービスを皆さまへ安定的に提供するために、様々な制限が設けられています。</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-automate/limits-and-config">制限と構成 - Power Automate | Microsoft Learn</a></p>
 <p>特にフローの実行速度に影響を与えるのは、主に以下 3 点のスループットの制限です。</p>
@@ -124,18 +124,16 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 </tr>
 </tbody>
 </table></div>
-<p>パフォーマンス プロファイルが「低」の場合、制限値は「10,000」です。
+<p>パフォーマンス プロファイルが「低」の場合、制限値は「10,000」です。<br>
 例えば、1,000 行の CSV ファイルを読み込み、Apply to each で行ごとに処理をする場合、Apply to each の内側のアクションが 10 個あるだけで、実行されるアクション要求数が 10,000 を超えてしまいます。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-環境の従量課金を有効にすると、アクション要求数 (Power Platform 要求数) の制限が無くなります。詳細は、下記公開情報の Power Platform 要求メーター をご参照ください。<br>
+<p>環境の従量課金を有効にすると、アクション要求数 (Power Platform 要求数) の制限が無くなります。詳細は、下記公開情報の Power Platform 要求メーター をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/pay-as-you-go-overview">従量課金制プランの概要 - Power Platform | Microsoft Learn</a></p>
 </div>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。<br>
+<p>2027 年 4 月よりアクション要求数の制限の集計単位はユーザーごとに順次移行する予定です。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations">要求の制限と割り当て - Power Platform | Microsoft Learn</a></p>
 </div>
 <h3 id="フローのアクション要求数を数えてみる">フローのアクション要求数を数えてみる</h3>
@@ -152,14 +150,14 @@ Power Automate には、サービスを皆さまへ安定的に提供するた�
 <h2 id="改善策">改善策</h2>
 <h3 id="フローの実行回数を減らす">フローの実行回数を減らす</h3>
 <p>例えば、1 時間に 1 回起動するスケジュールトリガーを、2 時間に 1 回起動するよう変更します。1 番簡単に実施できて最も効果がありますので、実行頻度の削減はぜひご検討ください。</p>
-<p>自動トリガーの場合は、トリガー条件を設定して不要な起動を抑えることで、フローの実行回数を減らせます。
-フローの先頭で、「条件」や「終了」アクションを使ってフローを中断させている場合は、トリガー条件への置き換えをご検討ください。
+<p>自動トリガーの場合は、トリガー条件を設定して不要な起動を抑えることで、フローの実行回数を減らせます。<br>
+フローの先頭で、「条件」や「終了」アクションを使ってフローを中断させている場合は、トリガー条件への置き換えをご検討ください。<br>
 トリガー条件の詳しい情報は、当サポート チームのブログでもご案内しています。</p>
 <p><a href="/blog/powerautomate/cloudflow-trigger-condition/">クラウド フローのトリガー条件を設定してトリガーの実行を制御する方法 | Japan Dynamics CRM &#x26; Power Platform Support Blog</a></p>
 <h3 id="繰り返しの回数を減らす">繰り返しの回数を減らす</h3>
 <p>Apply to each や Do until で処理するデータが数百件、数千件に及ぶ場合は、その繰り返し回数を減らすことをご検討ください。以下に、繰り返し回数を減らすための案をご紹介します。</p>
 <h4 id="フィルター-クエリを使う">フィルター クエリを使う</h4>
-<p>繰り返しを行う前に対象のデータ件数を減らしておけば、繰り返しの回数を減らせます。
+<p>繰り返しを行う前に対象のデータ件数を減らしておけば、繰り返しの回数を減らせます。<br>
 SharePoint コネクタの「複数の項目の取得」アクションなど、フィルター クエリを指定できるアクションでは、できる限りフィルター クエリを使用して不要なデータを取得しないようにしましょう。</p>
 <p>※ フィルター クエリを使った例<br>
 <img src="/blog/powerautomate/troubleshoot-throttling-flow/image06.png" alt="" loading="lazy" width="536" height="677"></p>
@@ -202,10 +200,10 @@ SharePoint コネクタの「複数の項目の取得」アクションなど、
 <h4 id="1-度に繰り返す回数を減らす">1 度に繰り返す回数を減らす</h4>
 <p>例えば、1 度に全件処理するのではなく、10 件の データを 1 時間に 1 回処理するよう設計します。</p>
 <p>フローが制限に抵触しないよう、意図的に処理をゆっくりにする考え方です。フィルター クエリと合わせて使用し、未処理のデータだけを取得する必要があります。</p>
-<p>※ 10 件だけ処理する例
+<p>※ 10 件だけ処理する例<br>
 <img src="/blog/powerautomate/troubleshoot-throttling-flow/image10.png" alt="" loading="lazy" width="544" height="779"></p>
 <h4 id="集計に-xpath-を活用する">集計に XPath を活用する</h4>
-<p>例えば SharePoint リストの特定の列の合計を求めたい場合、Power Automate には配列を 1 度に集計するようなアクションや関数が無いため、繰り返し処理で集計する必要があります。しかし、Power Automate の関数、xml と xpath を活用すると繰り返し処理無しで集計ができます。つまりアクション要求数の削減になります。
+<p>例えば SharePoint リストの特定の列の合計を求めたい場合、Power Automate には配列を 1 度に集計するようなアクションや関数が無いため、繰り返し処理で集計する必要があります。しかし、Power Automate の関数、xml と xpath を活用すると繰り返し処理無しで集計ができます。つまりアクション要求数の削減になります。<br>
 詳しい実現方法は以下の記事で解説しています。</p>
 <p><a href="/blog/powerautomate/aggregation-using-xpath/">XPath を活用した集計 | Japan Dynamics CRM &#x26; Power Platform Support Blog</a></p>
 <h3 id="csv-ファイルの利用を避ける">CSV ファイルの利用を避ける</h3>
@@ -235,10 +233,10 @@ SharePoint コネクタの「複数の項目の取得」アクションなど、
 <p>2023 年 5 月時点の Power Automate の制限は、<strong>フローごと</strong>の制限となっています。1 つの長いフローが制限に抵触しているのであれば、それをいくつかに分割して順番に実行させることで制限を回避できる可能性があります。</p>
 <p>※ イメージ図<br>
 <img src="/blog/powerautomate/troubleshoot-throttling-flow/image11.png" alt="" loading="lazy" width="674" height="619"></p>
-<p>注意点としては、非ソリューションフローの場合は子フローの実行などができないため、それぞれのフローの最後で、次のフローの起動トリガーとなるような処理をしてあげる必要があります。
+<p>注意点としては、非ソリューションフローの場合は子フローの実行などができないため、それぞれのフローの最後で、次のフローの起動トリガーとなるような処理をしてあげる必要があります。<br>
 例えば、1番目のフローの最後に SharePoint リストへの「項目の作成」アクションを実行し、2番目のフローの「項目が作成されたとき」トリガーでその SharePoint リストを指定すれば、フローをつなげて実行する仕組みになります。</p>
 <h3 id="関数を活用する">関数を活用する</h3>
-<p>アクションを組み合わせて作った処理が、実は関数 1 つで実現できるものだったりすることがあります。
+<p>アクションを組み合わせて作った処理が、実は関数 1 つで実現できるものだったりすることがあります。<br>
 Power Automate には式の入力時に使用できる関数が色々ありますので、関数の一覧のページに目を通しておくだけでも、新しい発見があるかもしれません。</p>
 <p><a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference">式関数のリファレンス ガイド - Azure Logic Apps | Microsoft Learn</a></p>
 <p>意外と活用できる関数の例に、<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference#join">join</a> 関数があります。配列の全ての要素をくっつけて 1 つの文字列にする関数です。例えば、SharePoint リストに保存されているメールアドレスにメールを送りたいとき、行ごとのメールアドレスをセミコロンでくっつけて送信先アドレスとしたくなります。</p>
@@ -252,10 +250,10 @@ Power Automate には式の入力時に使用できる関数が色々ありま�
 <img src="/blog/powerautomate/troubleshoot-throttling-flow/image14.png" alt="" loading="lazy" width="524" height="559"></p>
 <p>このように、関数を使いこなせると、より効率のよいフローの作り方ができますし、それがアクション要求数を減らすことに繋がることがあります。</p>
 <h3 id="ライセンスを購入する">ライセンスを購入する</h3>
-<p>最初にご案内したように、制限値はパフォーマンス プロファイルによって決まり、パフォーマンス プロファイルはライセンスによって決まります。
+<p>最初にご案内したように、制限値はパフォーマンス プロファイルによって決まり、パフォーマンス プロファイルはライセンスによって決まります。<br>
 もしパフォーマンス プロファイル「低」で制限に抵触しているのであれば、パフォーマンスプロファイル「中」や「高」に該当するライセンスの利用をご検討ください。</p>
 <h2 id="最後に">最後に</h2>
-<p>制限に抵触するほど Power Automate を活用いただいているのは嬉しい限りではありますが、サービスの特性を理解して上手く付き合っていただけますと、より嬉しく思います。
+<p>制限に抵触するほど Power Automate を活用いただいているのは嬉しい限りではありますが、サービスの特性を理解して上手く付き合っていただけますと、より嬉しく思います。<br>
 この記事が皆様の Power Automate の運用にお役に立ちましたら幸いです。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/troubleshoot-throttling-flow.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E4%BD%8E%E9%80%9F%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%20%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E4%BD%8E%E9%80%9F%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%20%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Ftroubleshoot-throttling-flow%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Ftroubleshoot-throttling-flow.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Ftroubleshoot-throttling-flow.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#power-automate-の制限">Power Automate の制限</a></li><li class="depth-2"><a href="#改善策">改善策</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

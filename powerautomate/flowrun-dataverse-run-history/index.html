@@ -57,7 +57,7 @@
 <p>「特定のクラウド フローが失敗した原因を調べたい」「複数のクラウド フローの実行状況をまとめて監視したい」「実行結果を一覧で取得し、集計してレポートを作りたい」といった場面では、目的によって適したログが異なります。こうした困りごとを解消するために、Power Automate の標準の実行履歴、Application Insights のテレメトリ、Dataverse の <code>FlowRun</code> テーブルという 3 種類のログについて、それぞれの特徴、使い分け、取得方法をご紹介します。目的に合ったログの選び方が分かるよう、次章でまず全体像を整理します。</p>
 <p>なお、管理者がクラウド フローの一覧を取得する方法は、弊社ブログ記事「<a href="https://jpdynamicscrm.github.io/blog/powerautomate/list-cloud-flow/">Power Automate のクラウドフロー一覧を管理者が取得する方法</a>」でご紹介しています。</p>
 <hr>
-<p><a id="anchor-overview"></a>
+<p><a id="anchor-overview"></a><br>
 <a id="anchor-methods"></a></p>
 <h2 id="1-概要">1. 概要</h2>
 <p>管理者が利用できる主なログは、以下の 3 種類です。用途や確認できる内容、保持期間、取得方法が異なるため、まずは全体像を把握し、目的に合ったログを選んでください。</p>
@@ -432,23 +432,23 @@
 <h2 id="サンプルコード免責事項">サンプルコード免責事項</h2>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>===サンプルコード免責事項===
-・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。
+<p>===サンプルコード免責事項===<br>
+・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。<br>
 そのため、製品の実運用環境で使用されることを前提に提供されるものではありません。</p>
 <p>・エラー処理などは含まれておりません。また、弊社にてその動作を保証するものではございません。</p>
-<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で
-提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、
+<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で<br>
+提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、<br>
 明示、黙示を問わずいかなる保証も付されるものではありません。</p>
 <p>ご使用の際には、十分にご検証いただき、ご使用くださいますようお願い申し上げます。</p>
-<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための
-非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で
+<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための<br>
+非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で<br>
 複製および頒布するための非排他的かつ無償の権利を許諾します。</p>
-<p>但し、お客様は下記に同意するものとします。
-(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために
-マイクロソフトの会社名、ロゴまたは商標を用いないこと
-(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること
-(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に
-関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、
+<p>但し、お客様は下記に同意するものとします。<br>
+(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために<br>
+マイクロソフトの会社名、ロゴまたは商標を用いないこと<br>
+(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること<br>
+(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に<br>
+関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、<br>
 損害を与えないこと</p>
 </div>
 <p>※本記事の執筆には生成 AI を使用しています。<a href="https://learn.microsoft.com/ja-jp/principles-for-ai-generated-content">参考</a></p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/flowrun-dataverse-run-history.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E7%AE%A1%E7%90%86%E8%80%85%E3%81%8C%20Power%20Automate%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%20%EF%BD%9E%E5%A4%B1%E6%95%97%E8%AA%BF%E6%9F%BB%E3%83%BB%E8%A4%87%E6%95%B0%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AE%E7%9B%A3%E8%A6%96%E3%83%BB%E9%9B%86%E8%A8%88%E3%82%92%E7%9B%AE%E7%9A%84%E5%88%A5%E3%81%AB%E4%BD%BF%E3%81%84%E5%88%86%E3%81%91%E3%82%8B%EF%BD%9E%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fflowrun-dataverse-run-history%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fflowrun-dataverse-run-history.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/dataverse-fetchxml-paging/"><span class="related-meta"><time datetime="2026-12-16T16:00:00.000Z">2026-12-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Dataverse テーブルの 5,000 件を超えるデータを FetchXML とページング Cookie で取得する方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-power-automate-の標準の実行履歴">2. Power Automate の標準の実行履歴</a></li><li class="depth-2"><a href="#3-application-insights-のテレメトリ">3. Application Insights のテレメトリ</a></li><li class="depth-2"><a href="#4-dataverse-の-flowrun-テーブル">4. Dataverse の FlowRun テーブル</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li><li class="depth-2"><a href="#サンプルコード免責事項">サンプルコード免責事項</a></li></ul></aside></div></main><script>

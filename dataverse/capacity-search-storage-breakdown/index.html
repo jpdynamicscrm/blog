@@ -72,7 +72,7 @@
 <p><a id="q1"></a></p>
 <h2 id="ppac-のdataverse-searchストレージは何の合算値ですか-q1">PPAC の「Dataverse Search」ストレージは何の合算値ですか？ (Q1)</h2>
 <p>【結論】PPAC に表示される Dataverse Search ストレージは、「検索インデックス（Relevance / Search）」「構造化インデックス（Structured）」「非構造化（テキスト）インデックス（Unstructured / TextData）」の合算です。</p>
-<p>【補足】インデックスは、グローバル検索や Copilot のためにデータを探しやすくする仕組みです。
+<p>【補足】インデックスは、グローバル検索や Copilot のためにデータを探しやすくする仕組みです。<br>
 Power Platform 管理センターのテーブル容量画面では合計のみが表示され、各内訳の使用量は直接は見えません。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -83,8 +83,8 @@ Power Platform 管理センターのテーブル容量画面では合計のみ�
 <p><a id="q2"></a></p>
 <h2 id="検索インデックスsearchの中身と削減のコツは-q2">検索インデックス（Search）の中身と削減のコツは？ (Q2)</h2>
 <p>【結論】検索インデックスは、モデル駆動型アプリのグローバル検索用に、対象テーブルの「検索対象列」とレコードを素早く探すための情報を保持します。対象テーブル数・検索対象列数・レコード数が多いほど容量が増えます。</p>
-<p>【補足】不要なテーブルや列を検索対象から外すことで容量を抑えられます。
-必要に応じて、環境設定の Dataverse 検索を「既定（Default）」または「オフ（Off）」にすることで、容量を抑えられます。(モデル駆動型アプリのグローバル検索用の検索ボックスは表示されなくなります。)
+<p>【補足】不要なテーブルや列を検索対象から外すことで容量を抑えられます。<br>
+必要に応じて、環境設定の Dataverse 検索を「既定（Default）」または「オフ（Off）」にすることで、容量を抑えられます。(モデル駆動型アプリのグローバル検索用の検索ボックスは表示されなくなります。)<br>
 ただし、「オフ」にすると、12 時間以内にインデックスが削除され、Copilot や Copilot Studio のエージェントなど、Dataverse 検索のデータを使うエクスペリエンスも制限されます。再度有効にする場合は完全同期が必要になるため、影響を確認したうえで設定してください。</p>
 <p>【容量削減のためのポイント】</p>
 <ol>
@@ -101,9 +101,9 @@ Power Platform 管理センターのテーブル容量画面では合計のみ�
 </ul>
 <p><a id="q3"></a></p>
 <h2 id="構造化インデックスstructuredの中身と削減のコツは-q3">構造化インデックス（Structured）の中身と削減のコツは？ (Q3)</h2>
-<p>【結論】構造化インデックスは、Copilot や AI エージェントが Dataverse のテーブル データを理解し、関係性をたどって推論するための索引です。
+<p>【結論】構造化インデックスは、Copilot や AI エージェントが Dataverse のテーブル データを理解し、関係性をたどって推論するための索引です。<br>
 App Copilot や Copilot Studio のエージェント、Dynamics 365 の一部 Copilot が利用します。</p>
-<p>【補足】不要なアプリでの App Copilot 無効化、未使用エージェントやナレッジソースの削除で容量を抑えられます。
+<p>【補足】不要なアプリでの App Copilot 無効化、未使用エージェントやナレッジソースの削除で容量を抑えられます。<br>
 一部のファーストパーティ Copilot は専用の管理画面で無効化が必要です。</p>
 <p>【容量削減のためのポイント】</p>
 <ol>
@@ -112,7 +112,7 @@ App Copilot や Copilot Studio のエージェント、Dynamics 365 の一部 Co
 <li>Copilot Studio の未使用エージェントや Dataverse ナレッジソースの削除</li>
 <li>営業ハブや Customer Service における Copilot をオフ</li>
 </ol>
-<p>【補足】Dynamics 365 Sales Close Agent（SCA）機能において、Product（製品）エンティティ向けのセマンティック検索（Semantic Search）が有効化されたことで、構造化インデックス（Structured）の容量が増加する場合があります。
+<p>【補足】Dynamics 365 Sales Close Agent（SCA）機能において、Product（製品）エンティティ向けのセマンティック検索（Semantic Search）が有効化されたことで、構造化インデックス（Structured）の容量が増加する場合があります。<br>
 無効化により当該インデックスが削除され、容量が削減される見込みです。利用されない場合は、以下の方法で当該機能の無効化を行えます。</p>
 <ol>
 <li>対象環境のモデル駆動型アプリへ管理者権限でアクセスします。</li>
@@ -150,18 +150,18 @@ App Copilot や Copilot Studio のエージェント、Dynamics 365 の一部 Co
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/maker/model-driven-apps/add-ai-copilot#enable-copilot-for-model-driven-apps-in-your-environment">環境内のモデル駆動型アプリの Copilot の有効/無効化</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/knowledge-add-dataverse">MCS（Microsoft Copilot Studio）で Knowledge Source の追加</a></li>
 <li><a href="https://learn.microsoft.com/ja-jp/dynamics365/sales/enable-setup-copilot#turn-copilot-features-on-or-off-in-sales-hub">営業ハブ における Copilot の機能</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/customer-service/administer/configure-copilot-features#opt-out-of-copilot-features">Customer Service における Copilot の機能</a>
+<li><a href="https://learn.microsoft.com/ja-jp/dynamics365/customer-service/administer/configure-copilot-features#opt-out-of-copilot-features">Customer Service における Copilot の機能</a><br>
 Copilot Service 管理センター アプリにアクセスし、以下から確認できる各機能を利用いただいていない場合には、無効化できます。
 <ul>
 <li>サポートエクスペリエンス > 生産性 > 質問やメールに使用する Copilot</li>
-<li>サポートエクスペリエンス > 生産性 > 要約
+<li>サポートエクスペリエンス > 生産性 > 要約<br>
 ※画面下部に「この機能のオプトアウト」の設定があります。</li>
 </ul>
 </li>
 </ul>
 <p><a id="q4"></a></p>
 <h2 id="テキストデータインデックスtextdataの中身と削減のコツは-q4">テキストデータインデックス（TextData）の中身と削減のコツは？ (Q4)</h2>
-<p>【結論】テキストデータインデックスは、Copilot / エージェントが参照する非構造化データ（PDF や Word、OneDrive / SharePoint の文書など）を検索・要約するための索引です。
+<p>【結論】テキストデータインデックスは、Copilot / エージェントが参照する非構造化データ（PDF や Word、OneDrive / SharePoint の文書など）を検索・要約するための索引です。<br>
 アップロードや連携したファイルが多いほど容量が増えます。</p>
 <p>【補足】未使用ファイルの削除、不要な OneDrive / SharePoint の連携解除で容量を抑えられます。</p>
 <p>【容量削減のためのポイント】</p>

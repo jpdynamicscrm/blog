@@ -52,7 +52,7 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time></span></div><meta data-pagefind-meta="date:2026-01-16"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/SharePoint/">#SharePoint</a><a class="tag-chip" href="/blog/tags/Mobile/">#Mobile</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-問題の概要">1. 問題の概要</a></li><li class="depth-2"><a href="#2-発生原因">2. 発生原因</a></li><li class="depth-2"><a href="#3-対処方法">3. 対処方法</a></li><li class="depth-2"><a href="#4-その他の原因について-参考">4. その他の原因について (参考)</a></li><li class="depth-2"><a href="#5-参考情報">5. 参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの竹内です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time></span></div><meta data-pagefind-meta="date:2026-01-16"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/SharePoint/">#SharePoint</a><a class="tag-chip" href="/blog/tags/Mobile/">#Mobile</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-問題の概要">1. 問題の概要</a></li><li class="depth-2"><a href="#2-発生原因">2. 発生原因</a></li><li class="depth-2"><a href="#3-対処方法">3. 対処方法</a></li><li class="depth-2"><a href="#4-その他の原因について-参考">4. その他の原因について (参考)</a></li><li class="depth-2"><a href="#5-参考情報">5. 参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの竹内です。<br>
 今回は、モバイル端末で SharePoint をデータソースとしたキャンバスアプリを利用する際に、画像やメディアファイルが表示されない問題について、下記項目の順にご説明いたします。</p>
 <ol>
 <li>問題の概要</li>
@@ -69,14 +69,14 @@
 </ul>
 <h2 id="2-発生原因">2. 発生原因</h2>
 <h3 id="21-クロスオリジンでの認証情報の問題">2.1 クロスオリジンでの認証情報の問題</h3>
-<p>Power Apps（<code>*.powerapps.com</code>）と SharePoint（<code>*.sharepoint.com</code>）は<strong>異なるオリジン（ドメイン）</strong> です。
+<p>Power Apps（<code>*.powerapps.com</code>）と SharePoint（<code>*.sharepoint.com</code>）は<strong>異なるオリジン（ドメイン）</strong> です。<br>
 Power Apps から SharePoint の画像を取得しようとすると、クロスオリジンリクエストとなり、<strong>SharePoint オリジンの認証情報が必要</strong>になります。</p>
 <h3 id="22-なぜブラウザでは表示されるのか">2.2 なぜブラウザでは表示されるのか</h3>
-<p>Web ブラウザでアプリを実行する場合、ユーザーが以前に SharePoint サイトにログインしていると、ブラウザには <code>*.sharepoint.com</code> ドメインの <strong>Cookie（認証情報）</strong> が保存されています。
+<p>Web ブラウザでアプリを実行する場合、ユーザーが以前に SharePoint サイトにログインしていると、ブラウザには <code>*.sharepoint.com</code> ドメインの <strong>Cookie（認証情報）</strong> が保存されています。<br>
 Power Apps から SharePoint への画像リクエスト時、ブラウザはこの Cookie を自動的に送信するため、SharePoint が認証済みリクエストとして処理し、画像を返します。</p>
 <p>プライベートブラウジングモードや、SharePoint に事前にログインしていない状態では、ブラウザでも画像が表示されない場合がございます。</p>
 <h3 id="23-なぜモバイルアプリでは表示されないのか">2.3 なぜモバイルアプリでは表示されないのか</h3>
-<p>Power Apps モバイルアプリはネイティブアプリであり、ブラウザとは独立しています。
+<p>Power Apps モバイルアプリはネイティブアプリであり、ブラウザとは独立しています。<br>
 そのため、<strong>SharePoint オリジン（<code>*.sharepoint.com</code>）の認証情報（Cookie）を持っていません。</strong></p>
 <p>認証情報なしでリクエストが送信されるため、SharePoint がリクエストを拒否し、画像が表示されません。</p>
 <h3 id="24-power-apps-で-url-書き換えが行われないケース">2.4 Power Apps で URL 書き換えが行われないケース</h3>
@@ -104,7 +104,7 @@ Power Apps から SharePoint への画像リクエスト時、ブラウザはこ
 <h3 id="対処方法-1-モバイルブラウザから-power-apps-にアクセスする">対処方法 1: モバイルブラウザから Power Apps にアクセスする</h3>
 <p>Power Apps モバイルアプリではなく、モバイルデバイスのブラウザを使用してアプリを実行します。</p>
 <ol>
-<li>モバイルブラウザで、画像が保存されている <strong>SharePoint サイトに先にアクセス</strong> し、サインインします。
+<li>モバイルブラウザで、画像が保存されている <strong>SharePoint サイトに先にアクセス</strong> し、サインインします。<br>
 これにより、ブラウザに SharePoint の認証 Cookie が保存されます。</li>
 <li>同じモバイルブラウザで <a href="https://make.powerapps.com">Power Apps ポータル</a> にアクセスし、アプリを実行します。</li>
 </ol>
@@ -113,14 +113,14 @@ Power Apps から SharePoint への画像リクエスト時、ブラウザはこ
 <p>この方法では、Power Apps モバイルアプリの機能 (カメラ、GPS など) の一部が制限される場合がございます。</p>
 </div>
 <h3 id="対処方法-2-画像-image列タイプを使用する">対処方法 2: 「画像 (Image)」列タイプを使用する</h3>
-<p>SharePoint リストで「画像 (Image)」列タイプを使用し、この列に直接画像をアップロードしてください。
+<p>SharePoint リストで「画像 (Image)」列タイプを使用し、この列に直接画像をアップロードしてください。<br>
 Power Apps が URL 書き換えを行い、モバイルアプリでも画像が表示されます。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>ハイパーリンク列に URL を保存している場合などには SharePoint リストでは画像が表示される場合でも、Power Apps モバイルアプリで画像が表示されません。</p>
 </div>
 <h3 id="対処方法-3-ファイルを-sharepoint-リストの添付ファイルとして保存する">対処方法 3: ファイルを SharePoint リストの添付ファイルとして保存する</h3>
-<p>画像やメディアファイルをリストアイテムの <strong>添付ファイル (Attachments)</strong> として保存する方法です。
+<p>画像やメディアファイルをリストアイテムの <strong>添付ファイル (Attachments)</strong> として保存する方法です。<br>
 添付ファイルは Power Apps で認証が行われるため、モバイルアプリでも表示されます。</p>
 <ol>
 <li>
@@ -133,7 +133,7 @@ Power Apps が URL 書き換えを行い、モバイルアプリでも画像が�
 </li>
 </ol>
 <h3 id="対処方法-4-cors-対応の外部ストレージに画像を保存する">対処方法 4: CORS 対応の外部ストレージに画像を保存する</h3>
-<p>画像を SharePoint ではなく、<strong>Azure Storage</strong> や <strong>Azure CDN</strong> などの CORS 対応ストレージに保存する方法です。
+<p>画像を SharePoint ではなく、<strong>Azure Storage</strong> や <strong>Azure CDN</strong> などの CORS 対応ストレージに保存する方法です。<br>
 これらのストレージは公開アクセス設定が可能で、認証なしで画像を取得できるため、モバイルアプリでも表示されます。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
@@ -150,7 +150,7 @@ Power Apps が URL 書き換えを行い、モバイルアプリでも画像が�
 <li><code>apps.powerapps.com</code></li>
 </ul>
 <h3 id="プロキシによるヘッダー削除">プロキシによるヘッダー削除</h3>
-<p>Zscaler、Blue Coat などのプロキシサーバーが Power Apps のリクエストから認証ヘッダーを削除し、画像が表示されなくなることがございます。
+<p>Zscaler、Blue Coat などのプロキシサーバーが Power Apps のリクエストから認証ヘッダーを削除し、画像が表示されなくなることがございます。<br>
 プロキシを経由しない場合に問題が解消するかご確認ください。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>

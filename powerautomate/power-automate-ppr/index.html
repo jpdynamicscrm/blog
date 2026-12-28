@@ -52,22 +52,20 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate / Power Platform 要求数制限</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-12-24T09:00:00.000Z">2024-12-24</time></span></div><meta data-pagefind-meta="date:2024-12-24"><meta data-pagefind-meta="categories:Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-platform-要求数とは">Power Platform 要求数とは</a></li><li class="depth-2"><a href="#power-platform-要求数の制限とは">Power Platform 要求数の制限とは</a></li><li class="depth-2"><a href="#ライセンスごとの-api-リクエスト数">ライセンスごとの API リクエスト数</a></li><li class="depth-2"><a href="#テナント内の-power-platform-要求数を確認する方法">テナント内の Power Platform 要求数を確認する方法</a></li><li class="depth-2"><a href="#power-platform-要求数のカウント方法">Power Platform 要求数のカウント方法</a></li><li class="depth-2"><a href="#power-platform-要求数の消費先">Power Platform 要求数の消費先</a></li><li class="depth-2"><a href="#power-platform-要求数の制限に抵触した時">Power Platform 要求数の制限に抵触した時</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野です。 <br>
-今回は Power Automate における Power Platform 要求数の制限についてご案内いたします。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate / Power Platform 要求数制限</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-12-24T09:00:00.000Z">2024-12-24</time></span></div><meta data-pagefind-meta="date:2024-12-24"><meta data-pagefind-meta="categories:Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-platform-要求数とは">Power Platform 要求数とは</a></li><li class="depth-2"><a href="#power-platform-要求数の制限とは">Power Platform 要求数の制限とは</a></li><li class="depth-2"><a href="#ライセンスごとの-api-リクエスト数">ライセンスごとの API リクエスト数</a></li><li class="depth-2"><a href="#テナント内の-power-platform-要求数を確認する方法">テナント内の Power Platform 要求数を確認する方法</a></li><li class="depth-2"><a href="#power-platform-要求数のカウント方法">Power Platform 要求数のカウント方法</a></li><li class="depth-2"><a href="#power-platform-要求数の消費先">Power Platform 要求数の消費先</a></li><li class="depth-2"><a href="#power-platform-要求数の制限に抵触した時">Power Platform 要求数の制限に抵触した時</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野です。 <br>今回は Power Automate における Power Platform 要求数の制限についてご案内いたします。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>
-<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations">公開情報</a> が正となりますので、ライセンスをご用意する際は必ず最新の公開情報を確認してください。</p>
+<p><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations">公開情報</a> が正となりますので、ライセンスをご用意する際は必ず最新の公開情報を確認してください。</p>
 </div>
 <h2 id="power-platform-要求数とは">Power Platform 要求数とは</h2>
 <p>Power Automate ではコネクタのアクションを組み合わせることで、複数の製品をまたいだ処理を自動化することができます。<br>
 アクションやトリガーでは、Power Platform 内部で実行するアクションを含め、API でデータのやり取りを行っており、Power Automate ではその API リクエストを Power Platform 要求数と呼びます。</p>
 <p>もう少し詳しくイメージをつかむために、単純なフローを用いて説明します。<br>
 指定のメールフォルダにメールが届いたときにメールの内容をエクセルに転記するフローを作成するとします。<br>
-このフローを実行すると、「新しいメールが届いたとき(V3)」トリガーと「表に行を追加」アクションでそれぞれ 1 回ずつ、合計 2 回分 Power Platform 要求数を消費します。
+このフローを実行すると、「新しいメールが届いたとき(V3)」トリガーと「表に行を追加」アクションでそれぞれ 1 回ずつ、合計 2 回分 Power Platform 要求数を消費します。<br>
 <img src="/blog/powerautomate/power-automate-ppr/api-request.png" alt="" loading="lazy" width="762" height="504"></p>
 <h2 id="power-platform-要求数の制限とは">Power Platform 要求数の制限とは</h2>
-<p>フローは上記のように、内部的に Power Platform 要求数を消費して実行されます。
+<p>フローは上記のように、内部的に Power Platform 要求数を消費して実行されます。<br>
 Power Platform 要求数はライセンスごとに上限値が決まっており、上限値を超えて利用するとフローが低速化する動作となります。<br>
 一例をあげますと、通常 1 分程度で完了するフローが完了まで 2 時間程度かかるというような動作になります。<br>
 この制限のことを Power Platform 要求数の制限と呼びます。</p>
@@ -153,14 +151,11 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 決まっている内容につきましては、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/api-request-limits-allocations#what-is-a-microsoft-power-platform-request">要求の制限と割り当て</a> に記載していますのでご参照ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>移行期間中の手動トリガーはクラウドフローあたり 20 万アクションの制限が適用されます。<br>
-手動トリガーの Power Platform 要求数はライセンスのアップグレード等により増やすことができます。</p>
+<p>移行期間中の手動トリガーはクラウドフローあたり 20 万アクションの制限が適用されます。<br>手動トリガーの Power Platform 要求数はライセンスのアップグレード等により増やすことができます。</p>
 </div>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>移行期間中のみ、上記に加えて 1 日あたりユーザーごとに 100 万アクションの制限があります。<br>
-また、移行期間終了前後に関わらず、5 分あたり 10 万アクションの制限があります。<br>
-上記制限はライセンス等で拡張することはできません。</p>
+<p>移行期間中のみ、上記に加えて 1 日あたりユーザーごとに 100 万アクションの制限があります。<br>また、移行期間終了前後に関わらず、5 分あたり 10 万アクションの制限があります。<br>上記制限はライセンス等で拡張することはできません。</p>
 </div>
 <p>◆ 関連公開情報</p>
 <ul>
@@ -186,8 +181,7 @@ Power Platform 要求数はライセンスごとに上限値が決まってお�
 </ul>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-Power Platform 要求数のレポート機能は 2024 年 12 月現在、プレビュー機能として提供しています。</p>
+<p>Power Platform 要求数のレポート機能は 2024 年 12 月現在、プレビュー機能として提供しています。</p>
 </div>
 <p>◆ 関連公開情報</p>
 <ul>
@@ -234,13 +228,13 @@ Power Platform 要求数を 1 消費します。更新対象のレコード数�
 <li>トリガー</li>
 <li>フローの所有者</li>
 </ul>
-<p>詳細は下図を参照してください。
+<p>詳細は下図を参照してください。<br>
 <img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits.png" alt="" loading="lazy" width="1198" height="220"></p>
 <p>なお、親子フローの場合は単体のフローよりも複雑になります。<br>
 関連するフローのいずれかにフローライセンスが付与されていれば、フローライセンスが使用されます。<br>
 ユーザーライセンスで動作する場合は、単体のフローと同じルールで消費先が決まります。<br>
 留意点として、子フローのみ移行期間中は子フローの所有者のライセンスが利用されます。</p>
-<p>詳細は下図を参照してください。
+<p>詳細は下図を参照してください。<br>
 <img src="/blog/powerautomate/power-automate-ppr/whose-power-platform-request-limits-process.png" alt="" loading="lazy" width="1196" height="359"></p>
 <p>◆ 関連公開情報</p>
 <ul>
@@ -248,7 +242,7 @@ Power Platform 要求数を 1 消費します。更新対象のレコード数�
 <li><a href="https://learn.microsoft.com/ja-jp/power-automate/service-principal-support#power-platform-request-limits">サービス プリンシパルが所有するフローのサポート</a></li>
 </ul>
 <h3 id="自動フローとインスタントフローの見分け方">自動フローとインスタントフローの見分け方</h3>
-<p>「＋新しいフロー」から確認することができます。
+<p>「＋新しいフロー」から確認することができます。<br>
 <img src="/blog/powerautomate/power-automate-ppr/automated-or-instant.png" alt="" loading="lazy" width="1098" height="856"></p>
 <h2 id="power-platform-要求数の制限に抵触した時">Power Platform 要求数の制限に抵触した時</h2>
 <p>Power Automate において Power Platform 要求数の制限に抵触したときは以下の対応をご検討ください。</p>
@@ -268,8 +262,7 @@ Power Platform 要求数を 1 消費します。更新対象のレコード数�
 </ol>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-2024 年 12 月現在、Power Platform 要求数のアドオンを割り当てる機能がリリースされていません。
+<p>2024 年 12 月現在、Power Platform 要求数のアドオンを割り当てる機能がリリースされていません。<br>
 Power Platform 要求数のアドオンをサポートリクエストを通じて割り当てる場合、上限値の引き上げには有効期限がございます。有効期限を延長する場合はお手数ではございますが再度お問い合わせをお願いいたします。<br>
 有効期限はお問い合わせいただいた際にお伝えいたします。</p>
 </div>
@@ -280,7 +273,7 @@ Power Platform 要求数の消費先は、アクションの接続先に依存�
 <h3 id="制限値を超えたら追加請求が発生しますか">制限値を超えたら追加請求が発生しますか。</h3>
 <p>いいえ、追加請求は発生しません。</p>
 <h3 id="制限値を超えたら即時フローが低速化しますか">制限値を超えたら即時フローが低速化しますか</h3>
-<p>いいえ、多少の超過は許可していますので、即時低速化する動作にはなりません。
+<p>いいえ、多少の超過は許可していますので、即時低速化する動作にはなりません。<br>
 しかしながら、制限値を大きく超えた場合や、継続的に超えている場合はフローの動作が低速化します。</p>
 <h3 id="フローの低速化が解消されるのは何時間後かわかりますか">フローの低速化が解消されるのは何時間後かわかりますか</h3>
 <p>恐れ入りますが、明示的に解消される時間帯をご案内することができません。<br>
@@ -305,7 +298,7 @@ Power Platform 要求数のレポート機能が一般公開されてから、�
 <h3 id="ユーザーライセンスレポートを見ると想定している値よりも-2000-power-platform-要求数分多く表示されていますなぜでしょうか">ユーザーライセンスレポートを見ると、想定している値よりも 2,000 Power Platform 要求数分多く表示されています。なぜでしょうか。</h3>
 <p>Dataverse for Teams ライセンスをお持ちの場合、 2,000 Power Platform 要求が追加されます。</p>
 <h3 id="制限に抵触した時に影響を受けるのは誰ですか">制限に抵触した時に影響を受けるのは誰ですか</h3>
-<p>フローのライセンスで動作しているフローの場合は、そのフローのライセンスで動作しているフローのみ影響をうけます。他のフローには影響しません。
+<p>フローのライセンスで動作しているフローの場合は、そのフローのライセンスで動作しているフローのみ影響をうけます。他のフローには影響しません。<br>
 ユーザーライセンスで動作しているフローの場合は、そのユーザーのみ影響をうけます。他のユーザーは影響をうけません。</p>
 <p>なお、移行期間終了前は 100 万アクションを超えない限りはフロー単位でのみ影響をうけます。</p>
 <p>◆ 関連公開情報</p>

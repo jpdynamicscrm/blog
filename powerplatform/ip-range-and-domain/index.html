@@ -52,59 +52,56 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div><h1 class="article-title" data-pagefind-meta="title">キャンバスアプリ / Power Automate 利用時の通信要件</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time></span></div><meta data-pagefind-meta="date:2024-11-10"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow, Power Apps / Canvas app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Network/">#Network</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#通信要件とは">通信要件とは</a></li><li class="depth-2"><a href="#クライアントとの通信">クライアントとの通信</a></li><li class="depth-2"><a href="#接続先との通信">接続先との通信</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野、大友です。
-今回は キャンバスアプリ / Power Automate  利用時の通信要件についてご案内します。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div><h1 class="article-title" data-pagefind-meta="title">キャンバスアプリ / Power Automate 利用時の通信要件</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time></span></div><meta data-pagefind-meta="date:2024-11-10"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow, Power Apps / Canvas app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Network/">#Network</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#通信要件とは">通信要件とは</a></li><li class="depth-2"><a href="#クライアントとの通信">クライアントとの通信</a></li><li class="depth-2"><a href="#接続先との通信">接続先との通信</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの網野、大友です。<br>
+今回は キャンバスアプリ / Power Automate  利用時の通信要件についてご案内します。<br>
 Microsoft 365 や Azure などの製品とは別に、Power Platform 独自で通信要件を定義しており、別途対応が必要となりますのでご留意ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>
-通信に利用するドメインや IP アドレスは定期的に変更されるため
-必ず <a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements">最新の公開情報</a> を参照し設定を行ってください。
+<p>通信に利用するドメインや IP アドレスは定期的に変更されるため<br>
+必ず <a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements">最新の公開情報</a> を参照し設定を行ってください。<br>
 公開情報は翻訳までに一定の時間がかかりますので、本ブログでは英語の公開情報へリンクを貼っています。</p>
 </div>
 <h2 id="通信要件とは">通信要件とは</h2>
-<p>キャンバスアプリ / Power Automate  はクラウド上に展開されたサービスであり、クラウドサービスへアクセスする、またはクラウドサービスからアクセスされる際に、特定のドメインや IP アドレスへ片方向または双方向の通信が発生します。
+<p>キャンバスアプリ / Power Automate  はクラウド上に展開されたサービスであり、クラウドサービスへアクセスする、またはクラウドサービスからアクセスされる際に、特定のドメインや IP アドレスへ片方向または双方向の通信が発生します。<br>
 Power Platform では通信に必要な要件を定義し、通信要件として Power Platform の公開情報に記載しています。</p>
 <p>プロキシサーバー等を用いてネットワークに制限をかけている場合、製品利用に必要な通信がブロックされると問題が生じる恐れがあるため、必要な通信許可の設定を行ってください。</p>
-<p>通信の種類には 2 種類があります。
-<b>①クライアントとの通信</b>
-クライアント端末とマイクロソフトクラウドサーバーとの通信です。
+<p>通信の種類には 2 種類があります。</p>
+<p><strong>① クライアントとの通信</strong><br>
+クライアント端末とマイクロソフトクラウドサーバーとの通信です。<br>
 クライアント端末から Power Automate ポータルにアクセスするときや、キャンバスアプリを実行するときなどに利用されます。</p>
-<p><b>②接続先との通信</b>
-マイクロソフトクラウドサーバーとコネクタ接続先との通信です。
+<p><strong>② 接続先との通信</strong><br>
+マイクロソフトクラウドサーバーとコネクタ接続先との通信です。<br>
 フローやアプリにてコネクタを通じてデータに接続するときに利用されます。</p>
 <p><img src="/blog/powerplatform/ip-range-and-domain/network.png" alt="" loading="lazy" width="1014" height="580"></p>
-<p>① クライアントとの通信に必要な要件は  <a href="#anchor-canvasapp">キャンバスアプリ</a>、<a href="#anchor-powerautomate">Power Automate</a> および <a href="#anchor-onpremisedatagateway">オンプレミスデータゲートウェイ</a> を参照してください。
+<p>① クライアントとの通信に必要な要件は  <a href="#anchor-canvasapp">キャンバスアプリ</a>、<a href="#anchor-powerautomate">Power Automate</a> および <a href="#anchor-onpremisedatagateway">オンプレミスデータゲートウェイ</a> を参照してください。<br>
 ② 接続先との通信に必要な要件は <a href="#anchor-connector">コネクタ</a> を参照してください。</p>
 <h2 id="クライアントとの通信">クライアントとの通信</h2>
 <p><a id="anchor-canvasapp"></a></p>
 <h3 id="キャンバスアプリ">キャンバスアプリ</h3>
 <ol>
-<li><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">必要なサービス</a>に記載されているすべてのドメインを許可してください。<br>
-<img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png" alt="" loading="lazy" width="828" height="333"></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/limits-and-config#required-services">必要なサービス</a>に記載されているすべてのドメインを許可してください。<br><img src="/blog/powerplatform/ip-range-and-domain/powerapps-domain.png" alt="" loading="lazy" width="828" height="333"></li>
 </ol>
 <p><a id="anchor-powerautomate"></a></p>
 <h3 id="power-automate">Power Automate</h3>
 <ol>
-<li><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">IP アドレスの構成</a> に記載されているドメインを許可してください。
-モバイルアプリやデスクトップフローなど利用するサービスに応じて設定してください。
+<li><a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration">IP アドレスの構成</a> に記載されているドメインを許可してください。<br>
+モバイルアプリやデスクトップフローなど利用するサービスに応じて設定してください。<br>
 <img src="/blog/powerplatform/ip-range-and-domain/powerautomate-domain.png" alt="" loading="lazy" width="768" height="339"></li>
 </ol>
 <p><a id="anchor-onpremisedatagateway"></a></p>
 <h3 id="オンプレミス-データ-ゲートウェイ">オンプレミス データ ゲートウェイ</h3>
 <ol>
 <li>
-<p><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ゲートウェイが機能するために必要なポート</a>に記載されているすべてのドメインを許可してください。
+<p><a href="https://learn.microsoft.com/en-us/data-integration/gateway/service-gateway-communication#required-ports-for-the-gateway-to-function">ゲートウェイが機能するために必要なポート</a>に記載されているすべてのドメインを許可してください。<br>
 <img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway.png" alt="" loading="lazy" width="671" height="573"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-ドメインに加え、ポートも指定されています。
-オンプレミス データ ゲートウェイではお客様からマイクロソフト向きのリクエストにより通信を確立します。
+<p>ドメインに加え、ポートも指定されています。<br>
+オンプレミス データ ゲートウェイではお客様からマイクロソフト向きのリクエストにより通信を確立します。<br>
 そのため、お客様のコンピューターをインターネット上に公開していただく必要はございません。</p>
 </div>
-<p>端末にインストール済のオンプレミス データ ゲートウェイアプリにて組織アカウントでのサインインに成功している場合には、診断メニューからネットワーク ポートのテストを実施頂く事で、問題なく通信が成功するか確認頂く事も可能です。
-<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png" alt="" loading="lazy" width="642" height="516">
+<p>端末にインストール済のオンプレミス データ ゲートウェイアプリにて組織アカウントでのサインインに成功している場合には、診断メニューからネットワーク ポートのテストを実施頂く事で、問題なく通信が成功するか確認頂く事も可能です。<br>
+<img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway2.png" alt="" loading="lazy" width="642" height="516"><br>
 <img src="/blog/powerplatform/ip-range-and-domain/onpremisedatagateway3.png" alt="" loading="lazy" width="848" height="350"></p>
 </li>
 </ol>
@@ -113,35 +110,34 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 <h3 id="コネクタ">コネクタ</h3>
 <ol>
 <li>
-<p><a href="https://learn.microsoft.com/en-us/connectors/common/outbound-ip-addresses#power-platform">コネクターの送信 IP アドレス</a> の Power Platform セクションに記載されているサービスタグおよびすべての IP アドレスを許可してください。
-各サービスタグには IP アドレスがグルーピングされているので、サービスタグを指定できない場合は、サービスタグに紐づく IP アドレスを許可してください。
+<p><a href="https://learn.microsoft.com/en-us/connectors/common/outbound-ip-addresses#power-platform">コネクターの送信 IP アドレス</a> の Power Platform セクションに記載されているサービスタグおよびすべての IP アドレスを許可してください。<br>
+各サービスタグには IP アドレスがグルーピングされているので、サービスタグを指定できない場合は、サービスタグに紐づく IP アドレスを許可してください。<br>
 サービスタグに紐づく IP アドレスは、<a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#use-the-service-tag-discovery-api">PowerShell</a> または <a href="https://learn.microsoft.com/en-us/azure/virtual-network/service-tags-overview#discover-service-tags-by-using-downloadable-json-files">ダウンロードしたJSON ファイル</a> から確認できます。</p>
-<p>多くのコネクタはこちらの IP アドレスから通信を行います。
+<p>多くのコネクタはこちらの IP アドレスから通信を行います。<br>
 <img src="/blog/powerplatform/ip-range-and-domain/connector-outbound.png" alt="" loading="lazy" width="680" height="186"></p>
 </li>
 </ol>
 <p><a id="anchor-builtin"></a></p>
 <h3 id="組込アクショントリガー">組込アクション・トリガー</h3>
-<p>組込アクションやトリガーは Power Automate サービスから直接通信を行うため、前述のコネクタとは異なる許可を構成頂く必要がございます。
-要求を送信するアクションと要求を受信して動作するトリガーで異なるネットワーク設定が必要です。
+<p>組込アクションやトリガーは Power Automate サービスから直接通信を行うため、前述のコネクタとは異なる許可を構成頂く必要がございます。<br>
+要求を送信するアクションと要求を受信して動作するトリガーで異なるネットワーク設定が必要です。<br>
 <img src="/blog/powerplatform/ip-range-and-domain/builtin-action.png" alt="" loading="lazy" width="610" height="282"></p>
 <ol>
 <li>
-<p>HTTP、‘HTTP + Swagger’ 等、対向サービスへ要求を送信する組込アクション
+<p>HTTP、‘HTTP + Swagger’ 等、対向サービスへ要求を送信する組込アクション<br>
 <a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allowlist-http-and-http--swagger-calls-to-your-services">Power Automate の IP アドレスの構成</a> の <strong>サービスへの ‘HTTP’ および ‘HTTP + Swagger’ 呼び出しを許可リストに載せる</strong> セクションに記載されているサービスタグを許可してください。</p>
 <p><img src="/blog/powerplatform/ip-range-and-domain/builtin-outbound.png" alt="" loading="lazy" width="737" height="437"></p>
 </li>
 <li>
-<p>HTTP 要求受信時トリガー等、対向サービスからの要求を受信する組込トリガー
-サービスタグのご用意はありません。
+<p>HTTP 要求受信時トリガー等、対向サービスからの要求を受信する組込トリガー<br>
+サービスタグのご用意はありません。<br>
 <a href="https://learn.microsoft.com/en-us/power-automate/ip-address-configuration#allow-users-on-your-network-to-use-when-an-http-request-is-received-trigger">Power Automate の IP アドレスの構成</a> の <strong>ネットワーク上のユーザーが “HTTP 要求が受け取った時” トリガーを使用するのを許可する</strong> セクションに記載されているドメインを許可してください。</p>
 <p><img src="/blog/powerplatform/ip-range-and-domain/builtin-inbound.png" alt="" loading="lazy" width="721" height="489"></p>
 </li>
 </ol>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-許可する IP アドレスまたはサービスタグ、ドメインは、ご利用の Power Platform 環境の地域に対応するものをご選択頂く事が可能です。</p>
+<p>許可する IP アドレスまたはサービスタグ、ドメインは、ご利用の Power Platform 環境の地域に対応するものをご選択頂く事が可能です。</p>
 </div>
 <p><a id="anchor-summary"></a></p>
 <h2 id="まとめ">まとめ</h2>
@@ -202,24 +198,24 @@ Power Platform では通信に必要な要件を定義し、通信要件とし�
 </table></div>
 <h2 id="よくある質問">よくある質問</h2>
 <h3 id="どの地域を選べばいいですか">どの地域を選べばいいですか</h3>
-<p>フローやアプリを作成している Power Platform 環境の地域を選んでください。
+<p>フローやアプリを作成している Power Platform 環境の地域を選んでください。<br>
 <img src="/blog/powerplatform/ip-range-and-domain/region.png" alt="" loading="lazy" width="1151" height="297"></p>
 <h3 id="microsoft-365-や-azure-とは別に-ip-アドレスやドメインを指定する必要がありますか">Microsoft 365 や Azure とは別に IP アドレスやドメインを指定する必要がありますか</h3>
-<p>はい、別で指定する必要があります。
+<p>はい、別で指定する必要があります。<br>
 公開情報も分かれていますので、Power Platform を利用する場合は Power Platform の公開情報を元に設定を行ってください。</p>
 <h3 id="社内のネットワークとコネクタの接続先の通信を許可する必要はありますか">社内のネットワークとコネクタの接続先の通信を許可する必要はありますか</h3>
 <p>コネクタを利用する場合は、マイクロソフトのクラウドサーバーを経由して通信するため、社内ネットワークとコネクタ接続先の通信を許可する必要はありません。</p>
 <h3 id="利用するコネクタが限られているため特定のコネクタが利用する通信だけ許可することはできますか">利用するコネクタが限られているため、特定のコネクタが利用する通信だけ許可することはできますか</h3>
-<p>恐れ入りますが、現時点では特定のコネクタの通信のみ許可する方法はございません。
+<p>恐れ入りますが、現時点では特定のコネクタの通信のみ許可する方法はございません。<br>
 利用すると記載のある IP アドレスすべてを許可してください。</p>
 <h3 id="ip-アドレスやドメインの変更はメッセージセンター等で通知されますか">IP アドレスやドメインの変更はメッセージセンター等で通知されますか</h3>
-<p>影響範囲の大きい変更がある場合は通知されることもありますが、基本的には通知されませんのでお客様にて定期的な監視をお願いしています。
+<p>影響範囲の大きい変更がある場合は通知されることもありますが、基本的には通知されませんのでお客様にて定期的な監視をお願いしています。<br>
 IP アドレスについてはサービスタグや<a href="https://learn.microsoft.com/en-us/power-platform/admin/online-requirements#ip-addresses-required">パブリック IP アドレス</a> ファイルを提供していますので、こちらをご利用ください。ドメインについてはお手数ですが定期的に公開情報にて増減がないか確認をお願いいたします。今後、確認作業の簡易化について取り組んでいく予定です。</p>
 <h3 id="どれくらいの頻度で確認したほうがいいですか">どれくらいの頻度で確認したほうがいいですか</h3>
 <p>最低でも月に 1 度はご確認をお願いいたします。</p>
 <h3 id="ip-アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが追加しなくてもいいですか">IP アドレスやドメインをホワイトリストに追加しない状態で使うことができていますが、追加しなくてもいいですか</h3>
-<p>いいえ、ホワイトリストに追加し、接続できるようにしてください。
-未利用の機能で使われているため新しく機能を使うときにエラーが出る可能性があります。
+<p>いいえ、ホワイトリストに追加し、接続できるようにしてください。<br>
+未利用の機能で使われているため新しく機能を使うときにエラーが出る可能性があります。<br>
 また、機能変更で新しい接続先を使うようになり、急にエラーとなる可能性があります。</p>
 <h3 id="ドメイン指定時に--を指定しない方法はありますか">ドメイン指定時に * を指定しない方法はありますか</h3>
 <p>いいえ、FQDNs は公開されていないため * を指定せずにドメインを許可する方法はありません。</p>

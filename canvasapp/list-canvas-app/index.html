@@ -52,11 +52,11 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps のキャンバスアプリ一覧を管理者が取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-03-11T12:00:00.000Z">2025-03-11</time></span></div><meta data-pagefind-meta="date:2025-03-11"><meta data-pagefind-meta="categories:Power Apps / Canvas app, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの大友です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">Power Apps のキャンバスアプリ一覧を管理者が取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-03-11T12:00:00.000Z">2025-03-11</time></span></div><meta data-pagefind-meta="date:2025-03-11"><meta data-pagefind-meta="categories:Power Apps / Canvas app, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-概要">1. 概要</a></li><li class="depth-2"><a href="#2-キャンバスアプリ一覧を取得する方法">2. キャンバスアプリ一覧を取得する方法</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの大友です。<br>
 本記事では、Power Apps のキャンバスアプリの一覧を取得する方法を詳しくご案内します。</p>
 <p><a id="overview"></a></p>
 <h2 id="1-概要">1. 概要</h2>
-<p>Power Apps をご利用頂いているお客様より、テナント内で作成されたすべてのキャンバスアプリを管理者にて確認したいというお問い合わせを多く頂いております。
+<p>Power Apps をご利用頂いているお客様より、テナント内で作成されたすべてのキャンバスアプリを管理者にて確認したいというお問い合わせを多く頂いております。<br>
 本記事では、テナント全体のキャンバスアプリを一覧化するための具体的な方法を解説します。(※ <a href="https://learn.microsoft.com/ja-jp/power-platform/guidance/coe/starter-kit">Microsoft Power Platform CoE キット</a> は除いております。)</p>
 <p>なお、本記事のアクションやコマンドは管理者 (グローバル管理者、Power Platform 管理者) アカウントを用いて実行する必要がございますので、ご注意ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
@@ -75,17 +75,17 @@
 <h3 id="2-1-テナントレベルの分析を利用する">2-1. テナントレベルの分析を利用する</h3>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>この方法は事前にテナントレベルの分析を有効にする必要がございます。
-有効にする方法については下記の公開情報をご参照ください。
+<p>この方法は事前にテナントレベルの分析を有効にする必要がございます。<br>
+有効にする方法については下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/tenant-level-analytics#how-do-i-enable-tenant-level-analytics">テナント レベルでの分析 - Power Platform | Microsoft Learn</a></p>
 </div>
 <p><a id="with_analytics_ui"></a></p>
 <h4 id="2-11-分析レポート画面を利用する">2-1‐1. 分析レポート画面を利用する</h4>
-<p>Power Platform 管理センターに用意されたレポートを参照する方法です。
+<p>Power Platform 管理センターに用意されたレポートを参照する方法です。<br>
 <a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> の [管理] > [Power Apps] の画面よりご確認いただくことができます。</p>
-<p>この方法の詳細については、下記の公開情報をご参照ください。
+<p>この方法の詳細については、下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/power-platform-inventory">Power Platform インベントリ (プレビュー)</a></p>
-<p>テナントレベルの分析で表示される各項目の詳細等については下記の公開情報をご参照ください。
+<p>テナントレベルの分析で表示される各項目の詳細等については下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-analytics-reports">Power Apps のテナント レベルの分析</a></p>
 <p><a id="with_analytics_export"></a></p>
 <h4 id="2-1-2-分析データのエクスポート機能を利用する">2-1-2. 分析データのエクスポート機能を利用する</h4>
@@ -93,12 +93,12 @@
 <ol>
 <li><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> にサインインします。</li>
 <li>左側メニューの [管理] > [データ エクスポート] を選択します。</li>
-<li>画面上部 [(+)新しいデータ エクスポート] より Azure Data Lake Storage へのエクスポートを構成いたします。
+<li>画面上部 [(+)新しいデータ エクスポート] より Azure Data Lake Storage へのエクスポートを構成いたします。<br>
 <img src="/blog/canvasapp/list-canvas-app/data-export-apps.png" alt="" loading="lazy" width="832" height="248"></li>
-<li>構成した宛先の Azure Data Lake Storage へ、分析画面の基となるデータがエクスポートされます。
+<li>構成した宛先の Azure Data Lake Storage へ、分析画面の基となるデータがエクスポートされます。<br>
 <img src="/blog/canvasapp/list-canvas-app/data-export-apps-2.png" alt="" loading="lazy" width="755" height="523"></li>
 </ol>
-<p>データ エクスポートの詳細については下記の公開情報をご参照ください。
+<p>データ エクスポートの詳細については下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/self-service-analytics">Microsoft Power Platform セルフサービス分析</a></p>
 <p><a id="with_powershell"></a></p>
 <h3 id="2-2-powershell-を利用する">2-2. PowerShell を利用する</h3>
@@ -110,23 +110,23 @@
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Install-Module</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name Microsoft.PowerApps.Administration.PowerShell</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Add-PowerAppsAccount</span><span style="color:#6E7781;--shiki-dark:#8B949E"> # ここで管理者アカウントでログインしてください。</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Get-AdminPowerApp</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="color:#0550AE;--shiki-dark:#79C0FF"> Export-Csv</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">"app.csv"</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Encoding UTF8</span></span></code></pre>
-<p>実行後に生成された <code>app.csv</code> ファイルを利用し、キャンバスアプリの詳細を把握できます。
-CSVファイルには作成者、キャンバスアプリ名、作成日などの詳細な情報が含まれています。
+<p>実行後に生成された <code>app.csv</code> ファイルを利用し、キャンバスアプリの詳細を把握できます。<br>
+CSVファイルには作成者、キャンバスアプリ名、作成日などの詳細な情報が含まれています。<br>
 <img src="/blog/canvasapp/list-canvas-app/powershell-export-csv.png" alt="" loading="lazy" width="534" height="230"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>Power Platform の PowerShell コマンド実行についての詳細は下記の情報をご確認ください。
-<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell#module-installation-and-sign-in">Power Apps と Power Automate の PowerShell サポート - Power Platform | Microsoft Learn</a>
-また、キャンバスアプリ一覧を取得するコマンドの詳細については下記の公開情報をご参照ください。
+<p>Power Platform の PowerShell コマンド実行についての詳細は下記の情報をご確認ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell#module-installation-and-sign-in">Power Apps と Power Automate の PowerShell サポート - Power Platform | Microsoft Learn</a><br>
+また、キャンバスアプリ一覧を取得するコマンドの詳細については下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powerapps.administration.powershell/get-adminpowerapp?view=pa-ps-latest">Get-AdminPowerApp (Microsoft.PowerApps.Administration.PowerShell) | Microsoft Learn</a></p>
 </div>
 <p>各キャンバスアプリの詳細な情報の取得がご入用である場合、対象のキャンバスアプリの AppName と、そのキャンバスアプリが存在する環境の EnvironmentName を代入の上、実行してください。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Get-AdminPowerApp</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">AppName </span><span style="color:#CF222E;--shiki-dark:#FF7B72">*&#x3C;</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">AppName</span><span style="color:#CF222E;--shiki-dark:#FF7B72">>*</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">EnvironmentName </span><span style="color:#CF222E;--shiki-dark:#FF7B72">*&#x3C;</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">EnvironmentName</span><span style="color:#CF222E;--shiki-dark:#FF7B72">>*</span></span></code></pre>
 <p>下記画面のように、キャンバスアプリの詳細な情報を確認することができます。</p>
 <p><img src="/blog/canvasapp/list-canvas-app/powershell-apps.png" alt="" loading="lazy" width="962" height="329"></p>
-<p>上記コマンドを用いて、テナント内の全キャンバスアプリを取得する際のサンプルコードを下記に記載いたします。
-こちらのコードを実行すると、各キャンバスアプリにて利用されている接続や連携しているフローを確認頂けます。
-ご要件に合わせてご調整頂けましたら幸いでございます。
+<p>上記コマンドを用いて、テナント内の全キャンバスアプリを取得する際のサンプルコードを下記に記載いたします。<br>
+こちらのコードを実行すると、各キャンバスアプリにて利用されている接続や連携しているフローを確認頂けます。<br>
+ご要件に合わせてご調整頂けましたら幸いでございます。<br>
 ※あくまでサンプルとなりますため、ご実行の前には本記事末尾の免責事項をご確認ください。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#6E7781;--shiki-dark:#8B949E"># 出力先ファイル作成</span></span>
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">$outputFile</span><span style="color:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:#0A3069;--shiki-dark:#A5D6FF">".\powerappsinventory.csv"</span></span>
@@ -191,37 +191,37 @@ CSVファイルには作成者、キャンバスアプリ名、作成日など�
 <li>アクション実行後、得られたアプリ情報は後続のアクションでご利用頂けます。</li>
 </ol>
 <p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps1.png" alt="" loading="lazy" width="877" height="228"></p>
-<p>テナント内の全環境を対象として実行したい場合、「管理者向け Power Platform」コネクタの「環境一覧を管理者として作成する」アクションと組み合わせてください。
+<p>テナント内の全環境を対象として実行したい場合、「管理者向け Power Platform」コネクタの「環境一覧を管理者として作成する」アクションと組み合わせてください。<br>
 その場合、下記のように設定してください。</p>
-<p>「それぞれに適用する」：outputs(‘環境一覧を管理者として作成する’)?[‘body/value’]
+<p>「それぞれに適用する」：outputs(‘環境一覧を管理者として作成する’)?[‘body/value’]<br>
 「アプリを管理者として取得する」：items(‘それぞれに適用する’)?[‘name’]</p>
-<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps2.png" alt="" loading="lazy" width="878" height="384">
+<p><img src="/blog/canvasapp/list-canvas-app/flow-list-apps2.png" alt="" loading="lazy" width="878" height="384"><br>
 <img src="/blog/canvasapp/list-canvas-app/flow-list-apps3.png" alt="" loading="lazy" width="884" height="371"></p>
-<p>「Power Apps for Admins」コネクタの詳細は下記の公開情報をご覧ください。
+<p>「Power Apps for Admins」コネクタの詳細は下記の公開情報をご覧ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/connectors/powerappsforadmins/">Power Apps for Admins - Connectors | Microsoft Learn</a></p>
 <p><a id="まとめ"></a></p>
 <h2 id="まとめ">まとめ</h2>
-<p>上記三つの方法から、ご要件に応じて適切な方法をご選択いただき、ご利用ください。
+<p>上記三つの方法から、ご要件に応じて適切な方法をご選択いただき、ご利用ください。<br>
 本記事が適切な管理の一助となりましたら幸いでございます。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>===サンプルコード免責事項===
-・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。
+<p>===サンプルコード免責事項===<br>
+・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。<br>
 そのため、製品の実運用環境で使用されることを前提に提供されるものではありません。</p>
 <p>・エラー処理などは含まれておりません。また、弊社にてその動作を保証するものではございません。</p>
-<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で
-提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、
+<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で<br>
+提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、<br>
 明示、黙示を問わずいかなる保証も付されるものではありません。</p>
 <p>ご使用の際には、十分にご検証いただき、ご使用くださいますようお願い申し上げます。</p>
-<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための
-非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で
+<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための<br>
+非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で<br>
 複製および頒布するための非排他的かつ無償の権利を許諾します。</p>
-<p>但し、お客様は下記に同意するものとします。
-(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために
-マイクロソフトの会社名、ロゴまたは商標を用いないこと
-(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること
-(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に
-関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、
+<p>但し、お客様は下記に同意するものとします。<br>
+(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために<br>
+マイクロソフトの会社名、ロゴまたは商標を用いないこと<br>
+(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること<br>
+(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に<br>
+関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、<br>
 損害を与えないこと</p>
 </div>
 <hr>

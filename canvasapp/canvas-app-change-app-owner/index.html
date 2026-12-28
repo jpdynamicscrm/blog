@@ -52,22 +52,19 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div><h1 class="article-title" data-pagefind-meta="title">キャンバス アプリ所有者の退職・異動への備え</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-02-17T00:00:00.000Z">2022-02-17</time></span></div><meta data-pagefind-meta="date:2022-02-17"><meta data-pagefind-meta="categories:Power Apps / Canvas app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/PowerShell/">#PowerShell</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#アプリの所有者共同所有者ユーザーとは">アプリの所有者・共同所有者・ユーザーとは？</a></li><li class="depth-2"><a href="#アプリ作成者-所有者-が退職あるいは離任する場合はどうしたらいいか">アプリ作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？</a></li><li class="depth-2"><a href="#管理者用-power-apps-コマンドレットでアプリの所有者を変更する方法">管理者用 Power Apps コマンドレットでアプリの所有者を変更する方法</a></li><li class="depth-2"><a href="#power-platform-管理センターでアプリの共同所有者を追加するあるいは削除する方法">Power Platform 管理センターでアプリの共同所有者を追加する、あるいは削除する方法</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの谷です。<br>
-今回は、キャンバス アプリ所有者の退職・異動に際し、Power Apps のキャンバス アプリ所有者を変更する方法についてご説明します。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/Canvas%20app/">Power Apps / Canvas app</a></div><h1 class="article-title" data-pagefind-meta="title">キャンバス アプリ所有者の退職・異動への備え</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-02-17T00:00:00.000Z">2022-02-17</time></span></div><meta data-pagefind-meta="date:2022-02-17"><meta data-pagefind-meta="categories:Power Apps / Canvas app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/PowerShell/">#PowerShell</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#アプリの所有者共同所有者ユーザーとは">アプリの所有者・共同所有者・ユーザーとは？</a></li><li class="depth-2"><a href="#アプリ作成者-所有者-が退職あるいは離任する場合はどうしたらいいか">アプリ作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？</a></li><li class="depth-2"><a href="#管理者用-power-apps-コマンドレットでアプリの所有者を変更する方法">管理者用 Power Apps コマンドレットでアプリの所有者を変更する方法</a></li><li class="depth-2"><a href="#power-platform-管理センターでアプリの共同所有者を追加するあるいは削除する方法">Power Platform 管理センターでアプリの共同所有者を追加する、あるいは削除する方法</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの谷です。<br>今回は、キャンバス アプリ所有者の退職・異動に際し、Power Apps のキャンバス アプリ所有者を変更する方法についてご説明します。</p>
 <h2 id="アプリの所有者共同所有者ユーザーとは">アプリの所有者・共同所有者・ユーザーとは？</h2>
-<p>キャンバス アプリを作成・実行するためには以下の 3 種類の権限があります。<br>
-それぞれ、役割に応じた権限を割り当て、安全にアプリを運用していきます。</p>
+<p>キャンバス アプリを作成・実行するためには以下の 3 種類の権限があります。<br>それぞれ、役割に応じた権限を割り当て、安全にアプリを運用していきます。</p>
 <p><strong>所有者</strong></p>
-<p>アプリ作成者は自動的に所有者となります。
+<p>アプリ作成者は自動的に所有者となります。<br>
 アプリの実行、編集、削除、共有設定を行うことが可能です。</p>
 <p><strong>共同所有者</strong></p>
-<p>アプリの実行、編集、共有設定を行うことが可能です。
+<p>アプリの実行、編集、共有設定を行うことが可能です。<br>
 アプリの削除は行うことができません。</p>
 <p><strong>ユーザー</strong></p>
 <p>アプリの実行を行うことが可能です。</p>
 <h2 id="アプリ作成者-所有者-が退職あるいは離任する場合はどうしたらいいか">アプリ作成者 (所有者) が退職あるいは離任する場合はどうしたらいいか？</h2>
-<p>退職や異動により、アプリ所有者のアカウントが削除された場合、アプリ自体は削除されません。<br>
-アプリを実行することは可能な状態ですが、所有者、及び共同所有者が一人も存在しないアプリは編集や削除ができません。</p>
+<p>退職や異動により、アプリ所有者のアカウントが削除された場合、アプリ自体は削除されません。<br>アプリを実行することは可能な状態ですが、所有者、及び共同所有者が一人も存在しないアプリは編集や削除ができません。</p>
 <p>以下のケースごとに対応方法をご説明します。<br></p>
 <ul>
 <li>ケース 1：アプリ作成者 (所有者) が退職してしまったがアプリを継続して利用 (編集) したい</li>
@@ -92,10 +89,8 @@
 </ul>
 <p>以降では、それぞれの対応方法の詳細についてご説明いたします。</p>
 <h2 id="管理者用-power-apps-コマンドレットでアプリの所有者を変更する方法">管理者用 Power Apps コマンドレットでアプリの所有者を変更する方法</h2>
-<p>Microsoft Entra ID グローバル管理者、Power Platform 管理者、Dynamics 365 管理者などの管理者はアプリの所有者を変更することができます。<br>
-当コマンドレットは所有者のアカウントが存在する場合でも所有者を変更することが可能です。<br></p>
-<p>なお、管理者用 Power Apps コマンドレットをご利用前に PowerShell モジュールをインストールいただく必要があります。<br>
-<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell#installation">インストール手順</a></p>
+<p>Microsoft Entra ID グローバル管理者、Power Platform 管理者、Dynamics 365 管理者などの管理者はアプリの所有者を変更することができます。<br>当コマンドレットは所有者のアカウントが存在する場合でも所有者を変更することが可能です。<br></p>
+<p>なお、管理者用 Power Apps コマンドレットをご利用前に PowerShell モジュールをインストールいただく必要があります。<br><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/powerapps-powershell#installation">インストール手順</a></p>
 <p><strong>実行例</strong></p>
 <ol>
 <li>(事前準備) 管理者向け Power Apps コマンドレットをインストールします</li>
@@ -138,7 +133,7 @@
 <li>管理者の役割を持つユーザーで <a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> にアクセスします</li>
 <li>対象の環境の「…」メニューから「Power Apps」を選択します<br>
 <img src="/blog/canvasapp/canvas-app-change-app-owner/image04.png" alt="" loading="lazy" width="905" height="628"></li>
-<li>対象のアプリの「…」メニューから、共同所有者を追加する場合「共有」を、アプリを削除する場合「削除」を選択します
+<li>対象のアプリの「…」メニューから、共同所有者を追加する場合「共有」を、アプリを削除する場合「削除」を選択します<br>
 <img src="/blog/canvasapp/canvas-app-change-app-owner/image05.png" alt="" loading="lazy" width="1257" height="372"></li>
 </ol>
 <h2 id="参考情報">参考情報</h2>

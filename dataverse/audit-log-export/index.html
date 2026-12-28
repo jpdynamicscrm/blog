@@ -53,8 +53,8 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse の監査ログをエクスポートする方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-21T10:00:00.000Z">2026-12-21</time></span></div><meta data-pagefind-meta="date:2026-12-21"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#事前準備監査を有効にする">事前準備：監査を有効にする</a></li><li class="depth-2"><a href="#監査概要ビューから監査ログをエクスポートする">監査概要ビューから監査ログをエクスポートする</a></li><li class="depth-2"><a href="#エクスポートされる内容">エクスポートされる内容</a></li><li class="depth-2"><a href="#変更前後の値が必要な場合web-api-で監査ログを取得する">変更前後の値が必要な場合：Web API で監査ログを取得する</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
-<p>Dataverse の監査ログは、監査概要ビューでレコードに対する変更履歴を確認できます。
-サポート チームには、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがあります。
+<p>Dataverse の監査ログは、監査概要ビューでレコードに対する変更履歴を確認できます。<br>
+サポート チームには、監査概要ビューの内容をエクスポートしたい、というお問い合わせをいただくことがあります。<br>
 監査概要ビューは、Excel に直接エクスポートできます。</p>
 <p>この記事では、次の内容を紹介します。</p>
 <ul>
@@ -63,8 +63,8 @@
 <li>変更前後の値が必要な場合に、Web API で監査ログを取得する方法</li>
 </ul>
 <h2 id="事前準備監査を有効にする">事前準備：監査を有効にする</h2>
-<p>監査ログは、監査を有効にしたあとに発生した操作から記録されます。
-過去の操作は、あとから監査ログとして取得できません。
+<p>監査ログは、監査を有効にしたあとに発生した操作から記録されます。<br>
+過去の操作は、あとから監査ログとして取得できません。<br>
 まず、環境とテーブルの両方で監査が有効になっていることを確認します。</p>
 <h3 id="環境の監査を有効にする">環境の監査を有効にする</h3>
 <ol>
@@ -83,8 +83,8 @@
 </li>
 </ol>
 <h3 id="テーブルと列の監査を有効にする">テーブルと列の監査を有効にする</h3>
-<p>環境の監査を有効にしても、テーブルごとの監査設定が有効になっていないと、そのテーブルのレコードに対する操作は記録されません。
-取引先企業などの標準テーブルでも、既定では監査が無効な場合があります。
+<p>環境の監査を有効にしても、テーブルごとの監査設定が有効になっていないと、そのテーブルのレコードに対する操作は記録されません。<br>
+取引先企業などの標準テーブルでも、既定では監査が無効な場合があります。<br>
 監査したいテーブルと列は、Power Platform 環境設定アプリの「エンティティおよびフィールドの監査設定」などから有効にし、カスタマイズを公開します。</p>
 <p>詳細な手順は、次の公開情報をご参照ください。</p>
 <ul>
@@ -161,21 +161,21 @@
 </tr>
 </tbody>
 </table></div>
-<p>ファイルの先頭には、「(変更しないでください) レコード ID」と「(変更しないでください) 行チェックサム」という列も出力されます。
+<p>ファイルの先頭には、「(変更しないでください) レコード ID」と「(変更しないでください) 行チェックサム」という列も出力されます。<br>
 これらはエクスポート時に付与される内部用の列ですので、編集しないようご注意ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>エクスポートされるのは監査概要ビューに表示されている情報のみで、変更前後の詳細レベルの値 (どの列が、どの値からどの値に変更されたか) は含まれません。
+<p>エクスポートされるのは監査概要ビューに表示されている情報のみで、変更前後の詳細レベルの値 (どの列が、どの値からどの値に変更されたか) は含まれません。<br>
 変更前後の値が必要な場合は、次の Web API を使用した方法をご利用ください。</p>
 </div>
 <h2 id="変更前後の値が必要な場合web-api-で監査ログを取得する">変更前後の値が必要な場合：Web API で監査ログを取得する</h2>
-<p>Dataverse の監査ログは、<code>audits</code> テーブルに格納されており、Web API で取得できます。
+<p>Dataverse の監査ログは、<code>audits</code> テーブルに格納されており、Web API で取得できます。<br>
 取得には、監査概要ビューの表示に必要な権限 (<code>prvReadAuditSummary</code>) と、レコードの監査履歴を表示する権限 (<code>prvReadRecordAuditHistory</code>) が必要です。</p>
-<p>以下の例では、組織の URL として <code>https://contoso.crm7.dynamics.com</code> を使用しています。
-お客様の環境の URL に読み替えてください。
+<p>以下の例では、組織の URL として <code>https://contoso.crm7.dynamics.com</code> を使用しています。<br>
+お客様の環境の URL に読み替えてください。<br>
 Web API を呼び出すための認証や、ツールの使い方については、公開情報をご参照ください。</p>
 <h3 id="監査ログの一覧を取得する">監査ログの一覧を取得する</h3>
-<p>次の例は、取引先企業 (<code>account</code>) テーブルで、2026 年 12 月 1 日以降に行われた更新操作を、新しい順に 5 件取得します。
+<p>次の例は、取引先企業 (<code>account</code>) テーブルで、2026 年 12 月 1 日以降に行われた更新操作を、新しい順に 5 件取得します。<br>
 <code>operation</code> の値は、<code>1</code> が作成、<code>2</code> が更新、<code>3</code> が削除です。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">GET</span><span style="color:#1F2328;--shiki-dark:#E6EDF3"> https://contoso.crm7.dynamics.com/api/data/v9.2/audits?$select=auditid,createdon,operation,objecttypecode,_objectid_value,changedata&#x26;$filter=objecttypecode eq 'account' and operation eq 2 and createdon ge 2026-12-01T00:00:00Z&#x26;$orderby=createdon desc&#x26;$top=5</span></span></code></pre>
 <p>応答の <code>changedata</code> には、変更された列の論理名と、変更前 (<code>oldValue</code>) と変更後 (<code>newValue</code>) の値が JSON 形式の文字列で格納されます。</p>
@@ -192,7 +192,7 @@ Web API を呼び出すための認証や、ツールの使い方については
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">  ]</span></span>
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre>
 <h3 id="監査ログの詳細を取得する">監査ログの詳細を取得する</h3>
-<p>特定の監査ログについて、変更前後の値を <code>OldValue</code> と <code>NewValue</code> として取得したい場合は、<code>RetrieveAuditDetails</code> 関数を使用します。
+<p>特定の監査ログについて、変更前後の値を <code>OldValue</code> と <code>NewValue</code> として取得したい場合は、<code>RetrieveAuditDetails</code> 関数を使用します。<br>
 <code>Prefer: odata.include-annotations="*"</code> ヘッダーを付けると、操作やテーブルの表示名などの書式設定された値も取得できます。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">GET</span><span style="color:#1F2328;--shiki-dark:#E6EDF3"> https://contoso.crm7.dynamics.com/api/data/v9.2/audits(00000000-0000-0000-0000-000000000000)/Microsoft.Dynamics.CRM.RetrieveAuditDetails</span></span>
 <span class="line"><span style="color:#116329;--shiki-dark:#7EE787">Prefer</span><span style="color:#CF222E;--shiki-dark:#FF7B72">:</span><span style="color:#0A3069;--shiki-dark:#A5D6FF"> odata.include-annotations="*"</span></span></code></pre>
@@ -217,10 +217,10 @@ Web API を呼び出すための認証や、ツールの使い方については
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>上記の応答例は、見やすいように一部の項目を省略しています。
+<p>上記の応答例は、見やすいように一部の項目を省略しています。<br>
 実際の応答には、<code>AuditRecord</code> の追加の列や、書式設定された値なども含まれます。</p>
 </div>
-<p>取得した結果は、スクリプトやツールで CSV などの形式に変換して、保存や分析に利用できます。
+<p>取得した結果は、スクリプトやツールで CSV などの形式に変換して、保存や分析に利用できます。<br>
 なお、ここで紹介したリクエストは、あくまでサンプルです。</p>
 <h2 id="参考情報">参考情報</h2>
 <ul>

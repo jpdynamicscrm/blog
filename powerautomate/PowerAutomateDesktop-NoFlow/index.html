@@ -55,18 +55,18 @@
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate for desktop で「フローなし」と表示される場合の対処法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2021-06-07T12:00:00.000Z">2021-06-07</time></span></div><meta data-pagefind-meta="date:2021-06-07"><meta data-pagefind-meta="categories:Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Desktop%20flow/">#Desktop flow</a><a class="tag-chip" href="/blog/tags/Power%20Automate%20for%20desktop/">#Power Automate for desktop</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#現象">現象</a></li><li class="depth-2"><a href="#1-ネットワーク環境の確認">1. ネットワーク環境の確認</a></li><li class="depth-2"><a href="#2-既定の環境でのユーザーの状態の確認">2. 既定の環境でのユーザーの状態の確認</a></li><li class="depth-2"><a href="#3-dataverse-旧名-common-data-service-のライセンスの確認">3. Dataverse (旧名: Common Data Service) のライセンスの確認</a></li><li class="depth-2"><a href="#4-power-automate-desktop-のバージョンの確認">4. Power Automate Desktop のバージョンの確認</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></details><div class="prose"><p>こんにちは。Power Automate サポートの清水です。</p>
 <p>今回は、Power Automate for desktop で「フローなし」のエラーが表示される場合の対処法についてご紹介します。</p>
 <h2 id="現象">現象</h2>
-<p>Power Automate for desktop をインストールした後、いざデスクトップ フローを作成しよう！とサインインすると、
+<p>Power Automate for desktop をインストールした後、いざデスクトップ フローを作成しよう！とサインインすると、<br>
 以下のような エラーが表示される場合があります。</p>
 <p><img src="/blog/powerautomate/PowerAutomateDesktop-NoFlow/error.png" alt="" loading="lazy" width="529" height="427"></p>
 <p>今回は上記のエラー解消に向けての確認ポイントをご案内します。</p>
 <h2 id="1-ネットワーク環境の確認">1. ネットワーク環境の確認</h2>
 <p>Power Automate for desktop を使用するには、いくつかのエンドポイントを許可していただく必要がございます。</p>
-<p>プロキシを経由して通信を行っている場合や、ファイアウォールで通信の制御を行っている場合には、
-以下の IP アドレスやドメインが許可されているかをご確認ください。
+<p>プロキシを経由して通信を行っている場合や、ファイアウォールで通信の制御を行っている場合には、<br>
+以下の IP アドレスやドメインが許可されているかをご確認ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-automate/ip-address-configuration">IP アドレスの構成 - Power Automate | Microsoft Learn</a></p>
 <h2 id="2-既定の環境でのユーザーの状態の確認">2. 既定の環境でのユーザーの状態の確認</h2>
 <p>Power Automate for desktop に最初にログインした際には、テナントの既定の環境にアクセスいたします。</p>
-<p>そのため、既定の環境でユーザーが無効な状態になっている場合にエラーが発生する場合がございますので、
+<p>そのため、既定の環境でユーザーが無効な状態になっている場合にエラーが発生する場合がございますので、<br>
 ログインしているユーザーが有効な状態になっているかをご確認ください。</p>
 <p>&#x3C;確認手順></p>
 <ol>
@@ -74,29 +74,29 @@
 <li>[設定] から、[ユーザーとアクセス許可] > [ユーザー] を開きます。</li>
 <li>ユーザー一覧に該当のユーザーが存在するかを確認し、存在しない場合は [ユーザーの追加] ボタンをクリックします。</li>
 <li>対象ユーザーアカウントのメールアドレスを指定し、[追加] をクリックします。</li>
-<li>ユーザー追加が完了しましたら、ユーザーの設定ページを開き、下図のように状態が “有効” であることを確認します。
+<li>ユーザー追加が完了しましたら、ユーザーの設定ページを開き、下図のように状態が “有効” であることを確認します。<br>
 <img src="/blog/powerautomate/PowerAutomateDesktop-NoFlow/user-status.png" alt="" loading="lazy" width="1365" height="1279"></li>
 <li>ユーザーが有効なことが確認できたら、再度 Power Automate for desktop でのフロー作成を試します。</li>
 </ol>
-<p>なお、過去に一度も Power Automate にアクセスしたことがない場合は、<a href="https://japan.flow.microsoft.com">Power Automate ポータル</a>にアクセスすると、
-自動で既定の環境に追加されます。
-管理者でのユーザーの確認が難しい場合は、一度 Power Automate ポータルにアクセスしてから
+<p>なお、過去に一度も Power Automate にアクセスしたことがない場合は、<a href="https://japan.flow.microsoft.com">Power Automate ポータル</a>にアクセスすると、<br>
+自動で既定の環境に追加されます。<br>
+管理者でのユーザーの確認が難しい場合は、一度 Power Automate ポータルにアクセスしてから<br>
 少し時間を置いて Power Automate for desktop にアクセスするなどの操作もお試しください。</p>
 <h2 id="3-dataverse-旧名-common-data-service-のライセンスの確認">3. Dataverse (旧名: Common Data Service) のライセンスの確認</h2>
-<p>Power Automate for desktop で作成されたフローは既定の環境の Dataverse に保存されるため、
+<p>Power Automate for desktop で作成されたフローは既定の環境の Dataverse に保存されるため、<br>
 Power Automate for desktop を使用するには、有効な Dataverse のライセンスが必要となります。</p>
-<p>通常は、Power Automate のライセンスを持っていないユーザーであっても、初めて Power Automate にアクセスした際に
-全てのユーザーに無償版の「Power Automate Free」というライセンスが付与されます。
+<p>通常は、Power Automate のライセンスを持っていないユーザーであっても、初めて Power Automate にアクセスした際に<br>
+全てのユーザーに無償版の「Power Automate Free」というライセンスが付与されます。<br>
 そのため、この無償のライセンスによって Dataverse へのアクセスが可能となり、Power Automate for desktop を使用できます。</p>
-<p>しかし、テナント内で無償版のライセンスを禁止としている場合には、Power Automate Free ライセンスが使用できないため、
+<p>しかし、テナント内で無償版のライセンスを禁止としている場合には、Power Automate Free ライセンスが使用できないため、<br>
 有効なライセンスがないことから、Power Automate for desktop が使用できないケースがございます。</p>
 <p>この場合、一度テナントの管理者にご連絡いただき、Power Automate Free もしくは Power Automate for Office 365 などのライセンスを付与していただくようお願いいたします。</p>
 <h2 id="4-power-automate-desktop-のバージョンの確認">4. Power Automate Desktop のバージョンの確認</h2>
-<p>以下のリンクから、Power Automate for desktopの最新バージョンをインストールし、
-事象が解消するかどうかをご確認ください。
+<p>以下のリンクから、Power Automate for desktopの最新バージョンをインストールし、<br>
+事象が解消するかどうかをご確認ください。<br>
 <a href="https://go.microsoft.com/fwlink/?linkid=2102613">https://go.microsoft.com/fwlink/?linkid=2102613</a></p>
 <h2 id="おわりに">おわりに</h2>
-<p>Power Automate for desktop で「フローなし」のエラーが発生する場合の確認点についてご説明いたしました。
+<p>Power Automate for desktop で「フローなし」のエラーが発生する場合の確認点についてご説明いたしました。<br>
 Power Automate for desktop を初めて使用するユーザーにとって、少しでもお役に立つ情報がございましたら幸いです。</p>
 <hr></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/PowerAutomateDesktop-NoFlow.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20for%20desktop%20%E3%81%A7%E3%80%8C%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AA%E3%81%97%E3%80%8D%E3%81%A8%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20for%20desktop%20%E3%81%A7%E3%80%8C%E3%83%95%E3%83%AD%E3%83%BC%E3%81%AA%E3%81%97%E3%80%8D%E3%81%A8%E8%A1%A8%E7%A4%BA%E3%81%95%E3%82%8C%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%87%A6%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2FPowerAutomateDesktop-NoFlow%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2FPowerAutomateDesktop-NoFlow.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2FPowerAutomateDesktop-NoFlow.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-unattend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (無人実行)</span></a></li><li><a class="related-item" href="/blog/powerautomate/desktop-flow-list-owner/"><span class="related-meta"><time datetime="2026-12-21T10:00:00.000Z">2026-12-21</time><span>· Power Automate / Desktop flow</span></span><span class="related-title">環境内のデスクトップ フローの所有者、作成日、修正日を確認する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#現象">現象</a></li><li class="depth-2"><a href="#1-ネットワーク環境の確認">1. ネットワーク環境の確認</a></li><li class="depth-2"><a href="#2-既定の環境でのユーザーの状態の確認">2. 既定の環境でのユーザーの状態の確認</a></li><li class="depth-2"><a href="#3-dataverse-旧名-common-data-service-のライセンスの確認">3. Dataverse (旧名: Common Data Service) のライセンスの確認</a></li><li class="depth-2"><a href="#4-power-automate-desktop-のバージョンの確認">4. Power Automate Desktop のバージョンの確認</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></aside></div></main><script>
     (function () {

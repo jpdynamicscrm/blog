@@ -53,9 +53,9 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse グループ チームによるユーザー・ロールの一元管理</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-01-07T13:45:00.000Z">2022-01-07</time></span><span>更新：<time datetime="2026-12-28T00:00:00.000Z">2026-12-28</time></span></div><meta data-pagefind-meta="date:2022-01-07"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Model-driven%20app/">#Model-driven app</a><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#グループ-チームとは">グループ チームとは</a></li><li class="depth-2"><a href="#グループ-チームの作成手順">グループ チームの作成手順</a></li><li class="depth-2"><a href="#よくあるお問い合わせ">よくあるお問い合わせ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
-<p>Dataverse では、Microsoft Entra ID のセキュリティ グループや Microsoft 365 グループと連携する <strong>グループ チーム</strong> を作成できます。
+<p>Dataverse では、Microsoft Entra ID のセキュリティ グループや Microsoft 365 グループと連携する <strong>グループ チーム</strong> を作成できます。<br>
 グループ チームを活用すると、Microsoft Entra ID 側のグループ メンバーシップに基づいて、Dataverse 環境のユーザーとセキュリティ ロールを一元管理できます。</p>
-<p>本記事では、グループ チームの作成手順と、サポートへよくお寄せいただくご質問をご紹介します。
+<p>本記事では、グループ チームの作成手順と、サポートへよくお寄せいただくご質問をご紹介します。<br>
 環境のアクセス権制御の全体像は、<a href="/blog/dataverse/security-groups-and-roles/">セキュリティ グループとセキュリティ ロールによる Dataverse 環境のアクセス権制御方法</a> をご覧ください。</p>
 <h2 id="グループ-チームとは">グループ チームとは</h2>
 <p>Microsoft Entra ID のグループと紐づく Dataverse のチームです。チームにセキュリティ ロールを割り当てると、グループのメンバーにそのロールの特権が有効になります。</p>
@@ -96,12 +96,9 @@
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/manage-teams">Microsoft Dataverse チームの管理</a></p>
 <h3 id="利用するメリット">利用するメリット</h3>
 <ul>
-<li><strong>ユーザーの追加が不要</strong><br>
-ライセンスを持つユーザーをグループに追加すれば、環境にアクセスできるようになります。</li>
-<li><strong>ロールをまとめて付与できる</strong><br>
-「サポート部門のグループには、サポート担当者用のロール」のように、グループ単位で管理できます。</li>
-<li><strong>異動や退職に対応しやすい</strong><br>
-グループから外すと、チーム経由の特権も使えなくなります。</li>
+<li><strong>ユーザーの追加が不要</strong><br>ライセンスを持つユーザーをグループに追加すれば、環境にアクセスできるようになります。</li>
+<li><strong>ロールをまとめて付与できる</strong><br>「サポート部門のグループには、サポート担当者用のロール」のように、グループ単位で管理できます。</li>
+<li><strong>異動や退職に対応しやすい</strong><br>グループから外すと、チーム経由の特権も使えなくなります。</li>
 </ul>
 <h2 id="グループ-チームの作成手順">グループ チームの作成手順</h2>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -117,7 +114,7 @@
 <p><a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> で「管理」>「環境」を選択し、対象の環境を選択します。</p>
 </li>
 <li>
-<p>「設定」>「ユーザーとアクセス許可」>「チーム」を選択します。
+<p>「設定」>「ユーザーとアクセス許可」>「チーム」を選択します。<br>
 <img src="/blog/dataverse/security-group-team/ppac-settings-team.png" alt="" loading="lazy" width="1320" height="670"></p>
 </li>
 <li>
@@ -174,7 +171,7 @@
 <p>チームは「次へ」を選択した時点で作成されます。ロールの画面で「キャンセル」を選択しても、チームは残ります。</p>
 </div>
 <p>「管理者」には、チームの読み取り権限を持つユーザーを指定してください。権限がないユーザーを指定すると、「次へ」を選択したときにエラーになります。</p>
-<p>ロールを後から変更する手順は、<a href="/blog/dataverse/security-groups-and-roles/#%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E5%89%B2%E3%82%8A%E5%BD%93%E3%81%A6%E3%82%8B">チームに割り当てる</a> をご覧ください。
+<p>ロールを後から変更する手順は、<a href="/blog/dataverse/security-groups-and-roles/#%E3%83%81%E3%83%BC%E3%83%A0%E3%81%AB%E5%89%B2%E3%82%8A%E5%BD%93%E3%81%A6%E3%82%8B">チームに割り当てる</a> をご覧ください。<br>
 「メンバーの特権継承」の設定によって、特権が適用される範囲が変わります。<a href="/blog/dataverse/security-groups-and-roles/#%E5%89%B2%E3%82%8A%E5%BD%93%E3%81%A6%E3%81%A7%E6%B0%97%E3%82%92%E3%81%A4%E3%81%91%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8">割り当てで気をつけたいこと</a> もあわせてご確認ください。</p>
 <h2 id="よくあるお問い合わせ">よくあるお問い合わせ</h2>
 <h3 id="メンバーシップの種類">メンバーシップの種類</h3>
@@ -207,10 +204,10 @@
 </table></div>
 <p>作成後は変更できません。変更する場合は、グループ チームを削除して作り直してください。</p>
 <h3 id="メンバーが一部しか表示されない">メンバーが一部しか表示されない</h3>
-<p>想定される動作です。一覧に表示されるのは、<strong>環境にアクセスしたことがあるユーザー</strong> だけです。
+<p>想定される動作です。一覧に表示されるのは、<strong>環境にアクセスしたことがあるユーザー</strong> だけです。<br>
 グループのメンバーは、初めて環境にアクセスしたときにグループ チームに追加されます。</p>
 <h3 id="ユーザーの画面にロールが表示されない">ユーザーの画面にロールが表示されない</h3>
-<p>想定される動作です。「ユーザー」の画面には、直接割り当てたロールだけが表示されます。
+<p>想定される動作です。「ユーザー」の画面には、直接割り当てたロールだけが表示されます。<br>
 グループ チーム経由のロールは、「チーム」の画面で対象のチームを選択し、「セキュリティ ロールの管理」で確認してください。</p>
 <h3 id="グループに追加したのに利用できない">グループに追加したのに利用できない</h3>
 <p>次の点を確認してください。</p>
@@ -221,13 +218,13 @@
 <li>メンバーシップの種類が、ユーザー (メンバー、ゲスト、所有者) に合っているか</li>
 </ul>
 <h3 id="環境の一覧に環境が表示されない">環境の一覧に環境が表示されない</h3>
-<p>Power Apps の画面右上で環境を切り替える一覧 (環境ピッカー) は、直接割り当てたロールと、グループ チーム経由のロールを認識します。
+<p>Power Apps の画面右上で環境を切り替える一覧 (環境ピッカー) は、直接割り当てたロールと、グループ チーム経由のロールを認識します。<br>
 <strong>所有者チーム経由のロールだけでは、環境は一覧に表示されません。</strong> ロールを直接割り当てるか、グループ チームを使ってください。</p>
 <p>なお、<a href="https://make.powerapps.com/">Power Apps ポータル</a> の一覧に表示されるのは、Environment Maker ロールがある環境か、アプリの作成者アクセス許可がある環境です。</p>
 <h3 id="グループの変更がすぐに反映されない">グループの変更がすぐに反映されない</h3>
 <p>グループのメンバーシップは、サインイン時にキャッシュされます。変更は、次回のサインイン時か、サインインし続けている場合は 8 時間後のキャッシュ更新時に反映されます。</p>
 <h3 id="入れ子のグループのメンバーが追加されない">入れ子のグループのメンバーが追加されない</h3>
-<p>環境のセキュリティ グループに入れ子になっているグループのメンバーは、環境に事前には追加されません。
+<p>環境のセキュリティ グループに入れ子になっているグループのメンバーは、環境に事前には追加されません。<br>
 入れ子のグループに対してグループ チームを作成し、セキュリティ ロールを割り当ててください。メンバーは、環境にアクセスしたときにチームに追加されます。</p>
 <p>参考：</p>
 <ul>

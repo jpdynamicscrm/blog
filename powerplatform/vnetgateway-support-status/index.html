@@ -53,23 +53,23 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a><a class="cat-label" href="/blog/categories/Power%20Automate/">Power Automate</a><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">Power Platform での仮想ネットワーク データ ゲートウェイについて</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-01-20T00:00:00.000Z">2024-01-20</time></span></div><meta data-pagefind-meta="date:2024-01-20"><meta data-pagefind-meta="categories:Power Platform Admin Center, Power Automate, Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/VNetGateway/">#VNetGateway</a><a class="tag-chip" href="/blog/tags/Network/">#Network</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#仮想ネットワーク-データ-ゲートウェイとは">仮想ネットワーク データ ゲートウェイとは？</a></li><li class="depth-2"><a href="#仮想ネットワーク-データ-ゲートウェイが使える機能">仮想ネットワーク データ ゲートウェイが使える機能</a></li><li class="depth-2"><a href="#power-automate-のカスタム-コネクタと仮想ネットワーク-データ-ゲートウェイ">Power Automate のカスタム コネクタと仮想ネットワーク データ ゲートウェイ</a></li><li class="depth-2"><a href="#プレビュー機能とは">プレビュー機能とは？</a></li></ul></details><div class="prose"><!-- ここに 導入部分 -->
-<p>こんにちは、Power Platform サポートチームの藤田です。
+<p>こんにちは、Power Platform サポートチームの藤田です。<br>
 今回は、最近お問い合わせの増えている仮想ネットワーク ゲートウェイについて、サポートされる機能をご紹介します。</p>
-<p>※2024-04-12 追記：仮想ネットワーク ゲートウェイに代わりご利用いただける、Power Platform の仮想ネットワーク サポートがパブリック プレビューとなりました。
-<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/vnet-support-overview">Power Platform 向け Virtual Network のサポートの概要 (プレビュー)</a>
-<a href="https://learn.microsoft.com/en-in/power-platform/admin/vnet-support-overview#whats-the-difference-between-a-virtual-network-data-gateway-and-azure-virtual-network-support-for-power-platform">仮想ネットワーク データ ゲートウェイと Power Platform の Azure Virtual Network サポートの違いは何ですか?</a>
+<p>※2024-04-12 追記：仮想ネットワーク ゲートウェイに代わりご利用いただける、Power Platform の仮想ネットワーク サポートがパブリック プレビューとなりました。<br>
+<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/vnet-support-overview">Power Platform 向け Virtual Network のサポートの概要 (プレビュー)</a><br>
+<a href="https://learn.microsoft.com/en-in/power-platform/admin/vnet-support-overview#whats-the-difference-between-a-virtual-network-data-gateway-and-azure-virtual-network-support-for-power-platform">仮想ネットワーク データ ゲートウェイと Power Platform の Azure Virtual Network サポートの違いは何ですか?</a><br>
 <a href="https://powerapps.microsoft.com/en-us/blog/announcing-public-preview-of-virtual-network-support-for-power-platform-dataverse-plug-ins-and-connectors/">Announcing public preview of virtual network support for Power Platform Dataverse plug-ins and Connectors</a></p>
 <!-- ここに Read more 以降の文章 -->
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>本記事は弊社公式ドキュメントの公開情報を元に構成しておりますが、 本記事編集時点と実際の機能に相違がある場合がございます。
+<p>本記事は弊社公式ドキュメントの公開情報を元に構成しておりますが、 本記事編集時点と実際の機能に相違がある場合がございます。<br>
 最新情報につきましては、参考情報として記載しておりますドキュメントをご確認ください</p>
 </div>
 <hr>
 <h2 id="仮想ネットワーク-データ-ゲートウェイとは">仮想ネットワーク データ ゲートウェイとは？</h2>
-<p>仮想ネットワーク データ ゲートウェイを使用すると、お使いの VNet 内の Azure サービスと Power Platform のサービスを安全に接続することが出来ます。
-詳細は以下の公開情報をご参照ください。
-<a href="https://learn.microsoft.com/ja-jp/data-integration/vnet/overview">仮想ネットワーク (VNet) データ ゲートウェイ (プレビュー) とは</a>
+<p>仮想ネットワーク データ ゲートウェイを使用すると、お使いの VNet 内の Azure サービスと Power Platform のサービスを安全に接続することが出来ます。<br>
+詳細は以下の公開情報をご参照ください。<br>
+<a href="https://learn.microsoft.com/ja-jp/data-integration/vnet/overview">仮想ネットワーク (VNet) データ ゲートウェイ (プレビュー) とは</a><br>
 <a href="https://learn.microsoft.com/ja-jp/data-integration/vnet/data-gateway-architecture">仮想ネットワーク データ ゲートウェイのアーキテクチャ</a></p>
 <p>※ 2024 年 1 月現在、上記の仮想ネットワーク データ ゲートウェイはプレビュー中の機能となっています。</p>
 <h2 id="仮想ネットワーク-データ-ゲートウェイが使える機能">仮想ネットワーク データ ゲートウェイが使える機能</h2>
@@ -82,10 +82,10 @@
 </ul>
 <p><a href="https://learn.microsoft.com/ja-jp/data-integration/vnet/overview#limitations">仮想ネットワーク (VNet) データ ゲートウェイ (プレビュー) とは - 制限事項</a></p>
 <h2 id="power-automate-のカスタム-コネクタと仮想ネットワーク-データ-ゲートウェイ">Power Automate のカスタム コネクタと仮想ネットワーク データ ゲートウェイ</h2>
-<p>カスタム コネクタから仮想ネットワーク データ ゲートウェイを使用し、Azure OpenAI Service 等の Azure サービスに接続したいというお問い合わせが増えております。
-この機能については、2022 年 4 月頃にプレビューとして登場し、2023 年 8 月末頃にプレビューを取り下げた機能です。現在はサポートされておらず、公開情報等もございません。
+<p>カスタム コネクタから仮想ネットワーク データ ゲートウェイを使用し、Azure OpenAI Service 等の Azure サービスに接続したいというお問い合わせが増えております。<br>
+この機能については、2022 年 4 月頃にプレビューとして登場し、2023 年 8 月末頃にプレビューを取り下げた機能です。現在はサポートされておらず、公開情報等もございません。<br>
 一方で、本記事執筆時点では機能自体は削除されていない状態であり、依然使用できる状態となっております。</p>
-<p>プレビュー期間中に既にお試しいただいていた方や、使用してはいなかったが Microsoft 社外サイト等で機能を知った方等、現在も利用したい・試してみたいという状況はあるかと思います。
+<p>プレビュー期間中に既にお試しいただいていた方や、使用してはいなかったが Microsoft 社外サイト等で機能を知った方等、現在も利用したい・試してみたいという状況はあるかと思います。<br>
 その場合は、<strong>本機能がプレビュー未満の状態であり、予告なく変更または削除される可能性がある点をご了承いただいた上で</strong>お使いいただくようお願いいたします。</p>
 <h2 id="プレビュー機能とは">プレビュー機能とは？</h2>
 <p>プレビュー機能には、いくつかの免責事項があります。※</p>
@@ -96,7 +96,7 @@
 <li>機能が制限される可能性があります。</li>
 <li>地域によっては利用できない場合があります。</li>
 </ul>
-<p>上記の通り、プレビュー機能のご利用で問題が発生し、お問い合わせいただいた場合、プレビュー機能を使用中止いただくようお願いすることとなってしまう場合がございます。
+<p>上記の通り、プレビュー機能のご利用で問題が発生し、お問い合わせいただいた場合、プレビュー機能を使用中止いただくようお願いすることとなってしまう場合がございます。<br>
 ビジネス クリティカルなシナリオでは、プレビュー機能のご利用を避けていただくようお願いいたします。</p>
 <p>※ <a href="https://learn.microsoft.com/ja-jp/dynamics365/sales/sales-previews-in-trial">プレビュー機能とは</a> より引用</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/vnetgateway-support-status.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Platform%20%E3%81%A7%E3%81%AE%E4%BB%AE%E6%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E3%83%87%E3%83%BC%E3%82%BF%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Platform%20%E3%81%A7%E3%81%AE%E4%BB%AE%E6%83%B3%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%20%E3%83%87%E3%83%BC%E3%82%BF%20%E3%82%B2%E3%83%BC%E3%83%88%E3%82%A6%E3%82%A7%E3%82%A4%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Fvnetgateway-support-status%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Fvnetgateway-support-status.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Fvnetgateway-support-status.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/How-to-block-free-and-trial-licenses/"><span class="related-meta"><time datetime="2021-08-31T11:30:00.000Z">2021-08-31</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Automate/Power Appsの試用版・無償版を利用不可にする方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/connect-private-datasource/"><span class="related-meta"><time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time><span>· Power Automate</span></span><span class="related-title">Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#仮想ネットワーク-データ-ゲートウェイとは">仮想ネットワーク データ ゲートウェイとは？</a></li><li class="depth-2"><a href="#仮想ネットワーク-データ-ゲートウェイが使える機能">仮想ネットワーク データ ゲートウェイが使える機能</a></li><li class="depth-2"><a href="#power-automate-のカスタム-コネクタと仮想ネットワーク-データ-ゲートウェイ">Power Automate のカスタム コネクタと仮想ネットワーク データ ゲートウェイ</a></li><li class="depth-2"><a href="#プレビュー機能とは">プレビュー機能とは？</a></li></ul></aside></div></main><script>
     (function () {

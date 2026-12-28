@@ -124,9 +124,7 @@
 <p><img src="/blog/powerautomate/cloud-flow-connector-paging/02-pagination-on-setting.png" alt="アクションの設定タブで改ページをオンにし、しきい値を入力した画面" loading="lazy" width="1400" height="950"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>しきい値は取得件数の上限ではないため、指定した件数を超えるレコードが返る場合があります。詳細は「<a href="#2-2-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">2-2. 動作確認</a>」の補足をご覧ください。<br>
-改ページはすべてのアクションで使用できるわけではありません。設定タブに <strong>改ページ</strong> の項目が表示されないアクションは、この方法を使用できません。その場合は「<a href="#3-%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95-2-%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20nextLink%20%E3%82%92%E3%81%9F%E3%81%A9%E3%82%8B">3. 対応方法 2: フローで nextLink をたどる</a>」をご覧ください。<br>
-また、設定タブに <strong>改ページ</strong> があっても、アクションが応答に継続トークンを返さない場合は効果がありません。詳細は「<a href="#5-1-%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E8%87%AA%E4%BD%93%E3%81%AE%E5%88%B6%E9%99%90%E3%81%8C%E3%81%AA%E3%81%84%E3%81%8B%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">5-1. アクション自体の制限がないかを確認する</a>」をご覧ください。</p>
+<p>しきい値は取得件数の上限ではないため、指定した件数を超えるレコードが返る場合があります。詳細は「<a href="#2-2-%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D">2-2. 動作確認</a>」の補足をご覧ください。<br>改ページはすべてのアクションで使用できるわけではありません。設定タブに <strong>改ページ</strong> の項目が表示されないアクションは、この方法を使用できません。その場合は「<a href="#3-%E5%AF%BE%E5%BF%9C%E6%96%B9%E6%B3%95-2-%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20nextLink%20%E3%82%92%E3%81%9F%E3%81%A9%E3%82%8B">3. 対応方法 2: フローで nextLink をたどる</a>」をご覧ください。<br>また、設定タブに <strong>改ページ</strong> があっても、アクションが応答に継続トークンを返さない場合は効果がありません。詳細は「<a href="#5-1-%E3%82%A2%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3%E8%87%AA%E4%BD%93%E3%81%AE%E5%88%B6%E9%99%90%E3%81%8C%E3%81%AA%E3%81%84%E3%81%8B%E3%82%92%E7%A2%BA%E8%AA%8D%E3%81%99%E3%82%8B">5-1. アクション自体の制限がないかを確認する</a>」をご覧ください。</p>
 </div>
 <p><a id="2-2-動作確認"></a></p>
 <h3 id="2-2-動作確認">2-2. 動作確認</h3>
@@ -229,9 +227,7 @@
 <p>「環境一覧を管理者として作成する」アクションには、次のページ用の URL を入力する項目はなく、<code>$skiptoken</code> を入力する項目があります。このため、<code>nextLink</code> から <code>$skiptoken</code> の値だけを取り出します。<code>skiptoken=</code> で分割して後半を取得し、さらに <code>&#x26;</code> で分割して先頭を取得します。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>取り出した値は URL エンコードされています。トークン末尾の <code>=</code> が <code>%3d</code> のままの状態で <code>$skiptoken</code> へ渡すと、次のエラーになります。<br>
-<strong>要求 URI の継続トークンが無効です。継続トークン - ‘&#x3C;トークン>%3d’</strong><br>
-<code>decodeUriComponent()</code> でデコードしてから渡してください。</p>
+<p>取り出した値は URL エンコードされています。トークン末尾の <code>=</code> が <code>%3d</code> のままの状態で <code>$skiptoken</code> へ渡すと、次のエラーになります。<br><strong>要求 URI の継続トークンが無効です。継続トークン - ‘&#x3C;トークン>%3d’</strong><br><code>decodeUriComponent()</code> でデコードしてから渡してください。</p>
 </div>
 <p>デコードを含めた式は次のとおりです。<code>環境一覧を管理者として作成する</code> の部分は、ご利用のアクション名に読み替えてください。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>if(</span></span>

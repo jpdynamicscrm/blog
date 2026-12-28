@@ -52,12 +52,12 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">クラウド フローで Microsoft Purview の監査ログを取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-11-13T16:00:00.000Z">2023-11-13</time></span></div><meta data-pagefind-meta="date:2023-11-13"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Office%20365%20Management%20API/">#Office 365 Management API</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#必要なライセンスについて">必要なライセンスについて</a></li><li class="depth-2"><a href="#必要な権限について">必要な権限について</a></li><li class="depth-2"><a href="#手順の概要">手順の概要</a></li><li class="depth-2"><a href="#0-事前準備">0. 事前準備</a></li><li class="depth-2"><a href="#1-事前準備で取得したパラメータをフローの変数に格納">1. 事前準備で取得したパラメータをフローの変数に格納</a></li><li class="depth-2"><a href="#2office-365-management-api-で既存のサブスクリプションの確認">2．Office 365 Management API で既存のサブスクリプションの確認</a></li><li class="depth-2"><a href="#3-既存のサブスクリプションが存在しない場合-office-365-management-api-でサブスクリプションの開始">3. (既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始</a></li><li class="depth-2"><a href="#4-office-365-management-api-でコンテンツリストの取得">4. Office 365 Management API でコンテンツリストの取得</a></li><li class="depth-2"><a href="#5-office-365-management-api-でコンテンツの取得">5. Office 365 Management API でコンテンツの取得</a></li><li class="depth-2"><a href="#6-csvファイルの作成保存">6. CSVファイルの作成・保存</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの清水です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">クラウド フローで Microsoft Purview の監査ログを取得する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-11-13T16:00:00.000Z">2023-11-13</time></span></div><meta data-pagefind-meta="date:2023-11-13"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/Office%20365%20Management%20API/">#Office 365 Management API</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#必要なライセンスについて">必要なライセンスについて</a></li><li class="depth-2"><a href="#必要な権限について">必要な権限について</a></li><li class="depth-2"><a href="#手順の概要">手順の概要</a></li><li class="depth-2"><a href="#0-事前準備">0. 事前準備</a></li><li class="depth-2"><a href="#1-事前準備で取得したパラメータをフローの変数に格納">1. 事前準備で取得したパラメータをフローの変数に格納</a></li><li class="depth-2"><a href="#2office-365-management-api-で既存のサブスクリプションの確認">2．Office 365 Management API で既存のサブスクリプションの確認</a></li><li class="depth-2"><a href="#3-既存のサブスクリプションが存在しない場合-office-365-management-api-でサブスクリプションの開始">3. (既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始</a></li><li class="depth-2"><a href="#4-office-365-management-api-でコンテンツリストの取得">4. Office 365 Management API でコンテンツリストの取得</a></li><li class="depth-2"><a href="#5-office-365-management-api-でコンテンツの取得">5. Office 365 Management API でコンテンツの取得</a></li><li class="depth-2"><a href="#6-csvファイルの作成保存">6. CSVファイルの作成・保存</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの清水です。<br>
 今回は、よくお問い合わせをいただく題材の一つとして、クラウド フローを使用して、Microsoft Purview の監査ログを取得する方法について紹介します。</p>
-<p>2023 年 10 月現時点では、監査ログを取得できるようなコネクタ・アクションは存在しないため、監査ログを取得するには、<a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/">Office 365 Management API</a> を使用する必要があります。
+<p>2023 年 10 月現時点では、監査ログを取得できるようなコネクタ・アクションは存在しないため、監査ログを取得するには、<a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/">Office 365 Management API</a> を使用する必要があります。<br>
 少し複雑なフローになりますが、最後までお付き合いいただければと思います。</p>
 <h2 id="必要なライセンスについて">必要なライセンスについて</h2>
-<p>プレミアム コネクタを使用するフローとなりますので、有償ライセンスが必要です。
+<p>プレミアム コネクタを使用するフローとなりますので、有償ライセンスが必要です。<br>
 以下のいずれかのライセンス/環境があれば、フローを実行可能です。</p>
 <ul>
 <li>Power Automate Premium (※ 旧名: Power Automate per user with attended RPA)</li>
@@ -67,49 +67,49 @@
 <li>従量課金制環境</li>
 </ul>
 <h2 id="必要な権限について">必要な権限について</h2>
-<p>Office 365 Management API を使用するために必要なアクセス許可を付与する際、テナント管理者の同意が必要となります。
+<p>Office 365 Management API を使用するために必要なアクセス許可を付与する際、テナント管理者の同意が必要となります。<br>
 同意の付与には、グローバル管理者の権限が必要です。</p>
 <h2 id="手順の概要">手順の概要</h2>
 <p>フローは大きく 7 つのステップで構成されます。</p>
 <ol start="0">
-<li>事前準備
-Office 365 Management API を使用する準備として、Microsoft Entra ID へのアプリケーションの登録およびアクセス許可の付与などを行います。
+<li>事前準備<br>
+Office 365 Management API を使用する準備として、Microsoft Entra ID へのアプリケーションの登録およびアクセス許可の付与などを行います。<br>
 ここでは Power Automate は使用いたしません。</li>
 <li>事前準備で取得したパラメータを変数に格納</li>
-<li>Office 365 Management API で既存のサブスクリプションの確認
-監査ログを API から取得するために、まずはサブスクリプションを開始する必要があります。
+<li>Office 365 Management API で既存のサブスクリプションの確認<br>
+監査ログを API から取得するために、まずはサブスクリプションを開始する必要があります。<br>
 既に開始済みで有効な状態であれば、サブスクリプションを新しく開始する必要はないので、本ステップでは、既存のサブスクリプションがあるかどうかを確認します。</li>
-<li>(既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始
+<li>(既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始<br>
 手順 1 で既存のサブスクリプションの一覧を取得したので、目的のサブスクリプションがないか、無効な状態の場合には、サブスクリプションを開始します。</li>
-<li>Office 365 Management API でコンテンツ リストの取得
-コンテンツ (監査ログ) 自体を取得するために、まずは取得可能なコンテンツ リストを取得する必要があります。
+<li>Office 365 Management API でコンテンツ リストの取得<br>
+コンテンツ (監査ログ) 自体を取得するために、まずは取得可能なコンテンツ リストを取得する必要があります。<br>
 このコンテンツ リストで得られた値を使用して、後続のステップでコンテンツ自体を取得していきます。</li>
-<li>Office 365 Management API でコンテンツの取得
+<li>Office 365 Management API でコンテンツの取得<br>
 コンテンツを取得し、変数に格納していきます。</li>
-<li>CSVファイルの作成・保存
+<li>CSVファイルの作成・保存<br>
 CSV ファイルを作成し、クラウド ストレージに保存したら完了です。</li>
 </ol>
 <p>それでは、詳細な手順について見ていきましょう。</p>
 <h2 id="0-事前準備">0. 事前準備</h2>
-<p><strong>0-1．アプリの登録</strong>
+<p><strong>0-1．アプリの登録</strong><br>
 Office 365 Management API の利用を開始するため、<a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#register-your-application-in-azure-ad">Office 365 Management API の使用を開始する</a> の下記の箇所を実施してください。</p>
 <ul>
-<li><a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#use-the-azure-portal-to-register-your-application-in-azure-ad">Azure Portal を使用してアプリケーションを Microsoft Entra ID に登録する</a>
+<li><a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#use-the-azure-portal-to-register-your-application-in-azure-ad">Azure Portal を使用してアプリケーションを Microsoft Entra ID に登録する</a><br>
 ※リダイレクト URI は空のまま作成します。</li>
 <li><a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#generate-a-new-key-for-your-application">アプリケーションの新しいキーを生成する</a></li>
-<li><a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#specify-the-permissions-your-app-requires-to-access-the-office-365-management-apis">アプリが Office 365 Management APIにアクセスするために必要な許可を指定します。</a>
+<li><a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/get-started-with-office-365-management-apis#specify-the-permissions-your-app-requires-to-access-the-office-365-management-apis">アプリが Office 365 Management APIにアクセスするために必要な許可を指定します。</a><br>
 ※今回は HTTP コネクタを使用するため、手順 3 では「b. アプリケーションのアクセス許可」を選択してください。</li>
 </ul>
 <p>手順の完了後、フローで使用する以下 3 つの値を控えておきます。</p>
 <ul>
 <li>アプリケーション (クライアント) ID</li>
-<li>ディレクトリ (テナント) ID
+<li>ディレクトリ (テナント) ID<br>
 <img src="/blog/powerautomate/work-with-audit-log/enrolled-app-property.png" alt="アプリの概要" loading="lazy" width="1236" height="442"></li>
-<li>作成したシークレットの値
+<li>作成したシークレットの値<br>
 <img src="/blog/powerautomate/work-with-audit-log/secret.png" alt="シークレットの値" loading="lazy" width="1619" height="592"></li>
 </ul>
-<p><strong>0-2．Office 365 Management API のエンドポイントの確認</strong>
-Office 365 Management API のエンドポイントを以下から確認します。
+<p><strong>0-2．Office 365 Management API のエンドポイントの確認</strong><br>
+Office 365 Management API のエンドポイントを以下から確認します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#activity-api-operations">アクティビティ API の操作</a></p>
 <p>今回使用する検証用のテナントでは、パブリック クラウドを使用しているため、“Enterprise プラン” の URL を使用します。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="http"><code><span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">https://manage.office.com/api/v1.0/{</span><span style="color:#82071E;--shiki-light-font-style:italic;--shiki-dark:#FFA198;--shiki-dark-font-style:italic">tenant_id</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">}/activity/feed/{</span><span style="color:#82071E;--shiki-light-font-style:italic;--shiki-dark:#FFA198;--shiki-dark-font-style:italic">operation</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre>
@@ -117,17 +117,17 @@ Office 365 Management API のエンドポイントを以下から確認します
 <li><code>{tenant_id}</code> 部分には、ご使用のテナント ID を指定します。</li>
 <li><code>{operation}</code> 部分には、これから使用する API の “パス” を指定します。</li>
 </ul>
-<p><strong>0-3．Office 365 Management API のコンテンツタイプの確認</strong>
-このフローで取得したい監査ログの種類を以下から確認します。
+<p><strong>0-3．Office 365 Management API のコンテンツタイプの確認</strong><br>
+このフローで取得したい監査ログの種類を以下から確認します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#working-with-the-office-365-management-activity-api">Office 365 管理アクティビティ API の操作</a></p>
 <p>本ブログでは、<code>Audit.AzureActiveDirectory</code> を対象とすることとします。</p>
 <h2 id="1-事前準備で取得したパラメータをフローの変数に格納">1. 事前準備で取得したパラメータをフローの変数に格納</h2>
 <p>ここからフローの作成に入っていきます。</p>
-<p><strong>1-1．トリガーを決定し、フローを一から作成</strong>
-今回は日次でログを取得することにしたいので、繰り返しトリガーを選択します。
+<p><strong>1-1．トリガーを決定し、フローを一から作成</strong><br>
+今回は日次でログを取得することにしたいので、繰り返しトリガーを選択します。<br>
 トリガーの設定は要件に合わせてご設定ください。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/trigger.png" alt="trigger" loading="lazy" width="542" height="333"></p>
-<p><strong>1-2．事前準備で取得した 5 つの値を変数に格納</strong>
+<p><strong>1-2．事前準備で取得した 5 つの値を変数に格納</strong><br>
 変数コネクタ「変数を初期化する」アクションを 5 つフローに追加し、それぞれ以下のように設定します。</p>
 <ul>
 <li>テナント ID</li>
@@ -260,11 +260,11 @@ Office 365 Management API のエンドポイントを以下から確認します
 </tbody>
 </table></div>
 <h2 id="2office-365-management-api-で既存のサブスクリプションの確認">2．Office 365 Management API で既存のサブスクリプションの確認</h2>
-<p>監査ログを API から取得するために、まずはサブスクリプションを開始する必要があります。
+<p>監査ログを API から取得するために、まずはサブスクリプションを開始する必要があります。<br>
 既に開始済みで有効な状態であれば、サブスクリプションを新しく開始する必要はないので、本ステップでは、既存のサブスクリプションがあるかどうかを確認します。</p>
-<p>ここでは、以下の API を使用します。
+<p>ここでは、以下の API を使用します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#list-current-subscriptions">現在のサブスクリプションのリストの作成</a></p>
-<p><strong>2-1．サブスクリプション リストの作成</strong>
+<p><strong>2-1．サブスクリプション リストの作成</strong><br>
 HTTP コネクタ「HTTP」アクションをフローに追加し、API のリファレンスに従って、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/http-list-subscriptions.png" alt="HTTPアクション-サブスクリプションリストを確認" loading="lazy" width="679" height="659"></p>
 <div class="table-wrapper"><table>
@@ -309,7 +309,7 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p>まずはここまででフローを実行してみましょう。
+<p>まずはここまででフローを実行してみましょう。<br>
 フローの実行が成功し、下図赤枠のような出力が得られました。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/http-list-subscriptions-result.png" alt="HTTPアクション-サブスクリプションリストの確認結果" loading="lazy" width="554" height="783"></p>
 <p>詳しく見てみると、以下のような JSON が出力されています。</p>
@@ -325,15 +325,15 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 <span class="line"><span style="color:#116329;--shiki-dark:#7EE787">    "webhook"</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="color:#0550AE;--shiki-dark:#79C0FF">null</span></span>
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">]</span></span></code></pre>
-<p><code>Audit.General</code> と <code>Audit.SharePoint</code> のサブスクリプションがリストされていて、どちらも status が <code>enabled</code> になっていますね。
+<p><code>Audit.General</code> と <code>Audit.SharePoint</code> のサブスクリプションがリストされていて、どちらも status が <code>enabled</code> になっていますね。<br>
 <code>Audit.General</code> と <code>Audit.SharePoint</code> のコンテンツタイプのサブスクリプションは有効のようですが、今回取得したい <code>Audit.AzureActiveDirectory</code> については開始されていないようなので、次のステップで追加していきます。</p>
 <h2 id="3-既存のサブスクリプションが存在しない場合-office-365-management-api-でサブスクリプションの開始">3. (既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始</h2>
 <p>まずは、既存のサブスクリプションが存在するかどうかを「条件」アクションでチェックします。</p>
-<p>条件の結果が「はい」の場合、既存の有効なサブスクリプションが存在しないので、Office 365 Management API を使用して、新たにサブスクリプションを開始します。
-ここでは、以下の API を使用します。
+<p>条件の結果が「はい」の場合、既存の有効なサブスクリプションが存在しないので、Office 365 Management API を使用して、新たにサブスクリプションを開始します。<br>
+ここでは、以下の API を使用します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#start-a-subscription">サブスクリプションの開始</a></p>
-<p><strong>3-1. 既存の有効なサブスクリプションを抽出</strong>
-データ操作コネクタ「アレイのフィルター処理」アクションを追加し、以下のように設定します。
+<p><strong>3-1. 既存の有効なサブスクリプションを抽出</strong><br>
+データ操作コネクタ「アレイのフィルター処理」アクションを追加し、以下のように設定します。<br>
 以下のアクションでは、<code>HTTP | サブスクリプションリストを確認</code> アクションの出力から、status が <code>enabled</code> かつ contentType が <code>contentType 変数の値</code> に等しいオブジェクトのみを抽出します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/filter-array.png" alt="アレイのフィルター処理" loading="lazy" width="639" height="199"></p>
 <div class="table-wrapper"><table>
@@ -354,8 +354,8 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>3-2．既存の有効なサブスクリプションが存在するかどうかを判定</strong>
-コントロールコネクタ「条件」アクションを追加し、以下のように設定します。
+<p><strong>3-2．既存の有効なサブスクリプションが存在するかどうかを判定</strong><br>
+コントロールコネクタ「条件」アクションを追加し、以下のように設定します。<br>
 以下のアクションでは、<code>アレイのフィルター処理</code> アクションの出力が空かどうかを判定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/condition.png" alt="条件" loading="lazy" width="685" height="193"></p>
 <div class="table-wrapper"><table>
@@ -380,7 +380,7 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>3-3．サブスクリプションの開始</strong>
+<p><strong>3-3．サブスクリプションの開始</strong><br>
 <code>はいの場合</code> 内にHTTP コネクタ「HTTP」アクションをフローに追加し、API のリファレンスに従って、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/http-start-subscription.png" alt="HTTPアクション-サブスクリプションを開始" loading="lazy" width="721" height="911"></p>
 <div class="table-wrapper"><table>
@@ -430,14 +430,14 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tbody>
 </table></div>
 <h2 id="4-office-365-management-api-でコンテンツリストの取得">4. Office 365 Management API でコンテンツリストの取得</h2>
-<p>無事サブスクリプションが開始できたので、続いて、目的のコンテンツ タイプで現在取得できるコンテンツ一覧を取得します。
-ここでは、以下の API を使用します。
+<p>無事サブスクリプションが開始できたので、続いて、目的のコンテンツ タイプで現在取得できるコンテンツ一覧を取得します。<br>
+ここでは、以下の API を使用します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#list-available-content">利用可能なコンテンツのリストの作成</a></p>
-<p>API のリファレンスを読むと、取得したいコンテンツの時間範囲をパラメータとして指定できるようですが、時間範囲は 24 時間以内とするよう推奨されています。
+<p>API のリファレンスを読むと、取得したいコンテンツの時間範囲をパラメータとして指定できるようですが、時間範囲は 24 時間以内とするよう推奨されています。<br>
 そのため、本フローでは、フロー実行日の前日 24 時間分のコンテンツを取得するよう設定します。</p>
-<p>また、本 API では、改ページが発生する可能性があるようです。
+<p>また、本 API では、改ページが発生する可能性があるようです。<br>
 大量の監査ログが存在する場合に、改ページの処理を行わないと、全てのデータが取得できない恐れがあるため、Do until アクションを使用して、改ページへの対応も行っていきます。</p>
-<p><strong>4-1．startTime を前日の 00:00 JST (UTC: 15:00) に指定</strong>
+<p><strong>4-1．startTime を前日の 00:00 JST (UTC: 15:00) に指定</strong><br>
 変数コネクタ「変数を初期化する」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/init-variable-start-time.png" alt="変数を初期化-startTime" loading="lazy" width="808" height="227"></p>
 <div class="table-wrapper"><table>
@@ -462,7 +462,7 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>4-2．endTime を前日の 23：59 JST (UTC: 14:59) に指定</strong>
+<p><strong>4-2．endTime を前日の 23：59 JST (UTC: 14:59) に指定</strong><br>
 変数コネクタ - 変数を初期化するアクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/init-variable-end-time.png" alt="変数を初期化-endTime" loading="lazy" width="811" height="228"></p>
 <div class="table-wrapper"><table>
@@ -487,8 +487,8 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>4-3．配列変数を 2 つ用意</strong>
-監査ログの取得結果を格納するための変数を事前に用意します。
+<p><strong>4-3．配列変数を 2 つ用意</strong><br>
+監査ログの取得結果を格納するための変数を事前に用意します。<br>
 変数コネクタ「変数を初期化する」アクションを 2 つフローに追加し、それぞれ以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/init-variable-contents.png" alt="変数を初期化-contents" loading="lazy" width="679" height="202"></p>
 <div class="table-wrapper"><table>
@@ -536,8 +536,8 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>4-4．改ページに対応するための変数と繰り返しアクションを用意</strong>
-変数コネクタ「変数を初期化する」アクションを追加し、以下のように設定します。
+<p><strong>4-4．改ページに対応するための変数と繰り返しアクションを用意</strong><br>
+変数コネクタ「変数を初期化する」アクションを追加し、以下のように設定します。<br>
 ここでは、コンテンツリストを取得するための URI を変数に格納します。リファレンスに従って設定してください。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/init-variable-contentslisturi.png" alt="変数を初期化-contentsListUri" loading="lazy" width="603" height="234"></p>
 <div class="table-wrapper"><table>
@@ -586,7 +586,7 @@ HTTP コネクタ「HTTP」アクションをフローに追加し、API のリ�
 </tr>
 </tbody>
 </table></div>
-<p><strong>4-5．コンテンツリストの取得</strong>
+<p><strong>4-5．コンテンツリストの取得</strong><br>
 Do until 内で HTTP コネクタ「HTTP」アクションをフローに追加し、API のリファレンスに従って、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/http-content.png" alt="HTTPアクション-コンテンツリストの取得" loading="lazy" width="606" height="587"></p>
 <div class="table-wrapper"><table>
@@ -655,12 +655,12 @@ Do until 内で HTTP コネクタ「HTTP」アクションをフローに追加�
 <p>このデータをどう活用していくのかを確認するために、Office 365 Management API のリファレンスを見てみると、上記のコンテンツ リストに含まれる <code>contentUri</code> に対して GET 要求を行うことで、コンテンツ (=アクションまたはイベントのコレクション) が取得できるようです。</p>
 <p>そこで、次のアクションでは、コンテンツリスト内の各 contentUri に対して GET 要求を行っていきます。</p>
 <h2 id="5-office-365-management-api-でコンテンツの取得">5. Office 365 Management API でコンテンツの取得</h2>
-<p>コンテンツの取得には、以下の API を使用します。
+<p>コンテンツの取得には、以下の API を使用します。<br>
 <a href="https://learn.microsoft.com/ja-jp/office/office-365-management-api/office-365-management-activity-api-reference#retrieving-content">コンテンツの取得</a></p>
-<p>リファレンスの “応答のサンプル” を見てみると、一つの contentUri に対して GET 要求を行うと、配列形式で複数のコンテンツが返却されるようです。
-今回は、複数の contentUri に対して繰り返し GET 要求を行い、得られた配列を 1 つの CSV に出力したいので、事前に CSV 作成のための変数を用意しておき、各 contentUri から得られた配列は変数に格納していくこととします。
+<p>リファレンスの “応答のサンプル” を見てみると、一つの contentUri に対して GET 要求を行うと、配列形式で複数のコンテンツが返却されるようです。<br>
+今回は、複数の contentUri に対して繰り返し GET 要求を行い、得られた配列を 1 つの CSV に出力したいので、事前に CSV 作成のための変数を用意しておき、各 contentUri から得られた配列は変数に格納していくこととします。<br>
 Power Automate の「変数の設定」アクションでは、自己参照ができないため、配列を結合しながら CSV にまとめていくために、手順 4-3 で 2 つの変数を用意しています。</p>
-<p><strong>5-1．GET 要求を繰り返すためのループアクションを作成</strong>
+<p><strong>5-1．GET 要求を繰り返すためのループアクションを作成</strong><br>
 Do until 内でコントロールコネクタ「Apply to each」アクションをフローに追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/apply-to-each.png" alt="Apply to each" loading="lazy" width="718" height="156"></p>
 <div class="table-wrapper"><table>
@@ -677,7 +677,7 @@ Do until 内でコントロールコネクタ「Apply to each」アクション�
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-2．コンテンツの取得</strong>
+<p><strong>5-2．コンテンツの取得</strong><br>
 Apply to each 内で HTTP コネクタ「HTTP」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/http-contents.png" alt="HTTP-コンテンツの取得" loading="lazy" width="727" height="670"></p>
 <div class="table-wrapper"><table>
@@ -722,7 +722,7 @@ Apply to each 内で HTTP コネクタ「HTTP」アクションを追加し、�
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-3．contentsAll 変数の値を一時的に contents 変数に退避</strong>
+<p><strong>5-3．contentsAll 変数の値を一時的に contents 変数に退避</strong><br>
 Apply to each 内で変数コネクタ「変数の設定」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/set-variable-contents.png" alt="変数の設定-contents" loading="lazy" width="730" height="169"></p>
 <div class="table-wrapper"><table>
@@ -743,8 +743,8 @@ Apply to each 内で変数コネクタ「変数の設定」アクションを追
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-4．contents 変数の値と「HTTP | コンテンツの取得」アクションの本文を結合して contentsAll に格納</strong>
-Apply to each 内で変数コネクタ「変数の設定」アクションを追加し、以下のように設定します。
+<p><strong>5-4．contents 変数の値と「HTTP | コンテンツの取得」アクションの本文を結合して contentsAll に格納</strong><br>
+Apply to each 内で変数コネクタ「変数の設定」アクションを追加し、以下のように設定します。<br>
 配列の結合には、<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/workflow-definition-language-functions-reference#union"><code>union</code> 関数</a> を使用します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/set-variable-contentsall.png" alt="変数の設定-contentsall" loading="lazy" width="729" height="183"></p>
 <div class="table-wrapper"><table>
@@ -765,7 +765,7 @@ Apply to each 内で変数コネクタ「変数の設定」アクションを追
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-5．「HTTP | コンテンツリストの作成」のヘッダーに NextPageUri があるかを確認</strong>
+<p><strong>5-5．「HTTP | コンテンツリストの作成」のヘッダーに NextPageUri があるかを確認</strong><br>
 Do until 内でコントロールコネクタ「条件」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/condition2.png" alt="条件" loading="lazy" width="603" height="190"></p>
 <div class="table-wrapper"><table>
@@ -790,7 +790,7 @@ Do until 内でコントロールコネクタ「条件」アクションを追�
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-6．NextPageUri が存在する場合、contentsListUri 変数を NextPageUri で更新</strong>
+<p><strong>5-6．NextPageUri が存在する場合、contentsListUri 変数を NextPageUri で更新</strong><br>
 <code>はいの場合</code> 内に変数コネクタ「変数の設定」アクションをフローに追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/set-variable-nextpageuri.png" alt="変数の設定-NextPageUri" loading="lazy" width="636" height="330"></p>
 <div class="table-wrapper"><table>
@@ -811,7 +811,7 @@ Do until 内でコントロールコネクタ「条件」アクションを追�
 </tr>
 </tbody>
 </table></div>
-<p><strong>5-7．NextPageUri が存在しない場合、contentsListUri 変数を 0 で更新</strong>
+<p><strong>5-7．NextPageUri が存在しない場合、contentsListUri 変数を 0 で更新</strong><br>
 <code>いいえの場合</code> 内に変数コネクタ「変数の設定」アクションをフローに追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/set-variable-no-nextpageuri.png" alt="変数の設定-NextPageUri" loading="lazy" width="637" height="329"></p>
 <div class="table-wrapper"><table>
@@ -834,7 +834,7 @@ Do until 内でコントロールコネクタ「条件」アクションを追�
 </table></div>
 <h2 id="6-csvファイルの作成保存">6. CSVファイルの作成・保存</h2>
 <p>これで監査ログの値を全て取得できたので、最後に CSV を作成してクラウド ストレージに保存します。</p>
-<p><strong>6-1．CSV ファイルの作成</strong>
+<p><strong>6-1．CSV ファイルの作成</strong><br>
 データ操作コネクタ「CSV テーブルの作成」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/create-csv-table.png" alt="CSVテーブルの作成" loading="lazy" width="680" height="165"></p>
 <div class="table-wrapper"><table>
@@ -851,8 +851,8 @@ Do until 内でコントロールコネクタ「条件」アクションを追�
 </tr>
 </tbody>
 </table></div>
-<p><strong>6-2．CSV ファイルの保存</strong>
-今回は SharePoint のドキュメントライブラリに保存しますが、こちらはアクションの一例ですので、任意のストレージに保存してください。
+<p><strong>6-2．CSV ファイルの保存</strong><br>
+今回は SharePoint のドキュメントライブラリに保存しますが、こちらはアクションの一例ですので、任意のストレージに保存してください。<br>
 SharePoint コネクタ「ファイルの作成」アクションを追加し、以下のように設定します。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/create-file.png" alt="CSVファイルの保存" loading="lazy" width="679" height="246"></p>
 <div class="table-wrapper"><table>
@@ -882,12 +882,12 @@ SharePoint コネクタ「ファイルの作成」アクションを追加し、
 </tbody>
 </table></div>
 <h2 id="まとめ">まとめ</h2>
-<p>長大なフローになりましたので、最後にフローの全体像を貼っておきます。
+<p>長大なフローになりましたので、最後にフローの全体像を貼っておきます。<br>
 全体の構成に誤りがないか、以下のキャプチャと見比べて確認してみてください。</p>
 <p>今回は <code>Audit.AzureActiveDirectory</code> のコンテンツ タイプを対象に API を実行しましたが、SharePoint など他のコンテンツ タイプについても同じ構成のフローで実行できますので、ぜひカスタマイズして便利なフローを作ってみてください。</p>
 <p><img src="/blog/powerautomate/work-with-audit-log/flow.png" alt="フロー全体像" loading="lazy" width="1649" height="3120"></p>
 <h2 id="補足">補足</h2>
-<p>Power Automate のテンプレートギャラリーには、“<a href="https://make.powerautomate.com/galleries/public/templates/4a7ea95259f1404e95855f6b053360b1/office-365-%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E8%A9%B3%E7%B4%B0%E3%82%92%E7%9B%A3%E8%A6%96%E3%81%97%E3%81%A6%E3%82%A2%E3%83%A9%E3%83%BC%E3%83%88%E3%82%92%E9%80%81%E4%BF%A1">Office 365 の監査ログで特定の詳細を監視してアラートを送信</a>” というテンプレートがありますが、こちらは古い API を使用しているため、現時点では使用が推奨されておりません。
+<p>Power Automate のテンプレートギャラリーには、“<a href="https://make.powerautomate.com/galleries/public/templates/4a7ea95259f1404e95855f6b053360b1/office-365-%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%81%A7%E7%89%B9%E5%AE%9A%E3%81%AE%E8%A9%B3%E7%B4%B0%E3%82%92%E7%9B%A3%E8%A6%96%E3%81%97%E3%81%A6%E3%82%A2%E3%83%A9%E3%83%BC%E3%83%88%E3%82%92%E9%80%81%E4%BF%A1">Office 365 の監査ログで特定の詳細を監視してアラートを送信</a>” というテンプレートがありますが、こちらは古い API を使用しているため、現時点では使用が推奨されておりません。<br>
 監査ログの取得については、Office 365 Management API でのフローの作成をご検討ください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/work-with-audit-log.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20Microsoft%20Purview%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%20%E3%83%95%E3%83%AD%E3%83%BC%E3%81%A7%20Microsoft%20Purview%20%E3%81%AE%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fwork-with-audit-log%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fwork-with-audit-log.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fwork-with-audit-log.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#必要なライセンスについて">必要なライセンスについて</a></li><li class="depth-2"><a href="#必要な権限について">必要な権限について</a></li><li class="depth-2"><a href="#手順の概要">手順の概要</a></li><li class="depth-2"><a href="#0-事前準備">0. 事前準備</a></li><li class="depth-2"><a href="#1-事前準備で取得したパラメータをフローの変数に格納">1. 事前準備で取得したパラメータをフローの変数に格納</a></li><li class="depth-2"><a href="#2office-365-management-api-で既存のサブスクリプションの確認">2．Office 365 Management API で既存のサブスクリプションの確認</a></li><li class="depth-2"><a href="#3-既存のサブスクリプションが存在しない場合-office-365-management-api-でサブスクリプションの開始">3. (既存のサブスクリプションが存在しない場合) Office 365 Management API でサブスクリプションの開始</a></li><li class="depth-2"><a href="#4-office-365-management-api-でコンテンツリストの取得">4. Office 365 Management API でコンテンツリストの取得</a></li><li class="depth-2"><a href="#5-office-365-management-api-でコンテンツの取得">5. Office 365 Management API でコンテンツの取得</a></li><li class="depth-2"><a href="#6-csvファイルの作成保存">6. CSVファイルの作成・保存</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li><li class="depth-2"><a href="#補足">補足</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

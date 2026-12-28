@@ -53,7 +53,7 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">非アクティブな Power Platform 環境の自動削除について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time></span></div><meta data-pagefind-meta="date:2026-12-04"><meta data-pagefind-meta="categories:Dataverse, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#自動削除の対象となる環境-q1">自動削除の対象となる環境 (Q1)</a></li><li class="depth-2"><a href="#無効化削除までのスケジュール-q2">無効化・削除までのスケジュール (Q2)</a></li><li class="depth-2"><a href="#ユーザー活動-アクティビティ-の定義と確認方法-q3">ユーザー活動 (アクティビティ) の定義と確認方法 (Q3)</a></li><li class="depth-2"><a href="#通知メールが届いた場合無効化や削除された場合の対応-q4">通知メールが届いた場合・無効化や削除された場合の対応 (Q4)</a></li><li class="depth-2"><a href="#自動削除機能や通知メールは停止できますか-q5">自動削除機能や通知メールは停止できますか？ (Q5)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
-<p>Power Platform には、一定期間利用されていない環境を自動的に無効化・削除するクリーンアップ機能があります。
+<p>Power Platform には、一定期間利用されていない環境を自動的に無効化・削除するクリーンアップ機能があります。<br>
 本記事では、対象となる環境の種類、無効化・削除までのスケジュール、削除を防ぐための対応方法について、以下の Q1～Q5 の質問に回答する形でご説明します。</p>
 <ul>
 <li><a href="#q1">Q1: どの種類の環境が自動削除の対象になりますか？</a></li>
@@ -72,10 +72,10 @@
 </ul>
 <p><a id="q1"></a></p>
 <h2 id="自動削除の対象となる環境-q1">自動削除の対象となる環境 (Q1)</h2>
-<p>【結論】現時点の仕様では、非アクティブ (未利用期間) による自動削除の対象は、<strong>既定 (Default) 環境</strong>、<strong>開発者 (Developer) 環境</strong>、<strong>Dataverse for Teams 環境</strong> の 3 種類です。
+<p>【結論】現時点の仕様では、非アクティブ (未利用期間) による自動削除の対象は、<strong>既定 (Default) 環境</strong>、<strong>開発者 (Developer) 環境</strong>、<strong>Dataverse for Teams 環境</strong> の 3 種類です。<br>
 <strong>実稼働 (Production) 環境</strong> と <strong>サンドボックス (Sandbox) 環境</strong> は、この非アクティブによる自動削除の対象には含まれません。</p>
 <p>なお、サブスクリプションの有効期限切れに伴う実稼働環境・サンドボックス環境の扱いについては、<a href="https://jpdynamicscrm.github.io/blog/dataverse/environment-expired-subscription-lifecycle/">サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー</a> をご覧ください。</p>
-<p>また、非アクティブによる自動削除とは別に、次の 2 種類の環境は廃止 (非推奨) が予定されています。
+<p>また、非アクティブによる自動削除とは別に、次の 2 種類の環境は廃止 (非推奨) が予定されています。<br>
 これらはアクティビティの有無にかかわらず、所定のスケジュールで停止・廃止されます。</p>
 <ul>
 <li><strong>アンマネージド開発者環境</strong>: 2026 年 12 月 15 日から利用停止、2027 年 1 月 15 日から削除開始予定です。詳細は <a href="https://jpdynamicscrm.github.io/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a> をご覧ください。</li>
@@ -88,7 +88,7 @@
 </ul>
 <p><a id="q2"></a></p>
 <h2 id="無効化削除までのスケジュール-q2">無効化・削除までのスケジュール (Q2)</h2>
-<p>【結論】環境の種類によって、無効化・削除までの日数が異なります。
+<p>【結論】環境の種類によって、無効化・削除までの日数が異なります。<br>
 いずれも削除後 <strong>7 日以内</strong> であれば、Power Platform 管理センターから復元できます。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -157,7 +157,7 @@
 </ul>
 <p><a id="q3"></a></p>
 <h2 id="ユーザー活動-アクティビティ-の定義と確認方法-q3">ユーザー活動 (アクティビティ) の定義と確認方法 (Q3)</h2>
-<p>【結論】アプリの利用、フローの実行、作成者による編集、管理者による環境操作などがアクティビティとしてカウントされます。
+<p>【結論】アプリの利用、フローの実行、作成者による編集、管理者による環境操作などがアクティビティとしてカウントされます。<br>
 単にポータル画面を開いただけの操作はカウントされません。</p>
 <h3 id="アクティビティとみなされる操作の例">アクティビティとみなされる操作の例</h3>
 <ul>
@@ -182,7 +182,7 @@
 </ul>
 <p><a id="q4"></a></p>
 <h2 id="通知メールが届いた場合無効化や削除された場合の対応-q4">通知メールが届いた場合・無効化や削除された場合の対応 (Q4)</h2>
-<p>【結論】残したい環境は、状態に応じて「環境活動のトリガー」「再有効化」「削除された環境の復元」のいずれかを実施してください。
+<p>【結論】残したい環境は、状態に応じて「環境活動のトリガー」「再有効化」「削除された環境の復元」のいずれかを実施してください。<br>
 不要な環境であれば、そのままにしておいて問題ありません。</p>
 <h3 id="通知メールの送信先">通知メールの送信先</h3>
 <p>警告メールは、次のユーザーに送信されます。</p>
@@ -206,8 +206,8 @@
 <p><a id="q5"></a></p>
 <h2 id="自動削除機能や通知メールは停止できますか-q5">自動削除機能や通知メールは停止できますか？ (Q5)</h2>
 <p>【結論】いいえ、非アクティブによる自動クリーンアップ機能自体や、警告メールの配信を停止する機能はありません。</p>
-<p>継続して利用する環境であれば、通常のアプリ利用やフロー実行によって自動的にアクティブ状態が維持されます。
-利用頻度が低く警告メールが届いた場合は、Q4 の手順で環境活動をトリガーしてください。
+<p>継続して利用する環境であれば、通常のアプリ利用やフロー実行によって自動的にアクティブ状態が維持されます。<br>
+利用頻度が低く警告メールが届いた場合は、Q4 の手順で環境活動をトリガーしてください。<br>
 不要な環境については、そのままにしておくと自動的に無効化・削除されます。</p>
 <p>＜参考資料＞</p>
 <ul>

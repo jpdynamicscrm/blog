@@ -60,7 +60,7 @@
 <li>クラウド サービス側 (Power BI Service など) では利用できるが、クライアント アプリからは接続できない</li>
 <li>環境一覧は表示されるが、テーブル一覧を展開すると authentication error や missing privilege error になる</li>
 </ul>
-<p>これらの事象は認証だけでなく、Dataverse の TDS endpoint の設定やネットワーク経路が関係している場合があります。
+<p>これらの事象は認証だけでなく、Dataverse の TDS endpoint の設定やネットワーク経路が関係している場合があります。<br>
 本記事では、公開情報をもとに、よく見られる原因と確認ポイントを順を追ってご紹介します。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
@@ -72,7 +72,7 @@
 </div>
 <p><a id="anchor-key-points"></a></p>
 <h2 id="まず押さえたいポイント">まず押さえたいポイント</h2>
-<p>Dataverse の TDS endpoint は、Power BI Desktop、SSMS、Excel などの外部アプリケーションが SQL ベースのクエリで Dataverse のデータにアクセスするためのインターフェイスです。
+<p>Dataverse の TDS endpoint は、Power BI Desktop、SSMS、Excel などの外部アプリケーションが SQL ベースのクエリで Dataverse のデータにアクセスするためのインターフェイスです。<br>
 これらの接続は HTTPS 443 だけでなく TDS プロトコル (TCP 1433 / 5558) を使用するため、Web ブラウザーで Dataverse にアクセスできることと、外部アプリから TDS endpoint で接続できることは、必ずしも同じ意味ではありません。</p>
 <p>特に確認しておきたい点は次のとおりです。</p>
 <ul>
@@ -111,10 +111,10 @@
 <li>Enable user level access control for TDS endpoint</li>
 </ul>
 <p>既定では、Enable TDS endpoint はオン、Enable user level access control for TDS endpoint はオフです。</p>
-<p>ユーザー レベル制御をオンにしている場合は、対象ユーザーに Allow user to access TDS endpoint 権限を持つセキュリティ ロールが必要になります。
+<p>ユーザー レベル制御をオンにしている場合は、対象ユーザーに Allow user to access TDS endpoint 権限を持つセキュリティ ロールが必要になります。<br>
 この設定が不足していると、Power BI Desktop のテーブル展開時や SSMS での接続時に authentication error や missing privilege error が発生することがあります。</p>
 <h3 id="確認-3-サインイン-アカウントと資格情報キャッシュを確認する">確認 3. サインイン アカウントと資格情報キャッシュを確認する</h3>
-<p>Dataverse の TDS endpoint へのアクセスには、Microsoft Entra ID (旧 Azure AD) による認証が前提となります。
+<p>Dataverse の TDS endpoint へのアクセスには、Microsoft Entra ID (旧 Azure AD) による認証が前提となります。<br>
 Power Apps や Dataverse に接続しているものと同じ組織アカウントでサインインしているかどうか、一度ご確認ください。</p>
 <p>また、アプリに古い資格情報が残っていると、誤ったテナントやアカウントで接続を試みて失敗することがあります。</p>
 <ul>
@@ -146,7 +146,7 @@ Power Apps や Dataverse に接続しているものと同じ組織アカウン�
 <p>FQDN では False だが IP アドレス直接指定では True になる場合 (またはその逆) は、DNS や名前解決に関連する問題の可能性があります。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p><code>Test-NetConnection</code> で成功しても、TDS プロトコル全体の通信が最後まで成功するとは限りません。
+<p><code>Test-NetConnection</code> で成功しても、TDS プロトコル全体の通信が最後まで成功するとは限りません。<br>
 後述する SSL inspection やプロキシの影響で、TCP 接続はできてもアプリからの接続がうまくいかない場合があります。</p>
 </div>
 <h3 id="確認-5-プロキシや-ssl-inspection-の影響を切り分ける">確認 5. プロキシや SSL inspection の影響を切り分ける</h3>
@@ -170,37 +170,37 @@ Power Apps や Dataverse に接続しているものと同じ組織アカウン�
 <li>端末やネットワークが IPv6 を優先する場合は IPv6 側の許可</li>
 </ul>
 <h3 id="確認-6-ipv6-を利用するネットワークか確認する">確認 6. IPv6 を利用するネットワークか確認する</h3>
-<p>Power Platform と Dynamics 365 では IPv6 サポートが進んでおり、環境によっては A レコードだけでなく AAAA レコードにも解決されます。
+<p>Power Platform と Dynamics 365 では IPv6 サポートが進んでおり、環境によっては A レコードだけでなく AAAA レコードにも解決されます。<br>
 お使いの端末やネットワークが IPv6 を優先する場合、IPv4 側が許可されていても IPv6 側の通信がブロックされると、外部アプリからの TDS 接続に影響することがあります。</p>
 <p>そのため、A レコードと AAAA レコードの両方をご確認いただき、必要に応じて IPv4 / IPv6 を分けて疎通をお確かめください。</p>
 <h3 id="確認-7-azure-sql-へ接続できても-dataverse-の確認にはならない">確認 7. Azure SQL へ接続できても Dataverse の確認にはならない</h3>
 <p>「Azure SQL Database へは接続できたので、Dataverse 側も問題ないはず」とお考えになることもあるかと思いますが、必ずしもそうとは限りません。</p>
-<p>Azure SQL Database は <code>*.database.windows.net</code>、Dataverse の TDS endpoint は <code>*.crm#.dynamics.com</code> であり、接続先も前提となる通信経路も異なります。
+<p>Azure SQL Database は <code>*.database.windows.net</code>、Dataverse の TDS endpoint は <code>*.crm#.dynamics.com</code> であり、接続先も前提となる通信経路も異なります。<br>
 そのため、Azure SQL への接続成功は Dataverse TDS endpoint の到達性を直接示すものではありません。</p>
 <p><a id="anchor-past-cases"></a></p>
 <h2 id="過去の事例で多く見られた原因">過去の事例で多く見られた原因</h2>
-<p>弊社サポートにお問い合わせいただいた複数の事例では、共通して <strong>TDS プロトコルの通信経路がネットワーク機器によって阻害されていた</strong> ことが原因でした。
+<p>弊社サポートにお問い合わせいただいた複数の事例では、共通して <strong>TDS プロトコルの通信経路がネットワーク機器によって阻害されていた</strong> ことが原因でした。<br>
 以下に代表的なパターンをご紹介します。</p>
 <h3 id="ssl-inspection-による-tds-ポート-リダイレクトのブロック">SSL inspection による TDS ポート リダイレクトのブロック</h3>
 <p>最も多く確認された原因です。</p>
-<p>TDS endpoint への接続では、初回の TCP 接続 (1433/5558) が成功した後、サーバー側から 443 へのポート リダイレクトが発生します。
+<p>TDS endpoint への接続では、初回の TCP 接続 (1433/5558) が成功した後、サーバー側から 443 へのポート リダイレクトが発生します。<br>
 SSL inspection (TLS インターセプト) がこのリダイレクトを「非 SSL ポートから SSL ポートへの不正なリダイレクト」と判断し、ブロックすることがあります。</p>
-<p>この場合、<code>Test-NetConnection</code> では TCP 1433/5558 に到達できるにもかかわらず、Power BI Desktop などのアプリからは <strong>handshake before you sign in</strong> エラーとなります。
+<p>この場合、<code>Test-NetConnection</code> では TCP 1433/5558 に到達できるにもかかわらず、Power BI Desktop などのアプリからは <strong>handshake before you sign in</strong> エラーとなります。<br>
 Dataverse 側のログにも TDS セッションが一切記録されないため、リクエストがサーバーに到達していないことが確認できます。</p>
 <p><strong>対処方法</strong>: Dataverse TDS 通信 (<code>*.crm#.dynamics.com</code> のポート 1433/5558/443) を SSL inspection の除外対象に設定してください。</p>
 <h3 id="クラウド-プロキシによる-tds-プロトコルのブロック">クラウド プロキシによる TDS プロトコルのブロック</h3>
 <p>Zscaler、Netskope などのクラウド プロキシを経由する環境で確認された原因です。</p>
-<p>TDS プロトコルは HTTP とは異なるアプリケーション レベルのプロトコルであるため、多くの Web プロキシでは正しく処理できません。
+<p>TDS プロトコルは HTTP とは異なるアプリケーション レベルのプロトコルであるため、多くの Web プロキシでは正しく処理できません。<br>
 Azure Virtual Desktop やシンクライアントからクラウド プロキシ経由でインターネットに接続する構成では、TDS トラフィックがプロキシでインターセプトされ、接続に失敗することがあります。</p>
 <p><strong>対処方法</strong>: PAC ファイルまたはクラウド プロキシの管理画面で、Power Platform 関連の FQDN (<code>*.dynamics.com</code>、<code>*.crm#.dynamics.com</code> など) をプロキシ バイパスに設定してください。</p>
 <h3 id="ipv6-経路でのポート-ブロック">IPv6 経路でのポート ブロック</h3>
 <p>端末やネットワークが IPv6 を優先する環境で確認された原因です。</p>
-<p>DNS 解決で A レコード (IPv4) と AAAA レコード (IPv6) の両方が返される場合、IPv6 が優先されることがあります。
+<p>DNS 解決で A レコード (IPv4) と AAAA レコード (IPv6) の両方が返される場合、IPv6 が優先されることがあります。<br>
 ファイアウォールで IPv4 側のポート 1433 は許可されていても、IPv6 側が許可されていないと、TDS endpoint への接続がタイムアウトとなります。</p>
 <p>ある事例では、IPv4 アドレスへの TCP 1433 は成功、IPv6 アドレスへの TCP 1433 は失敗しており、IPv6 の ACL 設定不足が原因でした。</p>
 <p><strong>対処方法</strong>: A レコードと AAAA レコードの両方について、ポート 1433/5558/443 の疎通をご確認ください。IPv6 側がブロックされている場合は、ネットワーク担当者に IPv6 向けの ACL 追加をご依頼ください。</p>
 <h3 id="fqdn-ベースの許可だけでは不十分な場合">FQDN ベースの許可だけでは不十分な場合</h3>
-<p>ファイアウォールで <code>*.crm#.dynamics.com</code> を許可していても、TDS のポート リダイレクト後に接続する先が Power Platform インフラの IP アドレスとなる場合があります。
+<p>ファイアウォールで <code>*.crm#.dynamics.com</code> を許可していても、TDS のポート リダイレクト後に接続する先が Power Platform インフラの IP アドレスとなる場合があります。<br>
 この IP アドレスには逆引き DNS レコード (PTR) が存在しないため、FQDN ベースのフィルタリングでは許可対象と認識されず、ブロックされることがあります。</p>
 <p>ある事例では、<code>*.crm#.dynamics.com</code> は許可済みにもかかわらず、リダイレクト先の IP (<code>20.18.7.0/28</code>、<code>172.207.69.128/26</code> などの PowerPlatformInfra サービス タグに含まれる IP) がファイアウォールでブロックされていました。</p>
 <p><strong>対処方法</strong>: FQDN ベースの許可に加えて、Azure サービス タグ (特に <code>PowerPlatformInfra</code> および <code>AzureCloud</code> の対象リージョン) に含まれる IP アドレス範囲をファイアウォールで許可してください。Azure IP Ranges and Service Tags の一覧は <a href="https://www.microsoft.com/download/details.aspx?id=56519">Microsoft ダウンロード センター</a> から入手できます。</p>

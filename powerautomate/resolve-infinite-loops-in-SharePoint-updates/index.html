@@ -52,7 +52,7 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate のフローで無限トリガーループが起きる際の対処法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-19T13:30:00.000Z">2024-06-19</time></span></div><meta data-pagefind-meta="date:2024-06-19"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1--無限トリガーループ事象">1 . 無限トリガーループ事象</a></li><li class="depth-2"><a href="#2-power-automate-上で見られる実例">2. Power Automate 上で見られる実例</a></li><li class="depth-2"><a href="#3-対策">3. 対策</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの トテ です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate のフローで無限トリガーループが起きる際の対処法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-19T13:30:00.000Z">2024-06-19</time></span></div><meta data-pagefind-meta="date:2024-06-19"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1--無限トリガーループ事象">1 . 無限トリガーループ事象</a></li><li class="depth-2"><a href="#2-power-automate-上で見られる実例">2. Power Automate 上で見られる実例</a></li><li class="depth-2"><a href="#3-対策">3. 対策</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの トテ です。<br>
 今回は、 Power Automate のフローで無限トリガーループが起きる際の対処法についてご紹介します。</p>
 <h2 id="1--無限トリガーループ事象">1 . 無限トリガーループ事象</h2>
 <p>Power Automate フローを実行した際、ないしはフローチェッカー上に、「このフローでの操作は、無限トリガーループを引き起こす可能性があります」という警告メッセージが表示されてしまうケースがあります。</p>
@@ -62,9 +62,7 @@
 <p><br><br></p>
 <h2 id="2-power-automate-上で見られる実例">2. Power Automate 上で見られる実例</h2>
 <p>以下のフローを作成していると仮定します。</p>
-<p>① SharePoint コネクタの <strong>「アイテムが作成または変更されたとき」のトリガーを使用</strong> して SharePoint リストに登録<br>
-② Teams のチャネルに①の内容を投稿<br>
-③ ②のメッセージリンクを①のリンク列に追加</p>
+<p>① SharePoint コネクタの <strong>「アイテムが作成または変更されたとき」のトリガーを使用</strong> して SharePoint リストに登録<br>② Teams のチャネルに①の内容を投稿<br>③ ②のメッセージリンクを①のリンク列に追加</p>
 <p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-7.png" alt="alt text" loading="lazy" width="1910" height="652"></p>
 <p>上記において、無限トリガーループの警告メッセージが表示される場合には、フロー内での更新に対してもフローが起動してしまうことで、再度 SharePoint のアイテムが更新される状況になっていることが考えられます。<br><br></p>
 <h3 id="事象の原因">事象の原因</h3>
@@ -92,8 +90,7 @@
 <li>期限 : 動的コンテンツにて、「アイテムが作成または変更されたとき」の「ウィンドウ終了のトークンのトリガー」を指定します。</li>
 </ul>
 <p><br><br></p>
-<p><strong>②〈条件分岐の追加〉</strong>　<br>
-次に条件分岐を追加します。
+<p><strong>②〈条件分岐の追加〉</strong>　<br>次に条件分岐を追加します。<br>
 リンクが更新された場合には Teams に投稿をせず、新規作成またはそれ以外の列が更新された場合には Teams に投稿をする、という条件を作成します。</p>
 <p><img src="/blog/powerautomate/resolve-infinite-loops-in-SharePoint-updates/image-3.png" alt="alt text" loading="lazy" width="947" height="518"></p>
 <p>パラメーターの内容における設定例</p>
@@ -105,7 +102,7 @@
 <p>上記の条件の場合、Teams に投稿以降のアクションを条件分岐の True (はい)側に含めるようにご設定ください。</p>
 <p>また、トリガー条件を追加することで、無限トリガーループを回避することもできます。例えば、今回の場合、Link列が設定されていない場合にのみフローを起動するような条件を追加することがこれにあてはまります。トリガー条件の設定の仕方詳細は次のブログを参考にしてください。<a href="https://jpdynamicscrm.github.io/blog/powerautomate/cloudflow-trigger-condition/">トリガー条件の設定の仕方詳細</a></p>
 <br>
-<p>参考URL
+<p>参考URL<br>
 <a href="https://learn.microsoft.com/en-us/connectors/sharepointonline/#get-changes-for-an-item-or-a-file-(properties-only)">https://learn.microsoft.com/en-us/connectors/sharepointonline/#get-changes-for-an-item-or-a-file-(properties-only)</a></p>
 <br>
 <div class="markdown-alert markdown-alert-note" dir="auto">

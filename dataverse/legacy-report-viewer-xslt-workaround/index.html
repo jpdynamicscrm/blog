@@ -53,38 +53,38 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Apps/Model-driven%20app/">Power Apps / Model-driven app</a></div><h1 class="article-title" data-pagefind-meta="title">ブラウザー更新後に Dynamics 365 のレポートが白画面になる場合の対応</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-28T12:30:00.000Z">2026-12-28</time></span></div><meta data-pagefind-meta="date:2026-12-28"><meta data-pagefind-meta="categories:Dataverse, Power Apps / Model-driven app"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a><a class="tag-chip" href="/blog/tags/Microsoft%20Edge/">#Microsoft Edge</a><a class="tag-chip" href="/blog/tags/XSLT/">#XSLT</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#symptoms">どのような症状が発生するか</a></li><li class="depth-2"><a href="#cause">原因と影響を受ける機能</a></li><li class="depth-2"><a href="#workaround">Windows の Edge で XSLT を一時的に再有効化する</a></li><li class="depth-2"><a href="#restore">設定を元に戻す方法</a></li><li class="depth-2"><a href="#security">セキュリティ上の注意点</a></li><li class="depth-2"><a href="#migration">恒久対応と一時回避策の期限</a></li><li class="depth-2"><a href="#summary">まとめ</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの 粟野 です。</p>
-<p>ブラウザーを更新した後、Power Apps や Dynamics 365 でレポートを実行すると、表示領域が白くなる場合がございます。
+<p>ブラウザーを更新した後、Power Apps や Dynamics 365 でレポートを実行すると、表示領域が白くなる場合がございます。<br>
 本記事では、ブラウザーの XSLT サポート終了による影響と、一時的な回避策をご案内します。</p>
-<p>この変更については、2026 年 12 月 15 日公開の Microsoft 365 管理センターのメッセージ センターでもご案内しています。
-管理者の方は、<a href="https://admin.cloud.microsoft/?#/MessageCenter/:/messages/MC1592704">MC1592704</a> をご確認ください。
+<p>この変更については、2026 年 12 月 15 日公開の Microsoft 365 管理センターのメッセージ センターでもご案内しています。<br>
+管理者の方は、<a href="https://admin.cloud.microsoft/?#/MessageCenter/:/messages/MC1592704">MC1592704</a> をご確認ください。<br>
 メッセージの閲覧には権限が必要です。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>本記事の対応は、ブラウザーの XSLT 機能に依存する従来の画面を対象としています。
-レポートが白画面になるすべての事象に該当するわけではありません。
+<p>本記事の対応は、ブラウザーの XSLT 機能に依存する従来の画面を対象としています。<br>
+レポートが白画面になるすべての事象に該当するわけではありません。<br>
 回避策は一時的なものであり、モダン機能への移行や、オンプレミス環境向けパッチの適用が必要です。</p>
 </div>
 <h2 id="symptoms">どのような症状が発生するか</h2>
-<p>レポート一覧で対象を選択して [レポートの実行] を選択すると、レポート ビューアーへ遷移しても、本文が表示されない場合がございます。
+<p>レポート一覧で対象を選択して [レポートの実行] を選択すると、レポート ビューアーへ遷移しても、本文が表示されない場合がございます。<br>
 [ファイル] や [ヘルプ] のみが表示され、表示領域が白くなることがございます。</p>
 <p>開発者ツールの [コンソール] に、次のエラーが記録される場合がございます。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>Uncaught ReferenceError: ActiveXObject is not defined</span></span></code></pre>
 <p><a href="/blog/dataverse/legacy-report-viewer-xslt-workaround/report-viewer-activex-error-highlighted.png"><img src="/blog/dataverse/legacy-report-viewer-xslt-workaround/report-viewer-activex-error-highlighted.png" alt="① レポート表示領域が空白、② コンソールに ActiveXObject is not defined が記録された例" loading="lazy" width="1626" height="768"></a></p>
-<p>上の画像では、① レポート表示領域が空白であることと、② 開発者ツールの [コンソール] に <code>ActiveXObject is not defined</code> が記録されていることを赤枠で示しています。
-環境を特定する情報はマスクしています。
+<p>上の画像では、① レポート表示領域が空白であることと、② 開発者ツールの [コンソール] に <code>ActiveXObject is not defined</code> が記録されていることを赤枠で示しています。<br>
+環境を特定する情報はマスクしています。<br>
 画像をクリックすると、元のサイズの画像を開いて拡大できます。</p>
-<p>呼び出し履歴に <code>Mscrm.XslTemplate.createProcessor</code> が含まれる場合は、XSLT の処理経路で発生していることを確認できます。
+<p>呼び出し履歴に <code>Mscrm.XslTemplate.createProcessor</code> が含まれる場合は、XSLT の処理経路で発生していることを確認できます。<br>
 エラー情報が <code>CrashReport</code> 内に出力されることもあるため、コンソールをエラーレベルだけに絞ると見落とす場合がございます。</p>
-<p>ただし、白画面やこのエラーだけで原因を確定することはできません。
+<p>ただし、白画面やこのエラーだけで原因を確定することはできません。<br>
 ブラウザーのバージョン、XSLT の利用可否、同じレポートでの再有効化前後の動作を併せて確認してください。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
 </ul>
 <h2 id="cause">原因と影響を受ける機能</h2>
-<p>XSLT は、XML 形式のデータを HTML などの別の形式に変換するための言語です。
+<p>XSLT は、XML 形式のデータを HTML などの別の形式に変換するための言語です。<br>
 Dynamics 365 の従来の Web Client の一部機能は、ブラウザー内の XSLT 処理機能に依存しています。</p>
-<p>Web Client は、統一インターフェイス (Unified Interface) より前の画面方式を指します。
+<p>Web Client は、統一インターフェイス (Unified Interface) より前の画面方式を指します。<br>
 統一インターフェイスのアプリから開いても、一部の遷移先では従来の画面・処理が使用されます。</p>
 <p>ブラウザーの更新で XSLT が既定で使えなくなると、これらの画面が空白になったり、一部しか表示されなくなったりする場合がございます。</p>
 <div class="table-wrapper"><table>
@@ -105,7 +105,7 @@ Dynamics 365 の従来の Web Client の一部機能は、ブラウザー内の 
 </tr>
 </tbody>
 </table></div>
-<p>影響を受ける従来の機能には、次のものがございます。
+<p>影響を受ける従来の機能には、次のものがございます。<br>
 対象はこの一覧に限りません。</p>
 <ul>
 <li>従来の高度な検索</li>
@@ -115,7 +115,7 @@ Dynamics 365 の従来の Web Client の一部機能は、ブラウザー内の 
 <li>リアルタイム ワークフロー エディター</li>
 <li>従来のセキュリティ ロール エディター</li>
 </ul>
-<p>なお、XSLT と ActiveX は別の技術です。
+<p>なお、XSLT と ActiveX は別の技術です。<br>
 エラーに <code>ActiveXObject</code> と表示されても、ActiveX や Internet Explorer モードの有効化を求めるものではありません。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -124,30 +124,30 @@ Dynamics 365 の従来の Web Client の一部機能は、ブラウザー内の 
 <li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
 </ul>
 <h2 id="workaround">Windows の Edge で XSLT を一時的に再有効化する</h2>
-<p>モダン版への移行をすぐに行えない機能には、<code>XSLTEnabled</code> ポリシーによる再有効化を、一時的な回避策としてご案内しています。
-以下は Windows の Microsoft Edge 用の手順です。
+<p>モダン版への移行をすぐに行えない機能には、<code>XSLTEnabled</code> ポリシーによる再有効化を、一時的な回避策としてご案内しています。<br>
+以下は Windows の Microsoft Edge 用の手順です。<br>
 Chrome には適用されません。</p>
 <div class="markdown-alert markdown-alert-warning" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
-<p>以下は端末単位の管理ポリシーを変更します。
-組織で管理されている端末では、端末管理者およびセキュリティ管理部門に適用可否をご確認ください。
+<p>以下は端末単位の管理ポリシーを変更します。<br>
+組織で管理されている端末では、端末管理者およびセキュリティ管理部門に適用可否をご確認ください。<br>
 変更前の設定を控え、対象端末と適用期間を限定してください。</p>
 </div>
 <h3 id="1-現在の設定を確認する">1. 現在の設定を確認する</h3>
-<p>Edge のアドレス バーに <code>edge://policy</code> と入力します。
+<p>Edge のアドレス バーに <code>edge://policy</code> と入力します。<br>
 <code>XSLTEnabled</code> を検索し、既存の設定値と適用状態を確認します。</p>
-<p>項目が表示されない場合は、[値のないポリシーを表示] を選択します。
-[設定されていません。] と表示されている場合は、ポリシーによる有効・無効の指定がございません。
+<p>項目が表示されない場合は、[値のないポリシーを表示] を選択します。<br>
+[設定されていません。] と表示されている場合は、ポリシーによる有効・無効の指定がございません。<br>
 この画面は適用状況の確認用で、値を直接編集することはできません。</p>
 <h3 id="2-管理者-powershell-で設定する">2. 管理者 PowerShell で設定する</h3>
-<p>PowerShell を管理者として起動し、次を実行します。
+<p>PowerShell を管理者として起動し、次を実行します。<br>
 既存の <code>XSLTEnabled</code> がある場合は上書きされます。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">$path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:#0A3069;--shiki-dark:#A5D6FF"> 'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">New-Item</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path $path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Force </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop </span><span style="color:#CF222E;--shiki-dark:#FF7B72">|</span><span style="color:#0550AE;--shiki-dark:#79C0FF"> Out-Null</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">New-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path $path </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
 <span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">PropertyType DWord </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Value </span><span style="color:#0550AE;--shiki-dark:#79C0FF">1</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Force </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
 <p>このコマンドは、設定先のレジストリ キーを作成し、<code>XSLTEnabled</code> を DWORD 型の <code>1</code> (有効) に設定します。</p>
-<p>レジストリ エディターで設定する場合は、次のキーに <code>XSLTEnabled</code> という [DWORD (32 ビット) 値] を作成し、値のデータを <code>1</code> にします。
+<p>レジストリ エディターで設定する場合は、次のキーに <code>XSLTEnabled</code> という [DWORD (32 ビット) 値] を作成し、値のデータを <code>1</code> にします。<br>
 Windows が 64 ビットでも DWORD (32 ビット) を選択します。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Microsoft\Edge</span></span></code></pre>
 <h3 id="3-edge-への適用とレポートの動作を確認する">3. Edge への適用とレポートの動作を確認する</h3>
@@ -157,7 +157,7 @@ Windows が 64 ビットでも DWORD (32 ビット) を選択します。</p>
 <li>作業を保存し、Edge を終了して起動し直します。</li>
 <li>レポート一覧から同じレポートを新しく実行します。</li>
 </ol>
-<p>レジストリへの設定成功と、Edge への適用、レポートの復旧は分けて確認してください。
+<p>レジストリへの設定成功と、Edge への適用、レポートの復旧は分けて確認してください。<br>
 表示済みのレポート画面が残っているだけでは、変更後の動作を比較できません。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -165,25 +165,25 @@ Windows が 64 ビットでも DWORD (32 ビット) を選択します。</p>
 <li><a href="https://admin.powerplatform.microsoft.com/support/knownissues/6841226">Power Platform 管理センターの既知の問題 6841226</a></li>
 </ul>
 <h2 id="restore">設定を元に戻す方法</h2>
-<p>変更前にポリシーが未設定だった場合は、追加した値を削除します。
+<p>変更前にポリシーが未設定だった場合は、追加した値を削除します。<br>
 管理者 PowerShell で次を実行してください。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Remove-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
 <span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
-<p>変更前に値があった場合は、その値に戻します。
+<p>変更前に値があった場合は、その値に戻します。<br>
 組織の管理ポリシーで設定した場合は、同じ管理方法で変更してください。</p>
 <p>一方、XSLT を明示的に無効化する場合は、値を <code>0</code> に設定します。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Set-ItemProperty</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'HKLM:\SOFTWARE\Policies\Microsoft\Edge'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
 <span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">    -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'XSLTEnabled'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Value </span><span style="color:#0550AE;--shiki-dark:#79C0FF">0</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">ErrorAction Stop</span></span></code></pre>
-<p><code>0</code> (<code>false</code>) と未設定は異なります。
+<p><code>0</code> (<code>false</code>) と未設定は異なります。<br>
 未設定の場合はブラウザーの既定の構成などに従いますが、<code>false</code> は XSLT を明示的に無効化します。</p>
-<p>変更後はポリシーを再読み込みし、Edge を起動し直してください。
+<p>変更後はポリシーを再読み込みし、Edge を起動し直してください。<br>
 無効化すると、従来の機能がもう一度表示できなくなる場合がございます。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/deployedge/microsoft-edge-policies/xsltenabled">Microsoft Edge の XSLTEnabled ポリシー (英語)</a></li>
 </ul>
 <h2 id="security">セキュリティ上の注意点</h2>
-<p>再有効化すると、無効化されていた XSLT 処理機能が利用できるようになります。
+<p>再有効化すると、無効化されていた XSLT 処理機能が利用できるようになります。<br>
 その分、無効の状態と比べて攻撃対象となる処理が増えます。</p>
 <p>以下の参考資料をご確認のうえ、利用環境におけるリスク評価と適用可否について、セキュリティ管理部門とご確認ください。</p>
 <p>＜参考資料＞</p>
@@ -221,17 +221,17 @@ Windows が 64 ビットでも DWORD (32 ビット) を選択します。</p>
 </tr>
 </tbody>
 </table></div>
-<p>MC1592704 では、モダンの代替機能を <strong>2027 年 5 月までに提供する予定</strong>とご案内しています。
-具体的な利用開始日や移行手順は、今後の案内をご確認ください。
+<p>MC1592704 では、モダンの代替機能を <strong>2027 年 5 月までに提供する予定</strong>とご案内しています。<br>
+具体的な利用開始日や移行手順は、今後の案内をご確認ください。<br>
 自動的に切り替わることや、既存のレポートを変更せずに利用できることを、この予定だけで保証するものではありません。</p>
 <p>従来の高度な検索からの移行については、<a href="https://jpdynamicscrm.github.io/blog/dataverse/model-driven-app-modern-advanced-find/">こちらの記事</a>でも説明しています。</p>
 <h3 id="dynamics-365-customer-engagement-オンプレミス">Dynamics 365 Customer Engagement (オンプレミス)</h3>
-<p>2026 年 12 月 15 日公開の MC1592704 では、<strong>2027 年 3 月までにパッチを提供する予定</strong>とご案内しています。
-提供までの間は、一時回避策の使用をご案内しています。
+<p>2026 年 12 月 15 日公開の MC1592704 では、<strong>2027 年 3 月までにパッチを提供する予定</strong>とご案内しています。<br>
+提供までの間は、一時回避策の使用をご案内しています。<br>
 パッチの対象バージョンや適用手順は、今後の案内をご確認ください。</p>
 <h3 id="一時回避策の期限">一時回避策の期限</h3>
-<p>ブラウザー側の計画では、Edge は <strong>176</strong>、Chrome は <strong>176 (2027 年 8 月 17 日予定)</strong> で、ポリシーなどによる XSLT の延長措置も終了する予定です。
-ポリシーを設定したままでも、ブラウザーから機能が削除された後は、この回避策を継続できません。
+<p>ブラウザー側の計画では、Edge は <strong>176</strong>、Chrome は <strong>176 (2027 年 8 月 17 日予定)</strong> で、ポリシーなどによる XSLT の延長措置も終了する予定です。<br>
+ポリシーを設定したままでも、ブラウザーから機能が削除された後は、この回避策を継続できません。<br>
 延長措置が終了する前に、モダン機能への移行などの対応が必要です。</p>
 <p>＜参考資料＞</p>
 <ul>

@@ -52,17 +52,17 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">環境のテナント移行について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-12-28T17:30:00.000Z">2022-12-28</time></span></div><meta data-pagefind-meta="date:2022-12-28"><meta data-pagefind-meta="categories:Power Platform Admin Center, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/">#テナント移行</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#1-移行の流れ">1. 移行の流れ</a></li><li class="depth-2"><a href="#2-よくいただくご質問">2. よくいただくご質問</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの島です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">環境のテナント移行について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-12-28T17:30:00.000Z">2022-12-28</time></span></div><meta data-pagefind-meta="date:2022-12-28"><meta data-pagefind-meta="categories:Power Platform Admin Center, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C/">#テナント移行</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#1-移行の流れ">1. 移行の流れ</a></li><li class="depth-2"><a href="#2-よくいただくご質問">2. よくいただくご質問</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの島です。<br>
 本記事では、Power Platform の Dataverse あり環境を他のテナントに移行するプロセスについてご案内します。</p>
 <h2 id="概要">概要</h2>
-<p>Power Platform では、複数テナントの統合や企業組織の変更などに対応するため、環境のテナント移行をサポートしています。
-テナント移行は運用影響の大きい処理であり、また <strong>リハーサル日程も含めた形で事前に移行スケジュールを計画いただく</strong> ことを弊社として強く推奨しております。
+<p>Power Platform では、複数テナントの統合や企業組織の変更などに対応するため、環境のテナント移行をサポートしています。<br>
+テナント移行は運用影響の大きい処理であり、また <strong>リハーサル日程も含めた形で事前に移行スケジュールを計画いただく</strong> ことを弊社として強く推奨しております。<br>
 そのため計画段階でお役に立てるよう、移行全体の流れやよくいただくご質問についてご案内します。</p>
 <p>なお記事の前提として、以下の点についてご留意ください。</p>
 <ul>
-<li>本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。
+<li>本情報の内容 (添付文書、リンク先などを含む) は、作成日時点でのものであり、予告なく変更される場合があります。<br>
 特にテナント移行は環境のダウンタイムを伴う運用影響の大きい処理ですので、確実に移行を完遂するため、記載内容についてはお手元でのご検証や弊社への問合せなどでもご確認ください。</li>
-<li>最新情報につきましては、以下の公開情報もご参照ください。
+<li>最新情報につきましては、以下の公開情報もご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant">テナントからテナントへの移行</a></li>
 <li>テナント移行は Dataverse あり環境が対象です。Dataverse なしの環境についてはテナント移行の実施できませんので、Dataverse なしの環境に含まれるキャンバス アプリや Power Automate などの移行方法につきましては、各製品の公開情報をご参照ください。</li>
 </ul>
@@ -82,7 +82,7 @@
 <li>(お客様・弊社) 1 ～ 5 のプロセスにて、リハーサル後の移行環境の動作に問題がなかった場合には、本番環境に対して 1 ～ 5 のプロセスを実施します。</li>
 </ol>
 <h3 id="1-1-お問合せの起票について">1-1. お問合せの起票について</h3>
-<p>本番環境をコピーしたリハーサル環境をご用意いただいた上で、移行対象の環境ごとに、テナント移行を希望いただいている旨をご連絡ください。
+<p>本番環境をコピーしたリハーサル環境をご用意いただいた上で、移行対象の環境ごとに、テナント移行を希望いただいている旨をご連絡ください。<br>
 お問合せ起票時に、以下の情報をお寄せください。</p>
 <ul>
 <li>移行対象環境の環境 URL</li>
@@ -94,47 +94,47 @@
 <h3 id="1-2-テナント移行の事前準備について">1-2. テナント移行の事前準備について</h3>
 <p>以下の項目について対応を実施してください。</p>
 <h4 id="1-2-1-移行先テナントのライセンスについて">1-2-1. 移行先テナントのライセンスについて</h4>
-<p>移行先テナントで、事前にユーザーに環境の利用権を有する Power Platform ライセンスを割り当ててください。
+<p>移行先テナントで、事前にユーザーに環境の利用権を有する Power Platform ライセンスを割り当ててください。<br>
 またテナント単位のライセンスや Power Apps per app ライセンスをお使いの場合など、ユーザーに割り当てるライセンスがない場合にはお問合せにて個別にご相談ください。</p>
 <h4 id="1-2-2-移行先テナントの容量について">1-2-2. 移行先テナントの容量について</h4>
-<p>移行先テナントにて、移行対象の環境と同等以上の Power Platform テナントの空き容量を確保してください。
+<p>移行先テナントにて、移行対象の環境と同等以上の Power Platform テナントの空き容量を確保してください。<br>
 もしやむを得ず空き容量の確保が難しい場合には、お問合せにて個別にご相談ください。</p>
 <p><a id="anchor-unsupported-components"></a></p>
 <h4 id="1-2-3-事前準備が必要なコンポーネントについて">1-2-3. 事前準備が必要なコンポーネントについて</h4>
-<p>テナント移行にあたって事前準備を実施いただく必要のあるコンポーネントがあります。
+<p>テナント移行にあたって事前準備を実施いただく必要のあるコンポーネントがあります。<br>
 各コンポーネントについて、環境上での利用有無をご確認いただき、利用いただいている場合には事前準備を実施してください。</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant?tabs=image#confirm-if-any-of-the-solutions-below-are-installed-in-the-environments-to-be-migrated-as-these-may-require-additional-steps-either-from-you-or-support">ご参考 : 対象コンポーネントについて</a></li>
 </ul>
-<p>なお上記のコンポーネントの中には、キャンバス アプリや Power Automate など、<strong>事前に対応しなかった場合は移行されず、失われる機能</strong> が複数あります。
+<p>なお上記のコンポーネントの中には、キャンバス アプリや Power Automate など、<strong>事前に対応しなかった場合は移行されず、失われる機能</strong> が複数あります。<br>
 そのため対象機能については、移行後に正しく動作するかをリハーサルにて必ずご確認ください。</p>
 <h4 id="1-2-4-ユーザー-systemuser-テーブルのプラグインについて">1-2-4. ユーザー (SystemUser) テーブルのプラグインについて</h4>
-<p>ユーザー (SystemUser) テーブルに対してプラグインを実装いただいている場合、当該プラグインが動作することでユーザー マッピング時に想定しない処理が発生する可能性があります。
+<p>ユーザー (SystemUser) テーブルに対してプラグインを実装いただいている場合、当該プラグインが動作することでユーザー マッピング時に想定しない処理が発生する可能性があります。<br>
 そのため、移行前にユーザー テーブルのプラグインを無効化してください。</p>
 <h3 id="1-3-ユーザー-マッピング-ファイルのご提供について">1-3. ユーザー マッピング ファイルのご提供について</h3>
-<p>ユーザー マッピング ファイルは、テナント移行において移行元テナントのユーザーと移行先テナントのユーザーを紐づける定義であり、以下のフォーマットで記述された CSV ファイルです (UPN はユーザー プリンシパル名の略です)。
+<p>ユーザー マッピング ファイルは、テナント移行において移行元テナントのユーザーと移行先テナントのユーザーを紐づける定義であり、以下のフォーマットで記述された CSV ファイルです (UPN はユーザー プリンシパル名の略です)。<br>
 「<em>移行元テナントのユーザーの UPN,移行先テナントのユーザーの UPN</em>」</p>
-<p>例えば contoso.com テナントから fabrikam.com テナントへ移行を行い、ユーザー XXX および YYY の 2 名のマッピングを行う場合、ユーザー マッピング ファイルは以下のように記述されます。
-<em><code>XXX@contoso.com,XXX@fabrikam.com</code></em>
+<p>例えば contoso.com テナントから fabrikam.com テナントへ移行を行い、ユーザー XXX および YYY の 2 名のマッピングを行う場合、ユーザー マッピング ファイルは以下のように記述されます。<br>
+<em><code>XXX@contoso.com,XXX@fabrikam.com</code></em><br>
 <em><code>YYY@contoso.com,YYY@fabrikam.com</code></em></p>
 <p>そのため、以下の手順に従ってユーザー マッピング ファイルを作成し、お問合せ内でご提供ください。</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/move-environment-tenant?tabs=image#steps-to-create-the-mapping-file">ご参考 : マッピング ファイルを作成するステップ</a></li>
 </ul>
-<p>なお、ユーザー マッピング ファイルの内容に起因してテナント移行が失敗する事例が多くあります。
-そのため、<strong>リハーサル移行であっても極力本番移行と同一のユーザー マッピング ファイル</strong> をご提供ください。
+<p>なお、ユーザー マッピング ファイルの内容に起因してテナント移行が失敗する事例が多くあります。<br>
+そのため、<strong>リハーサル移行であっても極力本番移行と同一のユーザー マッピング ファイル</strong> をご提供ください。<br>
 本番移行まで期間が空くなどにより同一ファイルのご提供が難しい場合には、観点を分けての複数回のリハーサル実施も承っております。</p>
 <h3 id="1-4-ユーザー-マッピング-ファイルの検証について">1-4. ユーザー マッピング ファイルの検証について</h3>
-<p>ユーザー マッピング ファイルをご提供いただいた後、弊社にてファイルの内容をもとに、ユーザーの存在有無やライセンス状況の確認を行います。
-問題があった場合にはお問合せ内でその旨をご連絡します。
+<p>ユーザー マッピング ファイルをご提供いただいた後、弊社にてファイルの内容をもとに、ユーザーの存在有無やライセンス状況の確認を行います。<br>
+問題があった場合にはお問合せ内でその旨をご連絡します。<br>
 問題がない場合には、調整させていただいた日時をもとに、テナント移行の実施を手配します。</p>
 <h3 id="1-5-テナント移行の実施について">1-5. テナント移行の実施について</h3>
-<p>いただいた情報をもとに、弊社データセンター部門にてテナント移行を実施します。
-テナント移行の実施中は環境にアクセスできなくなりますのでご注意ください。
+<p>いただいた情報をもとに、弊社データセンター部門にてテナント移行を実施します。<br>
+テナント移行の実施中は環境にアクセスできなくなりますのでご注意ください。<br>
 移行完了後、技術サポートから窓口営業時間内に移行結果をご連絡します。</p>
 <h3 id="1-6-本番移行の実施について">1-6. 本番移行の実施について</h3>
-<p>弊社では、本番環境をテナント移行する場合、移行が適切に行えることを確認するために必ずテスト環境での事前リハーサルをお願いしております。
-必ず 1 ～ 5 の手順にてリハーサル結果が問題ないことを確認の上で、本番環境の移行をご依頼ください。
+<p>弊社では、本番環境をテナント移行する場合、移行が適切に行えることを確認するために必ずテスト環境での事前リハーサルをお願いしております。<br>
+必ず 1 ～ 5 の手順にてリハーサル結果が問題ないことを確認の上で、本番環境の移行をご依頼ください。<br>
 特に <a href="#anchor-unsupported-components">1-2-3</a> の通り、移行にあたって追加対応が必要なコンポーネントにつきましては、必ずリハーサル後に動作をご確認ください。</p>
 <p>本番移行にあたっては、リハーサルを実施した際のお問合せ番号を併記の上、改めてお問合せを起票いただけますと幸いです。</p>
 <p><a id="anchor-QA"></a></p>
@@ -153,41 +153,41 @@
 <li>関連付けやレコードの所有権情報、セキュリティ ロール情報などを含む Dataverse のすべてのデータ</li>
 </ul>
 <h3 id="2-2-移行の所要時間はどの程度か">2-2. 移行の所要時間はどの程度か</h3>
-<p>移行の所要時間は、クラウド リソースの利用状況やネットワーク状況に依存します。
-そのため移行時間を事前にお見積りすることはできませんが、通常では数時間程度の所要時間をいただいております。
+<p>移行の所要時間は、クラウド リソースの利用状況やネットワーク状況に依存します。<br>
+そのため移行時間を事前にお見積りすることはできませんが、通常では数時間程度の所要時間をいただいております。<br>
 詳細な移行時間につきましては、リハーサル移行の実績を目安としていただけますと幸いです。</p>
 <h3 id="2-3-夜間や休日の移行を希望するがmicrosoft-側でどのような支援体制が可能か">2-3. 夜間や休日の移行を希望するが、Microsoft 側でどのような支援体制が可能か</h3>
-<p>弊社技術サポートでは、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/support-overview#what-hours-are-considered-local-business-hours-for-support">技術サポートの営業時間</a>内でのご支援を承っております。
-そのため夜間や休日に移行を実施する場合には、営業時間内での技術サポートからの完了報告ができませんので、技術サポートからは翌営業日の営業時間に実施結果をご報告します。
+<p>弊社技術サポートでは、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/support-overview#what-hours-are-considered-local-business-hours-for-support">技術サポートの営業時間</a>内でのご支援を承っております。<br>
+そのため夜間や休日に移行を実施する場合には、営業時間内での技術サポートからの完了報告ができませんので、技術サポートからは翌営業日の営業時間に実施結果をご報告します。<br>
 恐れ入りますが、サポート契約上の制限事項として、ご理解をお願いします。</p>
 <p>夜間や休日帯の移行に際し、弊社からのご連絡前に結果を確認されたい場合には、移行が完了したと考えられる時間帯以降に、環境がアクセス可能であることや環境の管理モードが無効となっていることをご確認ください。</p>
 <h3 id="2-4-移行が失敗した場合の対応について">2-4. 移行が失敗した場合の対応について</h3>
 <p>移行が万が一失敗した場合には、以下の対応を行います。</p>
 <ul>
 <li>
-<p>テナントの移行処理自体が失敗した場合
+<p>テナントの移行処理自体が失敗した場合<br>
 弊社側で、自動で処理のロールバックを行います。</p>
 </li>
 <li>
-<p>ユーザー マッピングが一部ユーザーのライセンス不足などにより失敗した場合
-テナント移行の自動ロールバックは行いません。そのため環境の移行自体は完了し、ユーザー マッピングのみが完了していない状態となります。
+<p>ユーザー マッピングが一部ユーザーのライセンス不足などにより失敗した場合<br>
+テナント移行の自動ロールバックは行いません。そのため環境の移行自体は完了し、ユーザー マッピングのみが完了していない状態となります。<br>
 この場合には、失敗した原因ごとに、ライセンス付与やユーザー マッピング ファイルの修正など、発生事象に応じたご対応をお願いします。</p>
 </li>
 </ul>
 <p>また、特に本番環境の移行が万が一失敗し、これにより広範な業務停止などの重大な影響が発生した場合には、緊急度重大のお問合せを起票いただくことで、事象回避を目的とした 24 時間体制でご支援できる場合があります。</p>
 <h3 id="2-5-ユーザー-マッピング後のユーザー情報はどのように更新されるか">2-5. ユーザー マッピング後のユーザー情報はどのように更新されるか</h3>
-<p>ユーザー マッピング処理では、環境のユーザー情報のうち、UPN など Microsoft Entra ID との連携に直接関わる部分の書き換えを行います。
-これにより、移行完了後のユーザーは新テナントの Microsoft Entra ID と同期されるようになります。
+<p>ユーザー マッピング処理では、環境のユーザー情報のうち、UPN など Microsoft Entra ID との連携に直接関わる部分の書き換えを行います。<br>
+これにより、移行完了後のユーザーは新テナントの Microsoft Entra ID と同期されるようになります。<br>
 したがって、その後は通常のユーザー同期機構により、ユーザー情報 (氏名や状態など) の書き換えが追加で行われます。</p>
-<p>そのため移行後のユーザー状況が意図したものとなっていない場合、ユーザー同期機構の正常な動きに事象が起因する可能性がございますので、一度 Power Platform 管理センターからユーザーを再度追加するなどし、同期内容をご検証いただけますと幸いです。
-よくいただくご質問として、Office 365 ライセンスのみをお持ちのユーザーについて、ユーザー マッピング後に一時的に状態が無効となるケースがあります。
-これは当該ユーザーがライセンス要件上、環境に自動で追加されないためです。
+<p>そのため移行後のユーザー状況が意図したものとなっていない場合、ユーザー同期機構の正常な動きに事象が起因する可能性がございますので、一度 Power Platform 管理センターからユーザーを再度追加するなどし、同期内容をご検証いただけますと幸いです。<br>
+よくいただくご質問として、Office 365 ライセンスのみをお持ちのユーザーについて、ユーザー マッピング後に一時的に状態が無効となるケースがあります。<br>
+これは当該ユーザーがライセンス要件上、環境に自動で追加されないためです。<br>
 本挙動は通常環境にユーザーを追加いただく際にも発生する正常なものであり、ユーザーの環境利用には影響しません。</p>
 <ul>
 <li>ご参考 : <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/create-users#categories-of-users-not-added-automatically-in-dataverse">Dataverse に自動的に追加されないユーザーのカテゴリ</a></li>
 </ul>
 <h2 id="最後に">最後に</h2>
-<p>本記事がテナント移行をご検討いただいている皆様のお役に立てましたら幸いです。
+<p>本記事がテナント移行をご検討いただいている皆様のお役に立てましたら幸いです。<br>
 ご不明な点などがありましたら、弊社サポート一同でお待ちしておりますので、ぜひお気軽にお問合せください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/environment-tenant-to-tenant-migration.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%92%B0%E5%A2%83%E3%81%AE%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E7%92%B0%E5%A2%83%E3%81%AE%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E7%A7%BB%E8%A1%8C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fenvironment-tenant-to-tenant-migration%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fenvironment-tenant-to-tenant-migration.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fenvironment-tenant-to-tenant-migration.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-expired-subscription-lifecycle/"><span class="related-meta"><time datetime="2026-04-16T12:00:00.000Z">2026-04-16</time><span>· Power Platform Admin Center</span></span><span class="related-title">サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#概要">概要</a></li><li class="depth-2"><a href="#1-移行の流れ">1. 移行の流れ</a></li><li class="depth-2"><a href="#2-よくいただくご質問">2. よくいただくご質問</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

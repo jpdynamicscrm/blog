@@ -53,7 +53,7 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dynamics%20365/">Dynamics 365</a></div><h1 class="article-title" data-pagefind-meta="title">Dynamics 365 トラブルシューティングのための情報収集ガイド</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-01-06T09:00:00.000Z">2026-01-06</time></span></div><meta data-pagefind-meta="date:2026-01-06"><meta data-pagefind-meta="categories:Dynamics 365"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a><a class="tag-chip" href="/blog/tags/%E3%83%88%E3%83%A9%E3%83%96%E3%83%AB%E3%82%B7%E3%83%A5%E3%83%BC%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0/">#トラブルシューティング</a><a class="tag-chip" href="/blog/tags/%E6%83%85%E5%A0%B1%E6%8E%A1%E5%8F%96/">#情報採取</a><a class="tag-chip" href="/blog/tags/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E5%85%A8%E8%88%AC/">#お問い合わせ全般</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-識別情報の取得">1. 識別情報の取得</a></li><li class="depth-2"><a href="#2-セキュリティロールとチームの確認">2. セキュリティロールとチームの確認</a></li><li class="depth-2"><a href="#3-ソリューション-レイヤーの確認">3. ソリューション レイヤーの確認</a></li><li class="depth-2"><a href="#4-インポート履歴の確認">4. インポート履歴の確認</a></li><li class="depth-2"><a href="#5-web-api-レスポンスの取得">5. Web API レスポンスの取得</a></li><li class="depth-2"><a href="#6-診断情報の取得">6. 診断情報の取得</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの鎌田です。</p>
-<p>本記事では、Dynamics 365 に関するお問い合わせの際に必要となる情報の取得手順をご説明します。
+<p>本記事では、Dynamics 365 に関するお問い合わせの際に必要となる情報の取得手順をご説明します。<br>
 適切な情報をご提供いただくことで、問題の早期解決につながります。</p>
 <hr>
 <p><a id="identification-info"></a></p>
@@ -63,20 +63,20 @@
 <h3 id="1-1-環境-url">1-1. 環境 URL</h3>
 <ol>
 <li>Dynamics 365 にサインインします</li>
-<li>ブラウザのアドレスバーから URL をコピーします
+<li>ブラウザのアドレスバーから URL をコピーします<br>
 例: <code>https://contoso.crm7.dynamics.com</code></li>
 </ol>
 <p><a id="upn"></a></p>
 <h3 id="1-2-upnユーザー-プリンシパル名">1-2. UPN（ユーザー プリンシパル名）</h3>
-<p>事象が発生しているユーザーを特定するために必要です。
+<p>事象が発生しているユーザーを特定するために必要です。<br>
 例: <code>user@contoso.onmicrosoft.com</code></p>
-<p>Power Platform 管理センターで環境を開き、[設定] > [ユーザーとアクセス許可] > [ユーザー] のユーザー名よりご確認いただけます。
+<p>Power Platform 管理センターで環境を開き、[設定] > [ユーザーとアクセス許可] > [ユーザー] のユーザー名よりご確認いただけます。<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/upn.png" alt="" loading="lazy" width="1280" height="531"></p>
 <p><a id="session-id"></a></p>
 <h3 id="1-3-セッション-idバージョン情報">1-3. セッション ID・バージョン情報</h3>
 <ol>
 <li>Dynamics 365 アプリの画面右上の歯車アイコンをクリックします</li>
-<li>「情報」をクリックするとダイアログに情報が表示されます
+<li>「情報」をクリックするとダイアログに情報が表示されます<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/sessionid.png" alt="" loading="lazy" width="1052" height="496"></li>
 </ol>
 <hr>
@@ -87,23 +87,23 @@
 <li>Power Platform 管理センターで環境を開き、[設定] > [ユーザーとアクセス許可] > [ユーザー] を開きます</li>
 <li>対象ユーザーをクリックします</li>
 <li>サイドバーの「直接割り当てられたロール」から、割り当てられたセキュリティ ロールの一覧を確認できます（チーム経由で割り当てられたロールはここには表示されません）</li>
-<li>サイドバーの「チーム」から、所属しているチームの一覧を確認できます
+<li>サイドバーの「チーム」から、所属しているチームの一覧を確認できます<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/user-info.png" alt="" loading="lazy" width="1030" height="567"></li>
 </ol>
 <hr>
 <p><a id="solution-layers"></a></p>
 <h2 id="3-ソリューション-レイヤーの確認">3. ソリューション レイヤーの確認</h2>
-<p>特定のコンポーネント (アプリ、テーブル、フォームなど) がどのソリューション経由でインストール・カスタマイズされたかを確認する方法です。
+<p>特定のコンポーネント (アプリ、テーブル、フォームなど) がどのソリューション経由でインストール・カスタマイズされたかを確認する方法です。<br>
 コンポーネントの出自や変更履歴の調査に必要となります。</p>
 <ol>
 <li><a href="https://make.powerapps.com/">Power Apps ポータル</a> にサインインし、対象の環境を選択します</li>
 <li>左ナビゲーションから [ソリューション] を選択します</li>
-<li>[既定のソリューション] を開きます
+<li>[既定のソリューション] を開きます<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-list.png" alt="" loading="lazy" width="1139" height="602"></li>
 <li>左ペインのオブジェクト一覧から対象のコンポーネントの種類を選択します（例: モデル駆動型アプリの場合は [アプリ]）</li>
-<li>対象のコンポーネントの [︙] メニューを開き、[詳細] > [ソリューション レイヤーの表示] をクリックします
+<li>対象のコンポーネントの [︙] メニューを開き、[詳細] > [ソリューション レイヤーの表示] をクリックします<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-layers-menu.png" alt="" loading="lazy" width="1137" height="600"></li>
-<li>表示されたソリューション レイヤーの画面のスクリーンショットを取得します
+<li>表示されたソリューション レイヤーの画面のスクリーンショットを取得します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/solution-layers-result.png" alt="" loading="lazy" width="1139" height="335"></li>
 </ol>
 <p>ソリューション レイヤーには、そのコンポーネントに影響を与えたソリューションが上から順（最新が上）に表示されます。最下層の [システム] レイヤーはプラットフォーム既定の定義です。</p>
@@ -113,11 +113,11 @@
 <h2 id="4-インポート履歴の確認">4. インポート履歴の確認</h2>
 <p>データ インポートに関する問題の調査では、対象のインポート レコードを特定するための情報が必要です。</p>
 <ol>
-<li>Dynamics 365 アプリの左上のアプリ名をクリックし、アプリ一覧から「Power Platform 環境設定」を選択します
+<li>Dynamics 365 アプリの左上のアプリ名をクリックし、アプリ一覧から「Power Platform 環境設定」を選択します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-app-selection.png" alt="" loading="lazy" width="1188" height="669"></li>
-<li>左ナビゲーションの [データ管理] をクリックし、[インポート] を選択します
+<li>左ナビゲーションの [データ管理] をクリックし、[インポート] を選択します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-data-management.png" alt="" loading="lazy" width="1188" height="665"></li>
-<li>問題が発生しているインポートを特定し、この画面のスクリーンショットを取得します。複数のインポートが表示されている場合は、該当のインポートがどれかわかるように示してください
+<li>問題が発生しているインポートを特定し、この画面のスクリーンショットを取得します。複数のインポートが表示されている場合は、該当のインポートがどれかわかるように示してください<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/import-history.png" alt="" loading="lazy" width="1186" height="668"></li>
 </ol>
 <p>スクリーンショットでは、以下の情報が確認できるようにしてください：</p>
@@ -138,10 +138,10 @@
 <p><strong>取得手順（Microsoft Edge）：</strong></p>
 <ol>
 <li>ブラウザで調査対象の環境 (<code>https://&#x3C;環境 URL>.dynamics.com</code>) にアクセスし、Dynamics 365 にサインインできることを確認します</li>
-<li>新しいタブを開き、サポート担当者から指定された URL をアドレスバーに入力してアクセスします
+<li>新しいタブを開き、サポート担当者から指定された URL をアドレスバーに入力してアクセスします<br>
 例: <code>https://&#x3C;環境 URL>.dynamics.com/api/data/v9.2/accounts</code></li>
 <li>レスポンスが表示されたら、画面左上の「整形出力」にチェックを入れます</li>
-<li>ページ上で右クリックし、「名前を付けて保存」を選択します
+<li>ページ上で右クリックし、「名前を付けて保存」を選択します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/web-api-save.png" alt="" loading="lazy" width="1071" height="468"></li>
 <li>ファイルの種類が「JSON ファイル」になっていることを確認し、保存します</li>
 <li>保存した JSON ファイルを、サポート担当者から提供されたファイル アップロード用のリンクからアップロードしてください</li>
@@ -152,8 +152,8 @@
 <p>問題の詳細な調査に必要な診断情報です。</p>
 <p><a id="network-trace"></a></p>
 <h3 id="6-1-ネットワーク-トレースhar-ファイル">6-1. ネットワーク トレース（HAR ファイル）</h3>
-<p>ブラウザと Dynamics 365 サーバー間の通信を記録します。
-ネットワーク トレースとは、ブラウザーがページを表示するために送受信した通信を時系列で記録したものです。
+<p>ブラウザと Dynamics 365 サーバー間の通信を記録します。<br>
+ネットワーク トレースとは、ブラウザーがページを表示するために送受信した通信を時系列で記録したものです。<br>
 問題が発生した操作を記録し HAR ファイルとして共有いただくことで、調査がスムーズになります。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
@@ -168,10 +168,10 @@
 <li>「キャッシュを無効にする」にチェック</li>
 </ul>
 </li>
-<li>「クリア」ボタンで古いログを消去します
+<li>「クリア」ボタンで古いログを消去します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/trace-start.jpg" alt="" loading="lazy" width="800" height="86"></li>
 <li>レコーディングが開始された状態で、事象を<strong>最小の手順で 1 回だけ</strong>再現させます</li>
-<li>再現後、レコーディングを停止し、「Export HAR」ボタン（↓アイコン）をクリックして保存します（ファイル名は <code>YYYYMMDD_issue.har</code> のように日付と概要を含めてください）
+<li>再現後、レコーディングを停止し、「Export HAR」ボタン（↓アイコン）をクリックして保存します（ファイル名は <code>YYYYMMDD_issue.har</code> のように日付と概要を含めてください）<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/trace-end.jpg" alt="" loading="lazy" width="800" height="91"></li>
 </ol>
 <p><strong>参考資料：</strong> <a href="https://learn.microsoft.com/ja-jp/azure/azure-portal/capture-browser-trace">ブラウザー トレースの取得（Azure Portal）</a></p>
@@ -185,9 +185,9 @@
 <h4 id="snipping-tool-での画面録画">Snipping Tool での画面録画</h4>
 <ol>
 <li><code>Windows + Shift + S</code> キーを押して Snipping Tool を起動、または検索から「Snipping Tool」を起動します</li>
-<li>動画ボタン（ビデオカメラアイコン）をクリックします
+<li>動画ボタン（ビデオカメラアイコン）をクリックします<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/snipping-tool.png" alt="" loading="lazy" width="502" height="232"></li>
-<li>録画する画面の範囲をドラッグで選択し、「スタート」をクリックして録画を開始します
+<li>録画する画面の範囲をドラッグで選択し、「スタート」をクリックして録画を開始します<br>
 <img src="/blog/powerplatform/dynamics365-troubleshooting-info-collection/start-recording.png" alt="" loading="lazy" width="1632" height="918"></li>
 <li>事象を再現させます</li>
 <li>録画停止ボタンを押して終了し、ファイルを保存します</li>

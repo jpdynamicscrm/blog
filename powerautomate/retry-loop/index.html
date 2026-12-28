@@ -52,17 +52,17 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Do Until で再試行を繰り返す (リトライループ)</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-02-03T00:00:00.000Z">2023-02-03</time></span></div><meta data-pagefind-meta="date:2023-02-03"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#再試行の例">再試行の例</a></li><li class="depth-2"><a href="#実行結果">実行結果</a></li><li class="depth-2"><a href="#終わりに">終わりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a></div><h1 class="article-title" data-pagefind-meta="title">Do Until で再試行を繰り返す (リトライループ)</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-02-03T00:00:00.000Z">2023-02-03</time></span></div><meta data-pagefind-meta="date:2023-02-03"><meta data-pagefind-meta="categories:Power Automate / Cloud flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#再試行の例">再試行の例</a></li><li class="depth-2"><a href="#実行結果">実行結果</a></li><li class="depth-2"><a href="#終わりに">終わりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。<br>
 今回は、Power Automate で出来る再試行のやり方の 1 つをご紹介します。</p>
-<p>Power Automate のアクションには、再試行ポリシーという仕組みがあります。
+<p>Power Automate のアクションには、再試行ポリシーという仕組みがあります。<br>
 再試行ポリシーとは、そのアクションが一時的な不具合等でエラーになったときに、アクションをもう一度実行してくれるものです。対象のレスポンス コードは、408 (Request Timeout)、429 (Too Many Requests)、5xx (サーバー エラー) です。</p>
 <p><img src="/blog/powerautomate/retry-loop/image07.png" alt="" loading="lazy" width="613" height="552"></p>
-<p>再試行ポリシーは便利な機能ですが、実行する API によっては、上記以外のレスポンス コードを返す「ことがある」ものがあります。
+<p>再試行ポリシーは便利な機能ですが、実行する API によっては、上記以外のレスポンス コードを返す「ことがある」ものがあります。<br>
 例えば Microsoft Teams コネクタの「チームの作成」アクションは、API の処理が完了しても実際にチームを使うための準備が整っていないことがあります。そのため、「チームの作成」アクション直後に関連する処理を実行すると、レスポンス コード 404 (Not Found) のエラーになることがあります。</p>
 <p>チーム作成の後すぐにサイト URL を取得しようとしてエラーになる例：<br>
 <img src="/blog/powerautomate/retry-loop/image01.png" alt="" loading="lazy" width="1011" height="309"></p>
-<p>404 は再試行ポリシーの対象外です。
-こういう時は何秒か待機した後に次の処理をすればよいのですが、どれくらい待てばよいのかはその都度異なるため、「5 秒待って 1 回やってみる、だめだったらまた 5 秒待ってもう 1 回…」といった再試行と待機を繰り返したくなります。
+<p>404 は再試行ポリシーの対象外です。<br>
+こういう時は何秒か待機した後に次の処理をすればよいのですが、どれくらい待てばよいのかはその都度異なるため、「5 秒待って 1 回やってみる、だめだったらまた 5 秒待ってもう 1 回…」といった再試行と待機を繰り返したくなります。<br>
 Power Automate でこうした再試行と待機を繰り返すときは、Do Until アクションをご活用いただけます。</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/azure/logic-apps/logic-apps-control-flow-loops#until-loop">アクションを繰り返すループを追加する - Azure Logic Apps | Microsoft Learn</a></p>
 <p>Do Until アクションは、アクションの内側のアクションが失敗しても、繰り返しを中断しません。この特徴が、再試行に有用に働きます。</p>
@@ -115,7 +115,7 @@ Power Automate でこうした再試行と待機を繰り返すときは、Do Un
 <h2 id="実行結果">実行結果</h2>
 <p>上記の例を実行した結果が、下図の通りです。</p>
 <p><img src="/blog/powerautomate/retry-loop/image08.png" alt="" loading="lazy" width="791" height="530"></p>
-<p>Do Until の繰り返し 1 ～ 7 回目の時点ではまだサイトの準備が終わっておらず、エラーになりました。
+<p>Do Until の繰り返し 1 ～ 7 回目の時点ではまだサイトの準備が終わっておらず、エラーになりました。<br>
 しかし、8 回目の時点で準備が整ったようで、サイト URL を取得できました。</p>
 <p>同じフローをもう 1 度実行したところ、次は 3 回目で成功しました。</p>
 <p><img src="/blog/powerautomate/retry-loop/image09.png" alt="" loading="lazy" width="497" height="231"></p>

@@ -95,7 +95,7 @@
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Install-Module</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name Microsoft.PowerApps.Administration.PowerShell</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Add-PowerAppsAccount</span><span style="color:#6E7781;--shiki-dark:#8B949E"> # ここで管理者アカウントでログインしてください。</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Get-AdminFlow</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> |</span><span style="color:#0550AE;--shiki-dark:#79C0FF"> Export-Csv</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Path </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">"flows.csv"</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Encoding UTF8</span></span></code></pre>
-<p>実行後に生成された <code>flows.csv</code> ファイルを利用し、フローの詳細を把握できます。
+<p>実行後に生成された <code>flows.csv</code> ファイルを利用し、フローの詳細を把握できます。<br>
 CSVファイルには作成者、フロー名、作成日などの詳細な情報が含まれています。<br>
 <img src="/blog/powerautomate/list-cloud-flow/powershell-export-csv.png" alt="" loading="lazy" width="2305" height="1158"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -155,7 +155,7 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 <li>アクション実行後、得られたフロー情報をExcelやメール通知など、適切な形で利用できます。</li>
 </ol>
 <p><img src="/blog/powerautomate/list-cloud-flow/flow-list-connector.png" alt="" loading="lazy" width="1372" height="541"></p>
-<p>テナント内の全環境を対象としてクラウドフローを実行する場合、「自分の環境の一覧表示」アクションと組み合わせてください。
+<p>テナント内の全環境を対象としてクラウドフローを実行する場合、「自分の環境の一覧表示」アクションと組み合わせてください。<br>
 その場合、下記のように設定してください。</p>
 <p>「それぞれに適用する」：outputs(‘自分の環境の一覧表示’)?[‘body/value’]<br>
 「管理者としてフローの一覧を取得 (V2)」：items(‘それぞれに適用する’)?[‘name’]</p>
@@ -175,22 +175,22 @@ CSVファイルには作成者、フロー名、作成日などの詳細な情�
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>===サンプルコード免責事項===<br>
-・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。
+・本記事で紹介しているサンプルコードは説明のためのサンプルであり、お客様の要望を直接満たすためのご提供ではございません。<br>
 そのため、製品の実運用環境で使用されることを前提に提供されるものではありません。</p>
 <p>・エラー処理などは含まれておりません。また、弊社にてその動作を保証するものではございません。</p>
-<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で
-提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、
+<p>・サンプル コードおよびそれに関連するあらゆる情報は、“現状のまま” で<br>
+提供されるものであり、商品性や特定の目的への適合性に関する黙示の保証も含め、<br>
 明示、黙示を問わずいかなる保証も付されるものではありません。</p>
 <p>ご使用の際には、十分にご検証いただき、ご使用くださいますようお願い申し上げます。</p>
-<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための
-非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で
+<p>マイクロソフトは、お客様に対し、サンプル コードを使用および改変するための<br>
+非排他的かつ無償の権利ならびに本サンプル コードをオブジェクト コードの形式で<br>
 複製および頒布するための非排他的かつ無償の権利を許諾します。</p>
-<p>但し、お客様は下記に同意するものとします。
-(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために
-マイクロソフトの会社名、ロゴまたは商標を用いないこと
-(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること
-(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に
-関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、
+<p>但し、お客様は下記に同意するものとします。<br>
+(1) サンプル コードが組み込まれたお客様のソフトウェア製品のマーケティングのために<br>
+マイクロソフトの会社名、ロゴまたは商標を用いないこと<br>
+(2) サンプル コードが組み込まれたお客様のソフトウェア製品に有効な著作権表示をすること<br>
+(3) サンプル コードの使用または頒布から生じるあらゆる損害 (弁護士費用を含む) に<br>
+関する請求または訴訟について、マイクロソフトおよびマイクロソフトの取引業者に対し補償し、<br>
 損害を与えないこと</p>
 </div>
 <hr>

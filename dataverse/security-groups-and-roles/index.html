@@ -54,7 +54,7 @@
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">セキュリティ グループとセキュリティ ロールによる Dataverse 環境のアクセス権制御方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-02-26T00:00:00.000Z">2025-02-26</time></span><span>更新：<time datetime="2026-12-28T00:00:00.000Z">2026-12-28</time></span></div><meta data-pagefind-meta="date:2025-02-26"><meta data-pagefind-meta="categories:Dataverse, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%83%AD%E3%83%BC%E3%83%AB/">#セキュリティ ロール</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#アクセス権制御方法の概要">アクセス権制御方法の概要</a></li><li class="depth-2"><a href="#セキュリティ-グループ">セキュリティ グループ</a></li><li class="depth-2"><a href="#セキュリティ-ロール">セキュリティ ロール</a></li><li class="depth-2"><a href="#セキュリティ-ロールの割り当て方法">セキュリティ ロールの割り当て方法</a></li><li class="depth-2"><a href="#列レベルのセキュリティ">列レベルのセキュリティ</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
 <p>本記事では、Dataverse 環境へのアクセスを、セキュリティ グループとセキュリティ ロールで制御する方法をご紹介します。</p>
-<p>Dynamics 365 Sales や Dynamics 365 Customer Service、モデル駆動型アプリを業務で利用する場合に欠かせない設定です。
+<p>Dynamics 365 Sales や Dynamics 365 Customer Service、モデル駆動型アプリを業務で利用する場合に欠かせない設定です。<br>
 Dataverse のセキュリティ設計を検討している方は、ぜひご覧ください。</p>
 <h2 id="アクセス権制御方法の概要">アクセス権制御方法の概要</h2>
 <p>Dataverse 環境のアクセス権は、おおまかに次の 3 段階で制御されています。</p>
@@ -103,7 +103,7 @@ Dataverse のセキュリティ設計を検討している方は、ぜひご覧�
 </table></div>
 <p>本記事では ② と ③ を紹介します。</p>
 <h2 id="セキュリティ-グループ">セキュリティ グループ</h2>
-<p>Power Platform 環境には、既定ではテナントの全ユーザーがアクセスできます。
+<p>Power Platform 環境には、既定ではテナントの全ユーザーがアクセスできます。<br>
 環境にセキュリティ グループを割り当てると、<strong>そのグループに所属するユーザーだけにアクセスを限定</strong>できます。「IT 部門」用の環境に「IT 部門」のグループを割り当てる、といった使い方です。</p>
 <p>割り当ては、環境の作成時か、<a href="https://admin.powerplatform.microsoft.com">Power Platform 管理センター</a> の環境の詳細画面で行います。</p>
 <p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-group.png" alt="" loading="lazy" width="1320" height="738"></p>
@@ -148,7 +148,7 @@ Dataverse のセキュリティ設計を検討している方は、ぜひご覧�
 </ul>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/control-user-access">環境へのユーザー アクセスのコントロール: セキュリティ グループおよびライセンス</a></p>
 <h2 id="セキュリティ-ロール">セキュリティ ロール</h2>
-<p>セキュリティ ロールは、<strong>環境内でユーザーが行える操作</strong>を決めます。
+<p>セキュリティ ロールは、<strong>環境内でユーザーが行える操作</strong>を決めます。<br>
 テーブルや機能に対する <strong>特権</strong> (アクセス権) をまとめたもので、ユーザーやチームに割り当てます。</p>
 <h3 id="よく使う既定のロール">よく使う既定のロール</h3>
 <div class="table-wrapper"><table>
@@ -176,7 +176,7 @@ Dataverse のセキュリティ設計を検討している方は、ぜひご覧�
 <p>Basic ユーザーは、最小限のアクセスを持つロールのひな形としても使われます。</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/database-security">Dataverse のロールに基づくセキュリティ ロール</a></p>
 <h3 id="特権の設定とカスタマイズ">特権の設定とカスタマイズ</h3>
-<p>「設定」>「ユーザーとアクセス許可」>「セキュリティ ロール」でロールを開くと、特権を確認できます。
+<p>「設定」>「ユーザーとアクセス許可」>「セキュリティ ロール」でロールを開くと、特権を確認できます。<br>
 作成・読み取り・書き込みなどの操作ごとに、アクセス レベルを「なし」「ユーザー」「部署」「部署配下」「組織」から選びます。</p>
 <p><img src="/blog/dataverse/security-groups-and-roles/ppac-security-role-settings.png" alt="" loading="lazy" width="1320" height="738"></p>
 <p>ロールを分けると、たとえば「サポート案件」の参照範囲を次のように変えられます。</p>
@@ -221,42 +221,38 @@ Dataverse のセキュリティ設計を検討している方は、ぜひご覧�
 <p><img src="/blog/dataverse/security-groups-and-roles/assign-role-settings-menu.png" alt="" loading="lazy" width="1320" height="670"></p>
 <h3 id="ユーザーに直接割り当てる">ユーザーに直接割り当てる</h3>
 <ol>
-<li>ユーザーの一覧で対象のユーザーを選択し、「セキュリティ ロールの管理」を選択します。
+<li>ユーザーの一覧で対象のユーザーを選択し、「セキュリティ ロールの管理」を選択します。<br>
 <img src="/blog/dataverse/security-groups-and-roles/assign-role-select-user.png" alt="" loading="lazy" width="1320" height="670"></li>
-<li>割り当てるセキュリティ ロールにチェックを付けて、「保存」を選択します。
+<li>割り当てるセキュリティ ロールにチェックを付けて、「保存」を選択します。<br>
 <img src="/blog/dataverse/security-groups-and-roles/assign-role-select-roles.png" alt="" loading="lazy" width="1320" height="740"></li>
 </ol>
 <p>保存すると、チェックが付いているロールがそのユーザーの割り当てになります。チェックを外したロールは解除されるためご注意ください。</p>
 <h3 id="チームに割り当てる">チームに割り当てる</h3>
 <p>チームにセキュリティ ロールを割り当てると、チームに所属するユーザーにそのロールの特権が有効になります。</p>
 <ol>
-<li>チームの一覧で対象のチームを選択し、「セキュリティ ロールの管理」を選択します。
+<li>チームの一覧で対象のチームを選択し、「セキュリティ ロールの管理」を選択します。<br>
 <img src="/blog/dataverse/security-groups-and-roles/assign-role-select-team.png" alt="" loading="lazy" width="1320" height="670"></li>
 <li>割り当てるセキュリティ ロールにチェックを付けて、「保存」を選択します。確認画面が表示された場合は、もう一度「保存」を選択します。</li>
 </ol>
-<p>アクセス チームには、セキュリティ ロールを割り当てられません。
+<p>アクセス チームには、セキュリティ ロールを割り当てられません。<br>
 Microsoft Entra ID のグループと連携するチームを使う場合は、<a href="/blog/dataverse/security-group-team/">Dataverse グループ チームによるユーザー・ロールの一元管理</a> もご覧ください。</p>
 <h3 id="割り当てで気をつけたいこと">割り当てで気をつけたいこと</h3>
 <ul>
 <li>
-<p><strong>複数のロールの特権は合算されます</strong><br>
-直接割り当てたロールと、チーム経由のロールの特権は足し合わされます。あるロールで参照を許可していなくても、別のロールで許可されていれば参照できます。意図しないデータが見える場合は、そのユーザーのすべてのロールを確認してください。</p>
+<p><strong>複数のロールの特権は合算されます</strong><br>直接割り当てたロールと、チーム経由のロールの特権は足し合わされます。あるロールで参照を許可していなくても、別のロールで許可されていれば参照できます。意図しないデータが見える場合は、そのユーザーのすべてのロールを確認してください。</p>
 </li>
 <li>
-<p><strong>チーム経由のロールは、ユーザーの画面に表示されません</strong><br>
-「ユーザー」の画面で確認できるのは、直接割り当てたロールだけです。チーム経由のロールは、「チーム」の画面で確認します。</p>
+<p><strong>チーム経由のロールは、ユーザーの画面に表示されません</strong><br>「ユーザー」の画面で確認できるのは、直接割り当てたロールだけです。チーム経由のロールは、「チーム」の画面で確認します。</p>
 </li>
 <li>
-<p><strong>「メンバーの特権継承」で、チーム経由の特権が適用される範囲が変わります</strong><br>
-この設定はセキュリティ ロールごとに指定します。「自分のレコードを作成できない」という場合は、ここを確認してください。</p>
+<p><strong>「メンバーの特権継承」で、チーム経由の特権が適用される範囲が変わります</strong><br>この設定はセキュリティ ロールごとに指定します。「自分のレコードを作成できない」という場合は、ここを確認してください。</p>
 <ul>
 <li>直接ユーザー (Basic) アクセス レベルとチーム特権 (新しいロールの既定)：ロールを直接割り当てた場合と同じように、自分が所有者のレコードを作成できます。</li>
 <li>チーム特権のみ：「ユーザー」レベルの特権は、チームが所有者のレコードに対して有効です。自分を所有者にするには、別のロールの特権が必要です。</li>
 </ul>
 </li>
 <li>
-<p><strong>ロール以外の理由で、レコードにアクセスできることがあります</strong><br>
-テーブルの特権を持つユーザーは、レコードの共有などによって、ロールのアクセス レベルの範囲外のレコードにもアクセスできます。モデル駆動型アプリでレコードを開き、「アクセスの確認」を選択すると、アクセスできる理由を確認できます。</p>
+<p><strong>ロール以外の理由で、レコードにアクセスできることがあります</strong><br>テーブルの特権を持つユーザーは、レコードの共有などによって、ロールのアクセス レベルの範囲外のレコードにもアクセスできます。モデル駆動型アプリでレコードを開き、「アクセスの確認」を選択すると、アクセスできる理由を確認できます。</p>
 </li>
 </ul>
 <p>参考：</p>
@@ -265,11 +261,11 @@ Microsoft Entra ID のグループと連携するチームを使う場合は、<
 <li><a href="https://learn.microsoft.com/ja-jp/power-platform/admin/how-record-access-determined">レコードへのアクセスの決定方法</a></li>
 </ul>
 <h2 id="列レベルのセキュリティ">列レベルのセキュリティ</h2>
-<p>テーブル単位の制御に加えて、列ごとにアクセスを制御することもできます。
+<p>テーブル単位の制御に加えて、列ごとにアクセスを制御することもできます。<br>
 住所や電話番号など、管理に注意が必要な情報に有効です。</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/field-level-security">アクセスを制御する列レベルのセキュリティ</a></p>
 <h2 id="おわりに">おわりに</h2>
-<p>以上、Dataverse でのユーザー アクセスの制御についてご案内いたしました。
+<p>以上、Dataverse でのユーザー アクセスの制御についてご案内いたしました。<br>
 こちらの記事が皆様のセキュアな環境管理のお役に立ちましたら幸いです。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/security-groups-and-roles.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%81%A8%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AB%E3%82%88%E3%82%8B%20Dataverse%20%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E6%A8%A9%E5%88%B6%E5%BE%A1%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%82%B0%E3%83%AB%E3%83%BC%E3%83%97%E3%81%A8%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%20%E3%83%AD%E3%83%BC%E3%83%AB%E3%81%AB%E3%82%88%E3%82%8B%20Dataverse%20%E7%92%B0%E5%A2%83%E3%81%AE%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E6%A8%A9%E5%88%B6%E5%BE%A1%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fsecurity-groups-and-roles%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fsecurity-groups-and-roles.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fsecurity-groups-and-roles.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-expired-subscription-lifecycle/"><span class="related-meta"><time datetime="2026-04-16T12:00:00.000Z">2026-04-16</time><span>· Power Platform Admin Center</span></span><span class="related-title">サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#アクセス権制御方法の概要">アクセス権制御方法の概要</a></li><li class="depth-2"><a href="#セキュリティ-グループ">セキュリティ グループ</a></li><li class="depth-2"><a href="#セキュリティ-ロール">セキュリティ ロール</a></li><li class="depth-2"><a href="#セキュリティ-ロールの割り当て方法">セキュリティ ロールの割り当て方法</a></li><li class="depth-2"><a href="#列レベルのセキュリティ">列レベルのセキュリティ</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

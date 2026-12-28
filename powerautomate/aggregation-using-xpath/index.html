@@ -52,13 +52,13 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">XPath を活用した集計</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time></span></div><meta data-pagefind-meta="date:2023-05-16"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#基本的な集計方法">基本的な集計方法</a></li><li class="depth-2"><a href="#xpath-を使った集計方法">XPath を使った集計方法</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Automate/Cloud%20flow/">Power Automate / Cloud flow</a><a class="cat-label" href="/blog/categories/Power%20Automate/Desktop%20flow/">Power Automate / Desktop flow</a></div><h1 class="article-title" data-pagefind-meta="title">XPath を活用した集計</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time></span></div><meta data-pagefind-meta="date:2023-05-16"><meta data-pagefind-meta="categories:Power Automate / Cloud flow, Power Automate / Desktop flow"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Cloud%20flow/">#Cloud flow</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#基本的な集計方法">基本的な集計方法</a></li><li class="depth-2"><a href="#xpath-を使った集計方法">XPath を使った集計方法</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの瀬戸です。<br>
 今回は、クラウド フローで、なるべく少ない手順で集計をしたいときに活用いただける Tips をご紹介いたします。</p>
 <h2 id="基本的な集計方法">基本的な集計方法</h2>
-<p>例えば、下図のような数値の列を持つ SharePoint リストがあるとします。
+<p>例えば、下図のような数値の列を持つ SharePoint リストがあるとします。<br>
 <img src="/blog/powerautomate/aggregation-using-xpath/image01.png" alt="" loading="lazy" width="676" height="403"></p>
 <p>この amount1、amount2 の列の合計を求めたい場合、素直に考えると Apply to each で数を集計することを考えます。</p>
-<p>※ Apply to each を使った集計の例
+<p>※ Apply to each を使った集計の例<br>
 <img src="/blog/powerautomate/aggregation-using-xpath/image02.png" alt="" loading="lazy" width="475" height="538"></p>
 <p>合計値を求めるならこれでも良いのですが、この方法では、集計するだけで少なくとも リストの行数 × 集計したい列の数 の回数アクションが実行されます。データ件数が多いときや、他にもフローで行いたい処理があるときは、アクション要求数が気になってしまいます。</p>
 <h2 id="xpath-を使った集計方法">XPath を使った集計方法</h2>
@@ -66,7 +66,7 @@
 <p>Power Automate 上のデータは基本的に JSON 形式で扱われます。ですが、Power Automate には、JSON 形式を XML 形式へ変換する関数と、XPath の処理を行える関数がありますので、それらを使って集計を求められます。</p>
 <p>以下に、XML と XPath を使って、先ほどの SharePoint リストを集計するサンプルを記載いたします。Apply to each を使用していない点にご注目ください。</p>
 <h3 id="フローの例">フローの例</h3>
-<p>※フロー全体図
+<p>※フロー全体図<br>
 <img src="/blog/powerautomate/aggregation-using-xpath/image03.png" alt="" loading="lazy" width="490" height="943"></p>
 <h4 id="1-複数の項目の取得">(1) 複数の項目の取得</h4>
 <p><img src="/blog/powerautomate/aggregation-using-xpath/image04.png" alt="" loading="lazy" width="545" height="233"></p>

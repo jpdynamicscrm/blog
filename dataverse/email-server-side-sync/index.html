@@ -52,8 +52,8 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse と Exchange Online のサーバー側同期</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-12-09T00:00:00.000Z">2024-12-09</time></span></div><meta data-pagefind-meta="date:2024-12-09"><meta data-pagefind-meta="categories:Power Platform Admin Center, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Exchange/">#Exchange</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-platform-環境へのメールボックスの同期">Power Platform 環境へのメールボックスの同期</a></li><li class="depth-2"><a href="#dynamics-365-app-for-outlook">Dynamics 365 App for Outlook</a></li><li class="depth-2"><a href="#メールの追跡">メールの追跡</a></li><li class="depth-2"><a href="#予定の追跡">予定の追跡</a></li><li class="depth-2"><a href="#個人設定">個人設定</a></li><li class="depth-2"><a href="#dynamics-365-から電子メールを送信">Dynamics 365 から電子メールを送信</a></li><li class="depth-2"><a href="#補足">補足</a></li><li class="depth-2"><a href="#トラブルシューティング">トラブルシューティング</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。
-Dynamics 365 で使用される Dataverse と Outlook のメール サーバーである Exchange サーバーを同期させることで、予定、連絡先、およびタスクを Dynamics 365 と Outlook でシームレスに連携できます。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse と Exchange Online のサーバー側同期</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-12-09T00:00:00.000Z">2024-12-09</time></span></div><meta data-pagefind-meta="date:2024-12-09"><meta data-pagefind-meta="categories:Power Platform Admin Center, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Exchange/">#Exchange</a><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#power-platform-環境へのメールボックスの同期">Power Platform 環境へのメールボックスの同期</a></li><li class="depth-2"><a href="#dynamics-365-app-for-outlook">Dynamics 365 App for Outlook</a></li><li class="depth-2"><a href="#メールの追跡">メールの追跡</a></li><li class="depth-2"><a href="#予定の追跡">予定の追跡</a></li><li class="depth-2"><a href="#個人設定">個人設定</a></li><li class="depth-2"><a href="#dynamics-365-から電子メールを送信">Dynamics 365 から電子メールを送信</a></li><li class="depth-2"><a href="#補足">補足</a></li><li class="depth-2"><a href="#トラブルシューティング">トラブルシューティング</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。<br>
+Dynamics 365 で使用される Dataverse と Outlook のメール サーバーである Exchange サーバーを同期させることで、予定、連絡先、およびタスクを Dynamics 365 と Outlook でシームレスに連携できます。<br>
 本記事では、Dataverse と Exchange Online のサーバー側同期についてご案内いたします。</p>
 <p><a id="content"></a></p>
 <p><a id="sync-mailbox-to-power-platform-environment"></a></p>
@@ -79,15 +79,13 @@ Dynamics 365 で使用される Dataverse と Outlook のメール サーバー�
 <p>受信メール、送信メール、(メール以外も同期が必要な場合は) 予定、取引先担当者、タスクを [サーバー側同期] に変更する<br><img src="/blog/dataverse/email-server-side-sync/server-side-sync-2.png" alt="" loading="lazy" width="4229" height="2074"></p>
 </li>
 <li>
-<p>画面上部の ① [電子メールの承認] をクリック、ポップアップが表示されたら [OK] をクリック
-<br><img src="/blog/dataverse/email-server-side-sync/approve-test-2.png" alt="" loading="lazy" width="4217" height="2077"></p>
+<p>画面上部の ① [電子メールの承認] をクリック、ポップアップが表示されたら [OK] をクリック<br><img src="/blog/dataverse/email-server-side-sync/approve-test-2.png" alt="" loading="lazy" width="4217" height="2077"></p>
 </li>
 <li>
 <p>ステップ 7 の画像の ② [メールボックスのテストと有効化] をクリック、ポップアップが表示されたら受信開始日を設定して [OK] をクリック</p>
 </li>
 <li>
-<p>受信メール、送信メール、(メール以外も同期が必要な場合は) 予定、取引先担当者、タスクが [成功] になれば完了
-<br><img src="/blog/dataverse/email-server-side-sync/success-check-3.png" alt="" loading="lazy" width="4200" height="2083"></p>
+<p>受信メール、送信メール、(メール以外も同期が必要な場合は) 予定、取引先担当者、タスクが [成功] になれば完了<br><img src="/blog/dataverse/email-server-side-sync/success-check-3.png" alt="" loading="lazy" width="4200" height="2083"></p>
 </li>
 <li>
 <p>Outlook にもサーバー側同期の完了を通知するメールが届いていることを確認<br><img src="/blog/dataverse/email-server-side-sync/outlook-notification.png" alt="" loading="lazy" width="1255" height="635"></p>
@@ -100,9 +98,8 @@ Dynamics 365 で使用される Dataverse と Outlook のメール サーバー�
 <li>Power Platform 管理センターより [設定] > [Dynamics 365 App for Outlook] をクリック<br><img src="/blog/dataverse/email-server-side-sync/ppac-setting-d365-outlook-app.png" alt="" loading="lazy" width="1255" height="694"></li>
 <li>Dynamics 365 App for Outlook を追加するユーザーにチェックを入れ、[OUTLOOK へのアプリの追加] をクリック (対象ユーザーに割り当てられているセキュリティ ロールの中に use dynamics 365 app for outlook の特権がついている必要があります)<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-sync.png" alt="" loading="lazy" width="1255" height="651"></li>
 <li>[状態] が [保留中] から [Outlook に追加済み] になったら完了 (完了までに 10 分から 30 分程度時間がかかります)<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-done.png" alt="" loading="lazy" width="1255" height="646"></li>
-<li><a href="https://outlook.office365.com/mail/">Outlook</a> でメールを開き、[Dynamics 365] のアプリのアイコンが表示されることを確認
-(反映されるまで 1 日かかる場合があります)
-<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-icon.png" alt="" loading="lazy" width="1255" height="634"></li>
+<li><a href="https://outlook.office365.com/mail/">Outlook</a> でメールを開き、[Dynamics 365] のアプリのアイコンが表示されることを確認<br>
+(反映されるまで 1 日かかる場合があります)<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-icon.png" alt="" loading="lazy" width="1255" height="634"></li>
 <li>初めて開くと認証画面が表示されるので、[許可] をクリックして認証<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-auth.png" alt="" loading="lazy" width="1255" height="647"></li>
 </ol>
 <p><a id="sync-email"></a></p>
@@ -116,11 +113,10 @@ Dynamics 365 で使用される Dataverse と Outlook のメール サーバー�
 <p>Dynamics 365 App for Outlook を利用してメールを追跡することもできます。追跡対象外のメールで [関連を設定せずに追跡] とすると上の方法と同じく Tracked To Dynamics 365 の分類タグがつき、メールを追跡できます。<br><img src="/blog/dataverse/email-server-side-sync/d365-outlook-app-track-mail.png" alt="" loading="lazy" width="1255" height="637"></p>
 </li>
 </ul>
-<p>Dynamics 365 アプリの [営業ハブ] > [活動] > [すべての電子メール] より、上記の方法で追跡した電子メール レコードが確認できます。同期には 5 分から 15 分程度かかる場合があります。
-<br><img src="/blog/dataverse/email-server-side-sync/d365-mail-record.png" alt="" loading="lazy" width="1255" height="694"></p>
+<p>Dynamics 365 アプリの [営業ハブ] > [活動] > [すべての電子メール] より、上記の方法で追跡した電子メール レコードが確認できます。同期には 5 分から 15 分程度かかる場合があります。<br><img src="/blog/dataverse/email-server-side-sync/d365-mail-record.png" alt="" loading="lazy" width="1255" height="694"></p>
 <p><a id="sync-shedule"></a></p>
 <h2 id="予定の追跡">予定の追跡</h2>
-<p>Outlook より [予定表] を開き、追跡対象の予定を右クリックして先ほどのメールの追跡と同様に Tracked To Dynamics 365 の分類を付与することで、対象の予定を追跡できます。<br><img src="/blog/dataverse/email-server-side-sync/outlook-calendar-sync.png" alt="" loading="lazy" width="1255" height="694">
+<p>Outlook より [予定表] を開き、追跡対象の予定を右クリックして先ほどのメールの追跡と同様に Tracked To Dynamics 365 の分類を付与することで、対象の予定を追跡できます。<br><img src="/blog/dataverse/email-server-side-sync/outlook-calendar-sync.png" alt="" loading="lazy" width="1255" height="694"><br>
 Dynamics 365 アプリの [営業ハブ] > [活動] > [すべての予定] より、上記の方法で追跡した予定レコードが確認できます。同期には 5 分から 15 分程度かかる場合があります。<br><img src="/blog/dataverse/email-server-side-sync/d365-schedule-record.png" alt="" loading="lazy" width="1255" height="694"></p>
 <p><a id="personal-settings"></a></p>
 <h2 id="個人設定">個人設定</h2>
@@ -136,8 +132,7 @@ Dynamics 365 アプリの [営業ハブ] > [活動] > [すべての予定] よ�
 <p>[Microsoft Dynamics 365 でのレコードの自動作成] では、追跡するメールの送信者を取引先担当者またはリードとして、レコードを自動作成できます。例えば、取引先担当者を自動作成するように設定した場合、<a href="#sync-email">メールの追跡</a> の操作により、そのメールの送信者である Microsoft Power Platform が取引先担当者として自動で作成されます。<br><img src="/blog/dataverse/email-server-side-sync/d365-contact-record.png" alt="" loading="lazy" width="1255" height="694"></p>
 <p><a id="send-email"></a></p>
 <h2 id="dynamics-365-から電子メールを送信">Dynamics 365 から電子メールを送信</h2>
-<p>これまで紹介してきた操作は、Exchange から Dataverse への同期でしたが、逆に Dataverse から Exchange への同期もできるため、Dynamics 365 アプリから電子メールを送信することもできます。<br>[活動] > [電子メール] とクリックすると下図のように [新しい電子メール] の画面が開きます。宛先や件名、本文を入力し、[送信] ボタンを選択することで同期しているメールボックスからメールを送信できます。正しく送信されているかどうかは Outlook の送信済みアイテムより確認できます。
-<br><img src="/blog/dataverse/email-server-side-sync/d365-send-mail.png" alt="" loading="lazy" width="1255" height="694"></p>
+<p>これまで紹介してきた操作は、Exchange から Dataverse への同期でしたが、逆に Dataverse から Exchange への同期もできるため、Dynamics 365 アプリから電子メールを送信することもできます。<br>[活動] > [電子メール] とクリックすると下図のように [新しい電子メール] の画面が開きます。宛先や件名、本文を入力し、[送信] ボタンを選択することで同期しているメールボックスからメールを送信できます。正しく送信されているかどうかは Outlook の送信済みアイテムより確認できます。<br><img src="/blog/dataverse/email-server-side-sync/d365-send-mail.png" alt="" loading="lazy" width="1255" height="694"></p>
 <p><a id="additional-information"></a></p>
 <h2 id="補足">補足</h2>
 <ul>

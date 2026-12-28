@@ -73,7 +73,7 @@
 </ul>
 <p><a id="q1"></a></p>
 <h2 id="power-platform-の-powershell-モジュールの準備-q1">Power Platform の PowerShell モジュールの準備 (Q1)</h2>
-<p>【結論】Power Platform を PowerShell で管理するには、専用の PowerShell モジュールを事前に PC へ入れておく必要があります。
+<p>【結論】Power Platform を PowerShell で管理するには、専用の PowerShell モジュールを事前に PC へ入れておく必要があります。<br>
 モジュールのインストールとサインインの 2 ステップで準備が整います。</p>
 <h3 id="モジュールのインストール">モジュールのインストール</h3>
 <p>管理者として PowerShell を開き、以下のコマンドを実行してください。</p>
@@ -83,7 +83,7 @@
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Install-Module</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name Microsoft.PowerApps.Administration.PowerShell </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Scope CurrentUser</span></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Install-Module</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Name Microsoft.PowerApps.PowerShell </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">AllowClobber </span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Scope CurrentUser</span></span></code></pre>
 <h3 id="サインイン">サインイン</h3>
-<p>モジュールを入れたら、以下のコマンドでサインインします。
+<p>モジュールを入れたら、以下のコマンドでサインインします。<br>
 ブラウザーのサインイン画面が表示されるので、管理者アカウントの資格情報を入力してください。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Add-PowerAppsAccount</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Endpoint prod</span></span></code></pre>
 <p>【補足】コマンドレットで管理操作を行うには、Microsoft Entra ID のテナント管理者、Power Platform 管理者、Dynamics 365 管理者のいずれかの権限が必要です。</p>
@@ -95,7 +95,7 @@
 </ul>
 <p><a id="q2"></a></p>
 <h2 id="powershell-で環境を作成する-q2">PowerShell で環境を作成する (Q2)</h2>
-<p>【結論】<code>New-AdminPowerAppEnvironment</code> コマンドを使うと、PowerShell から環境を新しく作成できます。
+<p>【結論】<code>New-AdminPowerAppEnvironment</code> コマンドを使うと、PowerShell から環境を新しく作成できます。<br>
 環境の種類 (本番、サンドボックス、試用版、開発者用など) や、場所 (リージョン) を指定して作成します。</p>
 <h3 id="基本的な環境の作成">基本的な環境の作成</h3>
 <p>以下は、日本リージョンに「テスト環境」という名前の試用版環境を作成する例です。</p>
@@ -126,7 +126,7 @@
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Get-AdminPowerAppEnvironment</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">Default</span></span></code></pre>
 <h3 id="特定の環境の詳細を確認する">特定の環境の詳細を確認する</h3>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Get-AdminPowerAppEnvironment</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">EnvironmentName </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'環境のID（GUID）'</span></span></code></pre>
-<p>【補足】<code>-EnvironmentName</code> に指定するのは画面上の「表示名」ではなく、GUID と呼ばれる環境の内部的な識別子です。
+<p>【補足】<code>-EnvironmentName</code> に指定するのは画面上の「表示名」ではなく、GUID と呼ばれる環境の内部的な識別子です。<br>
 一覧表示の結果や Power Platform 管理センターから確認できます。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -137,7 +137,7 @@
 <p>【結論】<code>Add-AdminPowerAppsSyncUser</code> コマンドを使うと、指定した Dataverse 環境にユーザーを追加できます。</p>
 <p>以下は、環境にユーザーを追加する例です。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Add-AdminPowerAppsSyncUser</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">EnvironmentName </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'環境のID'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">PrincipalObjectId </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'ユーザーのオブジェクトID'</span></span></code></pre>
-<p>【補足】<code>-PrincipalObjectId</code> に指定する値は、Microsoft Entra ID (旧 Azure AD) 上でのユーザーの「オブジェクト ID」です。
+<p>【補足】<code>-PrincipalObjectId</code> に指定する値は、Microsoft Entra ID (旧 Azure AD) 上でのユーザーの「オブジェクト ID」です。<br>
 Microsoft Entra 管理センターや Azure ポータルの「ユーザー」画面から確認できます。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -145,7 +145,7 @@ Microsoft Entra 管理センターや Azure ポータルの「ユーザー」画
 </ul>
 <p><a id="q5"></a></p>
 <h2 id="ユーザーにロールを付与する-q5">ユーザーにロールを付与する (Q5)</h2>
-<p>【結論】ロールの付与方法は、環境に Dataverse データベースがあるかどうかで異なります。
+<p>【結論】ロールの付与方法は、環境に Dataverse データベースがあるかどうかで異なります。<br>
 Dataverse がない環境では PowerShell の <code>Set-AdminPowerAppEnvironmentRoleAssignment</code> を、Dataverse がある環境では Power Platform CLI の <code>pac admin assign-user</code> を使います。</p>
 <h3 id="dataverse-がない環境の場合powershell">Dataverse がない環境の場合：PowerShell</h3>
 <p><code>Set-AdminPowerAppEnvironmentRoleAssignment</code> で「環境管理者」や「環境作成者」のロールを付与できます。</p>
@@ -166,7 +166,7 @@ Dataverse がない環境では PowerShell の <code>Set-AdminPowerAppEnvironmen
 <li><code>User</code> や <code>Group</code> を指定した場合は <code>-PrincipalObjectId</code> で対象のオブジェクト ID も指定してください。</li>
 </ol>
 <h3 id="dataverse-がある環境の場合power-platform-cli">Dataverse がある環境の場合：Power Platform CLI</h3>
-<p>Dataverse がある環境では上記の PowerShell コマンドは 403 エラーになります。
+<p>Dataverse がある環境では上記の PowerShell コマンドは 403 エラーになります。<br>
 代わりに Power Platform CLI に含まれる <code>pac admin assign-user</code> コマンドを使います。</p>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">pac admin assign</span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">user </span><span style="color:#CF222E;--shiki-dark:#FF7B72">`</span></span>
 <span class="line"><span style="color:#CF222E;--shiki-dark:#FF7B72">  --</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">environment </span><span style="color:#0550AE;--shiki-dark:#79C0FF">00000000</span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#0550AE;--shiki-dark:#79C0FF">0000</span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#0550AE;--shiki-dark:#79C0FF">0000</span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#0550AE;--shiki-dark:#79C0FF">0000</span><span style="color:#CF222E;--shiki-dark:#FF7B72">-</span><span style="color:#0550AE;--shiki-dark:#79C0FF">000000000000</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> `</span></span>
@@ -180,7 +180,7 @@ Dataverse がない環境では PowerShell の <code>Set-AdminPowerAppEnvironmen
 </ul>
 <p><a id="q6"></a></p>
 <h2 id="環境のバックアップ復元-q6">環境のバックアップ・復元 (Q6)</h2>
-<p>【結論】PowerShell を使えば、環境のバックアップ作成と復元をコマンドで実行できます。
+<p>【結論】PowerShell を使えば、環境のバックアップ作成と復元をコマンドで実行できます。<br>
 手動バックアップを定期的に取得したい場合や、復元作業を自動化したい場合に便利です。</p>
 <h3 id="バックアップを作成する">バックアップを作成する</h3>
 <pre class="astro-code astro-code-themes github-light-default github-dark-default" style="background-color:#ffffff;--shiki-dark-bg:#0d1117;color:#1f2328;--shiki-dark:#e6edf3; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">$backupRequest </span><span style="color:#CF222E;--shiki-dark:#FF7B72">=</span><span style="color:#1F2328;--shiki-dark:#E6EDF3"> [</span><span style="color:#CF222E;--shiki-dark:#FF7B72">pscustomobject</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">]</span><span style="color:#CF222E;--shiki-dark:#FF7B72">@</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
@@ -200,7 +200,7 @@ Dataverse がない環境では PowerShell の <code>Set-AdminPowerAppEnvironmen
 <span class="line"><span style="color:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#0550AE;--shiki-dark:#79C0FF">Restore-PowerAppEnvironment</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">EnvironmentName </span><span style="color:#0A3069;--shiki-dark:#A5D6FF">'復元先の環境ID'</span><span style="color:#CF222E;--shiki-dark:#FF7B72"> -</span><span style="color:#1F2328;--shiki-dark:#E6EDF3">RestoreToRequestDefinition $restoreRequest</span></span></code></pre>
-<p>【補足】復元操作を行うと、復元先の環境のデータが上書きされます。
+<p>【補足】復元操作を行うと、復元先の環境のデータが上書きされます。<br>
 上書きされたデータは元に戻せませんので、実行前に十分ご確認ください。</p>
 <p>＜参考資料＞</p>
 <ul>

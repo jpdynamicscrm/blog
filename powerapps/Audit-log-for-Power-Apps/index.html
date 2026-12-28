@@ -52,8 +52,7 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">監査ログでのアプリ実行履歴等の確認について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-09-14T12:00:00.000Z">2022-09-14</time></span></div><meta data-pagefind-meta="date:2022-09-14"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Audit%20Log/">#Audit Log</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-監査ログ">1. 監査ログ</a></li><li class="depth-2"><a href="#2-ログの出力">2. ログの出力</a></li><li class="depth-2"><a href="#3-監査ログ利用方法">3. 監査ログ利用方法</a></li><li class="depth-2"><a href="#4-監査ログの注意点">4. 監査ログの注意点</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの山田です。<br>
-今回は、監査ログでの Power Apps の利用状況確認について、下記項目の順にご説明いたします。</p>
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a></div><h1 class="article-title" data-pagefind-meta="title">監査ログでのアプリ実行履歴等の確認について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-09-14T12:00:00.000Z">2022-09-14</time></span></div><meta data-pagefind-meta="date:2022-09-14"><meta data-pagefind-meta="categories:Power Apps"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Audit%20Log/">#Audit Log</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#1-監査ログ">1. 監査ログ</a></li><li class="depth-2"><a href="#2-ログの出力">2. ログの出力</a></li><li class="depth-2"><a href="#3-監査ログ利用方法">3. 監査ログ利用方法</a></li><li class="depth-2"><a href="#4-監査ログの注意点">4. 監査ログの注意点</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートの山田です。<br>今回は、監査ログでの Power Apps の利用状況確認について、下記項目の順にご説明いたします。</p>
 <ol>
 <li>監査ログ</li>
 <li>ログの出力</li>
@@ -64,11 +63,9 @@
 <p>Microsoft 365 コンプライアンスの「監査ログ」機能でアプリの実行状況をご確認いただけます。<br>
 監査ログにて、「アクティビティ」の「Power Apps アプリのアクティビティ」より、<br>
 「アプリの起動」にて、アプリの各起動 (実行) ログ等をご確認いただけます。<br>
-<img src="/blog/powerapps/Audit-log-for-Power-Apps/activity-menu.png" alt="" loading="lazy" width="459" height="330">
-<br></p>
+<img src="/blog/powerapps/Audit-log-for-Power-Apps/activity-menu.png" alt="" loading="lazy" width="459" height="330"><br></p>
 <p>ユーザー欄にて対象ユーザーをフィルターいただくことが可能でございます。<br>
-<img src="/blog/powerapps/Audit-log-for-Power-Apps/user-selection.png" alt="" loading="lazy" width="462" height="132">
-<br></p>
+<img src="/blog/powerapps/Audit-log-for-Power-Apps/user-selection.png" alt="" loading="lazy" width="462" height="132"><br></p>
 <h2 id="2-ログの出力">2. ログの出力</h2>
 <p>ログは下図のような形となります。<br>
 各ログの「アイテム」欄が各アプリの詳細画面にてご確認いただけるアプリ ID を示しております。<br>
@@ -76,13 +73,11 @@
 各ログを選択いただきますと、より詳細な情報をご確認いただけます。<br>
 アクティビティによって、詳細の中には IP や対象環境情報などが含まれておりますので、ご活用ください。<br>
 <img src="/blog/powerapps/Audit-log-for-Power-Apps/item-id.png" alt="" loading="lazy" width="1332" height="370"><br>
-<img src="/blog/powerapps/Audit-log-for-Power-Apps/app-id.png" alt="" loading="lazy" width="587" height="576">
-<br></p>
+<img src="/blog/powerapps/Audit-log-for-Power-Apps/app-id.png" alt="" loading="lazy" width="587" height="576"><br></p>
 <h2 id="3-監査ログ利用方法">3. 監査ログ利用方法</h2>
 <p><a href="https://purview.microsoft.com/home">Microsoft Purview ポータル</a>の “ソリューション>監査” にて、<br>
 ログの時刻範囲を決定、アクティビティにて「アプリの○○」を選択し、検索します。<br>
-<img src="/blog/powerapps/Audit-log-for-Power-Apps/audit-top.png" alt="" loading="lazy" width="1895" height="1123">
-<br></p>
+<img src="/blog/powerapps/Audit-log-for-Power-Apps/audit-top.png" alt="" loading="lazy" width="1895" height="1123"><br></p>
 <h2 id="4-監査ログの注意点">4. 監査ログの注意点</h2>
 <p>監査ログの注意点として、下記公開情報に記載のように、<br>
 イベントの発生からログ出力までの時差やログ保存期間の制限等ございますのでご留意ください。<br>
@@ -97,8 +92,7 @@ Office 365 E5 または Microsoft 365 E5 ライセンスが割り当てられた
 下図のようなメッセージが表示される場合には、何度か押下して頂けますと幸いでございます。<br>
 <img src="/blog/powerapps/Audit-log-for-Power-Apps/start-recording.png" alt="" loading="lazy" width="1028" height="281"><br>
 <img src="/blog/powerapps/Audit-log-for-Power-Apps/confirm-refresh.png" alt="" loading="lazy" width="573" height="172"><br>
-<img src="/blog/powerapps/Audit-log-for-Power-Apps/try-again.png" alt="" loading="lazy" width="571" height="180">
-<br></p>
+<img src="/blog/powerapps/Audit-log-for-Power-Apps/try-again.png" alt="" loading="lazy" width="571" height="180"><br></p>
 <p>その他監査ログの詳細につきましては、下記公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/purview/audit-search?view=o365-worldwide#search-the-audit-log">監査ログの検索</a><br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/activity-logging-auditing/activity-logs-power-apps">Microsoft Purview で Power Apps アクティビティ ログを表示する</a></p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/Audit-log-for-Power-Apps.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%81%A7%E3%81%AE%E3%82%A2%E3%83%97%E3%83%AA%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E7%AD%89%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E7%9B%A3%E6%9F%BB%E3%83%AD%E3%82%B0%E3%81%A7%E3%81%AE%E3%82%A2%E3%83%97%E3%83%AA%E5%AE%9F%E8%A1%8C%E5%B1%A5%E6%AD%B4%E7%AD%89%E3%81%AE%E7%A2%BA%E8%AA%8D%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerapps%2FAudit-log-for-Power-Apps%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerapps%2FAudit-log-for-Power-Apps.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerapps%2FAudit-log-for-Power-Apps.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/"><span class="related-meta"><time datetime="2026-11-01T00:00:00.000Z">2026-11-01</time><span>· Power Apps</span></span><span class="related-title">Power Apps 開発者環境の廃止予定と必要な対応ガイド</span></a></li><li><a class="related-item" href="/blog/canvasapp/sharepoint-image-mobile-issue/"><span class="related-meta"><time datetime="2026-01-16T12:00:00.000Z">2026-01-16</time><span>· Power Apps</span></span><span class="related-title">モバイル端末で SharePoint をソースにしたキャンバスアプリの画像やメディアが表示されない場合の対処方法</span></a></li><li><a class="related-item" href="/blog/powerapps/helpful-information-for-dataflow-sr/"><span class="related-meta"><time datetime="2025-08-20T09:00:00.000Z">2025-08-20</time><span>· サポートサービスのご利用について</span></span><span class="related-title">Dataflow お問い合わせの際の情報取得手順</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#1-監査ログ">1. 監査ログ</a></li><li class="depth-2"><a href="#2-ログの出力">2. ログの出力</a></li><li class="depth-2"><a href="#3-監査ログ利用方法">3. 監査ログ利用方法</a></li><li class="depth-2"><a href="#4-監査ログの注意点">4. 監査ログの注意点</a></li></ul></aside></div></main><script>

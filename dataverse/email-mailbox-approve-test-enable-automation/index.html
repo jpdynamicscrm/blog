@@ -52,21 +52,18 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dynamics%20365/">Dynamics 365</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">メールボックスの承認・テストと有効化の自動化について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-08-02T00:00:00.000Z">2023-08-02</time></span></div><meta data-pagefind-meta="date:2023-08-02"><meta data-pagefind-meta="categories:Dynamics 365, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#powershell-を使用して実行する">PowerShell を使用して実行する</a></li><li class="depth-2"><a href="#補足">補足</a></li><li class="depth-2"><a href="#終わりに">終わりに</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの原です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dynamics%20365/">Dynamics 365</a><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a></div><h1 class="article-title" data-pagefind-meta="title">メールボックスの承認・テストと有効化の自動化について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2023-08-02T00:00:00.000Z">2023-08-02</time></span></div><meta data-pagefind-meta="date:2023-08-02"><meta data-pagefind-meta="categories:Dynamics 365, Dataverse"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Dynamics/">#Dynamics</a><a class="tag-chip" href="/blog/tags/Environment/">#Environment</a><a class="tag-chip" href="/blog/tags/Dynamics%20365/">#Dynamics 365</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#powershell-を使用して実行する">PowerShell を使用して実行する</a></li><li class="depth-2"><a href="#補足">補足</a></li><li class="depth-2"><a href="#終わりに">終わりに</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポートチームの原です。<br>
 本記事では Dynamics 365 における、メールボックスの承認・テストと有効化の自動化についてご紹介します。<br>また、メールボックスの承認・テストと有効化を自動化するための標準機能は、現時点では提供していません。そこで、本記事では代替案をご紹介します。少しでもお客様の業務効率化につながりますと幸いです。</p>
-<p>なお、弊社検証環境では下記にご紹介するコマンドにて、電子メールの承認やテストと有効化を実行できることを確認していますが、下記でご案内する Microsoft.Xrm.Data.PowerShell モジュールは、コミュニティにより提供・メンテナンスされるツールのため、本モジュールをご利用いただく中でのエラーやご不明点に関して、弊社からサポートを提供することはできません。<br>
-そのため、ご確認いただく中で何か問題があった場合は、基本的には以下の New Issue より、GitHub 経由で問題を報告いただく必要があります。
-あらかじめご了承いただきますようお願いいたします。
+<p>なお、弊社検証環境では下記にご紹介するコマンドにて、電子メールの承認やテストと有効化を実行できることを確認していますが、下記でご案内する Microsoft.Xrm.Data.PowerShell モジュールは、コミュニティにより提供・メンテナンスされるツールのため、本モジュールをご利用いただく中でのエラーやご不明点に関して、弊社からサポートを提供することはできません。<br>そのため、ご確認いただく中で何か問題があった場合は、基本的には以下の New Issue より、GitHub 経由で問題を報告いただく必要があります。<br>
+あらかじめご了承いただきますようお願いいたします。<br>
 <a href="https://github.com/seanmcne/Microsoft.Xrm.Data.PowerShell/issues">Microsoft.Xrm.Data.PowerShell の Issues (GitHub)</a></p>
 <h2 id="はじめに">はじめに</h2>
-<p>Dynamics 365 では、Dynamics 365 と Exchange Online を同期できます。これにより、Dynamics 365 のレコードから取引先担当者にメールを送信できるようになったり、営業案件のタイムラインで会話を追跡できるようになったりします。<br>
-メールボックスを有効化するためには、承認とテストが既定では必須となっています。
+<p>Dynamics 365 では、Dynamics 365 と Exchange Online を同期できます。これにより、Dynamics 365 のレコードから取引先担当者にメールを送信できるようになったり、営業案件のタイムラインで会話を追跡できるようになったりします。<br>メールボックスを有効化するためには、承認とテストが既定では必須となっています。<br>
 メールボックスの承認・テストと有効化を手動で行う方法については、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/connect-exchange-online">Exchange Online への接続</a>をご参照ください。<br></p>
 <p><a id="anchor-powershell"></a></p>
 <h2 id="powershell-を使用して実行する">PowerShell を使用して実行する</h2>
-<p>メールボックスの承認やテストと有効化は PowerShell で下記コマンドを入力することで実施できます。<br>
-そのため、タスク スケジューラや Power Automate を利用して PowerShell を実行することで、任意のタイミングで自動的にメールボックスの承認やテストと有効化を行えます。<br>また、反復処理などで各ユーザーの ID を置き換える処理を実装することで、複数のメールボックスに対して一括でメールボックスの承認やテストと有効化を行えます。<br>Power Automate を使用して PowerShell を実行する方法に関しては、
-<a href="https://jpdynamicscrm.github.io/blog/powerautomate/Execute-PowerShell/#:~:text=Azure%20%E4%B8%8A%E3%81%A7%20PowerShell%20%E3%82%84%20Python%20%E3%81%AA%E3%81%A9%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E6%A9%9F%E8%83%BD%E3%81%A7%E3%81%99%E3%80%82%20%E3%81%93%E3%81%AE%20Runbook,Forms%20%E3%81%A7%20Microsoft%20365%20%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%AB%E7%94%B3%E8%AB%8B%E3%82%92%E8%A1%8C%E3%81%84%E3%80%81%E6%89%BF%E8%AA%8D%E3%81%95%E3%82%8C%E3%81%9F%E3%82%89%E3%80%81%20PowerShell%20%E3%81%A7%E3%83%AD%E3%83%BC%E3%83%AB%E4%BB%98%E4%B8%8E%E3%81%99%E3%82%8B">Power Automate を使用して PowerShell を実行する方法</a>
+<p>メールボックスの承認やテストと有効化は PowerShell で下記コマンドを入力することで実施できます。<br>そのため、タスク スケジューラや Power Automate を利用して PowerShell を実行することで、任意のタイミングで自動的にメールボックスの承認やテストと有効化を行えます。<br>また、反復処理などで各ユーザーの ID を置き換える処理を実装することで、複数のメールボックスに対して一括でメールボックスの承認やテストと有効化を行えます。<br>Power Automate を使用して PowerShell を実行する方法に関しては、<br>
+<a href="https://jpdynamicscrm.github.io/blog/powerautomate/Execute-PowerShell/#:~:text=Azure%20%E4%B8%8A%E3%81%A7%20PowerShell%20%E3%82%84%20Python%20%E3%81%AA%E3%81%A9%E3%82%92%E5%AE%9F%E8%A1%8C%E3%81%99%E3%82%8B%E3%81%93%E3%81%A8%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E6%A9%9F%E8%83%BD%E3%81%A7%E3%81%99%E3%80%82%20%E3%81%93%E3%81%AE%20Runbook,Forms%20%E3%81%A7%20Microsoft%20365%20%E7%AE%A1%E7%90%86%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%AB%E7%94%B3%E8%AB%8B%E3%82%92%E8%A1%8C%E3%81%84%E3%80%81%E6%89%BF%E8%AA%8D%E3%81%95%E3%82%8C%E3%81%9F%E3%82%89%E3%80%81%20PowerShell%20%E3%81%A7%E3%83%AD%E3%83%BC%E3%83%AB%E4%BB%98%E4%B8%8E%E3%81%99%E3%82%8B">Power Automate を使用して PowerShell を実行する方法</a><br>
 をご参照ください。</p>
 <ol>
 <li>
@@ -100,10 +97,7 @@
 </li>
 </ol>
 <h2 id="補足">補足</h2>
-<p><strong>メールボックスの承認を不要にする</strong><br>
-メールボックスを有効化するにあたって、メールボックスの承認は、既定では必須となっています。<br>
-ただし、承認の要件は、管理者が設定を変更することで削除できます。<br>
-詳しい手順につきましては、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/connect-exchange-online#remove-the-requirement-to-approve-mailboxes">メールボックスを承認するための要件の削除</a>をご参照ください。
+<p><strong>メールボックスの承認を不要にする</strong><br>メールボックスを有効化するにあたって、メールボックスの承認は、既定では必須となっています。<br>ただし、承認の要件は、管理者が設定を変更することで削除できます。<br>詳しい手順につきましては、<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/connect-exchange-online#remove-the-requirement-to-approve-mailboxes">メールボックスを承認するための要件の削除</a>をご参照ください。<br>
 また、メールボックスを承認するための要件を削除せずに、自動化したい場合は、<a href="#anchor-powershell">PowerShell を使用して実行する</a>をご検討ください。</p>
 <h2 id="終わりに">終わりに</h2>
 <p>本記事では Dynamics 365 における、メールボックスの承認・テストと有効化についてご紹介しました。メールボックスを管理する上でのお役に立てましたら幸いです。ご不明な点や、お困りのことなどがありましたら、弊社サポート一同でお待ちしておりますので、ぜひお気軽にお問い合わせください。</p>

@@ -63,29 +63,29 @@
 <li>システムダッシュボードと個人ダッシュボードでの動作の違い</li>
 </ul>
 <h2 id="q1">Team Member アプリの 15 テーブル制限について</h2>
-<p>【結論】Team Member アプリに追加できるテーブルは最大 15 個までです。
+<p>【結論】Team Member アプリに追加できるテーブルは最大 15 個までです。<br>
 この制限は「参照のみ」の場合でも同様に適用されます。</p>
-<p>Team Member アプリ（Sales Team Member や Customer Service Team Member）は、Dynamics 365 Team Members ライセンスのユーザー向けに設計された軽量なアプリです。
-アプリの発行元である Dynamics 365 によって「アプリに含めることができるテーブル数は最大 15 個まで」という上限が設定されています。
+<p>Team Member アプリ（Sales Team Member や Customer Service Team Member）は、Dynamics 365 Team Members ライセンスのユーザー向けに設計された軽量なアプリです。<br>
+アプリの発行元である Dynamics 365 によって「アプリに含めることができるテーブル数は最大 15 個まで」という上限が設定されています。<br>
 この上限を超えてテーブルを追加しようとすると、以下のようなエラーが表示されます。</p>
 <blockquote>
 <p>This operation failed since it exceeded the maximum entity limit of 15 total entities for the app msdyn_TeamMember_Sales set by its owning publisher Dynamics 365.</p>
 </blockquote>
-<p>この制限はシステム側で強制されるため、参照目的であっても回避できません。
+<p>この制限はシステム側で強制されるため、参照目的であっても回避できません。<br>
 ただし、アプリに直接追加しなくてもデータを参照する方法がありますので、<a href="#q3">15 個を超えたテーブルのデータを参照する方法</a> で詳しくご説明します。</p>
 <p>＜参考資料＞</p>
 <ul>
 <li><a href="https://learn.microsoft.com/ja-jp/dynamics365/get-started/team-members-license#customization-restrictions">Dynamics 365 Team Members license - Customization restrictions (Docs)</a></li>
 </ul>
 <h2 id="q2">15 個制限にカウントされるテーブルの範囲</h2>
-<p>【結論】もともとアプリに含まれているテーブル（既定のテーブル）は 15 個にカウントされません。
+<p>【結論】もともとアプリに含まれているテーブル（既定のテーブル）は 15 個にカウントされません。<br>
 15 個制限の対象は「元のアプリに含まれていないテーブルを追加した場合」のみです。</p>
 <p>公式ドキュメントの FAQ には次のように記載されています。</p>
 <blockquote>
-<p>Can I customize these new Team member apps?
+<p>Can I customize these new Team member apps?<br>
 Yes, … However—as mentioned in the licensing guide—you can only have up to 15 entities in the app. These entities can include core Dataverse entities that aren’t part of the original app module, other entities published by Microsoft, or custom entities.</p>
 </blockquote>
-<p>つまり、Sales Team Member アプリに最初から含まれているテーブル（取引先企業、連絡先、潜在顧客、営業案件、活動など）は 15 個のカウントに含まれません。
+<p>つまり、Sales Team Member アプリに最初から含まれているテーブル（取引先企業、連絡先、潜在顧客、営業案件、活動など）は 15 個のカウントに含まれません。<br>
 15 個制限に含まれるのは以下のテーブルです。</p>
 <ol>
 <li>元のアプリに含まれていない Dataverse の標準テーブル</li>
@@ -110,10 +110,10 @@ Yes, … However—as mentioned in the licensing guide—you can only have up to
 </blockquote>
 <p>それぞれの方法について詳しく説明します。</p>
 <h3 id="サブグリッド">サブグリッド</h3>
-<p>すでにアプリに含まれているテーブル（たとえば取引先企業や連絡先）のフォーム上に、別のテーブルのデータを一覧として埋め込む方法です。
+<p>すでにアプリに含まれているテーブル（たとえば取引先企業や連絡先）のフォーム上に、別のテーブルのデータを一覧として埋め込む方法です。<br>
 アプリにテーブルを直接追加する必要がないため、15 個の枠を使いません。</p>
 <h3 id="ルックアップ">ルックアップ</h3>
-<p>ルックアップ（参照）フィールドを通じて関連するテーブルのデータを参照する方法です。
+<p>ルックアップ（参照）フィールドを通じて関連するテーブルのデータを参照する方法です。<br>
 こちらも 15 個の枠を使いません。</p>
 <h3 id="ダッシュボード">ダッシュボード</h3>
 <p>ダッシュボードについては、種類によって動作が異なります。</p>
@@ -138,7 +138,7 @@ Yes, … However—as mentioned in the licensing guide—you can only have up to
 </tr>
 </tbody>
 </table></div>
-<p>【補足】公式 FAQ で「ダッシュボード経由でアクセスできる」と書かれているのは、主に<strong>個人用ダッシュボード</strong>のことを指しています。
+<p>【補足】公式 FAQ で「ダッシュボード経由でアクセスできる」と書かれているのは、主に<strong>個人用ダッシュボード</strong>のことを指しています。<br>
 システムダッシュボードをアプリに追加すると、そのダッシュボードが使っているテーブルが自動的にアプリに追加されるため、15 個の枠を消費してしまいます。</p>
 <h3 id="アプリにテーブルを追加する必要がある場合">アプリにテーブルを追加する必要がある場合</h3>
 <p>以下の操作を行いたい場合は、テーブルをアプリに追加する必要があります（15 個の枠を消費します）。</p>
@@ -193,9 +193,9 @@ Yes, … However—as mentioned in the licensing guide—you can only have up to
 <li><a href="https://learn.microsoft.com/ja-jp/power-apps/developer/model-driven-apps/understand-dashboards-dashboard-components-formxml">ダッシュボード、ダッシュボード コンポーネント、および FormXML について (Docs)</a></li>
 </ul>
 <h2 id="q4">登録・更新・削除が可能なテーブル数の上限について</h2>
-<p>【結論】登録・更新・削除ができるテーブルの「数の上限」は定められていません。
+<p>【結論】登録・更新・削除ができるテーブルの「数の上限」は定められていません。<br>
 ただし、登録・更新・削除が許可される操作は、ライセンスガイドでシナリオごとに決められています。</p>
-<p>「15 個制限」はアプリに追加できるテーブル数の上限であり、登録・更新・削除の操作だけに適用される制限ではありません。
+<p>「15 個制限」はアプリに追加できるテーブル数の上限であり、登録・更新・削除の操作だけに適用される制限ではありません。<br>
 Team Members ライセンスでどの操作ができるかは、「〇個まで」という数ではなく、「どの機能・どのテーブルに対して何ができるか」がシナリオとして列挙されています。</p>
 <h3 id="sales-team-member-の場合の主な操作範囲">Sales Team Member の場合の主な操作範囲</h3>
 <div class="table-wrapper"><table>
@@ -238,7 +238,7 @@ Team Members ライセンスでどの操作ができるかは、「〇個まで�
 <blockquote>
 <p>The license enforcement is focused on providing the Team Member experience and aligning usage to the Team Member apps. Specific privileges, such as updating an account or editing a case within the app module, aren’t part of license enforcement.</p>
 </blockquote>
-<p>つまり、登録・更新・削除の制限は<strong>システムレベルでは強制されません</strong>。
+<p>つまり、登録・更新・削除の制限は<strong>システムレベルでは強制されません</strong>。<br>
 技術的にはできてしまう操作でも、ライセンスガイドの使用権を超える操作はライセンス違反となります。</p>
 <p>【ポイント】</p>
 <ol>
@@ -258,9 +258,9 @@ Team Members ライセンスでどの操作ができるかは、「〇個まで�
 <li>登録・更新・削除は「テーブル数の上限」ではなく「ライセンスガイドに記載されたシナリオの範囲内」で許可される</li>
 </ul>
 <h2 id="notice">注意事項（情報の更新可能性）</h2>
-<p>本記事の内容は執筆日時点の公開情報に基づいております。
-ライセンスの使用権や制限事項は、ライセンスガイドの更新に伴い変更される可能性がございます。
-最新の使用権については、<a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x409">Dynamics 365 ライセンス ガイド (PDF / 英語)</a> をご確認くださいますようお願い申し上げます。
+<p>本記事の内容は執筆日時点の公開情報に基づいております。<br>
+ライセンスの使用権や制限事項は、ライセンスガイドの更新に伴い変更される可能性がございます。<br>
+最新の使用権については、<a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x409">Dynamics 365 ライセンス ガイド (PDF / 英語)</a> をご確認くださいますようお願い申し上げます。<br>
 日本語版は、<a href="https://go.microsoft.com/fwlink/?LinkId=866544&#x26;clcid=0x411">Dynamics 365 ライセンス ガイド (PDF / 日本語)</a> です。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerplatform/team-members-license.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dynamics%20365%20Team%20Members%20%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E5%88%B6%E9%99%90%E3%81%A8%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDynamics%20365%20Team%20Members%20%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AE%E3%82%AB%E3%82%B9%E3%82%BF%E3%83%9E%E3%82%A4%E3%82%BA%E5%88%B6%E9%99%90%E3%81%A8%E6%B4%BB%E7%94%A8%E6%96%B9%E6%B3%95%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerplatform%2Fteam-members-license%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerplatform%2Fteam-members-license.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerplatform%2Fteam-members-license.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/dynamics365-troubleshooting-info-collection/"><span class="related-meta"><time datetime="2026-01-06T09:00:00.000Z">2026-01-06</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 トラブルシューティングのための情報収集ガイド</span></a></li><li><a class="related-item" href="/blog/dataverse/email-mailbox-approve-test-enable-automation/"><span class="related-meta"><time datetime="2023-08-02T00:00:00.000Z">2023-08-02</time><span>· Dynamics 365</span></span><span class="related-title">メールボックスの承認・テストと有効化の自動化について</span></a></li><li><a class="related-item" href="/blog/powerplatform/for-early-resolution-of-issues/"><span class="related-meta"><time datetime="2022-11-28T09:00:00.000Z">2022-11-28</time><span>· Dynamics 365</span></span><span class="related-title">Dynamics 365 Customer Engagement サポートチームより問題の早期解決に向けたお客様へのお願い</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#q1">Team Member アプリの 15 テーブル制限について</a></li><li class="depth-2"><a href="#q2">15 個制限にカウントされるテーブルの範囲</a></li><li class="depth-2"><a href="#q3">15 個を超えたテーブルのデータを参照する方法</a></li><li class="depth-2"><a href="#q4">登録・更新・削除が可能なテーブル数の上限について</a></li><li class="depth-2"><a href="#summary">まとめ</a></li><li class="depth-2"><a href="#notice">注意事項（情報の更新可能性）</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

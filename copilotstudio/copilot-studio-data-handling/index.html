@@ -52,11 +52,11 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">Copilot studio の生成 AI 機能を利用する際のデータのお取り扱いについて</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-14T13:30:00.000Z">2024-06-14</time></span></div><meta data-pagefind-meta="date:2024-06-14"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a><a class="tag-chip" href="/blog/tags/AI%20Builder/">#AI Builder</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#copilot-studio-の生成-ai-機能">Copilot Studio の生成 AI 機能</a></li><li class="depth-2"><a href="#生成-ai-の地理的な場所を越えたデータ移動">生成 AI の地理的な場所を越えたデータ移動</a></li><li class="depth-2"><a href="#copilot-と生成-ai-機能に関わるリージョン">Copilot と生成 AI 機能に関わるリージョン</a></li><li class="depth-2"><a href="#copilot-と生成-ai-機能の無効化について">Copilot と生成 AI 機能の無効化について</a></li><li class="depth-2"><a href="#dynamics-365-と-power-platform-の-copilot-データ-セキュリティとプライバシーに関する-faq">Dynamics 365 と Power Platform の Copilot データ セキュリティとプライバシーに関する FAQ</a></li><li class="depth-2"><a href="#power-platform-における-ai-builder-の位置づけ">Power Platform における AI Builder の位置づけ</a></li><li class="depth-2"><a href="#ai-builder-のテキスト生成モデル">AI Builder のテキスト生成モデル</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの トテ です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">Copilot studio の生成 AI 機能を利用する際のデータのお取り扱いについて</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2024-06-14T13:30:00.000Z">2024-06-14</time></span></div><meta data-pagefind-meta="date:2024-06-14"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a><a class="tag-chip" href="/blog/tags/AI%20Builder/">#AI Builder</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#copilot-studio-の生成-ai-機能">Copilot Studio の生成 AI 機能</a></li><li class="depth-2"><a href="#生成-ai-の地理的な場所を越えたデータ移動">生成 AI の地理的な場所を越えたデータ移動</a></li><li class="depth-2"><a href="#copilot-と生成-ai-機能に関わるリージョン">Copilot と生成 AI 機能に関わるリージョン</a></li><li class="depth-2"><a href="#copilot-と生成-ai-機能の無効化について">Copilot と生成 AI 機能の無効化について</a></li><li class="depth-2"><a href="#dynamics-365-と-power-platform-の-copilot-データ-セキュリティとプライバシーに関する-faq">Dynamics 365 と Power Platform の Copilot データ セキュリティとプライバシーに関する FAQ</a></li><li class="depth-2"><a href="#power-platform-における-ai-builder-の位置づけ">Power Platform における AI Builder の位置づけ</a></li><li class="depth-2"><a href="#ai-builder-のテキスト生成モデル">AI Builder のテキスト生成モデル</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの トテ です。<br>
 今回はよく寄せられるお問い合わせのひとつ、 Copilot Studio の生成 AI 機能におけるデータのお取り扱いについてご案内いたします。</p>
 <h2 id="はじめに">はじめに</h2>
 <h3 id="お客様のデータ処理に関して">お客様のデータ処理に関して</h3>
-<p>Microsoft によるお客様のデータの処理は、お客様との合意に基づいてのみ行われるとともに、契約で合意した厳格なポリシーと手順に従って行われます。
+<p>Microsoft によるお客様のデータの処理は、お客様との合意に基づいてのみ行われるとともに、契約で合意した厳格なポリシーと手順に従って行われます。<br>
 Microsoft の広告主によってサポートされるサービスとの間でお客様のデータを共有することはなく、マーケティングリサーチや広告などの目的でマイニングすることもありません。</p>
 <br>
 <h3 id="microsoft-のコンプライアンスとデータプライバシー">Microsoft のコンプライアンスとデータプライバシー</h3>
@@ -76,8 +76,7 @@ Microsoft の広告主によってサポートされるサービスとの間で�
 </ul>
 <br>
 <h2 id="copilot-studio-の生成-ai-機能">Copilot Studio の生成 AI 機能</h2>
-<p>Copilot Studio の生成 AI 機能 を使用すると、複雑な会話フローを作成したり、手作業で設定を行うことなく、Copilot を構築できます。これらの機能は、Azure OpenAI API Service と Bing Search を使用しており、米国およびその他のサポートされている地理的場所向けに作成された環境で利用できます。<br>
-また、Copilot Studio は、コード不要のガイド付きグラフィカルインターフェイスソリューションであり、チームのすべてのメンバーが、Teams プラットフォームと簡単に統合できる会話型のチャットボットの作成が可能です。</p>
+<p>Copilot Studio の生成 AI 機能 を使用すると、複雑な会話フローを作成したり、手作業で設定を行うことなく、Copilot を構築できます。これらの機能は、Azure OpenAI API Service と Bing Search を使用しており、米国およびその他のサポートされている地理的場所向けに作成された環境で利用できます。<br>また、Copilot Studio は、コード不要のガイド付きグラフィカルインターフェイスソリューションであり、チームのすべてのメンバーが、Teams プラットフォームと簡単に統合できる会話型のチャットボットの作成が可能です。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
 <p>Copilot Studio 機能は、生成 AI への投資と Microsoft Copilot 全体の統合の強化により、現在 Microsoft Copilot Studio の一部となっています。</p>
@@ -152,9 +151,7 @@ Microsoft の広告主によってサポートされるサービスとの間で�
 <li>左側のパネルで 環境 を選択します。</li>
 <li>生成 AI 機能 カードで、編集 を選択します。（下記画像参照）</li>
 </ol>
-<p><img src="/blog/copilotstudio/copilot-studio-data-handling/image-4.png" alt="alt text" loading="lazy" width="1576" height="922">
-<br>
-すると、生成 AI 機能に関する要件が表示されます。（下記画像参照）</p>
+<p><img src="/blog/copilotstudio/copilot-studio-data-handling/image-4.png" alt="alt text" loading="lazy" width="1576" height="922"><br>すると、生成 AI 機能に関する要件が表示されます。（下記画像参照）</p>
 <p><img src="/blog/copilotstudio/copilot-studio-data-handling/image-5.png" alt="alt text" loading="lazy" width="1701" height="952"></p>
 <ol start="4">
 <li>各要件内容のチェックボックスを外し、保存をクリックしていただくことにより、生成 AI 機能を無効化することができます。
@@ -171,8 +168,7 @@ Microsoft の広告主によってサポートされるサービスとの間で�
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
 <p>ひとつ前の項では、Copilot と生成 AI 機能の無効化の方法をご紹介させていただきました。<strong>ご説明させていただいた通り、デフォルト機能として生成 AI 機能は有効化されているため、お客さま自身が有効化を明示的に実行しない場合においてもその状態が保たれています。しかし、無効化に変更せずに、そのまま使用していただいた場合においても、顧客のデータは OpenAI と共有されることはございません。</strong></p>
 </div>
-<p><br><br>
-以降では、頻繁に寄せられる質問のうち、公式サイトで公開している FAQ を抜粋してご紹介させていただきます。
+<p><br><br>以降では、頻繁に寄せられる質問のうち、公式サイトで公開している FAQ を抜粋してご紹介させていただきます。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/faqs-copilot-data-security-privacy">Dynamics 365 と Power Platform の Copilot データ セキュリティとプライバシーに関する FAQ 全文</a></p>
 <br>
 <blockquote>
@@ -195,8 +191,7 @@ Microsoft の広告主によってサポートされるサービスとの間で�
 <blockquote>
 <p>Copilot は顧客データをどのように保護しますか？</p>
 </blockquote>
-<p>Copilot は Azure OpenAI Service を基盤としており、顧客に対する当社の既存のプライバシー、セキュリティ、規制の取り組みに準拠しています。
-<br></p>
+<p>Copilot は Azure OpenAI Service を基盤としており、顧客に対する当社の既存のプライバシー、セキュリティ、規制の取り組みに準拠しています。<br></p>
 <ul>
 <li>
 <p>セキュリティ、プライバシー、コンプライアンスに対する Microsoft の包括的なアプローチに基づいて構築されています。 Copilot は Dynamics 365 や Power Platform などの Microsoft サービスに統合されており、多要素認証やコンプライアンス境界など、セキュリティ、プライバシー、コンプライアンスのポリシーとプロセスを継承します。</p>
@@ -205,30 +200,25 @@ Microsoft の広告主によってサポートされるサービスとの間で�
 <p>組織データは複数の保護形式により保護されます。サービス側のテクノロジにより、保存や転送に際して組織コンテンツを暗号化し、堅牢なセキュリティを実現します。 接続はトランスポート層セキュリティ ( TLS ) で保護され、Dynamics 365、Power Platform、Azure OpenAI 間のデータ転送は Microsoft バックボーンネットワーク経由で行われるため、信頼性と安全性が両方とも保証されます。</p>
 </li>
 <li>
-<p>テナントレベルと環境レベルの両方でデータを保護するように設計されています。テナント管理者が当社とのデータ共有をオプトインしていない限り、Microsoft AI モデルはテナントデータやプロンプトに基づいてトレーニングされず、そこから学習もしません。 環境内では、設定したアクセス許可に基づいてアクセスを制御できます。認証と承認のメカニズムにより、テナント間の共有モデルへの要求が分離されます。顧客データを保護するために当社が長年使用してきたのと同様のテクノロジにより、Copilot は顧客がアクセスできるデータのみを利用します。
-<br><br></p>
+<p>テナントレベルと環境レベルの両方でデータを保護するように設計されています。テナント管理者が当社とのデータ共有をオプトインしていない限り、Microsoft AI モデルはテナントデータやプロンプトに基づいてトレーニングされず、そこから学習もしません。 環境内では、設定したアクセス許可に基づいてアクセスを制御できます。認証と承認のメカニズムにより、テナント間の共有モデルへの要求が分離されます。顧客データを保護するために当社が長年使用してきたのと同様のテクノロジにより、Copilot は顧客がアクセスできるデータのみを利用します。<br><br></p>
 </li>
 </ul>
 <p>ここまでの質疑の回答内にありました「許可を付与しない限り」、「オプトインしない限り」の詳細につきましては以降の説明をご覧ください。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p><strong>Power Platform の Copilot Studio で生成 AI 機能を利用してもデータをトレーニングに利用されることはありません。ただし、米国テナントに限り、お客さま自らが設定を有効化することで共有をすることも可能です。下記を参照の通り、この設定は現在、日本エリアの場合には選定できません。よって、米国エリア以外は、お客さまのご意思をもってしてもデータを共有することはできず、これに照らして、データがトレーニングに利用されることはございません。</strong>
+<p><strong>Power Platform の Copilot Studio で生成 AI 機能を利用してもデータをトレーニングに利用されることはありません。ただし、米国テナントに限り、お客さま自らが設定を有効化することで共有をすることも可能です。下記を参照の通り、この設定は現在、日本エリアの場合には選定できません。よって、米国エリア以外は、お客さまのご意思をもってしてもデータを共有することはできず、これに照らして、データがトレーニングに利用されることはございません。</strong><br>
 <img src="/blog/copilotstudio/copilot-studio-data-handling/image-3.png" alt="alt text" loading="lazy" width="1062" height="742"></p>
 </div>
 <br>
 <p>米国テナントの場合にかぎるオプトインについての情報は次の通りです。米国テナントの環境で動作している且つ、お客さま自らがデータを共有したいと望む場合には下記を参照ください。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p><strong>Copilot AI 機能のデータ共有とは何ですか？</strong><br><br>
-マイクロソフトは、Dynamics 365 Copilot および Power Platform Copilot の新しい AI を活用した Copilot 機能の品質を向上させ、より正確な結果を生成するよう常に取り組んでいます。 Copilot 機能を改善する重要な方法の 1 つは、Copilot 機能へのユーザーの入力、関連する出力、およびテレメトリをより深く理解することです。<br>
-<em><strong>Power Platform 管理センターの Dynamics 365 Copilot および Power Platform Copilot AI 機能のデータ共有設定を有効にすると、</strong></em> マイクロソフトは、Dynamics 365 および Power Platform Copilot AI 機能、サービス、機械学習モデル、および関連システムを構築、改善、検証するために、ユーザーの自然言語入力、出力、および関連テレメトリを含め (ただし必ずしもこれらに限定されない)、顧客データを取得し、手動でレビューできるようになります。<br>
-当社は、Azure OpenAI Service 基盤モデルの学習に顧客データを使用しません。</p>
+<p><strong>Copilot AI 機能のデータ共有とは何ですか？</strong><br><br>マイクロソフトは、Dynamics 365 Copilot および Power Platform Copilot の新しい AI を活用した Copilot 機能の品質を向上させ、より正確な結果を生成するよう常に取り組んでいます。 Copilot 機能を改善する重要な方法の 1 つは、Copilot 機能へのユーザーの入力、関連する出力、およびテレメトリをより深く理解することです。<br><em><strong>Power Platform 管理センターの Dynamics 365 Copilot および Power Platform Copilot AI 機能のデータ共有設定を有効にすると、</strong></em> マイクロソフトは、Dynamics 365 および Power Platform Copilot AI 機能、サービス、機械学習モデル、および関連システムを構築、改善、検証するために、ユーザーの自然言語入力、出力、および関連テレメトリを含め (ただし必ずしもこれらに限定されない)、顧客データを取得し、手動でレビューできるようになります。<br>当社は、Azure OpenAI Service 基盤モデルの学習に顧客データを使用しません。</p>
 </div>
 <br>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p><strong>顧客データへのアクセスが可能な範囲はどうなっていますか？</strong><br><br>
-Azure OpenAI Service 上に保存された不正使用を監視するためのデータは不正利用の監視を目的として、必要な場合に限り Microsoft 従業員しか確認できません。</p>
+<p><strong>顧客データへのアクセスが可能な範囲はどうなっていますか？</strong><br><br>Azure OpenAI Service 上に保存された不正使用を監視するためのデータは不正利用の監視を目的として、必要な場合に限り Microsoft 従業員しか確認できません。</p>
 </div>
 <br>
 上記、Note 参考URL
@@ -268,16 +258,16 @@ AI Builder のテキスト生成モデルも、米国の環境が前提条件で
 <p>AI Builder プロンプトは、Azure OpenAI Service を利用した GPT-3.5 Turbo モデルで実行されています。</p>
 <blockquote>
 <blockquote>
-<p>Available in the United States, Australia, UK, and Europe
+<p>Available in the United States, Australia, UK, and Europe<br>
 GPT Prompts and Prompt Builder will be generally available this week across the United States, Australia, the United Kingdom, and Europe. GPT Prompts currently leverage the GPT-3.5-Turbo model from Azure’s OpenAI Service, meaning your prompts and outputs: <br></p>
 </blockquote>
 </blockquote>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>are NOT available to other customers.
-are NOT available to OpenAI.
-are NOT used to improve OpenAI models.
-are NOT used to improve any Microsoft or 3rd party products or services.
+<p>are NOT available to other customers.<br>
+are NOT available to OpenAI.<br>
+are NOT used to improve OpenAI models.<br>
+are NOT used to improve any Microsoft or 3rd party products or services.<br>
 are NOT used for automatically improving Azure OpenAI models for your use in your resource.</p>
 </div>
 <p>上記からも判断できる通り、テキストを作成の際のプロンプトの内容が、教師データとして用いられることはありません。</p>

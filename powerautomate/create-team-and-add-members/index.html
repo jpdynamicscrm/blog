@@ -128,12 +128,12 @@
 <h3 id="3-マイ-プロフィールの取得-v2">(3) マイ プロフィールの取得 (V2)</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image05.png" alt="" loading="lazy" width="612" height="149"></p>
 <p>※ 設定が必要なパラメータはありません。</p>
-<p>Office 365 Users コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365users/#%E8%87%AA%E5%88%86%E3%81%AE%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B-(v2)">マイ プロフィールの取得 (V2)</a>」アクションを使用し、自分 (フロー作成者) の情報を取得します。
+<p>Office 365 Users コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365users/#%E8%87%AA%E5%88%86%E3%81%AE%E3%83%97%E3%83%AD%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92%E5%8F%96%E5%BE%97%E3%81%99%E3%82%8B-(v2)">マイ プロフィールの取得 (V2)</a>」アクションを使用し、自分 (フロー作成者) の情報を取得します。<br>
 このアクションは、「(1) チームの作成」のアクションと接続のアカウントが同じである必要があります。</p>
 <p>前述したように、「(1) チームの作成」で作成したチームは、自分が所有者として追加されています。しかし、メンバー表に自分がいない場合はチームから脱退しておきたいので、それに必要な情報を取得しています。</p>
 <h3 id="4-アレイのフィルター処理-自分以外を抽出">(4) アレイのフィルター処理-自分以外を抽出</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image06.png" alt="" loading="lazy" width="610" height="230"></p>
-<p>データ操作 コネクタの「<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-filter-array-action">アレイのフィルター処理</a>」アクションを使用し、Excel ファイルから取得したメンバー表から、自分 (フロー作成者) を削除した一覧を作成します。
+<p>データ操作 コネクタの「<a href="https://learn.microsoft.com/ja-jp/power-automate/data-operations#use-the-filter-array-action">アレイのフィルター処理</a>」アクションを使用し、Excel ファイルから取得したメンバー表から、自分 (フロー作成者) を削除した一覧を作成します。<br>
 この後メンバーをチームに追加しますが、前述したように自分はすでにメンバーとしてチームに参加しているため、追加の必要がないためです。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -244,7 +244,7 @@
 ※2 <code>権限</code> は、メンバー表の列名です。<code>所有者</code> は、メンバー表の権限の列に入力した値です。</p>
 <h3 id="9-待ち時間-遅延">(9) 待ち時間 (遅延)</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image11.png" alt="" loading="lazy" width="612" height="143"></p>
-<p>スケジュール コネクタの「遅延」アクションを使用し、メンバーの追加後少し待機します。待機無しで次の処理へ移ると、前の処理がまだ処理中で、まれにエラーになることがあるためです。
+<p>スケジュール コネクタの「遅延」アクションを使用し、メンバーの追加後少し待機します。待機無しで次の処理へ移ると、前の処理がまだ処理中で、まれにエラーになることがあるためです。<br>
 実際に何秒待機するべきかは、サーバーの処理状況によって異なるため、個別に調整が必要です。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -296,8 +296,8 @@
 <p>※ <code>メールアドレス</code> は、メンバー表の列名です。</p>
 <h3 id="11-条件-メンバー表に自分がないor所有者ではない">(11) 条件-メンバー表に自分がないor所有者ではない</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image13.png" alt="" loading="lazy" width="610" height="250"></p>
-<p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいない または メンバー表にはいるけど所有者ではないとき、で処理を分岐します。
-条件に一致するときのみ、自分から所有者の権限を削除します。
+<p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいない または メンバー表にはいるけど所有者ではないとき、で処理を分岐します。<br>
+条件に一致するときのみ、自分から所有者の権限を削除します。<br>
 メンバー表に自分がいないときはチームから自分を削除すればいいのですが、チームの所有者を削除するには、所有者権限の削除 → メンバーの削除、という 2 つの手順が必要です。</p>
 <p>以下 2 つの条件式を「または」でつなげます：</p>
 <div class="table-wrapper"><table>
@@ -344,11 +344,11 @@
 </tr>
 </tbody>
 </table></div>
-<p>※1 <code>アレイのフィルター処理-自分を抽出</code> は、「(10) アレイのフィルター処理-自分を抽出」のアクション名です。<code>権限</code> は、メンバー表の列名です。
+<p>※1 <code>アレイのフィルター処理-自分を抽出</code> は、「(10) アレイのフィルター処理-自分を抽出」のアクション名です。<code>権限</code> は、メンバー表の列名です。<br>
 ※2 <code>所有者</code> は、メンバー表の権限の列に入力した値です。</p>
 <h3 id="12-http-要求-v2-を送信する">(12) HTTP 要求 V2 を送信する</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image14.png" alt="" loading="lazy" width="612" height="510"></p>
-<p>Office 365 Groups コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365groups/#http-%E8%A6%81%E6%B1%82%E3%82%92%E9%80%81%E4%BF%A1%E3%81%99%E3%82%8B-v2-(%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC)">HTTP 要求 V2 を送信する</a>」アクションを使用し、自分 (フロー作成者) から所有者権限を削除します。
+<p>Office 365 Groups コネクタの「<a href="https://learn.microsoft.com/ja-jp/connectors/office365groups/#http-%E8%A6%81%E6%B1%82%E3%82%92%E9%80%81%E4%BF%A1%E3%81%99%E3%82%8B-v2-(%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC)">HTTP 要求 V2 を送信する</a>」アクションを使用し、自分 (フロー作成者) から所有者権限を削除します。<br>
 Teams のチームも Microsoft 365 グループの 1 つなので、メンバーの操作は Office 365 Groups コネクタのアクションからも行えます。しかし所有者権限を削除できるアクションは現時点では提供されていないため、「HTTP 要求 V2 を送信する」アクションを使用し Graph API を実行します。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -376,12 +376,11 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 </tr>
 </tbody>
 </table></div>
-<p>※1「(1) チームの作成」アクションの出力「新しいチームID」<br>
-※2「(3) マイ プロフィールの取得 (V2)」アクションの出力「ID」</p>
+<p>※1「(1) チームの作成」アクションの出力「新しいチームID」<br>※2「(3) マイ プロフィールの取得 (V2)」アクションの出力「ID」</p>
 <p>参考：<a href="https://learn.microsoft.com/ja-jp/graph/api/group-delete-owners?view=graph-rest-1.0&#x26;tabs=http">グループ所有者を削除する - Microsoft Graph v1.0 | Microsoft Learn</a></p>
 <h3 id="13-待ち時間-2-遅延">(13) 待ち時間 2 (遅延)</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image15.png" alt="" loading="lazy" width="610" height="143"></p>
-<p>スケジュール コネクタの「遅延」アクションを使用し、少し処理を待機します。
+<p>スケジュール コネクタの「遅延」アクションを使用し、少し処理を待機します。<br>
 実際に何秒待機するべきかは、サーバーの処理状況によって異なるため、個別に調整が必要です。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -403,7 +402,7 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 </table></div>
 <h3 id="14-条件-メンバー表に自分がいない">(14) 条件-メンバー表に自分がいない</h3>
 <p><img src="/blog/powerautomate/create-team-and-add-members/image16.png" alt="" loading="lazy" width="612" height="169"></p>
-<p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいないとき、で条件分岐します。条件に一致するときのみ、チームから自分を削除します。
+<p>コントロール コネクタの「条件」アクションを使用し、メンバー表に自分 (フロー作成者) がいないとき、で条件分岐します。条件に一致するときのみ、チームから自分を削除します。<br>
 指定する条件は、(11) の条件式1と同じです。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -451,7 +450,7 @@ Teams のチームも Microsoft 365 グループの 1 つなので、メンバ�
 </table></div>
 <p>フローの各アクションの設定は以上です。</p>
 <h2 id="最後に">最後に</h2>
-<p>今回の例では手動トリガーを使用しましたが、例えば手動トリガーの入力に「チーム名」などを追加すれば、実行の度に任意のチーム名を指定できるようになります。
+<p>今回の例では手動トリガーを使用しましたが、例えば手動トリガーの入力に「チーム名」などを追加すれば、実行の度に任意のチーム名を指定できるようになります。<br>
 そのほか、承認アクションや Microsoft Forms コネクタと組み合わせれば、申請からチーム作成の流れを自動化することも可能です。</p>
 <p>この記事が皆さまの自動化の一助になりましたら幸いです。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerautomate/create-team-and-add-members.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%A7%20Teams%20%E3%81%AE%E3%83%81%E3%83%BC%E3%83%A0%E4%BD%9C%E6%88%90%E3%81%A8%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E8%BF%BD%E5%8A%A0%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%A7%20Teams%20%E3%81%AE%E3%83%81%E3%83%BC%E3%83%A0%E4%BD%9C%E6%88%90%E3%81%A8%E3%83%A1%E3%83%B3%E3%83%90%E3%83%BC%E8%BF%BD%E5%8A%A0%E3%82%92%E8%87%AA%E5%8B%95%E5%8C%96%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerautomate%2Fcreate-team-and-add-members%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerautomate%2Fcreate-team-and-add-members.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerautomate%2Fcreate-team-and-add-members.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerautomate/aggregation-using-xpath/"><span class="related-meta"><time datetime="2023-05-16T00:00:00.000Z">2023-05-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">XPath を活用した集計</span></a></li><li><a class="related-item" href="/blog/powerautomate/power-automate-desktop-attend-automation/"><span class="related-meta"><time datetime="2023-04-20T17:00:00.000Z">2023-04-20</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Power Automate for desktop で作成したデスクトップ フローをクラウド フローから実行する方法 (有人実行)</span></a></li><li><a class="related-item" href="/blog/powerautomate/dataverse-fetchxml-paging/"><span class="related-meta"><time datetime="2026-12-16T16:00:00.000Z">2026-12-16</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">Dataverse テーブルの 5,000 件を超えるデータを FetchXML とページング Cookie で取得する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#メンバー表の例">メンバー表の例</a></li><li class="depth-2"><a href="#フローの例">フローの例</a></li><li class="depth-2"><a href="#最後に">最後に</a></li></ul></aside></div></main><script>
     (function () {

@@ -157,8 +157,7 @@
 <span class="line"><span>).Value</span></span></code></pre>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p><code>GetAdminEnvironment</code> の <code>nextLink</code> では、トークン末尾の <code>=</code> が <code>%3d</code> として URL エンコードされた状態で返される場合があります。エンコードされたまま <code>$skiptoken</code> へ渡すと、想定した次のページが返らないことがあります。<br>
-<code>Substitute(トークン, "%3d", "=")</code> で <code>=</code> に戻してから <code>$skiptoken</code> へ渡してください。</p>
+<p><code>GetAdminEnvironment</code> の <code>nextLink</code> では、トークン末尾の <code>=</code> が <code>%3d</code> として URL エンコードされた状態で返される場合があります。エンコードされたまま <code>$skiptoken</code> へ渡すと、想定した次のページが返らないことがあります。<br><code>Substitute(トークン, "%3d", "=")</code> で <code>=</code> に戻してから <code>$skiptoken</code> へ渡してください。</p>
 </div>
 <p><a id="3-3-2 ページ分を取得する実装例"></a></p>
 <h3 id="3-3-2-ページ分を取得する実装例">3-3. 2 ページ分を取得する実装例</h3>
@@ -331,8 +330,7 @@
 <p>ただし、この構成には Power Fx 側の制約があります。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p><code>ForAll()</code> の中では <code>Set()</code>、<code>UpdateContext()</code>、<code>Clear()</code>、<code>ClearCollect()</code> を呼び出せません。数式バーに入力すると <strong>「この関数を ForAll 内で呼び出すことはできません。」</strong> というエラーになります。<br>
-そのため、「取り出した <code>$skiptoken</code> を変数に入れて次の周回で使う」という書き方はできません。</p>
+<p><code>ForAll()</code> の中では <code>Set()</code>、<code>UpdateContext()</code>、<code>Clear()</code>、<code>ClearCollect()</code> を呼び出せません。数式バーに入力すると <strong>「この関数を ForAll 内で呼び出すことはできません。」</strong> というエラーになります。<br>そのため、「取り出した <code>$skiptoken</code> を変数に入れて次の周回で使う」という書き方はできません。</p>
 </div>
 <p><img src="/blog/canvasapp/canvas-app-connector-paging/03-forall-set-error.png" alt="ForAll 内で Set を使用したときに表示される数式エラー" loading="lazy" width="1060" height="90"></p>
 <p><code>Collect()</code> は <code>ForAll()</code> の中でも使用できます。そこで、応答をコレクションへ蓄積し、次の周回では <code>Last()</code> で直前の行の <code>nextLink</code> を読み取ることで、変数を使わずにトークンを引き継ぎます。</p>
@@ -403,8 +401,7 @@
 </ul>
 <div class="markdown-alert markdown-alert-caution" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.47.22A.749.749 0 0 1 5 0h6c.199 0 .389.079.53.22l4.25 4.25c.141.14.22.331.22.53v6a.749.749 0 0 1-.22.53l-4.25 4.25A.749.749 0 0 1 11 16H5a.749.749 0 0 1-.53-.22L.22 11.53A.749.749 0 0 1 0 11V5c0-.199.079-.389.22-.53Zm.84 1.28L1.5 5.31v5.38l3.81 3.81h5.38l3.81-3.81V5.31L10.69 1.5ZM8 4a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5A.75.75 0 0 1 8 4Zm0 8a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>CAUTION</p>
-<p><code>ForAll()</code> の処理順序は公開情報上 <strong>保証されていません</strong>。「レコードは任意の順序で、可能な場合は並行して処理できる」と明記されています。上記は特定の環境・時期での確認結果であり、順序が保証される動作としてドキュメント化されているものではありません。<br>
-業務で採用する場合は、想定するページ数とデータで結果に取得漏れや重複がないことを必ずご確認ください。順序への依存を避けたい場合は、3-6 のタイマー コントロールをご検討ください。</p>
+<p><code>ForAll()</code> の処理順序は公開情報上 <strong>保証されていません</strong>。「レコードは任意の順序で、可能な場合は並行して処理できる」と明記されています。上記は特定の環境・時期での確認結果であり、順序が保証される動作としてドキュメント化されているものではありません。<br>業務で採用する場合は、想定するページ数とデータで結果に取得漏れや重複がないことを必ずご確認ください。順序への依存を避けたい場合は、3-6 のタイマー コントロールをご検討ください。</p>
 <p><a href="https://learn.microsoft.com/ja-jp/power-platform/power-fx/reference/function-forall">ForAll 関数 - Microsoft Learn</a></p>
 </div>
 <div class="markdown-alert markdown-alert-warning" dir="auto">
@@ -504,8 +501,7 @@
 <p><img src="/blog/canvasapp/canvas-app-connector-paging/05-timer-loop-result.png" alt="タイマー コントロールで nextLink が空になるまで繰り返し、3 ページを取得した実行結果" loading="lazy" width="730" height="250"></p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>タイマーを使用する方法では、<code>Duration</code> の間隔で要求が繰り返されます。ページ数が多い場合は、<code>Duration</code> とコネクタの呼び出し回数の制限 (5-3 参照) を合わせてご確認ください。<br>
-また、停止条件の更新に失敗するとタイマーが止まらず要求が繰り返されます。<code>nextLink</code> が空になったとき以外にも、あらかじめ決めた最大ページ数に達したときや <code>IfError()</code> でエラーを検知したときにタイマーを停止する処理を、あわせて実装してください。</p>
+<p>タイマーを使用する方法では、<code>Duration</code> の間隔で要求が繰り返されます。ページ数が多い場合は、<code>Duration</code> とコネクタの呼び出し回数の制限 (5-3 参照) を合わせてご確認ください。<br>また、停止条件の更新に失敗するとタイマーが止まらず要求が繰り返されます。<code>nextLink</code> が空になったとき以外にも、あらかじめ決めた最大ページ数に達したときや <code>IfError()</code> でエラーを検知したときにタイマーを停止する処理を、あわせて実装してください。</p>
 </div>
 <p><a id="3-7-3 つの方法の使い分け"></a></p>
 <h3 id="3-7-3-つの方法の使い分け">3-7. 3 つの方法の使い分け</h3>

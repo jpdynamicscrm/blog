@@ -56,8 +56,7 @@
 <p>本記事では、Microsoft Copilot Studio において<strong>エージェント単位</strong>で Copilot クレジットの消費量を予測し、実績管理するために利用できる機能をまとめてご紹介します。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>
-本記事は <strong>Copilot Studio の Standard Harness</strong> を使用した場合を前提としています。GitHub Copilot Harness では、テスト実行時の課金動作やエージェントの分析画面が異なる場合があります。</p>
+<p>本記事は <strong>Copilot Studio の Standard Harness</strong> を使用した場合を前提としています。GitHub Copilot Harness では、テスト実行時の課金動作やエージェントの分析画面が異なる場合があります。</p>
 <p>本記事で紹介するツールや機能は、クレジット消費量の<strong>目安を把握するための参考情報</strong>です。特定のシナリオにおけるクレジット消費量を保証するものではなく、本記事の内容をもって「このエージェント構成ではこれだけ消費される」と確定させることはできません。</p>
 <p>また、「特定のシナリオでのクレジット消費がライセンス上正しいか」「自社の利用形態に必要なライセンス数」等、<strong>使用権・ライセンス要件に関するご質問は製品サポートでのご支援の対象外</strong>となっております。このようなご確認が必要な場合は、貴社ご担当の <strong>Microsoft 営業担当者</strong>または<strong>販売パートナー</strong>へお問い合わせください。</p>
 </div>
@@ -94,8 +93,7 @@
 </ul>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-このツールは <strong>見積もり目的のみ</strong> であり、最終コストを保証するものではありません。実際の消費量は実運用パターンに依存するため、見積もり値に対して 10〜20% のバッファーを加えることがお勧めされています。</p>
+<p>このツールは <strong>見積もり目的のみ</strong> であり、最終コストを保証するものではありません。実際の消費量は実運用パターンに依存するため、見積もり値に対して 10〜20% のバッファーを加えることがお勧めされています。</p>
 </div>
 <p>また、本ツールが<strong>適さない</strong>ユースケースは以下のとおりです。</p>
 <ul>
@@ -118,8 +116,7 @@
 </ul>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-分析データの更新には数時間かかるため、直近のアクティビティがすぐに反映されない場合があります。</p>
+<p>分析データの更新には数時間かかるため、直近のアクティビティがすぐに反映されない場合があります。</p>
 </div>
 <p>＜参考資料＞</p>
 <ul>
@@ -240,8 +237,7 @@
 <h2 id="使用権に関するご質問について">使用権に関するご質問について</h2>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-本記事は Copilot クレジットの消費量を予測・管理する技術的な方法をご紹介しています。
+<p>本記事は Copilot クレジットの消費量を予測・管理する技術的な方法をご紹介しています。<br>
 「特定のシナリオでのクレジット消費がライセンス上正しいか」等、<strong>使用権に関するご確認は製品サポートの対応範囲外</strong>となります。</p>
 </div>
 <ul>

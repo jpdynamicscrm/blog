@@ -59,22 +59,16 @@ Power Automate と PowerShell を連携させることで、業務自動化の�
 <br>
 <p><a id="anchor-intro"></a></p>
 <h2 id="はじめに">はじめに</h2>
-<p>Azure Automation Runbook という機能をご存じでしょうか。<br>
-Azure 上で PowerShell や Python などを実行することができる機能です。<br>
-<br>
-この Runbook を利用すると、Power Automate のフローに PowerShell を組み込むことができます。<br>
-Power Automate と組み合わせることによって、例えば以下のようなフローを構築し、業務を自動化できます。<br></p>
+<p>Azure Automation Runbook という機能をご存じでしょうか。<br>Azure 上で PowerShell や Python などを実行することができる機能です。<br><br>この Runbook を利用すると、Power Automate のフローに PowerShell を組み込むことができます。<br>Power Automate と組み合わせることによって、例えば以下のようなフローを構築し、業務を自動化できます。<br></p>
 <ul>
 <li>Microsoft Forms で Microsoft 365 管理センター のロール申請を行い、承認されたら、 PowerShell でロール付与する<br>
 <br>
 </li>
 </ul>
-<p>申請者は申請だけを、承認者は承認だけをすれば、ロール付与ができるようになります。ロール付与にかけていた時間で重要な業務に集中できるようになりますね！
-<br></p>
+<p>申請者は申請だけを、承認者は承認だけをすれば、ロール付与ができるようになります。ロール付与にかけていた時間で重要な業務に集中できるようになりますね！<br></p>
 <p><a id="anchor-license"></a></p>
 <h2 id="必要なライセンス">必要なライセンス</h2>
-<p>実行には、 Power Automate の有償ライセンスと、Azure のサブスクリプションが必要です。<br>
-それぞれの概要については、以下のページをご参照ください。</p>
+<p>実行には、 Power Automate の有償ライセンスと、Azure のサブスクリプションが必要です。<br>それぞれの概要については、以下のページをご参照ください。</p>
 <ul>
 <li><a href="https://flow.microsoft.com/ja-jp/pricing/">Power Automateの有償ライセンス</a></li>
 <li><a href="https://azure.microsoft.com/ja-jp/pricing/details/automation/">Azure Automation の価格</a></li>
@@ -86,27 +80,21 @@ Power Automate と組み合わせることによって、例えば以下のよ�
 <p><a id="anchor-preparation"></a></p>
 <h3 id="事前準備">■事前準備</h3>
 <ol>
-<li>Azure Automation アカウントを作成します <br>
-<a href="https://learn.microsoft.com/ja-jp/azure/automation/quickstarts/create-azure-automation-account-portal">「Automation アカウントを作成する」</a> を実施してください。</li>
+<li>Azure Automation アカウントを作成します <br><a href="https://learn.microsoft.com/ja-jp/azure/automation/quickstarts/create-azure-automation-account-portal">「Automation アカウントを作成する」</a> を実施してください。</li>
 </ol>
 <p><a id="anchor-create-runbook"></a></p>
 <h3 id="runbookの作成">■Runbookの作成</h3>
 <ol>
 <li>
-<p>Runbook を作成します <br>
-<a href="https://learn.microsoft.com/ja-jp/azure/automation/automation-quickstart-create-runbook">「Runbook の作成」</a> を実施してください。</p>
+<p>Runbook を作成します <br><a href="https://learn.microsoft.com/ja-jp/azure/automation/automation-quickstart-create-runbook">「Runbook の作成」</a> を実施してください。</p>
 </li>
 <li>
-<p>Runbook の 「編集」 から PowerShell を作成します。<br>
-実行したい処理を記載してください。<br>
-「Param」 を指定することでフローからパラメータを渡すことができます。<br>
-サンプルでは、String 型の 「Name」 パラメータを受け取り、コンソールに表示します。<br></p>
-<p><img src="/blog/powerautomate/Execute-PowerShell/runbook-script.png" alt="" loading="lazy" width="1104" height="497">
+<p>Runbook の 「編集」 から PowerShell を作成します。<br>実行したい処理を記載してください。<br>「Param」 を指定することでフローからパラメータを渡すことができます。<br>サンプルでは、String 型の 「Name」 パラメータを受け取り、コンソールに表示します。<br></p>
+<p><img src="/blog/powerautomate/Execute-PowerShell/runbook-script.png" alt="" loading="lazy" width="1104" height="497"><br>
 　　</p>
 </li>
 <li>
-<p>Runbook を「保存」後「公開」を押下します<br>
-<img src="/blog/powerautomate/Execute-PowerShell/publish-runbook.png" alt="" loading="lazy" width="1001" height="499"></p>
+<p>Runbook を「保存」後「公開」を押下します<br><img src="/blog/powerautomate/Execute-PowerShell/publish-runbook.png" alt="" loading="lazy" width="1001" height="499"></p>
 </li>
 </ol>
 <p><a id="anchor-create-flow"></a></p>
@@ -114,16 +102,10 @@ Power Automate と組み合わせることによって、例えば以下のよ�
 <p>ボタンを押したときに、 PowerShell を実行するフローを作成します。<br></p>
 <ol>
 <li>
-<p>トリガーに 「手動でフローをトリガーします」 を設定します。<br>
-実行時の入力項目に 「テキスト」 を追加します。<br>
-<img src="/blog/powerautomate/Execute-PowerShell/button-trigger.png" alt="" loading="lazy" width="699" height="235"></p>
+<p>トリガーに 「手動でフローをトリガーします」 を設定します。<br>実行時の入力項目に 「テキスト」 を追加します。<br><img src="/blog/powerautomate/Execute-PowerShell/button-trigger.png" alt="" loading="lazy" width="699" height="235"></p>
 </li>
 <li>
-<p>PowerShell を実行する処理を作成します。<br>
-Azure Automation コネクタの 「ジョブの作成」 を追加します。各項目に Runbook の値を指定します。<br>
-<br>
-サンプルでは PowerShell にフロー実行時に入力したテキストを渡したいと思いますので<br>
-「Runbook Parameter name」 に動的なコンテンツ 「入力」 を設定します。<br></p>
+<p>PowerShell を実行する処理を作成します。<br>Azure Automation コネクタの 「ジョブの作成」 を追加します。各項目に Runbook の値を指定します。<br><br>サンプルでは PowerShell にフロー実行時に入力したテキストを渡したいと思いますので<br>「Runbook Parameter name」 に動的なコンテンツ 「入力」 を設定します。<br></p>
 <p><img src="/blog/powerautomate/Execute-PowerShell/azure-automation-create-job.png" alt="" loading="lazy" width="693" height="390"></p>
 </li>
 </ol>
@@ -131,29 +113,20 @@ Azure Automation コネクタの 「ジョブの作成」 を追加します。�
 <h3 id="実行結果">■実行結果</h3>
 <ol>
 <li>
-<p>フローを実行します。<br>
-入力欄に 「PowerShell」 と入れ、 「フローの実行」 を押します。<br>
-<img src="/blog/powerautomate/Execute-PowerShell/test.png" alt="" loading="lazy" width="1153" height="852"> <br>
-フローが正常終了したことを確認します。<br>
-<img src="/blog/powerautomate/Execute-PowerShell/test2.png" alt="" loading="lazy" width="913" height="296"></p>
+<p>フローを実行します。<br>入力欄に 「PowerShell」 と入れ、 「フローの実行」 を押します。<br><img src="/blog/powerautomate/Execute-PowerShell/test.png" alt="" loading="lazy" width="1153" height="852"> <br>フローが正常終了したことを確認します。<br><img src="/blog/powerautomate/Execute-PowerShell/test2.png" alt="" loading="lazy" width="913" height="296"></p>
 </li>
 <li>
-<p>Azure 上で PowerShell が実行されたか確認します。<br>
-ジョブの状態が完了になっていることを確認します。<br>
-<img src="/blog/powerautomate/Execute-PowerShell/result.png" alt="" loading="lazy" width="1429" height="858"><br>
-<br>
-コンソールに実行時に入力した 「PowerShell」 の文字が表示されていることが確認できます。<br></p>
-<p><img src="/blog/powerautomate/Execute-PowerShell/result2.png" alt="" loading="lazy" width="1357" height="651">
-　　
-　
+<p>Azure 上で PowerShell が実行されたか確認します。<br>ジョブの状態が完了になっていることを確認します。<br><img src="/blog/powerautomate/Execute-PowerShell/result.png" alt="" loading="lazy" width="1429" height="858"><br><br>コンソールに実行時に入力した 「PowerShell」 の文字が表示されていることが確認できます。<br></p>
+<p><img src="/blog/powerautomate/Execute-PowerShell/result2.png" alt="" loading="lazy" width="1357" height="651"><br>
+　　<br>
+　<br>
 <a id="anchor-faq"></a></p>
 </li>
 </ol>
 <h2 id="faq">FAQ</h2>
 <h3 id="q1-ジョブの完了を待ちたい">Q1. ジョブの完了を待ちたい</h3>
-<p>「ジョブの待機」 を 「はい」 に変更してください。<br>
-<img src="/blog/powerautomate/Execute-PowerShell/wait-job.png" alt="" loading="lazy" width="573" height="285">
-　
+<p>「ジョブの待機」 を 「はい」 に変更してください。<br><img src="/blog/powerautomate/Execute-PowerShell/wait-job.png" alt="" loading="lazy" width="573" height="285"><br>
+　<br>
 <a id="anchor-powershell-links"></a></p>
 <h2 id="powershell-リンク集">PowerShell リンク集</h2>
 <ul>

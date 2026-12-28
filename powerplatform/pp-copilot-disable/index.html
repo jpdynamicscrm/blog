@@ -59,7 +59,7 @@ Microsoft の提供する生成 AI の Copilot は Power Platform の随所で�
 <h2 id="power-platform-環境設定で環境レベルで-copilot-機能を無効化する">Power Platform 環境設定で環境レベルで Copilot 機能を無効化する</h2>
 <h3 id="power-platform-における-copilot-機能無効化の概要">Power Platform における Copilot 機能無効化の概要</h3>
 <p>データをホストしているリージョンと Copilot 出力を得ることができるリージョンが異なるため、リージョン間データ移動をオフにすると、リージョンを跨いだデータ移動を要する Copilot 機能を使用することができなくなります。</p>
-<p>なお、日本で Copilot を使用している場合、Power Platform または Dynamics 365 環境がホストされる地域は日本となり、Azure OpenAI Service および Bing 検索のデータをホストしているリージョンはアメリカとなります。
+<p>なお、日本で Copilot を使用している場合、Power Platform または Dynamics 365 環境がホストされる地域は日本となり、Azure OpenAI Service および Bing 検索のデータをホストしているリージョンはアメリカとなります。<br>
 (2024年8月15日時点)</p>
 <p>最新情報については下記の公開情報をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/geographical-availability-copilot#regions-involved-with-copilots-and-generative-ai-features">コパイロットと生成 AI 機能をオンにする</a></p>
@@ -70,11 +70,11 @@ Microsoft の提供する生成 AI の Copilot は Power Platform の随所で�
 <p>設定方法や、Power Platform 各製品で無効化できる機能等、更なる詳細についてはこちらの公開文書（<a href="https://learn.microsoft.com/ja-jp/power-platform/admin/geographical-availability-copilot#enable-data-movement-across-regions">Turn on copilots and generative AI features - Power Platform | Microsoft Learn</a>）をご参照ください。<br>
 なお、PowerShellコマンド実行から管理する方法もございます。それに関しては、下記の公開文書をご参照ください。（<a href="https://learn.microsoft.com/ja-jp/powershell/module/microsoft.powerapps.administration.powershell/set-powerplatformgenerativeaisettings?view=pa-ps-latest">Set-PowerPlatformGenerativeAiSettings (Microsoft.PowerApps.Administration.PowerShell) | Microsoft Learn</a>）</p>
 <br>
-<p>また、Copilot に関する機能は現在多くの変更がされておりますので、最新情報についてはこちらのリリースプランのページ（<a href="https://releaseplans.microsoft.com/ja-jp/availability-reports/?report=copilotproductreport">Release Planner Availability Reports  · Microsoft Release Planner</a>）も合わせてご参照ください。
+<p>また、Copilot に関する機能は現在多くの変更がされておりますので、最新情報についてはこちらのリリースプランのページ（<a href="https://releaseplans.microsoft.com/ja-jp/availability-reports/?report=copilotproductreport">Release Planner Availability Reports  · Microsoft Release Planner</a>）も合わせてご参照ください。<br>
 こちらのページでは、Power Platform および Dynamics 各製品/地域/言語/リリースバージョンによる Copilot 利用可能機能についての最新情報がレポートとしてまとめられております。</p>
 <br>
 <h3 id="power-platform-における-copilot-機能無効化の手順">Power Platform における Copilot 機能無効化の手順</h3>
-<p>リージョン間のデータ移動をオフにすることで、Power Platform 全体で Copilot の一部機能を無効化することができます。
+<p>リージョン間のデータ移動をオフにすることで、Power Platform 全体で Copilot の一部機能を無効化することができます。<br>
 無効化できる機能の詳細については下記の公開文書をご参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/geographical-availability-copilot#copilots-and-generative-ai-features-that-are-available-when-you-enable-data-movement-across-regions">コパイロットと生成 AI 機能は、地域をまたいだデータ移動を可能にした場合に利用できます</a></p>
 <p>具体的な手順は下記のとおりです。<br>
@@ -137,7 +137,7 @@ powerPlatform.powerAutomate.disableCopilotWithBing</p>
 <h3 id="power-apps-における-copilot-機能の概要">Power Apps における Copilot 機能の概要</h3>
 <p>キャンバスアプリやモデル駆動型アプリなど、それぞれの項目で利用可能な Copilot の情報がまとめられておりますので、こちらの公開文書をご参照ください。（<a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/ai-overview">Copilot in Power Apps overview - Power Apps | Microsoft Learn</a>）</p>
 <h3 id="power-apps-における-copilot-features-の分類と無効化">Power Apps における Copilot features の分類と無効化</h3>
-<p>Power Apps における Copilot 機能の無効化についてはこちらの公開文書も合わせてご参照ください（
+<p>Power Apps における Copilot 機能の無効化についてはこちらの公開文書も合わせてご参照ください（<br>
 <a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/ai-overview#enable-or-disable-copilot-preview-in-power-apps">Enable or disable Copilot (preview) in Power Apps</a> ）。</p>
 <ul>
 <li>Power Apps における Copilot の機能には <strong>General available (GA) features</strong> と <strong>Preview features</strong> がございます。</li>
@@ -174,7 +174,7 @@ powerPlatform.powerAutomate.disableCopilotWithBing</p>
 <p><a id="disable-connector-aibuilder"></a></p>
 <h2 id="copilot-connector-や-ai-builder-の無効化">Copilot Connector や AI Builder の無効化</h2>
 <p>Connector や AI Builder 等の機能は上記の設定では無効化できません。具体的には、Power Automate 中の Copilot のコネクタや Power Apps 中の「GPTでテキスト生成する」などの機能です。<br>
-これらは環境単位で Power Platform 管理センターから無効化することができます。
+これらは環境単位で Power Platform 管理センターから無効化することができます。<br>
 下記の設定画面から、無効化する機能のトグルボタンを「Off」にしてください。</p>
 <p><img src="/blog/powerplatform/pp-copilot-disable/img05.png" alt="" loading="lazy" width="2347" height="1261"></p>
 <p>また、Power Apps のキャンバス中に Copilot コンポーネントを埋め込む機能を無効化するのもここからできます。</p>

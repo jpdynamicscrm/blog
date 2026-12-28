@@ -52,13 +52,13 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a><a class="cat-label" href="/blog/categories/Power%20Automate/">Power Automate</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate からPower Apps へのデータ送信について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-08-31T12:00:00.000Z">2022-08-31</time></span></div><meta data-pagefind-meta="date:2022-08-31"><meta data-pagefind-meta="categories:Power Apps, Power Automate"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#プレミアム-コネクタを使用する場合">プレミアム コネクタを使用する場合</a></li><li class="depth-2"><a href="#power-apps-の説明">Power Apps の説明</a></li><li class="depth-2"><a href="#標準-コネクタを使用する場合">標準 コネクタを使用する場合</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Apps サポートの深津です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Power%20Apps/">Power Apps</a><a class="cat-label" href="/blog/categories/Power%20Automate/">Power Automate</a></div><h1 class="article-title" data-pagefind-meta="title">Power Automate からPower Apps へのデータ送信について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2022-08-31T12:00:00.000Z">2022-08-31</time></span></div><meta data-pagefind-meta="date:2022-08-31"><meta data-pagefind-meta="categories:Power Apps, Power Automate"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Apps/">#Power Apps</a><a class="tag-chip" href="/blog/tags/Power%20Automate/">#Power Automate</a><a class="tag-chip" href="/blog/tags/Canvas%20app/">#Canvas app</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#プレミアム-コネクタを使用する場合">プレミアム コネクタを使用する場合</a></li><li class="depth-2"><a href="#power-apps-の説明">Power Apps の説明</a></li><li class="depth-2"><a href="#標準-コネクタを使用する場合">標準 コネクタを使用する場合</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></details><div class="prose"><p>こんにちは、Power Apps サポートの深津です。<br>
 今回は、Power Automate から Power Apps キャンバス アプリへデータを送信する方法についてご説明いたします。</p>
 <p><a id="anchor-Intro"></a></p>
 <hr>
 <h2 id="はじめに">はじめに</h2>
-<p>Power Automate で取得したデータを Power Apps キャンバス アプリで表示したい時があると思います。
-今回はプレミアム コネクタを使用する場合と標準 コネクタを使用する場合の 2 種類の方法をご説明いたします。
+<p>Power Automate で取得したデータを Power Apps キャンバス アプリで表示したい時があると思います。<br>
+今回はプレミアム コネクタを使用する場合と標準 コネクタを使用する場合の 2 種類の方法をご説明いたします。<br>
 ライセンス状況に基づいて方法を選択していただければと思います。</p>
 <h4 id="今回送信するデータ">今回送信するデータ</h4>
 <p>SharePoint のリストに格納されている商品名、金額、個数の3列からなるデータを Power Automate で取得し、 Power Apps に送信することを想定します。</p>
@@ -87,14 +87,14 @@
 <p>　　6-3. 完了すると以下の画像のように JSON スキーマが定義されていることが確認できます。</p>
 <p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-flow.png" alt="" loading="lazy" width="903" height="671"></p>
 <h2 id="power-apps-の説明">Power Apps の説明</h2>
-<p>今回、Power Apps で簡単なアプリを作成しました。ボタンをクリックすることで先程作成したフローが動き、商品リストが表示されるものです。
+<p>今回、Power Apps で簡単なアプリを作成しました。ボタンをクリックすることで先程作成したフローが動き、商品リストが表示されるものです。<br>
 ボタンの OnSelect プロパティに <code>ClearCollect (適当な変数名, Power Automate のフロー名.Run())</code> を記載することで変数にフローの出力データを格納することが可能です。</p>
 <p><img src="/blog/powerapps/Send_data_from_automate_to_apps/power-apps-result.png" alt="" loading="lazy" width="1028" height="580"></p>
 <p><a id="anchor-standard-connecter"></a></p>
 <hr>
 <h2 id="標準-コネクタを使用する場合">標準 コネクタを使用する場合</h2>
 <h4 id="power-automate-の説明-1">Power Automate の説明</h4>
-<p>次は、標準 コネクタを使用する場合についてご説明いたします。
+<p>次は、標準 コネクタを使用する場合についてご説明いたします。<br>
 フローの全体図は下記の通りです。</p>
 <p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-connector-flow.png" alt="" loading="lazy" width="585" height="1214"></p>
 <p>標準コネクタでは「応答」アクションの代わりに「PowerApp または Flow に応答する」アクションを使用します。<br>
@@ -102,7 +102,7 @@
 <ol start="6">
 <li>「データ操作 > JSON の解析」のアクションを追加します。「サンプルから生成」に手順 5 の実行結果を入力します。</li>
 <li>「データ操作 > 選択」のアクションで手順 6 の結果を文字列に変換します。今回は、商品名、金額、個数の値が欲しいため、それらの値をマップの内容とします。このときにマップのキーの値を英数字や記号等の半角文字で記載することに注意してください。後に Power Apps で受け取った文字列を <code>MatchAll</code> 関数で解析する際に日本語判定ができないためです。</li>
-<li>「PowerApp または Flow に応答する」のアクションで商品リストの情報を Power Apps に送信します。
+<li>「PowerApp または Flow に応答する」のアクションで商品リストの情報を Power Apps に送信します。<br>
 パラメータとして名称には任意の値、式には「出力」（手順 7 の出力結果）を選択します。その際に、「出力」という動的なコンテンツが出てこない場合があります。その時は、以下の画像のように式で () を挿入してから動的なコンテンツに戻ることで「出力」という動的なコンテンツが出てきます。</li>
 </ol>
 <p><img src="/blog/powerapps/Send_data_from_automate_to_apps/response-standard-point.png" alt="" loading="lazy" width="565" height="626"></p>
@@ -113,13 +113,13 @@
 作成手順は以下の通りです。</p>
 <ol>
 <li>ボタンの設置、Power Automate のフローの読み込みを行います。</li>
-<li>ボタンの OnSelect プロパティを以下のように設定します。
-　　2-1. 初めに、<code>Set(変数,フロー名.Run())</code> で Power Automate のフローの出力を変数に格納します。
+<li>ボタンの OnSelect プロパティを以下のように設定します。<br>
+　　2-1. 初めに、<code>Set(変数,フロー名.Run())</code> で Power Automate のフローの出力を変数に格納します。<br>
 　　2-2. 次に、<code>MatchAll</code> 関数を用いて文字列を正規表現で解析し、テーブルに格納します。黄色の部分の正規表現は適宜ご変更ください。正規表現を作成の際のヒントをこの章の最下部に載せています。ご参考になれば幸いです。<br>
 　　2-3. 最後に、テーブルの行が 1 行以上ある場合、<code>ClearCollect</code> 関数を用いて必要な列からなるテーブルを作成します。紫色の部分についても必要な列に応じてご変更ください。</li>
 </ol>
-<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-1.png" alt="" loading="lazy" width="586" height="30">
-<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-2.png" alt="" loading="lazy" width="1271" height="337">
+<p><img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-1.png" alt="" loading="lazy" width="586" height="30"><br>
+<img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-2.png" alt="" loading="lazy" width="1271" height="337"><br>
 <img src="/blog/powerapps/Send_data_from_automate_to_apps/standard-button-onselect-3.png" alt="" loading="lazy" width="1263" height="693"></p>
 <p>正規表現作成の際のヒントを記載します。<br>
 下記画像の文字列 ① の情報をテーブルに変換する際の正規表現は正規表現①、文字列 ② の場合は正規表現 ② になります。<br>
@@ -131,7 +131,7 @@
 <hr>
 <p><a id="anchor-finish"></a></p>
 <h2 id="おわりに">おわりに</h2>
-<p>今回紹介した方法を使用することで Power Automate で取得した様々な情報を Power Apps で表示することができます。
+<p>今回紹介した方法を使用することで Power Automate で取得した様々な情報を Power Apps で表示することができます。<br>
 ぜひ、色々なシーンで活用してみてください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/powerapps/Send_data_from_automate_to_apps.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Power%20Automate%20%E3%81%8B%E3%82%89Power%20Apps%20%E3%81%B8%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E9%80%81%E4%BF%A1%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BPower%20Automate%20%E3%81%8B%E3%82%89Power%20Apps%20%E3%81%B8%E3%81%AE%E3%83%87%E3%83%BC%E3%82%BF%E9%80%81%E4%BF%A1%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fpowerapps%2FSend_data_from_automate_to_apps%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fpowerapps%2FSend_data_from_automate_to_apps.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fpowerapps%2FSend_data_from_automate_to_apps.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/powerplatform/ip-range-and-domain/"><span class="related-meta"><time datetime="2024-11-10T09:00:00.000Z">2024-11-10</time><span>· Power Automate / Cloud flow</span></span><span class="related-title">キャンバスアプリ / Power Automate 利用時の通信要件</span></a></li><li><a class="related-item" href="/blog/powerplatform/connect-private-datasource/"><span class="related-meta"><time datetime="2025-02-20T12:00:00.000Z">2025-02-20</time><span>· Power Automate</span></span><span class="related-title">Power Platform からプライベートな Azure 仮想ネットワークに存在するデータソースを利用する方法</span></a></li><li><a class="related-item" href="/blog/powerplatform/vnetgateway-support-status/"><span class="related-meta"><time datetime="2024-01-20T00:00:00.000Z">2024-01-20</time><span>· Power Platform Admin Center</span></span><span class="related-title">Power Platform での仮想ネットワーク データ ゲートウェイについて</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#プレミアム-コネクタを使用する場合">プレミアム コネクタを使用する場合</a></li><li class="depth-2"><a href="#power-apps-の説明">Power Apps の説明</a></li><li class="depth-2"><a href="#標準-コネクタを使用する場合">標準 コネクタを使用する場合</a></li><li class="depth-2"><a href="#おわりに">おわりに</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

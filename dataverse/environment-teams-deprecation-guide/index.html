@@ -73,11 +73,11 @@
 </ul>
 <p><a id="q1"></a></p>
 <h2 id="新規作成終了一時停止削除の予定-q1">新規作成終了・一時停止・削除の予定 (Q1)</h2>
-<p>【結論】変更は 3 段階で行われます。
-新規作成は 2026 年 11 月 15 日に終了しました。
-2027 年 9 月 15 日から始まる一時停止は警告状態であり、環境は引き続き利用できます。
+<p>【結論】変更は 3 段階で行われます。<br>
+新規作成は 2026 年 11 月 15 日に終了しました。<br>
+2027 年 9 月 15 日から始まる一時停止は警告状態であり、環境は引き続き利用できます。<br>
 既存の環境を引き続き利用する場合は、2027 年 10 月 30 日から始まる削除に備え、環境が削除される前に Dataverse へアップグレードしてください。</p>
-<p>Dataverse for Teams 環境は、Microsoft Teams のチームに紐づく Power Platform の環境です。
+<p>Dataverse for Teams 環境は、Microsoft Teams のチームに紐づく Power Platform の環境です。<br>
 Teams の中でアプリやフロー、エージェントを作成すると、そのチーム用に自動で作成されていました。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -105,8 +105,8 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </tr>
 </tbody>
 </table></div>
-<p>【補足】表の日付は各段階の開始日です。
-各段階はリージョンごとに数週間かけて展開されるため、すべての環境で同じ日に変更されるわけではありません。
+<p>【補足】表の日付は各段階の開始日です。<br>
+各段階はリージョンごとに数週間かけて展開されるため、すべての環境で同じ日に変更されるわけではありません。<br>
 一時停止中も、環境が削除されるまでは引き続き利用でき、Dataverse へのアップグレードもできます。一時停止だけであれば、復旧操作は不要です。</p>
 <p><strong>今回の廃止の影響を受けないもの</strong></p>
 <ul>
@@ -121,7 +121,7 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </ul>
 <p><a id="q2"></a></p>
 <h2 id="新規作成終了後に-teams-でできなくなった操作-q2">新規作成終了後に Teams でできなくなった操作 (Q2)</h2>
-<p>【結論】Dataverse for Teams 環境がまだないチームでは、環境の作成を伴う操作ができなくなりました。
+<p>【結論】Dataverse for Teams 環境がまだないチームでは、環境の作成を伴う操作ができなくなりました。<br>
 すでに環境があるチームでは、一時停止としてマークされた後も、環境が削除されるまでは既存のアプリやフロー、エージェントを引き続き利用できます。</p>
 <p>これまで、次の操作を行うと Dataverse for Teams 環境が自動で作成されていました。</p>
 <ul>
@@ -129,10 +129,10 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 <li>チームで最初のエージェントを作成する</li>
 <li>Teams のアプリ カタログから、Dataverse for Teams を使用するアプリをチームにインストールする</li>
 </ul>
-<p>2026 年 11 月 15 日以降は、これらの操作を行っても新しい環境は作成されません。
-この動作は、Teams アプリのアクセス許可ポリシーの設定に関係なく適用されます。
+<p>2026 年 11 月 15 日以降は、これらの操作を行っても新しい環境は作成されません。<br>
+この動作は、Teams アプリのアクセス許可ポリシーの設定に関係なく適用されます。<br>
 環境の作成を防ぐ目的でポリシーを構成していた場合も、設定を変更する必要はありません。</p>
-<p>今後新しくアプリ、フロー、エージェントを作成して Teams で利用する場合は、通常の Dataverse 環境で作成し、Microsoft Teams に追加 (埋め込み) してください。
+<p>今後新しくアプリ、フロー、エージェントを作成して Teams で利用する場合は、通常の Dataverse 環境で作成し、Microsoft Teams に追加 (埋め込み) してください。<br>
 利用する環境については、組織の管理者にご相談ください。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -148,7 +148,7 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 <li>[タイプ] が [Microsoft Teams] の環境に絞り込みます。</li>
 <li>[最後のアクティビティ] 列などで現在も利用されているかを確認し、チームの所有者やアプリの利用者と相談のうえ、残す環境を決めます。</li>
 </ol>
-<p>あわせて、Power Platform 管理センターの [ライセンス] > [キャパシティ アドオン] > [Microsoft Teams] タブから、各環境のストレージ使用量も確認できます。
+<p>あわせて、Power Platform 管理センターの [ライセンス] > [キャパシティ アドオン] > [Microsoft Teams] タブから、各環境のストレージ使用量も確認できます。<br>
 アップグレードに必要な Dataverse 容量を見積もる際に活用してください。</p>
 <p>使われていない環境は、Q6 のとおり、これまでと同じ仕組みで自動的に無効化・削除される場合があります。</p>
 <p>＜参考資料＞</p>
@@ -158,8 +158,8 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </ul>
 <p><a id="q4"></a></p>
 <h2 id="アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</h2>
-<p>【結論】お勧めする方法は、削除される前に対象の環境を Dataverse へアップグレードすることです。
-別の選択肢として、アプリ、フロー、テーブルをソリューションとしてエクスポートし、既存の Dataverse 環境へ移行する方法もあります。
+<p>【結論】お勧めする方法は、削除される前に対象の環境を Dataverse へアップグレードすることです。<br>
+別の選択肢として、アプリ、フロー、テーブルをソリューションとしてエクスポートし、既存の Dataverse 環境へ移行する方法もあります。<br>
 どちらも、2027 年 10 月 30 日から始まる削除に備え、環境が削除される前に対応してください。</p>
 <div class="table-wrapper"><table>
 <thead>
@@ -180,7 +180,7 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </tbody>
 </table></div>
 <h3 id="dataverse-へアップグレードする手順">Dataverse へアップグレードする手順</h3>
-<p>アップグレードは、Power Platform 管理者などのテナントの管理者が、Power Platform 管理センターから行います。
+<p>アップグレードは、Power Platform 管理者などのテナントの管理者が、Power Platform 管理センターから行います。<br>
 チームの所有者や作成者は自分でアップグレードを実行できないため、利用を続けたい環境がある場合は管理者にアップグレードをご依頼ください。</p>
 <ol>
 <li>Power Platform 管理センターで [管理] > [環境] を開きます。</li>
@@ -232,8 +232,8 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 <li>アップグレード実行中は一時的に編集や利用ができなくなるため、業務への影響が少ない時間帯での実施をご検討ください。</li>
 </ul>
 <h3 id="環境がすでに削除されている場合">環境がすでに削除されている場合</h3>
-<p>削除から 28 日以内にテナント管理者が環境を復旧し、Dataverse へアップグレードして保持してください。
-復旧しただけでは廃止対象のままです。
+<p>削除から 28 日以内にテナント管理者が環境を復旧し、Dataverse へアップグレードして保持してください。<br>
+復旧しただけでは廃止対象のままです。<br>
 また、復旧によってソリューション対応のクラウド フローはオフになるため、復旧後にオンに戻し、接続をテストしてください。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -246,19 +246,19 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </ul>
 <p><a id="q5"></a></p>
 <h2 id="容量とライセンスの確認が必要です-q5">容量とライセンスの確認が必要です (Q5)</h2>
-<p>【結論】アップグレードには、テナントの Dataverse 容量の空きが必要です。
+<p>【結論】アップグレードには、テナントの Dataverse 容量の空きが必要です。<br>
 アップグレード後は、利用者に Power Apps、Power Automate、Copilot Studio のライセンスが必要です。</p>
 <h3 id="容量">容量</h3>
-<p>テナントに、アップグレードする環境のサイズ以上の空き容量が必要です。
+<p>テナントに、アップグレードする環境のサイズ以上の空き容量が必要です。<br>
 空き容量が足りない場合、アップグレードはブロックされ、エラー メッセージが表示されます。</p>
-<p>Dataverse for Teams 環境の容量は、これまでテナントの Dataverse 容量とは別のプールで管理されていました。
-アップグレード後は、環境の使用量がテナントの Dataverse 容量から消費されます。
+<p>Dataverse for Teams 環境の容量は、これまでテナントの Dataverse 容量とは別のプールで管理されていました。<br>
+アップグレード後は、環境の使用量がテナントの Dataverse 容量から消費されます。<br>
 複数の環境をアップグレードする場合は、Power Platform 管理センターの [ライセンス] > [キャパシティ アドオン] > [Microsoft Teams] タブで合計のサイズを事前にご確認ください。</p>
 <h3 id="ライセンス">ライセンス</h3>
-<p>Dataverse for Teams 環境のアプリやフロー、エージェントは、対象の Microsoft 365 ライセンスに含まれる使用権で利用できました。
-アップグレード後の環境では、この使用権では利用できません。
+<p>Dataverse for Teams 環境のアプリやフロー、エージェントは、対象の Microsoft 365 ライセンスに含まれる使用権で利用できました。<br>
+アップグレード後の環境では、この使用権では利用できません。<br>
 アプリ、フロー、エージェントを利用するユーザーに、Power Apps、Power Automate、Copilot Studio のライセンスが必要です。</p>
-<p>必要なライセンスの種類と数は、利用するアプリ、フロー、エージェントによって異なります。
+<p>必要なライセンスの種類と数は、利用するアプリ、フロー、エージェントによって異なります。<br>
 利用者の数を確認したうえで、アップグレード前にライセンスをご用意ください。</p>
 <p>＜参考資料＞</p>
 <ul>
@@ -268,11 +268,11 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </ul>
 <p><a id="q6"></a></p>
 <h2 id="アップグレードしない環境の扱い-q6">アップグレードしない環境の扱い (Q6)</h2>
-<p>【結論】アップグレードしない環境は、2027 年 9 月 15 日から一時停止としてマークされますが、引き続き利用できます。
-2027 年 10 月 30 日から順次削除され、削除後はアプリ、フロー、エージェント、データを利用できなくなります。
+<p>【結論】アップグレードしない環境は、2027 年 9 月 15 日から一時停止としてマークされますが、引き続き利用できます。<br>
+2027 年 10 月 30 日から順次削除され、削除後はアプリ、フロー、エージェント、データを利用できなくなります。<br>
 削除から 28 日以内に復旧されない環境は完全に削除され、復旧できなくなります。</p>
-<p>不要な環境に対して操作を行う必要はありません。削除後に復旧しなければ、28 日後に完全に削除されます。
-なお、環境が一時停止としてマークされたり削除されたりしても、紐づいている Teams のチーム本体やチャネル、チャット、SharePoint サイト、ファイルには影響しません。
+<p>不要な環境に対して操作を行う必要はありません。削除後に復旧しなければ、28 日後に完全に削除されます。<br>
+なお、環境が一時停止としてマークされたり削除されたりしても、紐づいている Teams のチーム本体やチャネル、チャット、SharePoint サイト、ファイルには影響しません。<br>
 残したいアプリやデータがある場合は、Q4 のとおり削除前に Dataverse へアップグレードしてください。</p>
 <p>今回の廃止スケジュールとは別に、チームの削除や非アクティブによる環境の削除にもご注意ください。</p>
 <div class="table-wrapper"><table>
@@ -293,7 +293,7 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 </tr>
 </tbody>
 </table></div>
-<p>このため、利用頻度の低い環境は、2027 年 9 月 15 日より前に無効化・削除される場合があります。
+<p>このため、利用頻度の低い環境は、2027 年 9 月 15 日より前に無効化・削除される場合があります。<br>
 残す環境は、早めにアップグレードをご検討ください。</p>
 <p>また、Dataverse for Teams 環境に関連する次の機能も、別のスケジュールで段階的に廃止されます。</p>
 <ul>
@@ -319,7 +319,7 @@ Teams の中でアプリやフロー、エージェントを作成すると、�
 <li>アップグレードには Dataverse 容量の空きが、アップグレード後の利用にはライセンスが必要です。</li>
 <li>今回の廃止スケジュールとは別に、チームの削除や非アクティブによる環境の削除にもご注意ください。</li>
 </ul>
-<p>まずは管理者が対象の環境を一覧で確認し、残す環境を決めてください。
+<p>まずは管理者が対象の環境を一覧で確認し、残す環境を決めてください。<br>
 アンマネージド開発者環境の廃止については、<a href="https://jpdynamicscrm.github.io/blog/powerplatform/unmanaged-developer-environments-deprecation-guide/">Power Apps 開発者環境の廃止予定と必要な対応ガイド</a> をご覧ください。</p></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/dataverse/environment-teams-deprecation-guide.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20Dataverse%20for%20Teams%20%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5BDataverse%20for%20Teams%20%E7%92%B0%E5%A2%83%E3%81%AE%E5%BB%83%E6%AD%A2%E4%BA%88%E5%AE%9A%E3%81%A8%E5%BF%85%E8%A6%81%E3%81%AA%E5%AF%BE%E5%BF%9C%E3%82%AC%E3%82%A4%E3%83%89%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fdataverse%2Fenvironment-teams-deprecation-guide%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fdataverse%2Fenvironment-teams-deprecation-guide.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fdataverse%2Fenvironment-teams-deprecation-guide.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/dataverse/environment-inactive-auto-deletion/"><span class="related-meta"><time datetime="2026-12-04T10:00:00.000Z">2026-12-04</time><span>· Dataverse</span></span><span class="related-title">非アクティブな Power Platform 環境の自動削除について</span></a></li><li><a class="related-item" href="/blog/dataverse/environment-expired-subscription-lifecycle/"><span class="related-meta"><time datetime="2026-04-16T12:00:00.000Z">2026-04-16</time><span>· Power Platform Admin Center</span></span><span class="related-title">サブスクリプション期限切れ時の Power Platform 環境の無効化・削除フロー</span></a></li><li><a class="related-item" href="/blog/dataverse/user-deletion/"><span class="related-meta"><time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time><span>· Dataverse</span></span><span class="related-title">Dataverse 環境からユーザーを削除する方法</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#この記事でわかること">この記事でわかること</a></li><li class="depth-2"><a href="#新規作成終了一時停止削除の予定-q1">新規作成終了・一時停止・削除の予定 (Q1)</a></li><li class="depth-2"><a href="#新規作成終了後に-teams-でできなくなった操作-q2">新規作成終了後に Teams でできなくなった操作 (Q2)</a></li><li class="depth-2"><a href="#対象の環境を確認する方法-q3">対象の環境を確認する方法 (Q3)</a></li><li class="depth-2"><a href="#アプリやデータを残すための対応-q4">アプリやデータを残すための対応 (Q4)</a></li><li class="depth-2"><a href="#容量とライセンスの確認が必要です-q5">容量とライセンスの確認が必要です (Q5)</a></li><li class="depth-2"><a href="#アップグレードしない環境の扱い-q6">アップグレードしない環境の扱い (Q6)</a></li><li class="depth-2"><a href="#まとめ">まとめ</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

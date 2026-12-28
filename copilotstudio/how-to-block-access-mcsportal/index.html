@@ -52,12 +52,11 @@
       }
     });
   })();
-</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">【Standard Harness】Copilot Studio エージェントの作成に必要な権限について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-09-10T13:30:00.000Z">2025-09-10</time></span></div><meta data-pagefind-meta="date:2025-09-10"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#copilot-studioでエージェント作成に必要な権限とは">Copilot Studioでエージェント作成に必要な権限とは？</a></li><li class="depth-2"><a href="#アクセス権の詳細">アクセス権の詳細</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの 網野 です。
+</script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Microsoft%20Copilot%20Studio/">Microsoft Copilot Studio</a></div><h1 class="article-title" data-pagefind-meta="title">【Standard Harness】Copilot Studio エージェントの作成に必要な権限について</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2025-09-10T13:30:00.000Z">2025-09-10</time></span></div><meta data-pagefind-meta="date:2025-09-10"><meta data-pagefind-meta="categories:Microsoft Copilot Studio"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Microsoft%20Copilot%20Studio/">#Microsoft Copilot Studio</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#copilot-studioでエージェント作成に必要な権限とは">Copilot Studioでエージェント作成に必要な権限とは？</a></li><li class="depth-2"><a href="#アクセス権の詳細">アクセス権の詳細</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></details><div class="prose"><p>こんにちは。Power Platform サポートチームの 網野 です。<br>
 今回は Copilot Studio でエージェントを作成できるユーザーに必要な権限についてご紹介します。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>
-本記事は <strong>Copilot Studio の Standard Harness</strong> を使用した場合を前提としています。</p>
+<p>本記事は <strong>Copilot Studio の Standard Harness</strong> を使用した場合を前提としています。</p>
 </div>
 <h2 id="はじめに">はじめに</h2>
 <p>Copilot Studioでエージェントを作成できるユーザーに、どのような権限が必要なのかを解説します。</p>
@@ -75,7 +74,7 @@
 <li>Power Platform 管理センター テナント設定の「Copilot Studio 作成者」ロール（※）</li>
 </ul>
 <blockquote>
-<p>※ 従量課金のみのライセンスでエージェントを作成する際に必要なロールです。
+<p>※ 従量課金のみのライセンスでエージェントを作成する際に必要なロールです。<br>
 詳細は<a href="#%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9%E6%A8%A9%E3%81%AE%E8%A9%B3%E7%B4%B0">アクセス権の詳細</a>で説明します。</p>
 </blockquote>
 <h3 id="対象環境でリソースを作成するためのセキュリティロール">対象環境でリソースを作成するためのセキュリティロール</h3>
@@ -87,7 +86,7 @@
 <li>システム管理者</li>
 </ul>
 <blockquote>
-<p>※ 詳細は公開情報を参照ください。
+<p>※ 詳細は公開情報を参照ください。<br>
 <a href="https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/sign-in-to-power-apps#filter-environments-by-role">https://learn.microsoft.com/ja-jp/power-apps/maker/canvas-apps/sign-in-to-power-apps#filter-environments-by-role</a></p>
 </blockquote>
 <h2 id="アクセス権の詳細">アクセス権の詳細</h2>
@@ -103,8 +102,7 @@ Copilot Studio の使用権が含まれています。</p>
 Copilot Studio だけでなく、Microsoft 365 Copilot の使用権が含まれています。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>
-Copilot Studio にアクセスさせるためには、「Copilot Studio in Copilot for M365」サービスを有効にする必要があります。
+<p>Copilot Studio にアクセスさせるためには、「Copilot Studio in Copilot for M365」サービスを有効にする必要があります。<br>
 <img src="/blog/copilotstudio/how-to-block-access-mcsportal/m365copilot.png" alt="" loading="lazy" width="1358" height="510"></p>
 </div>
 <h3 id="power-platform-管理センター-テナント設定のcopilot-studio-作成者ロール">Power Platform 管理センター テナント設定の「Copilot Studio 作成者」ロール</h3>
@@ -114,10 +112,10 @@ Copilot Studio でエージェントを作成したいユーザーをセキュ�
 <p>作成手順</p>
 <ol>
 <li>Azure ポータルでセキュリティグループを作成します。</li>
-<li>Copilot Studio へのアクセスを許可したいユーザーをセキュリティグループに追加します。
+<li>Copilot Studio へのアクセスを許可したいユーザーをセキュリティグループに追加します。<br>
 <img src="/blog/copilotstudio/how-to-block-access-mcsportal/securitygroup.png" alt="" loading="lazy" width="1454" height="719"></li>
 <li><a href="https://admin.powerplatform.microsoft.com/manage/tenantsettings">Power Platform 管理センターのテナント設定</a>を開きます。</li>
-<li>「Copilot Studio 作成者」を選択し、作成したセキュリティグループを設定します。
+<li>「Copilot Studio 作成者」を選択し、作成したセキュリティグループを設定します。<br>
 <img src="/blog/copilotstudio/how-to-block-access-mcsportal/tenant-setting.png" alt="" loading="lazy" width="1424" height="819"></li>
 </ol>
 <h2 id="よくある質問">よくある質問</h2>
@@ -126,17 +124,16 @@ Copilot Studio でエージェントを作成したいユーザーをセキュ�
 <h3 id="copilot-studio-にアクセスできないユーザーは-copilot-studio-で作成したエージェントを利用することができますか">Copilot Studio にアクセスできないユーザーは Copilot Studio で作成したエージェントを利用することができますか</h3>
 <p>はい、利用できます。エージェントの利用者は、Copilot Studio にアクセスできる必要はありません。<br>
 ただし、Teams やカスタム Web サイトなど、エージェントを公開した場所にアクセスできる必要がございます。<br>
-<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web</a>
+<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/requirements-licensing?tabs=web</a><br>
 <img src="/blog/copilotstudio/how-to-block-access-mcsportal/c2licensing.png" alt="" loading="lazy" width="900" height="266"></p>
 <h3 id="環境ごとにエージェントの作成を制限することはできますか">環境ごとにエージェントの作成を制限することはできますか</h3>
-<p>現時点では、エージェントの作成を制御するための機能はありません。
-<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization</a>
+<p>現時点では、エージェントの作成を制御するための機能はありません。<br>
+<a href="https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization">https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/security-faq#can-i-disable-microsoft-copilot-studio-agent-creation-in-my-organization</a><br>
 <img src="/blog/copilotstudio/how-to-block-access-mcsportal/control.png" alt="" loading="lazy" width="593" height="208"></p>
 <p>ただし、既定環境以外の環境では、 [対象環境でリソースを作成するためのセキュリティロール]を付与しないことで、環境へのアクセスを制御することが可能です。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p>
-※ 既定環境では、「環境作成者」ロールが自動付与されるため、アクセスを制御することはできません。</p>
+<p>※ 既定環境では、「環境作成者」ロールが自動付与されるため、アクセスを制御することはできません。</p>
 </div></div><div class="disclaimer-box" data-pagefind-ignore>※本記事は公開・更新時点の情報です。記載内容やリンク先の情報は、予告なく変更される場合があります。</div><div class="article-footer-actions" data-pagefind-ignore><a href="https://github.com/jpdynamicscrm/blog/blob/master/articles/copilotstudio/how-to-block-access-mcsportal.md" target="_blank" rel="noopener noreferrer">GitHub でソースを見る ↗</a><a href="https://github.com/jpdynamicscrm/blog/issues/new?title=%E8%A8%98%E4%BA%8B%E3%81%B8%E3%81%AE%E3%83%95%E3%82%A3%E3%83%BC%E3%83%89%E3%83%90%E3%83%83%E3%82%AF%3A%20%E3%80%90Standard%20Harness%E3%80%91Copilot%20Studio%20%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E6%A8%A9%E9%99%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%3C!--%20%E8%A8%98%E4%BA%8B%E3%81%AE%E8%AA%A4%E3%82%8A%E3%81%AE%E3%81%94%E6%8C%87%E6%91%98%E3%82%84%E3%81%94%E6%84%8F%E8%A6%8B%E3%82%92%E3%80%81%E3%81%93%E3%81%AE%E4%B8%8B%E3%81%AB%E3%81%94%E8%A8%98%E5%85%A5%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%3C!--%20%E3%81%93%E3%81%AE%20Issue%20%E3%81%AF%E5%85%AC%E9%96%8B%E3%81%95%E3%82%8C%E3%81%BE%E3%81%99%E3%80%82%E3%83%86%E3%83%8A%E3%83%B3%E3%83%88%E5%90%8D%E3%82%84%E3%83%A1%E3%83%BC%E3%83%AB%20%E3%82%A2%E3%83%89%E3%83%AC%E3%82%B9%E3%81%AA%E3%81%A9%E3%81%AE%E5%80%8B%E4%BA%BA%E6%83%85%E5%A0%B1%E3%83%BB%E6%A9%9F%E5%AF%86%E6%83%85%E5%A0%B1%E3%81%AF%E8%A8%98%E8%BC%89%E3%81%97%E3%81%AA%E3%81%84%E3%81%A7%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E5%80%8B%E5%88%A5%E3%81%AE%E6%8A%80%E8%A1%93%E7%9A%84%E3%81%AA%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B%E3%81%AF%E3%80%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%83%88%E7%AA%93%E5%8F%A3%E3%82%92%E3%81%94%E5%88%A9%E7%94%A8%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%20--%3E%0A%0A%0A%0A---%0A%0A-%20%E5%AF%BE%E8%B1%A1%E8%A8%98%E4%BA%8B%3A%20%5B%E3%80%90Standard%20Harness%E3%80%91Copilot%20Studio%20%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88%E3%81%AE%E4%BD%9C%E6%88%90%E3%81%AB%E5%BF%85%E8%A6%81%E3%81%AA%E6%A8%A9%E9%99%90%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%5D(https%3A%2F%2Fjpdynamicscrm.github.io%2Fblog%2Fcopilotstudio%2Fhow-to-block-access-mcsportal%2F)%0A-%20%E8%A8%98%E4%BA%8B%E3%81%AE%E3%82%BD%E3%83%BC%E3%82%B9%3A%20%5Barticles%2Fcopilotstudio%2Fhow-to-block-access-mcsportal.md%5D(https%3A%2F%2Fgithub.com%2Fjpdynamicscrm%2Fblog%2Fblob%2Fmaster%2Farticles%2Fcopilotstudio%2Fhow-to-block-access-mcsportal.md)" target="_blank" rel="noopener noreferrer">この記事についてフィードバックする ↗</a></div></article><section class="related-section" aria-label="関連記事" data-pagefind-ignore><h2 class="related-heading">関連記事</h2><ul class="related-list"><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-credit-management/"><span class="related-meta"><time datetime="2026-07-15T00:00:00.000Z">2026-07-15</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェント単位の Copilot クレジット消費量を予測・管理する方法</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilot-studio-data-handling/"><span class="related-meta"><time datetime="2024-06-14T13:30:00.000Z">2024-06-14</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">Copilot studio の生成 AI 機能を利用する際のデータのお取り扱いについて</span></a></li><li><a class="related-item" href="/blog/copilotstudio/copilotstudio-publish-to-teams-channel/"><span class="related-meta"><time datetime="2026-09-18T00:00:00.000Z">2026-09-18</time><span>· Microsoft Copilot Studio</span></span><span class="related-title">【Standard Harness】Copilot Studio エージェントを Teams に展開する場合の注意事項について</span></a></li></ul></section></div><aside class="toc-panel" aria-label="目次" data-pagefind-ignore><h2 class="widget-title">目次</h2><ul class="toc-list"><li class="depth-2"><a href="#はじめに">はじめに</a></li><li class="depth-2"><a href="#copilot-studioでエージェント作成に必要な権限とは">Copilot Studioでエージェント作成に必要な権限とは？</a></li><li class="depth-2"><a href="#アクセス権の詳細">アクセス権の詳細</a></li><li class="depth-2"><a href="#よくある質問">よくある質問</a></li></ul></aside></div></main><script>
     (function () {
       // Add hover anchor link buttons (Microsoft Learn style) to H2/H3 headings

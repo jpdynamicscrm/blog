@@ -53,12 +53,12 @@
     });
   })();
 </script><main class="container article-page page-main"><div class="article-grid"><div><article class="article-shell" data-pagefind-body><header class="article-header"><div class="post-cats article-cats" data-pagefind-ignore><a class="cat-label" href="/blog/categories/Dataverse/">Dataverse</a><a class="cat-label" href="/blog/categories/Power%20Platform%20Admin%20Center/">Power Platform Admin Center</a></div><h1 class="article-title" data-pagefind-meta="title">Dataverse 環境からユーザーを削除する方法</h1><div class="article-dates" data-pagefind-ignore><span>公開：<time datetime="2026-12-08T10:00:00.000Z">2026-12-08</time></span></div><meta data-pagefind-meta="date:2026-12-08"><meta data-pagefind-meta="categories:Dataverse, Power Platform Admin Center"><div class="tag-row" data-pagefind-ignore><a class="tag-chip" href="/blog/tags/Power%20Platform/">#Power Platform</a><a class="tag-chip" href="/blog/tags/Dataverse/">#Dataverse</a><a class="tag-chip" href="/blog/tags/Governance/">#Governance</a><a class="tag-chip" href="/blog/tags/How%20to/">#How to</a></div></header><details class="mobile-toc" data-pagefind-ignore><summary class="mobile-toc-summary"><span>目次</span><svg class="mobile-toc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary><ul class="toc-list"><li class="depth-2"><a href="#dataverse-のユーザー削除の全体像-2-つのパターン">Dataverse のユーザー削除の全体像 (2 つのパターン)</a></li><li class="depth-2"><a href="#論理削除と完全削除の違い">論理削除と完全削除の違い</a></li><li class="depth-2"><a href="#手順-1事前準備">手順 1：事前準備</a></li><li class="depth-2"><a href="#手順-2対象ユーザーを一括で論理削除する">手順 2：対象ユーザーを一括で論理削除する</a></li><li class="depth-2"><a href="#手順-3ジョブ結果の確認と所有レコードの再割り当て">手順 3：ジョブ結果の確認と所有レコードの再割り当て</a></li><li class="depth-2"><a href="#手順-4論理削除済みユーザーを一括で完全削除する">手順 4：論理削除済みユーザーを一括で完全削除する</a></li><li class="depth-2"><a href="#実施時の注意点よくあるつまずきポイント">実施時の注意点・よくあるつまずきポイント</a></li><li class="depth-2"><a href="#参考情報">参考情報</a></li></ul></details><div class="prose"><p>こんにちは、Power Platform サポート チームの鎌田です。</p>
-<p>Dataverse 環境の不要なユーザー (退職者やライセンスを外したユーザー、環境のセキュリティ グループから除外したユーザーなど) は、環境内で「無効」状態のまま残ります。
+<p>Dataverse 環境の不要なユーザー (退職者やライセンスを外したユーザー、環境のセキュリティ グループから除外したユーザーなど) は、環境内で「無効」状態のまま残ります。<br>
 これらのユーザーを環境から削除するには <strong>論理削除 → 完全削除</strong> の 2 段階の手順が必要であり、さらに <strong>Microsoft Entra ID 上にアカウントが残っているかどうか</strong> によって事前設定 (<code>OrganizationSettingsEditor</code> による設定変更) や一括削除時の条件が異なります。</p>
 <p>関連する手順が複数の公開ドキュメントにまたがっており、<code>OrganizationSettingsEditor</code> ソリューションの導入やフィルター条件などつまずきやすい箇所が多いため、本記事では Dataverse 環境からユーザーを削除する流れをひとまとめにご案内します。</p>
 <p><a id="overview"></a></p>
 <h2 id="dataverse-のユーザー削除の全体像-2-つのパターン">Dataverse のユーザー削除の全体像 (2 つのパターン)</h2>
-<p>Dataverse 環境から削除できるのは <strong>無効</strong> 状態のユーザーです。
+<p>Dataverse 環境から削除できるのは <strong>無効</strong> 状態のユーザーです。<br>
 削除したいユーザーの Microsoft Entra ID 上の状態によって、次の 2 パターンに分かれます。</p>
 <h3 id="パターン-amicrosoft-entra-id-からすでに完全削除されたユーザーを削除する場合-退職者など">パターン A：Microsoft Entra ID からすでに完全削除されたユーザーを削除する場合 (退職者など)</h3>
 <p>Microsoft 365 管理センターでユーザーを削除後、30 日経過して自動完全削除されたか、Microsoft Entra ID 側で手動で完全削除済みのユーザーが対象です。</p>
@@ -77,7 +77,7 @@
 <li>Microsoft Entra セキュリティ グループを割り当てずに環境を作成し、後から環境にセキュリティ グループを割り当てた (グループ外のユーザーがすべて無効化される)</li>
 <li>環境に割り当てられている Microsoft Entra セキュリティ グループからユーザーを除外した</li>
 </ul>
-<p>通常、Microsoft Entra ID 上でアクティブなユーザーは Dataverse から削除できないようブロックされます。
+<p>通常、Microsoft Entra ID 上でアクティブなユーザーは Dataverse から削除できないようブロックされます。<br>
 そのためパターン B では、次の追加対応が必要です。</p>
 <ul>
 <li>
@@ -92,7 +92,7 @@
 <p>データ移行時のプレースホルダーとして作成されたスタブ ユーザーを削除する場合は、一部手順が異なります。詳細は <a href="https://learn.microsoft.com/ja-jp/power-platform/admin/delete-stub-users">環境からスタブ ユーザーを削除する</a> をご覧ください。</p>
 </div>
 <h3 id="作業の全体フロー">作業の全体フロー</h3>
-<p>全体の流れは次のとおりです。
+<p>全体の流れは次のとおりです。<br>
 各手順の具体的な操作方法は以降の各セクションで詳しくご案内しています (リンクから該当手順へ移動できます)。</p>
 <ul>
 <li>
@@ -103,21 +103,21 @@
 </ul>
 </li>
 <li>
-<p><strong>手順 2：<a href="#step-soft-delete">対象ユーザーを一括で論理削除する</a></strong>
+<p><strong>手順 2：<a href="#step-soft-delete">対象ユーザーを一括で論理削除する</a></strong><br>
 Power Platform 管理センターの [設定] > [ユーザーとアクセス許可] > [ユーザー] > [一括削除] で、対象ユーザーを <strong>論理削除</strong> します。</p>
 </li>
 <li>
-<p><strong>手順 3：<a href="#step-verify-and-reassign">ジョブ結果の確認と所有レコードの再割り当て</a></strong>
+<p><strong>手順 3：<a href="#step-verify-and-reassign">ジョブ結果の確認と所有レコードの再割り当て</a></strong><br>
 システム ジョブで結果を確認し、完全削除する場合は対象ユーザーの <strong>所有レコードを再割り当て</strong> します。</p>
 </li>
 <li>
-<p><strong>手順 4：<a href="#step-hard-delete">論理削除済みユーザーを一括で完全削除する</a></strong>
+<p><strong>手順 4：<a href="#step-hard-delete">論理削除済みユーザーを一括で完全削除する</a></strong><br>
 同じく [一括削除] で、[論理的に削除されたユーザー] を <strong>完全削除</strong> し、システム ジョブで完了を確認します。</p>
 </li>
 </ul>
 <p><a id="soft-vs-hard-delete"></a></p>
 <h2 id="論理削除と完全削除の違い">論理削除と完全削除の違い</h2>
-<p>Dataverse のユーザー削除は、パターン A・B ともに「論理削除」と「完全削除」の 2 段階に分かれています。
+<p>Dataverse のユーザー削除は、パターン A・B ともに「論理削除」と「完全削除」の 2 段階に分かれています。<br>
 実施前に、それぞれの違いと影響範囲を確認しておきましょう。</p>
 <h3 id="論理削除-soft-delete">論理削除 (Soft delete)</h3>
 <ul>
@@ -178,7 +178,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <p>Microsoft Entra ID にアカウントが残っている無効ユーザーを削除する場合 (パターン B) は、Microsoft Entra ID 側のアクティブ状態チェックをスキップするため、環境のデータベース設定 <code>AuthorizationSkipAadUserStateValidation</code> を <code>true</code> に設定します。</p>
 <div class="markdown-alert markdown-alert-important" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>IMPORTANT</p>
-<p>環境のデータベース設定を変更すると環境全体に影響します。必ず先にサンドボックスなどの非実稼働環境で手順と動作を検証してください。
+<p>環境のデータベース設定を変更すると環境全体に影響します。必ず先にサンドボックスなどの非実稼働環境で手順と動作を検証してください。<br>
 また、組織テーブルの <code>OrgDbOrgSettings</code> 列を Web API などで直接更新することはサポートされていません。必ず公開ドキュメントで案内されている <strong>OrganizationSettingsEditor</strong> ツールを使用してください。</p>
 </div>
 <h4 id="ツールのダウンロードとインポート">ツールのダウンロードとインポート</h4>
@@ -257,26 +257,26 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <li><code>氏名</code> が <code>INTEGRATION</code> と等しくない</li>
 <li><code>システム マネージド ユーザーの種類</code> が <code>Entra ユーザー</code></li>
 </ul>
-<p>そのため、<strong>削除対象となる無効な Entra ユーザー自体は既定の [無効なユーザー] ビューだけでも抽出されます</strong>。
+<p>そのため、<strong>削除対象となる無効な Entra ユーザー自体は既定の [無効なユーザー] ビューだけでも抽出されます</strong>。<br>
 公開ドキュメントで案内されている追加条件は、対象をさらに絞り込むためのものです。目的に応じて [+ 追加] から設定してください。</p>
 <ul>
 <li>
-<p><strong><code>Azure AD オブジェクト ID</code>：<code>データを含む</code></strong>
+<p><strong><code>Azure AD オブジェクト ID</code>：<code>データを含む</code></strong><br>
 スタブ ユーザーなど、Microsoft Entra ID のオブジェクト ID を持たない無効レコードを除外したい場合に追加します。</p>
 </li>
 <li>
-<p><strong><code>ユーザー ライセンス</code>：<code>等しい</code> <code>いいえ</code></strong>
+<p><strong><code>ユーザー ライセンス</code>：<code>等しい</code> <code>いいえ</code></strong><br>
 ライセンスが付与されていない無効ユーザーだけに絞り込みたい場合に追加します。</p>
 </li>
 <li>
-<p><strong>その他の任意の条件 (<code>氏名</code>、<code>プライマリ メール</code> など)</strong>
+<p><strong>その他の任意の条件 (<code>氏名</code>、<code>プライマリ メール</code> など)</strong><br>
 特定のユーザーだけを削除対象にしたい場合は、環境に合わせて条件を追加してください。</p>
 </li>
 </ul>
 <div class="markdown-alert markdown-alert-warning" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>WARNING</p>
-<p><strong>「ライセンスあり + セキュリティ グループから除外されたユーザー」を削除したい場合の注意点</strong>
-フィルター条件は <strong><code>および</code> (AND)</strong> で結合されます。そのため、<strong>ライセンスは付与されたままだが、環境の Microsoft Entra セキュリティ グループから除外されて無効になったユーザー</strong> は、<code>ユーザー ライセンス = いいえ</code> を追加すると抽出対象に含まれません。
+<p><strong>「ライセンスあり + セキュリティ グループから除外されたユーザー」を削除したい場合の注意点</strong><br>
+フィルター条件は <strong><code>および</code> (AND)</strong> で結合されます。そのため、<strong>ライセンスは付与されたままだが、環境の Microsoft Entra セキュリティ グループから除外されて無効になったユーザー</strong> は、<code>ユーザー ライセンス = いいえ</code> を追加すると抽出対象に含まれません。<br>
 そのようなユーザーを対象にする場合は、<code>ユーザー ライセンス = いいえ</code> は追加せず、既定の [無効なユーザー] ビューをベースに必要に応じて氏名やメール等で絞り込み、次の「レコード」画面で対象ユーザーを慎重に確認して実行してください。</p>
 </div>
 <div class="markdown-alert markdown-alert-note" dir="auto">
@@ -285,7 +285,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 </div>
 <p><a id="step-verify-and-reassign"></a></p>
 <h2 id="手順-3ジョブ結果の確認と所有レコードの再割り当て">手順 3：ジョブ結果の確認と所有レコードの再割り当て</h2>
-<p>一括削除はバックグラウンドのシステム ジョブとして処理されます。
+<p>一括削除はバックグラウンドのシステム ジョブとして処理されます。<br>
 論理削除の実行後、次の手順で結果を確認してください。</p>
 <h3 id="一括削除ジョブの状態を確認する">一括削除ジョブの状態を確認する</h3>
 <ol>
@@ -294,7 +294,7 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <li>実行した一括削除ジョブを選択し、ステータスが「成功しました」になっていること、および [成功] 行のレコード件数が予定していた件数と一致していることを確認します。</li>
 </ol>
 <h3 id="完全削除の前に所有レコードを再割り当てする">完全削除の前に、所有レコードを再割り当てする</h3>
-<p>完全削除まで進む場合は、<strong>対象ユーザーが所有しているすべてのレコードを別のユーザー (またはチーム) に再割り当てしておく必要があります</strong>。
+<p>完全削除まで進む場合は、<strong>対象ユーザーが所有しているすべてのレコードを別のユーザー (またはチーム) に再割り当てしておく必要があります</strong>。<br>
 所有レコードが残っていると完全削除できません。</p>
 <ol>
 <li>Power Platform 管理センターで、対象環境の [設定] > [ユーザーとアクセス許可] > [ユーザー] を開きます。</li>
@@ -332,20 +332,20 @@ Power Platform 管理センターの [設定] > [ユーザーとアクセス許�
 <p><a id="caveats"></a></p>
 <h2 id="実施時の注意点よくあるつまずきポイント">実施時の注意点・よくあるつまずきポイント</h2>
 <h3 id="microsoft-entra-id-で論理削除中-30-日以内-のユーザーはパターン-a-では削除できない">Microsoft Entra ID で論理削除中 (30 日以内) のユーザーはパターン A では削除できない</h3>
-<p>Microsoft 365 管理センターでユーザーを削除した直後は、Entra ID 上で 30 日間「削除済みユーザー」として保持されるため、そのままでは Dataverse から削除できません。
+<p>Microsoft 365 管理センターでユーザーを削除した直後は、Entra ID 上で 30 日間「削除済みユーザー」として保持されるため、そのままでは Dataverse から削除できません。<br>
 30 日経過を待つか、Microsoft Entra ID 側で手動で完全削除したあとに実施してください。</p>
 <h3 id="論理削除は元に戻せない">論理削除は元に戻せない</h3>
-<p>論理削除を実行した時点でユーザーは復元できなくなり、セキュリティ ロールやチーム所属、共有レコードなども削除されます。
+<p>論理削除を実行した時点でユーザーは復元できなくなり、セキュリティ ロールやチーム所属、共有レコードなども削除されます。<br>
 一括削除のプレビュー一覧を必ず確認してから実行してください。</p>
 <h3 id="完全削除すると監査ログや作成者変更者名が置き換わる">完全削除すると監査ログや作成者・変更者名が置き換わる</h3>
-<p>完全削除を行うと、監査ログや各レコードの「作成者」「変更者」欄にユーザー名が表示されなくなります。
+<p>完全削除を行うと、監査ログや各レコードの「作成者」「変更者」欄にユーザー名が表示されなくなります。<br>
 業務上・監査上の要件でユーザー名を保持する必要がある場合は、完全削除ではなく論理削除にとどめることも検討してください。</p>
 <h3 id="所有レコードが残っていると完全削除に失敗する">所有レコードが残っていると完全削除に失敗する</h3>
 <p>一括削除ジョブは、ジョブ全体のステータスが「成功しました」になっていても、個別レコードの処理でエラーが発生している場合があります。実行後は必ずジョブの詳細画面で成功件数と失敗件数を確認してください。</p>
 <p>所有レコードに関するエラーで失敗している場合は、対象ユーザーに所有レコードが残っていないか確認し、手順 3 の再割り当てを行ってから再度実行してください。</p>
 <div class="markdown-alert markdown-alert-note" dir="auto">
 <p class="markdown-alert-title" dir="auto"><svg class="octicon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>NOTE</p>
-<p><strong>所有レコードを再割り当て済みでも完全削除に失敗する場合</strong>
+<p><strong>所有レコードを再割り当て済みでも完全削除に失敗する場合</strong><br>
 現時点では、業務レコードをすべて再割り当て済みであっても、ユーザー固有のシステム レコードが所有権のチェックに該当し、所有レコードに関するエラーで完全削除に失敗する製品側の事象が確認されています。</p>
 <p>この事象に該当する場合、現時点でお客様側で実施できる回避策はありません (システム テーブルへの直接変更・削除もサポートされていません)。製品側での修正までお待ちいただく必要がありますが、<strong>手順 2 の論理削除まで完了していれば、セキュリティ ロールや共有レコードなどの整理は行われます</strong>。修正が適用されるまでは、論理削除の状態での運用をご検討ください。</p>
 </div>
