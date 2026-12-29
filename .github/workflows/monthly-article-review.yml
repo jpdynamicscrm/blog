@@ -187,14 +187,15 @@ jobs:
             prompt="${template//\{\{ARTICLE_PATH\}\}/$article}"
 
             # ファイルの変更とシェルの実行は禁止し、記事の読み取りと Learn の検索だけを許可する
+            # bash -e で、失敗してもエラー内容を表示できるように、終了コードを受け取って続行する
+            status=0
             raw="$(timeout 900 copilot -p "$prompt" -s --no-ask-user \
               --additional-mcp-config "$mcp" \
               --allow-tool='microsoftdocs' --allow-tool='read' \
-              --deny-tool='write' --deny-tool='shell' 2>&1)"
-            status=$?
+              --deny-tool='write' --deny-tool='shell' 2>&1)" || status=$?
 
             # 出力から JSON オブジェクト部分だけを取り出す
-            json="$(printf '%s' "$raw" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=s.indexOf("{"),b=s.lastIndexOf("}");try{const o=JSON.parse(s.slice(a,b+1));if(!o.verdict)throw 0;console.log(JSON.stringify(o))}catch{process.exit(1)}})')"
+            json="$(printf '%s' "$raw" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const a=s.indexOf("{"),b=s.lastIndexOf("}");try{const o=JSON.parse(s.slice(a,b+1));if(!o.verdict)throw 0;console.log(JSON.stringify(o))}catch{process.exit(1)}})')" || json=""
             if [ $status -eq 0 ] && [ -n "$json" ]; then
               printf '%s' "$json" > "$RUNNER_TEMP/results/$i.json"
               echo "$json" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);console.log(`判定: ${o.verdict} (confidence: ${o.confidence})`);console.log(JSON.stringify(o,null,2))})'
@@ -204,6 +205,11 @@ jobs:
             fi
             echo "::endgroup::"
           done < <(node -e 'for (const c of JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP + "/candidates.json", "utf8"))) console.log(c.path)')
+
+          if [ -z "$(ls -A "$RUNNER_TEMP/results")" ]; then
+            echo "::error::すべての記事のレビューに失敗しました。上のログのエラー内容を確認してください。"
+            exit 1
+          fi
 
       - name: Create issues from review results
         if: steps.select.outputs.count != '0'
