@@ -47,6 +47,8 @@
 
 Pull Request が `master` にマージされると、GitHub Actions でビルドされサイトに自動で公開されます。
 
+AI エージェントで MCP を使う場合は、`.mcp.sample.json` を `.mcp.json` にコピーしてください。`.mcp.json` は git の対象外なので、自由に編集できます。
+
 ## ローカルでプレビューする
 
 Node.js (v24 推奨。CI でも v24 を使用) が必要です。Docker は不要です。
